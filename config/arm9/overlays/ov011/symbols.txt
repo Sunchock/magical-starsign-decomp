@@ -1,0 +1,2 @@
+func_ov011_01ffeec0 kind:function(arm,size=0x380) addr:0x01ffeec0
+func_ov011_01fff240 kind:function(arm,size=0x1c) addr:0x01fff240
