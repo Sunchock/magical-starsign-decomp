@@ -1,0 +1,22 @@
+# Mode whitelist : tout ignorer par défaut
+*
+
+# Fichiers racine autorisés
+!.gitignore
+!README.md
+
+# Dossiers de code source, configuration et documentation autorisés
+!src/
+!src/**
+!include/
+!include/**
+!config/
+!config/**
+!scripts/
+!scripts/**
+!docs/
+!docs/**
+
+# Ré-ignorer les caches éventuels dans les dossiers autorisés
+**/__pycache__/
+*.pyc
