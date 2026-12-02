@@ -21,17 +21,17 @@ Ce document recense les structures RAM majeures identifiées par analyse dynamiq
 
 ---
 
-## 2. Sauvegarde (`g_SaveSlotHeaders` & `g_SaveBuffer`)
+## 2. Sauvegarde (`g_SaveSlotHeaders`, `g_SaveBuffer` & FLASH 128 Ko)
 
-- **`0x0207306C` (`g_SaveSlotHeaders`)** : en-têtes d'aperçu des slots de sauvegarde en RAM :
-  - `+0x02` (`0x0207306E`) : signature ASCII `"MV2 "` (*Magical Vacation 2*)
-  - `+0x0C` (`0x02073078`) : `u32 playTimeFrames` (60 Hz)
-  - `+0x10` (`0x0207307C`) : `u32 money` (Kira)
-  - `+0x14` (`0x02073080`) : `u16 mapId`
-  - `+0x18` (`0x02073084`) : `u8 partyCount`, suivi de `u8 partyMemberIds[6]`
-  - `+0x30` (`0x0207309C`) : nom du héros (glyphes 16 bits, terminateur `0xFFFF`)
-  - `+0x3C` (`0x020730A8`) : `u16 level`, `u16 hp`, `u16 maxHp`, `u16 mp`, `u16 maxMp`
-- **`0x021880C8` (`g_SaveBuffer`)** : tampon sérialisé de 8 Ko (`0x2000` octets, `0x021880C8`–`0x0218A0C8`) lu/écrit vers la mémoire de sauvegarde depuis `ov001` (`0x021BE600`–`0x021BF700`).
+- **`0x0207306C` (`g_SaveSlotHeaders`, `SaveHeaderBlock`, `0x1F0` octets)** : bloc d'en-tête commun aux 3 slots de sauvegarde :
+  - `+0x00` : `u16 version` (`1`), `+0x02` : signature ASCII `"MV2 "` (*Magical Vacation 2*), `+0x06` : `u8 lastUsedSlot`
+  - `+0x0C` : tableau `SaveSlotSummary slots[3]` (**3 × `0x50` = 80 octets chacun**, mis à jour par `SaveHeader_UpdateSlotSummary` en `ov001:0x021BE81C`) : temps de jeu, Kira, drapeaux/planète, `mapId`, `partyCount`, `partyMemberIds[6]`, nom/niveau/PV/PM du héros, `slotFlags` (bit 0 = slot valide en `+0x4C` → offsets `+0x58`, `+0xA8`, `+0xF8`)
+  - `+0x1EC` : `u16 checksum` = `~Save_CalcChecksum16(header, 0x1F0)` (somme 16 bits complémentée à 1 : la somme incluant le checksum vaut `0xFFFF`)
+- **`0x021880C8` (`g_SaveBuffer`, 16 Ko = `0x4000` octets)** : tampon sérialisé par `Save_PackSlotBuffer` (`ov001:0x021BE630`) / désérialisé par `Save_LoadSlotFromCard` (`ov001:0x021BEC60`), regroupant `g_GameState`, `g_Characters[30]` et les données d'`ov010`, avec checksum `~sum16` en `+0x06`.
+- **Disposition FLASH 128 Ko (32 secteurs × 4 Ko, `Save_GetSlotSector(slot, copy) = slot * 8 + 8 + copy * 4`)** :
+  - Secteurs `0..1` (`0x00000`–`0x01FFF`) : `SaveHeaderBlock` + copie miroir (`+0x1000`)
+  - Secteurs `2..7` (`0x02000`–`0x07FFF`) : bloc partagé / Amigo (`0x3000` o) + miroir (`+0x3000`)
+  - Secteurs `8..15` / `16..23` / `24..31` : Slots 0, 1 et 2 — chacun en double copie redondante (4 secteurs / 16 Ko primaire + 4 secteurs / 16 Ko miroir), lus/écrits via `SaveCard_ReadSectors` / `SaveCard_WriteSectors` (`OS_GetLockID`, `CARD_LockBackup` / `CARD_UnlockBackup`).
 
 ---
 
