@@ -43,4 +43,5 @@ Le binaire principal `arm9` (`0x02000000` – `0x0202CE58`) est relativement com
 | [docs/overlays.md](overlays.md) | Référence technique détaillée de la carte mémoire ARM9, des 3 slots d'overlays et du rôle des 13 modules (`ov000` à `ov012`). |
 | [docs/ram_map.md](ram_map.md) | Cartographie des structures RAM majeures (`g_GameState`, `g_Characters`, sauvegarde, inventaire, flags, RNG, scènes). |
 | [docs/field_scripts.md](field_scripts.md) | Moteur d'exploration (`ov000`), archives `.dat`, dialogues localisés et VM de scripts à pile (15 opcodes). |
+| [docs/battle.md](battle.md) | Architecture C++ du moteur de combat (`ov002`), boucle `BattleScene` et structure `BattleUnit`. |
 | [docs/glossary.md](glossary.md) | Glossaire vulgarisé des termes matériels NDS, concepts logiciels et outils de décompilation *matching*. |
