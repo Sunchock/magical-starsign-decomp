@@ -82,9 +82,19 @@ void NewGame_RandomizeHero(void);
 void NewGame_InitMagicSlots(void);
 void GameState_Init(void);
 
+u8 GameState_GetDefaultTableByte(s32 index);
+void Flag_RecordTriggeredEvent(u16 eventIndex);
+u16 AuxFlagD_GetBit(s32 flagId);
+void AuxFlagD_SetBit(s32 flagId, s32 value);
+u16 AuxFlagC_GetU16(s32 index);
+u8 AuxFlagB_GetByte(s32 index);
 u16 StoryFlag_Get(s32 flagId);
-void StoryFlag_Set(u32 flagId, u32 value);
+void StoryFlag_Set(s32 flagId, s32 value);
 u16 EventVar_GetNibble(s32 varId);
+void EventVar_SetNibble(s32 varId, s32 value);
+void BitFlag_SetAux(s32 flagId, s32 value);
+void AuxFlagB_SetByte(s32 index, s32 value);
+void AuxFlagC_SetU16(s32 index, s32 value);
 
 u32 Planet_UpdateLightDarkCycle(u32 unused);
 void Planet_SetOrbitAngle(u32 planetIndex, u32 angle);
