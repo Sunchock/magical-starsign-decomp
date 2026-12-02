@@ -8,6 +8,7 @@ and writes outputs to build/assets/sound/ (ignored by Git).
 import argparse
 import struct
 import wave
+from datetime import datetime
 from pathlib import Path
 
 IMA_INDEX_TABLE = (-1, -1, -1, -1, 2, 4, 6, 8)
@@ -125,9 +126,16 @@ def export_swar_to_wavs(swar_bytes: bytes, out_dir: Path) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract NDS SDAT sequences, banks, and WAV samples")
     parser.add_argument("--input", type=Path, default=Path("extract/files/sound/sound_data.sdat"), help="Input SDAT file")
-    parser.add_argument("--output", type=Path, default=Path("build/assets/sound"), help="Output folder")
+    parser.add_argument("--output", type=Path, default=Path("build/assets"), help="Base output folder (timestamped subfolder created by default)")
+    parser.add_argument("--no-timestamp", action="store_true", help="Write directly to --output/sound without a date-time subfolder")
     parser.add_argument("--no-wav", action="store_true", help="Skip decoding SWAR samples to WAV")
     args = parser.parse_args()
+
+    if args.no_timestamp:
+        out_root = args.output / "sound"
+    else:
+        stamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        out_root = args.output / stamp / "sound"
 
     data = args.input.read_bytes()
     if data[:4] != b"SDAT":
@@ -148,14 +156,14 @@ def main() -> None:
         (3, "swar", "Wave archives (SWAR)"),
     ]
 
-    args.output.mkdir(parents=True, exist_ok=True)
+    out_root.mkdir(parents=True, exist_ok=True)
     manifest_lines: list[str] = []
     total_wavs = 0
 
     for rec_idx, ext, label in categories:
         names = parse_symb_list(data, symb_off, symb_recs[rec_idx])
         file_ids = parse_info_file_ids(data, info_off, info_recs[rec_idx])
-        cat_dir = args.output / ext
+        cat_dir = out_root / ext
         cat_dir.mkdir(parents=True, exist_ok=True)
         manifest_lines.append(f"=== {label} ({len(file_ids)} entries) ===")
         count = 0
@@ -175,14 +183,14 @@ def main() -> None:
             count += 1
 
             if ext == "swar" and not args.no_wav:
-                total_wavs += export_swar_to_wavs(raw, args.output / "wav" / f"{idx:03d}_{safe_name}")
+                total_wavs += export_swar_to_wavs(raw, out_root / "wav" / f"{idx:03d}_{safe_name}")
 
         manifest_lines.append("")
         print(f"[{ext:4s}] extracted {count:3d} files -> {cat_dir}")
 
-    manifest_path = args.output / "tracklist.txt"
+    manifest_path = out_root / "tracklist.txt"
     manifest_path.write_text("\n".join(manifest_lines), encoding="utf-8")
-    print(f"[wav ] decoded {total_wavs} instrument/SFX samples -> {args.output / 'wav'}")
+    print(f"[wav ] decoded {total_wavs} instrument/SFX samples -> {out_root / 'wav'}")
     print(f"[info] wrote manifest -> {manifest_path}")
 
 

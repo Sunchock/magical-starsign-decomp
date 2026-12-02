@@ -7,6 +7,7 @@ Reads from extract/files/hiraishi/ and writes PNGs to build/assets/graphics/
 
 import argparse
 import struct
+from datetime import datetime
 from pathlib import Path
 
 from PIL import Image
@@ -226,7 +227,8 @@ def export_tilesets(ncg_path: Path, ncl_path: Path, out_dir: Path, limit: int) -
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract Magical Starsign 2D graphics to PNG")
     parser.add_argument("--input", type=Path, default=Path("extract/files/hiraishi"), help="Input hiraishi/ folder")
-    parser.add_argument("--output", type=Path, default=Path("build/assets/graphics"), help="Output PNG folder")
+    parser.add_argument("--output", type=Path, default=Path("build/assets"), help="Base output folder (timestamped subfolder created by default)")
+    parser.add_argument("--no-timestamp", action="store_true", help="Write directly to --output/graphics without a date-time subfolder")
     parser.add_argument(
         "--only",
         default="portraits,icons,sprites,tilesets,effects",
@@ -237,7 +239,11 @@ def main() -> None:
 
     cats = {c.strip().lower() for c in args.only.split(",") if c.strip()}
     in_dir: Path = args.input
-    out_dir: Path = args.output
+    if args.no_timestamp:
+        out_dir: Path = args.output / "graphics"
+    else:
+        stamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        out_dir = args.output / stamp / "graphics"
 
     if "portraits" in cats:
         n = export_paired_faces(in_dir / "mesFace.dat", out_dir / "portraits", tiles_per_row=8, limit=args.limit)

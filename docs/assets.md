@@ -27,12 +27,15 @@ python scripts/extract_graphics.py
 python scripts/extract_graphics.py --only portraits,sprites
 ```
 
-Sorties générées dans `build/assets/graphics/` :
+Sorties générées dans `build/assets/<YYYY-MM-DD_HH-MM-SS>/graphics/` *(horodaté par défaut pour ne jamais écraser un export précédent ; passer `--no-timestamp` pour écrire dans `build/assets/graphics/`)*.
 - `portraits/` — 256 portraits de dialogue (`64×64` PNG, fond transparent)
 - `icons/` — 23 icônes de personnages (`32×32` PNG)
 - `sprites/` — 290 planches de sprites terrain (`obj_ncg1.dat` + `obj_ncl1.dat`)
 - `tilesets/` — 380 planches de tiles de cartes (`map_ncg.dat` décompressé LZ77 + `map_ncl.dat`, 4bpp)
 - `effects/` — 65 planches d'effets visuels terrain (`fldeff_*` et `fldvfx_*`)
+
+> [!NOTE]
+> Les planches `sprites/`, `tilesets/` et `effects/` exportent actuellement les **tuiles 8×8 brutes** avec la sous-palette `0`. C'est pourquoi certains sprites paraissent découpés en morceaux (les silhouettes complètes sont assemblées en jeu via les tables de cellules/animations `obj_anm1.dat` / `obj_amm1.dat` / `fldeff_nce.dat`) et certains tilesets ont des couleurs décalées (chaque tuile choisit sa sous-palette `0..15` via `map_amp.dat`). Le réassemblage complet est prévu en Phase 5.
 
 ---
 
@@ -44,7 +47,7 @@ Sorties générées dans `build/assets/graphics/` :
 python scripts/extract_sound.py
 ```
 
-Sorties générées dans `build/assets/sound/` :
+Sorties générées dans `build/assets/<YYYY-MM-DD_HH-MM-SS>/sound/` *(horodaté par défaut ; `--no-timestamp` pour `build/assets/sound/`)*.
 - `tracklist.txt` — liste complète des pistes avec leurs noms d'origine issus de la table `SYMB` (`SEQ_BGM04`, etc.).
 - `sseq/` (73 musiques), `sbnk/` (19 banques d'instruments), `swar/` (19 archives d'ondes), `ssar/` (2 archives SFX).
 - `wav/` — **361 échantillons audio (instruments & bruitages)** directement décodés en `.wav` lisibles (PCM8, PCM16 et NDS IMA-ADPCM).
