@@ -48,3 +48,11 @@ src/text.c:
 src/rng.c:
     .text       start:0x02004ebc end:0x020050ac
     complete
+
+src/overlay.c:
+    .text       start:0x020056f4 end:0x020058dc
+    complete
+
+src/lz.c:
+    .text       start:0x020058e8 end:0x02005900
+    complete
