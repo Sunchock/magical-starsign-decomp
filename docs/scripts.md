@@ -1,0 +1,96 @@
+# Guide des scripts Python (`scripts/`)
+
+Ce document décrit l'ensemble des scripts d'automatisation du dépôt : build *matching*, synchronisation des symboles et extraction des assets.
+
+---
+
+## 1. `scripts/build.py` — Build & vérification *matching*
+
+Orchestre toute la chaîne de compilation, d'édition de liens et de contrôle binaire pour les **16 modules** (`arm9`, `itcm`, `dtcm` et `ov000` à `ov012`).
+
+### Étapes exécutées
+1. **`dsd delink`** : découpe les binaires extraits en fichiers objets relogeables (`build/delinks/**/*.o`) selon `config/arm9/config.yaml` et `delinks.txt`.
+2. **`dsd lcf`** : génère `build/arm9.lcf` et `build/objects.txt`. Pour chaque unité déclarée `complete` dans `delinks.txt`, `dsd` substitue automatiquement l'objet compilé (`build/src/**/*.o`) à l'objet délinké.
+3. **Compilation C/C++ (`mwccarm 1.2/sp4`)** : compile de manière incrémentale tous les fichiers `src/**/*.{c,cpp}` vers `build/src/**/*.o` (recompilation automatique si la source ou un header `include/` est plus récent que le `.o`).
+   - Flags utilisés : `-proc arm946e -O4,p -interworking -enum int -char signed -inline on,noauto -Cpp_exceptions off -RTTI off -nostdinc -Iinclude`.
+4. **Édition de liens (`mwldarm 1.2/sp4`)** : assemble tous les objets dans `build/arm9.nef` et génère les 16 binaires dans `build/build/`.
+5. **Vérification octet par octet (`dsd check modules --fail`)** : compare l'empreinte de chacun des 16 modules à l'original et échoue au moindre octet différent.
+6. **Configuration `objdiff` (`dsd objdiff`)** : met à jour `build/objdiff.json`.
+
+### Options CLI
+```powershell
+# Build standard + vérification 16/16
+python scripts/build.py
+
+# Forcer la recompilation complète de tous les fichiers src/
+python scripts/build.py --rebuild
+
+# Afficher le tableau d'avancement matching (unités et fonctions) via objdiff-cli
+python scripts/build.py --report
+
+# Comparer côte à côte les instructions d'une fonction précise (cible vs compilé)
+python scripts/build.py --no-check --diff src/planet Planet_UpdateLightDarkCycle
+```
+
+| Option | Description |
+| :--- | :--- |
+| `-r`, `--rebuild` | Force la recompilation de tous les fichiers `.c`/`.cpp` sous `src/`. |
+| `--report` | Affiche un résumé par unité et par fonction via `objdiff-cli report generate`. |
+| `-d UNIT SYMBOL`, `--diff UNIT SYMBOL` | Affiche un diff instruction par instruction entre l'objet délinké (cible) et l'objet compilé (base). |
+| `--no-check` | Ignore `dsd check modules --fail` (utile pendant l'itération sur une unité en cours de matching). |
+
+---
+
+## 2. `scripts/sync_symbols.py` — Gestion & synchro des symboles
+
+Outil d'audit et de synchronisation entre Ghidra et les 16 fichiers `config/arm9/**/symbols.txt` (`main`, `itcm`, `dtcm`, `ov000`–`ov012`).
+
+### Sous-commandes
+```powershell
+# Statistiques des symboles nommés par module (16 modules)
+python scripts/sync_symbols.py stats
+
+# Vérifier l'absence de doublons dans les 16 fichiers symbols.txt
+python scripts/sync_symbols.py check
+
+# Renommer un symbole dans un module par son adresse
+python scripts/sync_symbols.py rename main 0x02003b64 Planet_GetOrbitAngle
+
+# Appliquer un lot de renommages depuis un fichier JSON {module: {0xaddr: name}}
+python scripts/sync_symbols.py apply-json renames.json [--dry-run]
+
+# Exporter tous les symboles nommés vers un JSON (avec espace mémoire Ghidra)
+python scripts/sync_symbols.py export-ghidra build/named_symbols.json
+```
+
+| Sous-commande | Rôle |
+| :--- | :--- |
+| `stats` | Affiche le nombre et le pourcentage de symboles/fonctions nommés pour chaque module. |
+| `check` | Contrôle qu'aucun nom de symbole n'est dupliqué dans un même module (code retour non nul en cas d'erreur). |
+| `rename` | Renomme proprement un symbole à une adresse donnée en vérifiant l'absence de collision (`--dry-run` disponible). |
+| `apply-json` | Applique des renommages en lot sur plusieurs modules depuis un JSON (`--dry-run` disponible). |
+| `export-ghidra` | Exporte les symboles nommés annotés de leur espace d'adressage Ghidra (`ARM9_Main_Memory`, `ITCM`, `DTCM`, `overlay_00`..`overlay_12`). |
+
+---
+
+## 3. `scripts/extract_graphics.py` — Extraction des graphismes PNG
+
+Décode les archives graphiques `.dat` extraites de la ROM (`hiraishi/`, `wata/`) et exporte portraits, icônes, sprites terrain, tilesets (LZ77 + 4bpp) et planches d'effets au format PNG.
+
+```powershell
+python scripts/extract_graphics.py
+```
+
+*(Voir [docs/assets.md](assets.md) pour le détail des formats d'archives et la structure des dossiers de sortie.)*
+
+---
+
+## 4. `scripts/extract_sound.py` — Extraction audio SDAT / WAV
+
+Parse `sound_data.sdat`, extrait les séquences (`SSEQ`), banques (`SBNK`), archives d'ondes (`SWAR`/`SSAR`), décode les échantillons audio (PCM8, PCM16, IMA-ADPCM) en fichiers `.wav` et génère `tracklist.txt`.
+
+```powershell
+python scripts/extract_sound.py
+```
+
+*(Voir [docs/assets.md](assets.md) pour les détails audio et pistes de conversion MIDI/WAV.)*

@@ -37,7 +37,16 @@ typedef enum SceneId {
 
 /* Main live game state (0xB40 bytes, g_GameState at 0x02074DA8). */
 typedef struct GameState {
-    /* 0x000 */ u32 flags;          /* bits 0..1: hero gender, bit 2: Light/Dark, bit 8: cycle phase */
+    /* 0x000 */ union {
+        u32 raw;
+        struct {
+            u32 heroGender : 2;     /* bits 0..1: hero gender */
+            u32 heroElement : 1;    /* bit 2: Light/Dark */
+            u32 unk_3 : 5;
+            u32 lightDarkPhase : 1; /* bit 8: cycle phase */
+            u32 unk_9 : 23;
+        } bits;
+    } flags;
     /* 0x004 */ u8 partyMemberIds[PARTY_MAX_MEMBERS];
     /* 0x00A */ u16 currentMapId;
     /* 0x00C */ u16 partyPosX[PARTY_MAX_MEMBERS];
@@ -96,8 +105,9 @@ void BitFlag_SetAux(s32 flagId, s32 value);
 void AuxFlagB_SetByte(s32 index, s32 value);
 void AuxFlagC_SetU16(s32 index, s32 value);
 
-u32 Planet_UpdateLightDarkCycle(u32 unused);
-void Planet_SetOrbitAngle(u32 planetIndex, u32 angle);
+s32 Planet_UpdateLightDarkCycle(void);
+u16 Planet_GetOrbitAngle(s32 planetIndex);
+void Planet_SetOrbitAngle(s32 planetIndex, s32 angle);
 
 u32 RNG_Next(void);
 void RNG_Seed(u32 seed);

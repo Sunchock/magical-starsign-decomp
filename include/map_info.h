@@ -13,6 +13,7 @@ STATIC_ASSERT(sizeof(MapInfo) == 0x16, MapInfo_size);
 
 extern const MapInfo g_MapInfoTable[];
 
-u32 Map_GetCurrentPlanetId(void);
+u16 Map_GetPlanetId(s32 mapId);
+u16 Map_GetCurrentPlanetId(void);
 
 #endif /* MAGICAL_STARSIGN_MAP_INFO_H */
