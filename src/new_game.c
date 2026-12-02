@@ -1,3 +1,4 @@
+#include "character.h"
 #include "game_state.h"
 
 #define AMIGO_RECORD_COUNT 101
@@ -15,6 +16,10 @@ STATIC_ASSERT(sizeof(AmigoRecord) == 0x70, AmigoRecord_size);
 extern "C" {
 #endif
 extern AmigoRecord g_AmigoRecords[AMIGO_RECORD_COUNT];
+extern u16 data_02074de0[8];
+
+extern const u16 *NameTable_GetStringPtr(s32 tableId, u16 index);
+extern void GlyphStr_CopyRange(u16 *dst, const u16 *start, const u16 *end);
 #ifdef __cplusplus
 }
 #endif
@@ -39,4 +44,19 @@ void NewGame_InitMagicSlots(void) {
     g_MagicSlots[4] = (g_MagicSlots[4] & ~0x7C) | (12 << 2);
     g_MagicSlots[5] = (g_MagicSlots[5] & ~0x7C) | (13 << 2);
     g_MagicSlots[6] = (g_MagicSlots[6] & ~0x7C) | (14 << 2);
+}
+
+void NewGame_RandomizeHero(void) {
+    const u16 *start;
+    const u16 *end;
+
+    g_GameState.flags.bits.heroGender = RNG_Next() & 1;
+    g_GameState.flags.bits.heroElement = RNG_Next() & 1;
+    g_Characters[g_GameState.flags.bits.heroGender + 1].flags.bits.element =
+        g_GameState.flags.bits.heroElement + 5;
+
+    Mem_Fill(data_02074de0, 0x10, 0xFFFFFFFF);
+    start = NameTable_GetStringPtr(1, (u16)(g_GameState.flags.bits.heroGender + 1));
+    end = NameTable_GetStringPtr(1, (u16)(g_GameState.flags.bits.heroGender + 2));
+    GlyphStr_CopyRange(data_02074de0, start, end);
 }

@@ -10,8 +10,12 @@ src/main.c:
     .text       start:0x02000b9c end:0x02000c2c
     complete
 
+src/scene.c:
+    .text       start:0x02000d3c end:0x02001070
+    complete
+
 src/new_game.c:
-    .text       start:0x02001d0c end:0x02001e0c
+    .text       start:0x02001c14 end:0x02001e0c
     complete
 
 src/mem.c:

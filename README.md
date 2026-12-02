@@ -23,7 +23,7 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
 * [x] **Phase 1 — Socle technique & Outillage** : extraction/rebuild SHA-256 validé, configuration `ds-decomp` générée (`arm9`, `itcm`, `dtcm`, 13 overlays), relink matching **16/16 modules OK** via `mwldarm` + `scripts/build.py`.
 * [x] **Phase 2 — Cartographie du binaire** : memory map NDS (ITCM/DTCM, I/O, VRAM, OAM), frontières NitroSDK `3.0.30002` / code jeu / MSL identifiées, **13 overlays** et boucle principale (`Scene_MainLoop`) cartographiés, 70 symboles ARM9 synchronisés.
 * [x] **Phase 3 — Analyse dynamique & structures clés** : structures RAM majeures (`g_GameState`, `g_Characters`, `g_Inventory`, `g_StoryFlags`, `g_EventVars`, RNG MT19937), sauvegarde FLASH 128 Ko (`ov001`), moteur d'exploration / VM de scripts / dialogues (`ov000`), moteur de combat C++ (`ov002`), headers C dans `include/` vérifiés par `mwccarm`.
-* [ ] **Phase 4 — Décompilation incrémentale en C** *(en cours)* : pipeline C `mwccarm 1.2/sp4` opérationnel (`scripts/build.py`), outil de synchro symboles (`scripts/sync_symbols.py`), **7 unités `.c` 100 % matching** liées dans `arm9.bin` (`main.c`, `new_game.c`, `mem.c`, `flags.c`, `planet.c`, `save_checksum.c`, `rng.c` — 27 fonctions, 2 560 octets, **16/16 modules OK**).
+* [ ] **Phase 4 — Décompilation incrémentale en C** *(en cours)* : pipeline C `mwccarm 1.2/sp4` opérationnel (`scripts/build.py`), outil de synchro symboles (`scripts/sync_symbols.py`), **8 unités `.c` 100 % matching** liées dans `arm9.bin` (`main.c`, `scene.c`, `new_game.c`, `mem.c`, `flags.c`, `planet.c`, `save_checksum.c`, `rng.c` — 35 fonctions, 3 628 octets, **16/16 modules OK**).
 * [ ] **Phase 5 — Formats de données & Modding** : documentation des archives propriétaires, puis création d'un fork dédié au modding.
 
 ---
@@ -43,7 +43,7 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
   * [docs/assets.md](docs/assets.md) — Guide d'extraction et de conversion des sprites, tilesets, portraits, musiques et vidéos.
   * [docs/glossary.md](docs/glossary.md) — Glossaire des termes matériels NDS, concepts logiciels et outils de décompilation.
 * `include/` — En-têtes C des structures clés (`types.h`, `character.h`, `game_state.h`, `save.h`, `map_info.h`), vérifiés avec `mwccarm`.
-* `src/` — Code source C/C++ décompilé (`main.c`, `new_game.c`, `mem.c`, `flags.c`, `planet.c`, `save_checksum.c`, `rng.c`).
+* `src/` — Code source C/C++ décompilé (`main.c`, `scene.c`, `new_game.c`, `mem.c`, `flags.c`, `planet.c`, `save_checksum.c`, `rng.c`).
 
 ---
 

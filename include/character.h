@@ -9,7 +9,14 @@
 
 /* Runtime character data (0x44 bytes, g_Characters[30] at 0x02073A70). */
 typedef struct Character {
-    /* 0x00 */ u32 flags;          /* bits 0..5: element / class */
+    /* 0x00 */ union {
+        u32 raw;
+        struct {
+            u32 unk_0 : 2;
+            u32 element : 4;
+            u32 unk_6 : 26;
+        } bits;
+    } flags;                       /* bits 0..5: element / class */
     /* 0x04 */ u8 charId;          /* 1=Hero, 3=Mokka, 4=Lassi, 5=Pico, 6=Chai, 7=Sorbet, ... */
     /* 0x05 */ u8 spriteId;
     /* 0x06 */ u16 unk_06;
