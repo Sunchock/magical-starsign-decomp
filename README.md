@@ -31,7 +31,7 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
 ## Structure du dépôt & Documentation
 
 * `config/` — Configuration `ds-decomp` (sections, symboles, relocations, delinks pour ARM9, ITCM, DTCM et les 13 overlays).
-* `scripts/` — Script d'automatisation du build et de vérification ([scripts/build.py](scripts/build.py)).
+* `scripts/` — Scripts d'automatisation : build & vérification ([scripts/build.py](scripts/build.py)), extraction des graphismes PNG ([scripts/extract_graphics.py](scripts/extract_graphics.py)) et de l'audio SDAT/WAV ([scripts/extract_sound.py](scripts/extract_sound.py)).
 * `docs/` — Documentation du projet :
   * [docs/install.md](docs/install.md) — Guide d'installation de l'environnement et extraction de la ROM.
   * [docs/architecture.md](docs/architecture.md) — Résumé vulgarisé du fonctionnement interne du jeu et index des docs.
@@ -39,6 +39,7 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
   * [docs/ram_map.md](docs/ram_map.md) — Cartographie des structures RAM majeures, sauvegarde FLASH 128 Ko, flags et RNG.
   * [docs/field_scripts.md](docs/field_scripts.md) — Moteur d'exploration (`ov000`), archives `.dat`, dialogues localisés et VM de scripts (15 opcodes).
   * [docs/battle.md](docs/battle.md) — Architecture C++ du moteur de combat (`ov002`), boucle `BattleScene` et structure `BattleUnit`.
+  * [docs/assets.md](docs/assets.md) — Guide d'extraction et de conversion des sprites, tilesets, portraits, musiques et vidéos.
   * [docs/glossary.md](docs/glossary.md) — Glossaire des termes matériels NDS, concepts logiciels et outils de décompilation.
 * `include/` — En-têtes C des structures clés (`types.h`, `character.h`, `game_state.h`, `save.h`, `map_info.h`), vérifiés avec `mwccarm`.
 * `src/` — *(à venir en Phase 4)* Code source C/C++ décompilé.
