@@ -60,3 +60,11 @@ src/overlay.c:
 src/lz.c:
     .text       start:0x020058e8 end:0x02005900
     complete
+
+src/nns_res.cpp:
+    .text       start:0x0200c2e0 end:0x0200c5b8
+    complete
+
+src/nns_util.c:
+    .text       start:0x0200c664 end:0x0200c7cc
+    complete
