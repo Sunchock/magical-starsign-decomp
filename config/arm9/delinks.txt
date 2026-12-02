@@ -45,6 +45,14 @@ src/save_checksum.c:
     .text       start:0x02004444 end:0x02004484
     complete
 
+src/pack_load.c:
+    .text       start:0x02004484 end:0x02004650
+    complete
+
+src/glyph_util.c:
+    .text       start:0x02004694 end:0x02004734
+    complete
+
 src/text.c:
     .text       start:0x02004734 end:0x020047bc
     complete
@@ -55,6 +63,18 @@ src/anim_bank.c:
 
 src/rng.c:
     .text       start:0x02004ebc end:0x020050ac
+    complete
+
+src/math_fx.c:
+    .text       start:0x020050ac end:0x02005290
+    complete
+
+src/math_vec.c:
+    .text       start:0x020052e0 end:0x020054f0
+    complete
+
+src/heap.c:
+    .text       start:0x020054f0 end:0x0200569c
     complete
 
 src/overlay.c:
