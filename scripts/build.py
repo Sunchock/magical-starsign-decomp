@@ -2,6 +2,7 @@
 """Build & matching verification script for Magical Starsign (EU)."""
 
 import argparse
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -108,8 +109,9 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "-d", "--diff",
-        metavar="UNIT",
-        help="Run objdiff-cli diff on the specified unit after building.",
+        nargs=2,
+        metavar=("UNIT", "SYMBOL"),
+        help="Print side-by-side objdiff-cli diff for UNIT SYMBOL after building.",
     )
     parser.add_argument(
         "--report",
@@ -148,14 +150,43 @@ def main() -> int:
         str(DSD), "objdiff",
         "--config-path", str(CONFIG_YAML),
         "--output-path", str(BUILD_DIR),
-        "--skip-absent-objects",
     ])
 
     if args.diff:
-        run([str(OBJDIFF_CLI), "-C", str(BUILD_DIR), "diff", "-u", args.diff])
+        unit, sym = args.diff
+        out = subprocess.check_output(
+            [str(OBJDIFF_CLI), "-C", str(BUILD_DIR), "diff", "-u", unit, "-o", "-", sym],
+            text=True,
+        )
+        data = json.loads(out)
+        ls = next(s for s in data["left"]["symbols"] if s["name"] == sym)["instructions"]
+        rs = next(s for s in data["right"]["symbols"] if s["name"] == sym)["instructions"]
+        print(f"\n=== Diff {unit}:{sym} (target={len(ls)}, base={len(rs)}) ===")
+        diffs = 0
+        for i in range(max(len(ls), len(rs))):
+            lf = ls[i].get("instruction", {}).get("formatted", "") if i < len(ls) else ""
+            rf = rs[i].get("instruction", {}).get("formatted", "") if i < len(rs) else ""
+            if lf != rf:
+                print(f"  [{i:2d}] T: {lf:<30} | B: {rf}")
+                diffs += 1
+        if diffs == 0:
+            print("  100% EXACT MATCH!")
 
     if args.report:
-        run([str(OBJDIFF_CLI), "-C", str(BUILD_DIR), "report", "generate"])
+        out = subprocess.check_output(
+            [str(OBJDIFF_CLI), "-C", str(BUILD_DIR), "report", "generate", "-o", "-"],
+            text=True,
+        )
+        data = json.loads(out)
+        m = data["measures"]
+        print(f"\n=== Matching Report ({m.get('matched_functions', 0)}/{m.get('total_functions', 0)} fns, {m.get('matched_code', 0)}/{m.get('total_code', 0)} bytes) ===")
+        for u in data["units"]:
+            if u["name"].startswith("src/"):
+                pct = u["measures"].get("matched_code_percent", 0.0)
+                print(f"  {u['name']:<24} {pct:6.2f}%")
+                for fn in u.get("functions", []):
+                    fpct = fn.get("fuzzy_match_percent", 0.0)
+                    print(f"    - {fn['name']:<24} {fpct:6.2f}% ({fn.get('size', '?')} B)")
 
     print("\nBuild & matching checks: ALL OK!")
     return 0

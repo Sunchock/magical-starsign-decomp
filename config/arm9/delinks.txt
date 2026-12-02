@@ -5,3 +5,19 @@
     .ctor       start:0x0206032c end:0x02060334 kind:rodata align:4
     .data       start:0x02060340 end:0x02072ec0 kind:data align:32
     .bss        start:0x02072ec0 end:0x021964c0 kind:bss align:32
+
+src/mem.c:
+    .text       start:0x02002788 end:0x02002850
+    complete
+
+src/flags.c:
+    .text       start:0x02003704 end:0x02003750
+    complete
+
+src/save_checksum.c:
+    .text       start:0x02004444 end:0x02004484
+    complete
+
+src/rng.c:
+    .text       start:0x02004ebc end:0x020050ac
+    complete

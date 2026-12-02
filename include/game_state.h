@@ -3,6 +3,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define PARTY_MAX_MEMBERS 6
 #define BATTLE_FORMATION_SLOTS 8
 #define INVENTORY_MAX_ITEMS 0x200
@@ -78,9 +82,9 @@ void NewGame_RandomizeHero(void);
 void NewGame_InitMagicSlots(void);
 void GameState_Init(void);
 
-u32 StoryFlag_Get(u32 flagId);
+u16 StoryFlag_Get(s32 flagId);
 void StoryFlag_Set(u32 flagId, u32 value);
-u32 EventVar_GetNibble(u32 varId);
+u16 EventVar_GetNibble(s32 varId);
 
 u32 Planet_UpdateLightDarkCycle(u32 unused);
 void Planet_SetOrbitAngle(u32 planetIndex, u32 angle);
@@ -90,5 +94,9 @@ void RNG_Seed(u32 seed);
 
 void Mem_Fill(void *dst, u32 size, u32 value);
 void Mem_Zero(void *dst, u32 size);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* MAGICAL_STARSIGN_GAME_STATE_H */

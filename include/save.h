@@ -3,6 +3,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define SAVE_SLOT_COUNT 3
 #define SAVE_SECTOR_SIZE 0x1000
 #define SAVE_HEADER_SIZE 0x1F0
@@ -61,5 +65,9 @@ extern u8 g_SaveBuffer[SAVE_BUFFER_SIZE];
 
 s32 Save_CalcChecksum16(const u16 *data, u32 byteSize);
 void Mem_Copy(const void *src, void *dst, u32 size);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* MAGICAL_STARSIGN_SAVE_H */
