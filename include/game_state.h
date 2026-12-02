@@ -46,7 +46,8 @@ typedef struct GameState {
             u32 unk_7 : 1;          /* bit 7 */
             u32 lightDarkPhase : 1; /* bit 8: cycle phase */
             u32 unk_9 : 1;          /* bit 9 */
-            u32 unk_10 : 22;
+            u32 language : 3;       /* bits 10..12: 0..4 (EN/FR/DE/ES/IT) */
+            u32 unk_13 : 19;
         } bits;
     } flags;
     /* 0x004 */ u8 partyMemberIds[PARTY_MAX_MEMBERS];
