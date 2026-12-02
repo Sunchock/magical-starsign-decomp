@@ -30,6 +30,10 @@ src/dma_sys.c:
     .text       start:0x02002850 end:0x02002af0
     complete
 
+src/sys_init.c:
+    .text       start:0x0200330c end:0x020035d8
+    complete
+
 src/flags.c:
     .text       start:0x02003608 end:0x02003894
     complete
@@ -39,6 +43,14 @@ src/pack.c:
 
 src/planet.c:
     .text       start:0x020039f4 end:0x02003ce0
+    complete
+
+src/time_util.c:
+    .text       start:0x02003f58 end:0x02004080
+    complete
+
+src/rect_util.c:
+    .text       start:0x020040fc end:0x020041e8
     complete
 
 src/save_checksum.c:
