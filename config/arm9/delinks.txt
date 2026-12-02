@@ -30,12 +30,19 @@ src/flags.c:
     .text       start:0x02003608 end:0x02003894
     complete
 
+src/pack.c:
+    .text       start:0x02003894 end:0x02003908
+
 src/planet.c:
     .text       start:0x020039f4 end:0x02003ce0
     complete
 
 src/save_checksum.c:
     .text       start:0x02004444 end:0x02004484
+    complete
+
+src/text.c:
+    .text       start:0x02004734 end:0x020047bc
     complete
 
 src/rng.c:
