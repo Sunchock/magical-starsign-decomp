@@ -1,4 +1,4 @@
-# Magical Starsign — Décompilation Matching (NDS)
+﻿# Magical Starsign — Décompilation Matching (NDS)
 
 Projet de décompilation *matching* en C/C++ de **Magical Starsign** sur Nintendo DS (version européenne `AVCP` / `MAGICALVACA2`).
 
@@ -23,7 +23,7 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
 * [x] **Phase 1 — Socle technique & Outillage** : extraction/rebuild SHA-256 validé, configuration `ds-decomp` générée (`arm9`, `itcm`, `dtcm`, 13 overlays), relink matching **16/16 modules OK** via `mwldarm` + `scripts/build.py`.
 * [x] **Phase 2 — Cartographie du binaire** : memory map NDS (ITCM/DTCM, I/O, VRAM, OAM), frontières NitroSDK `3.0.30002` / code jeu / MSL identifiées, **13 overlays** et boucle principale (`Scene_MainLoop`) cartographiés, 70 symboles ARM9 synchronisés.
 * [x] **Phase 3 — Analyse dynamique & structures clés** : structures RAM majeures (`g_GameState`, `g_Characters`, `g_Inventory`, `g_StoryFlags`, `g_EventVars`, RNG MT19937), sauvegarde FLASH 128 Ko (`ov001`), moteur d'exploration / VM de scripts / dialogues (`ov000`), moteur de combat C++ (`ov002`), headers C dans `include/` vérifiés par `mwccarm`.
-* [ ] **Phase 4 — Décompilation incrémentale en C/C++** *(en cours — 56,3 % des 711 fns `arm9` / 78,1 % du code jeu pur hors NitroSystem)* : pipeline C/C++ `mwccarm 1.2/sp4` opérationnel (`scripts/build.py`), outil de synchro symboles (`scripts/sync_symbols.py`), **58 unités `.c`/`.cpp` 100 % matching** liées dans `arm9.bin` (+ `pack.c` WIP 98,6 %) — **400 fonctions, 28 660 octets, 16/16 modules OK**.
+* [ ] **Phase 4 — Décompilation incrémentale en C/C++** *(en cours — 56,3 % des 711 fns de code jeu `arm9`, 310 restantes)* : pipeline C/C++ `mwccarm 1.2/sp4` opérationnel (`scripts/build.py`), outil de synchro symboles (`scripts/sync_symbols.py`), **58 unités `.c`/`.cpp` 100 % matching** liées dans `arm9.bin` (+ `pack.c` WIP 98,6 %) — **400 fonctions, 28 660 octets, 16/16 modules OK**.
 * [ ] **Phase 5 — Formats de données & Modding** : documentation des archives propriétaires, puis création d'un fork dédié au modding.
 
 ---
