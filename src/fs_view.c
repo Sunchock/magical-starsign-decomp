@@ -1,21 +1,7 @@
+#include "nns_res.h"
 #include "types.h"
 
-typedef struct FsLoaderBase {
-    void *vtable;
-    u16 fileId;
-    u16 pad_06;
-    u32 size;
-    void *buf;
-} FsLoaderBase;
-
-typedef struct FsView {
-    void *vtable;
-    void *ptr;
-    u32 size;
-} FsView;
-
 extern void *data_02060ee4;
-extern void func_0202c710(void *ptr);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 

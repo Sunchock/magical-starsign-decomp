@@ -1,31 +1,5 @@
+#include "gfx.h"
 #include "types.h"
-
-typedef struct BgAnimObj {
-    void *ptr_00;
-    void *ptr_04;
-    void *ptr_08;
-    s16 field_0c;
-    s16 field_0e;
-    u16 field_10;
-    u16 field_12;
-    u16 field_14;
-    u16 field_16;
-    u16 field_18;
-    u16 field_1a;
-    u16 type_1c;
-    union {
-        u16 raw;
-        struct {
-            u16 bit0 : 1;
-            u16 bit1 : 1;
-            u16 bits2_3 : 2;
-            u16 bit4 : 1;
-            u16 bits5_9 : 5;
-            u16 bits10_14 : 5;
-            u16 bit15 : 1;
-        } bits;
-    } flags_1e;
-} BgAnimObj;
 
 extern void Mem_Zero(void *dst, u32 size);
 

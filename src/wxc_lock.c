@@ -1,25 +1,8 @@
 #include "types.h"
-
-typedef struct WxcMainWork {
-    u32 unk_00;
-    void (*callback)(s32 state, void *arg);
-    u8 pad_08[0x118];
-    u8 driverWork[0x50E4];
-    u16 aid;
-    u16 bitmap;
-    u8 pad_5208[8];
-    u32 mode;
-} WxcMainWork;
+#include "wireless.h"
 
 extern u32 data_02190700;
 extern WxcMainWork *data_02190704;
-
-extern u32 OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(u32 cpsr);
-extern void func_02009e94(void *driverWork, s32 arg);
-
-extern u16 func_020094e8(void);
-u32 func_0200953c(void);
 
 static inline void Wxc_SetState(u32 state) {
     u32 cpsr = OS_DisableInterrupts();
@@ -36,7 +19,7 @@ void func_020095ec(void) {
     u32 cpsr = OS_DisableInterrupts();
 
     if (func_0200953c() == 2) {
-        func_02009e94(data_02190704->driverWork, 3);
+        func_02009e94((WxcDriverWork *)data_02190704->driverWork, 3);
         Wxc_SetState(3);
     }
     OS_RestoreInterrupts(cpsr);
@@ -53,7 +36,7 @@ void func_0200954c(void) {
     case 3:
         Wxc_SetState(1);
         if (func_020094e8() == 0) {
-            func_02009e94(data_02190704->driverWork, 0);
+            func_02009e94((WxcDriverWork *)data_02190704->driverWork, 0);
         }
         break;
     }

@@ -1,58 +1,10 @@
 #include "types.h"
-
-typedef struct WxcBeaconTable {
-    s32 col;
-    s32 row;
-    s32 startRow;
-    s32 disabled;
-    s32 grid[4][4];
-} WxcBeaconTable;
-
-typedef struct WxcProtocolImpl {
-    char name[4];
-    s32 (*fn_04)(void *ctx, void *arg);
-    s32 (*fn_08)(void *ctx, void *arg);
-    s32 (*fn_0c)(void *ctx, void *arg);
-    s32 (*fn_10)(void *ctx, void *arg);
-    s32 (*fn_14)(void *ctx, s32 a, s32 b);
-    s32 (*fn_18)(void *ctx, s32 a, s32 b, s32 c, s32 d);
-    u32 unk_1c;
-    void *work;
-    struct WxcProtocolImpl *next;
-} WxcProtocolImpl;
-
-typedef struct WxcProtocolReg {
-    u32 unk_00;
-    u32 ggid;
-    void (*callback)(s32 event, void *arg);
-    WxcProtocolImpl *impl;
-    u8 pad_10[0x20];
-} WxcProtocolReg;
-
-typedef struct WxcProtocolCtx {
-    u32 unk_00;
-    u32 unk_04;
-    u32 unk_08;
-    u32 unk_0c;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1c;
-    WxcProtocolReg *curReg;
-    WxcProtocolReg regs[16];
-} WxcProtocolCtx;
-
-typedef struct WxcWorkInner {
-    u8 pad_00[0x58C];
-    u32 field_58c;
-} WxcWorkInner;
+#include "wireless.h"
 
 extern WxcProtocolImpl *data_02190710;
 extern s32 data_0205b6ac[4][4];
 
 extern u64 func_020184b8(void);
-extern void func_02019454(u8 val, void *dst, u32 size);
-extern void func_02019468(const void *src, void *dst, u32 size);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 

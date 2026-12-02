@@ -1,19 +1,13 @@
+#include "file.h"
 #include "types.h"
 
-typedef struct FileHandle {
-    u32 unk_00;
-    u32 unk_04;
-} FileHandle;
-
 extern u32 data_020796a4[];
-extern FileHandle data_02079684;
+extern FSFileID data_02079684;
 extern u32 data_02079eac[];
-extern FileHandle data_0207968c;
+extern FSFileID data_0207968c;
 extern u16 data_0206046c[];
 
-extern u32 Pack_GetEntrySize(const void *pack, u16 index);
-extern void File_ReadIdAtOffset(FileHandle handle, void *dst, u32 size, u32 offset);
-extern void func_020178b8(void *buf, u32 size);
+extern void func_020178b8(const void *buf, u32 size);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 

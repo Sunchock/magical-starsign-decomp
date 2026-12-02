@@ -79,6 +79,21 @@ typedef struct GameState {
 
 STATIC_ASSERT(sizeof(GameState) == 0xB40, GameState_size);
 
+typedef struct EncounterContext {
+    u16 mode; /* 0 = random, 1 = fixed, 2 = skip battle */
+    u16 mapId;
+    u16 areaIdx;
+    u16 fixedId;
+    u8 unk_08[6];
+    u16 groupId;
+    u16 subIdx;
+    u16 resolvedFixedId;
+    u8 entryIdx;
+    u8 pad_15[3];
+} EncounterContext;
+
+STATIC_ASSERT(sizeof(EncounterContext) == 0x18, EncounterContext_size);
+
 extern u16 g_GameMode;
 extern u16 g_SceneSubState;
 extern u16 g_BattleResult;
@@ -86,7 +101,7 @@ extern u32 g_InitialMapId;
 extern u16 g_DemoRequest[2];
 extern u16 g_FieldExitReason;
 extern u16 g_CurrentSceneId;
-extern u16 g_BattleSkipFlag;
+extern EncounterContext g_Encounter;
 extern u32 g_MagicSlots[7];
 extern GameState g_GameState;
 

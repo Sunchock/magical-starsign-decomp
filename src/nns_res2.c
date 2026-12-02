@@ -1,48 +1,11 @@
+#include "nns_res.h"
 #include "types.h"
-
-typedef struct ResReaderLocal {
-    void *vtable;
-    void *header;
-    u32 unk_08;
-} ResReaderLocal;
-
-typedef struct ResEntry12 {
-    u32 data[3];
-} ResEntry12;
-
-typedef struct ResTableHeader {
-    u16 count;
-    u16 pad;
-} ResTableHeader;
-
-typedef struct ResListObj {
-    void *vtable;
-    ResTableHeader *table;
-} ResListObj;
-
-typedef struct ResBufObj {
-    void *vtable;
-    u16 count;
-    u16 pad;
-    void *data;
-} ResBufObj;
 
 extern u32 data_02060e24;
 extern u32 data_02060e80;
 extern u32 data_02060e9c;
 extern char data_02060eb0;
 extern char data_02060eb8;
-
-extern void func_0202c748(void *ptr);
-extern void func_0200c7a4(void *self);
-extern void *func_0200c300(ResReaderLocal *reader, const char *magic);
-extern BOOL func_0200c440(const ResReaderLocal *reader, const char *magic);
-extern BOOL func_0200c4a8(ResReaderLocal *reader, void *src);
-extern void func_0200c504(ResReaderLocal *reader);
-extern void func_0200c514(ResReaderLocal *reader);
-
-void func_0200ca40(ResBufObj *self);
-BOOL func_0200ca24(ResBufObj *self, void *ptr);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -62,8 +25,8 @@ ResBufObj *func_0200caf8(ResBufObj *self) {
     return self;
 }
 
-BOOL func_0200ca50(ResBufObj *self, void *src) {
-    ResReaderLocal reader;
+BOOL func_0200ca50(ResBufObj *self, ResReaderBase *src) {
+    ResReaderBase reader;
     void *chunk;
 
     func_0200ca40(self);
@@ -142,7 +105,7 @@ void *func_0200c97c(const ResListObj *self, s32 index) {
 
 void *func_0200c95c(void *self) {
     *(void **)self = &data_02060e24;
-    func_0200c7a4(self);
+    func_0200c7a4((ResTableObj *)self);
     return self;
 }
 

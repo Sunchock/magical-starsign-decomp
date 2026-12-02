@@ -1,16 +1,5 @@
 #include "types.h"
-
-typedef struct WhCallbackArg {
-    u16 apiid;
-    u16 errcode;
-} WhCallbackArg;
-
-typedef struct WhChildParam {
-    void *unk_00;
-    u16 unk_04;
-    u16 pad_06;
-    void *unk_08;
-} WhChildParam;
+#include "wireless.h"
 
 extern u16 data_0218e148;
 extern u32 data_0218e154;
@@ -19,11 +8,6 @@ extern u32 data_0218e168;
 extern WhChildParam data_0218e1e0;
 extern u8 data_0218e7c0[];
 
-extern u32 OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(u32 cpsr);
-extern void func_02009388(s32 state);
-extern void func_02009364(u32 err);
-extern void func_020076e8(void);
 extern void func_020075a8(void);
 extern s32 func_02022b38(void (*cb)(void *));
 extern s32 func_02022424(void (*cb)(void *), u32 arg);

@@ -1,10 +1,6 @@
+#include "file.h"
 #include "game_state.h"
 #include "types.h"
-
-typedef struct FileHandle {
-    u32 unk_00;
-    u32 unk_04;
-} FileHandle;
 
 extern char data_02060388[];
 extern char data_020603a0[];
@@ -13,14 +9,12 @@ extern char data_020603d4[];
 extern char data_020603f0[];
 extern char data_0206040c[];
 extern char data_02060428[];
-extern FileHandle data_02079684;
-extern FileHandle data_0207968c;
+extern FSFileID data_02079684;
+extern FSFileID data_0207968c;
 extern u8 data_020796a4[];
 extern u8 data_02079eac[];
 extern u8 data_0207a6b4[];
 
-extern void File_OpenHandle(const char *path, FileHandle *handle);
-extern void File_ReadHeader(FileHandle handle, void *dst, u32 size);
 extern void func_02002710(const char *path, void *dst, u32 size);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "wireless.h"
 
 extern void (*data_0218e154)(const char *, ...);
 extern u8 data_0218e5c0[];
@@ -6,9 +7,6 @@ extern u8 data_0218efe0[];
 extern char data_020609d0[];
 extern char data_020609f8[];
 
-extern BOOL func_02008064(void);
-extern void func_02009388(s32 state);
-extern void func_02009364(u32 err);
 extern s32 func_020237fc(void *a, u16 aid, void *b);
 extern void *func_02023158(void *a, void *b, u16 aid);
 

@@ -175,7 +175,7 @@ void Scene_RunField(void) {
 }
 
 void Scene_RunBattle(void) {
-    if ((u16)g_BattleSkipFlag == 2) {
+    if ((u16)g_Encounter.mode == 2) {
         g_CurrentSceneId = SCENE_FIELD_3;
         g_SceneSubState = 2;
         return;

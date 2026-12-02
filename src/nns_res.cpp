@@ -1,45 +1,11 @@
+#include "nns_res.h"
 #include "types.h"
-
-struct ResChunkHeader {
-    /* 0x00 */ u8 magic[4];
-    /* 0x04 */ u32 size;
-};
-
-struct ResFileHeader {
-    /* 0x00 */ u8 magic[4];
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ u16 chunkCount;
-    /* 0x08 */ u32 fileSize;
-};
-
-struct ResReaderBase {
-    virtual void pad0();
-    virtual void pad1();
-    virtual void pad2();
-    virtual void pad3();
-    virtual void *getPtr();
-    virtual void pad5();
-    virtual s32 getCount();
-
-    ResFileHeader *header;
-};
-
-struct ResLzBuf {
-    /* 0x00 */ void *vtable;
-    /* 0x04 */ u32 size;
-    /* 0x08 */ void *data;
-};
 
 extern "C" {
 extern u32 data_02060d9c[];
 extern u32 data_02060dcc[];
 extern void func_0200b3c8(void *arg);
-extern void func_0202c710(void *ptr);
-extern void *func_0202c71c(u32 size);
-extern void func_0202c748(void *ptr);
 extern void MI_UncompressLZ8(const void *src, void *dst);
-
-void func_0200c49c(ResReaderBase *self);
 
 void func_0200c590(ResLzBuf *self, s32 freeBuf) {
     if (freeBuf == 1) {

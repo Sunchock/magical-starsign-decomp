@@ -1,60 +1,5 @@
 #include "types.h"
-
-typedef struct WxcBeaconTable {
-    s32 col;
-    s32 row;
-    s32 startRow;
-    s32 disabled;
-    s32 grid[4][4];
-} WxcBeaconTable;
-
-typedef struct WxcProtocolImpl {
-    char name[4];
-    s32 (*fn_04)(void *ctx, void *arg);
-    s32 (*fn_08)(void *ctx, void *arg);
-    s32 (*fn_0c)(void *ctx, void *arg);
-    s32 (*fn_10)(void *ctx, void *arg);
-    s32 (*fn_14)(void *ctx, s32 a, s32 b);
-    s32 (*fn_18)(void *ctx, s32 a, s32 b, s32 c, s32 d);
-    u32 unk_1c;
-    void *work;
-    struct WxcProtocolImpl *next;
-} WxcProtocolImpl;
-
-typedef struct WxcProtocolReg {
-    u32 unk_00;
-    u32 ggid;
-    void (*callback)(s32 event, void *arg);
-    WxcProtocolImpl *impl;
-    u8 pad_10[0x20];
-} WxcProtocolReg;
-
-typedef struct WxcProtocolCtx {
-    u32 unk_00;
-    u32 unk_04;
-    u32 unk_08;
-    u32 unk_0c;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1c;
-    WxcProtocolReg *curReg;
-    WxcProtocolReg regs[16];
-} WxcProtocolCtx;
-
-typedef struct WxcDriverWork {
-    u8 pad_00[0x50F0];
-    u32 state;
-    u32 nextState;
-} WxcDriverWork;
-
-typedef struct WxcWorkInner {
-    u8 pad_00[0x58C];
-    u32 field_58c;
-} WxcWorkInner;
-
-extern void func_02009e94(void *work, s32 arg);
-extern WxcProtocolReg *func_0200b2b8(WxcProtocolCtx *ctx, WxcProtocolReg *cur, u32 ggid, BOOL match);
+#include "wireless.h"
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -114,7 +59,7 @@ void func_0200b1a0(WxcProtocolCtx *ctx, u32 a, u32 b, u32 c, u32 d) {
 
 void func_0200b17c(WxcDriverWork *work) {
     if (work->state == 1) {
-        work->state = work->nextState;
+        work->state = work->targetState;
     }
     func_02009e94(work, 0);
 }

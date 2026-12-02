@@ -1,7 +1,7 @@
+#include "gfx.h"
 #include "types.h"
 
 extern u32 RNG_Next(void);
-extern u32 func_02005170(u32 a, u32 b);
 
 u16 func_02004d80(const void *seq);
 void *func_02004dd4(void *bank, u16 idx);

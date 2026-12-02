@@ -1961,7 +1961,7 @@ data_02072ef0 kind:bss addr:0x02072ef0
 g_FieldExitReason kind:bss addr:0x02072ef4
 g_CurrentSceneId kind:bss addr:0x02072ef8
 data_02072f00 kind:bss addr:0x02072f00
-g_BattleSkipFlag kind:bss addr:0x02072f08
+g_Encounter kind:bss addr:0x02072f08
 data_02072f20 kind:bss addr:0x02072f20
 g_MagicSlots kind:bss addr:0x02072f3c
 data_02072f58 kind:bss addr:0x02072f58

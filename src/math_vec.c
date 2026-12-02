@@ -1,21 +1,7 @@
+#include "gfx.h"
 #include "types.h"
 
-typedef struct Vec2s {
-    s16 x;
-    s16 y;
-} Vec2s;
-
-typedef struct Mtx2x2 {
-    u16 pa;
-    u16 pb;
-    u16 pc;
-    u16 pd;
-} Mtx2x2;
-
 extern s32 func_02024b2c(s32 x);
-extern s16 func_02005278(u32 angle);
-extern s16 func_0200525c(u32 angle);
-extern s32 func_020051d4(s32 num, s32 den);
 
 s16 func_020053f0(s32 a, s32 b);
 s16 func_020053cc(s32 x);

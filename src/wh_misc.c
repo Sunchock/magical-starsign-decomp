@@ -1,9 +1,5 @@
 #include "types.h"
-
-typedef struct WhCallbackArg {
-    u16 apiid;
-    u16 errcode;
-} WhCallbackArg;
+#include "wireless.h"
 
 extern u16 data_0218e138;
 extern u16 data_0218e148;

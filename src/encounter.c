@@ -28,24 +28,10 @@ typedef struct FixedEncounterRow {
     u8 unk_00[0x26];
 } FixedEncounterRow;
 
-typedef struct EncounterContext {
-    u16 mode;
-    u16 mapId;
-    u16 areaIdx;
-    u16 fixedId;
-    u8 unk_08[6];
-    u16 groupId;
-    u16 subIdx;
-    u16 resolvedFixedId;
-    u8 entryIdx;
-} EncounterContext;
-
 extern u32 RNG_Next(void);
 extern EncounterGroup data_02041b60[];
 extern MapEncounterRow data_02054e6c[];
 extern FixedEncounterRow data_020539b2[];
-
-#define g_Encounter (*(EncounterContext *)&g_BattleSkipFlag)
 
 u16 func_0200cc44(s32 mapId, s32 areaIdx);
 s32 func_0200cbd8(s32 groupId);

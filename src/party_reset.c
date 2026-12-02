@@ -1,13 +1,11 @@
 #include "character.h"
 #include "game_state.h"
 #include "types.h"
+#include "wireless.h"
 
 extern u16 data_0218e138;
 extern u32 data_0218e168;
 
-extern void OS_Terminate(void);
-extern void func_02009388(s32 state);
-extern void func_02007ffc(void *arg);
 extern s32 func_02022af0(void (*cb)(void *));
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
@@ -19,7 +17,7 @@ BOOL func_02007550(void) {
         OS_Terminate();
     }
     func_02009388(3);
-    res = func_02022af0(func_02007ffc);
+    res = func_02022af0((void (*)(void *))func_02007ffc);
     if (res == 2) {
         return TRUE;
     }
@@ -38,7 +36,7 @@ void Party_ResetInventoryAndStats(void) {
         g_GameState.inventory[i] = 0;
     }
     for (i = 0; i < 0x73; i++) {
-        ((u8 *)&g_GameState + i)[0x778] = 0;
+        g_GameState.unk_778[i] = 0;
     }
     for (i = 0; i < MAX_CHARACTERS; i++) {
         Char_InitStatsForLevel(&g_Characters[i], g_CharBaseStatsTable[i].initialLevel);

@@ -1,14 +1,8 @@
 #include "character.h"
+#include "nns_res.h"
 #include "types.h"
 
-typedef struct MemViewObj {
-    void *vtable;
-    void *ptr;
-    u32 size;
-} MemViewObj;
-
 extern void *data_02060ee4;
-extern void func_0202c748(void *ptr);
 extern s32 Mod(s32 a, s32 b);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
@@ -71,24 +65,24 @@ s32 func_0200d9d4(Character *ch) {
     return levelsGained;
 }
 
-MemViewObj *func_0200d9b4(MemViewObj *self) {
+FsView *func_0200d9b4(FsView *self) {
     self->vtable = &data_02060ee4;
     func_0202c748(self);
     return self;
 }
 
-u32 func_0200d9ac(const MemViewObj *self) {
+u32 func_0200d9ac(const FsView *self) {
     return self->size;
 }
 
-void func_0200d9a4(MemViewObj *self, u32 size) {
+void func_0200d9a4(FsView *self, u32 size) {
     self->size = size;
 }
 
-void func_0200d99c(MemViewObj *self, void *ptr) {
+void func_0200d99c(FsView *self, void *ptr) {
     self->ptr = ptr;
 }
 
-void func_0200d98c(MemViewObj *self) {
+void func_0200d98c(FsView *self) {
     self->vtable = &data_02060ee4;
 }
