@@ -109,8 +109,20 @@ src/amigo_comm.c:
     .text       start:0x02006e68 end:0x0200731c
     complete
 
+src/party_reset.c:
+    .text       start:0x0200749c end:0x020075a8
+    complete
+
 src/wh_state.c:
     .text       start:0x02007f84 end:0x02008268
+    complete
+
+src/wh_child.c:
+    .text       start:0x02008c34 end:0x02008de8
+    complete
+
+src/wh_misc.c:
+    .text       start:0x02009174 end:0x02009414
     complete
 
 src/dwc_util.c:
@@ -147,6 +159,10 @@ src/encounter.c:
 
 src/item_effect.cpp:
     .text       start:0x0200cdb0 end:0x0200d124
+    complete
+
+src/char_stats.c:
+    .text       start:0x0200d98c end:0x0200dc10
     complete
 
 src/sys_table.c:
