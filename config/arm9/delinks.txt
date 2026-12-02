@@ -80,3 +80,19 @@ src/encounter.c:
 src/item_effect.cpp:
     .text       start:0x0200cdb0 end:0x0200d124
     complete
+
+src/sys_table.c:
+    .text       start:0x0200dc10 end:0x0200dde0
+    complete
+
+src/fs_view.c:
+    .text       start:0x0200dde0 end:0x0200de24
+    complete
+
+src/fs_loader.cpp:
+    .text       start:0x0200deac end:0x0200e080
+    complete
+
+src/snd_dispatch.cpp:
+    .text       start:0x0200e080 end:0x0200e398
+    complete
