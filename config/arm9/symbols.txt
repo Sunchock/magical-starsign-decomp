@@ -1407,7 +1407,7 @@ func_0202a320 kind:function(arm,size=0x58) addr:0x0202a320
 .L_0202a32c kind:label(arm) addr:0x0202a32c
 func_0202a378 kind:function(arm,size=0x1b0) addr:0x0202a378
 func_0202a528 kind:function(arm,size=0x20c) addr:0x0202a528
-func_0202a734 kind:function(arm,size=0x1e4) addr:0x0202a734
+_u32_div_f kind:function(arm,size=0x1e4) addr:0x0202a734
 .L_0202a73c kind:label(arm) addr:0x0202a73c
 func_0202a930 kind:function(arm,size=0x544) addr:0x0202a930
 func_0202ae74 kind:function(arm,size=0x4) addr:0x0202ae74

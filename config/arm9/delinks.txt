@@ -68,3 +68,15 @@ src/nns_res.cpp:
 src/nns_util.c:
     .text       start:0x0200c664 end:0x0200c7cc
     complete
+
+src/nns_res2.c:
+    .text       start:0x0200c92c end:0x0200cb48
+    complete
+
+src/encounter.c:
+    .text       start:0x0200cb48 end:0x0200cdb0
+    complete
+
+src/item_effect.cpp:
+    .text       start:0x0200cdb0 end:0x0200d124
+    complete
