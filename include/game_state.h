@@ -75,14 +75,14 @@ typedef struct GameState {
 
 STATIC_ASSERT(sizeof(GameState) == 0xB40, GameState_size);
 
-extern s16 g_GameMode;
-extern s16 g_SceneSubState;
-extern s16 g_BattleResult;
+extern u16 g_GameMode;
+extern u16 g_SceneSubState;
+extern u16 g_BattleResult;
 extern u32 g_InitialMapId;
-extern s16 g_DemoRequest[2];
-extern s16 g_FieldExitReason;
-extern s16 g_CurrentSceneId;
-extern s16 g_BattleSkipFlag;
+extern u16 g_DemoRequest[2];
+extern u16 g_FieldExitReason;
+extern u16 g_CurrentSceneId;
+extern u16 g_BattleSkipFlag;
 extern u32 g_MagicSlots[7];
 extern GameState g_GameState;
 
