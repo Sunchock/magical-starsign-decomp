@@ -121,12 +121,24 @@ src/wm_buf.c:
     .text       start:0x02006560 end:0x02006660
     complete
 
+src/wm_ctrl.c:
+    .text       start:0x02006b78 end:0x02006b9c
+    complete
+
+src/wm_util2.c:
+    .text       start:0x02006d18 end:0x02006d40
+    complete
+
 src/amigo_comm.c:
     .text       start:0x02006e68 end:0x0200731c
     complete
 
 src/party_reset.c:
     .text       start:0x0200749c end:0x020075a8
+    complete
+
+src/wh_mp.c:
+    .text       start:0x020076e8 end:0x020077d4
     complete
 
 src/wh_init.c:
@@ -139,6 +151,10 @@ src/wh_scan.c:
 
 src/wh_state.c:
     .text       start:0x02007f84 end:0x02008268
+    complete
+
+src/wh_parent.c:
+    .text       start:0x0200867c end:0x02008870
     complete
 
 src/wh_child.c:
@@ -155,6 +171,14 @@ src/wxc_lock.c:
 
 src/wxc_queue.c:
     .text       start:0x02009e7c end:0x02009f70
+    complete
+
+src/wxc_cb.c:
+    .text       start:0x0200ac74 end:0x0200acdc
+    complete
+
+src/wxc_err.c:
+    .text       start:0x0200afcc end:0x0200b044
     complete
 
 src/dwc_util.c:
