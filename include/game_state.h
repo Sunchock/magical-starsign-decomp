@@ -1,0 +1,94 @@
+#ifndef MAGICAL_STARSIGN_GAME_STATE_H
+#define MAGICAL_STARSIGN_GAME_STATE_H
+
+#include "types.h"
+
+#define PARTY_MAX_MEMBERS 6
+#define BATTLE_FORMATION_SLOTS 8
+#define INVENTORY_MAX_ITEMS 0x200
+#define STORY_FLAGS_BYTES 0x100
+#define EVENT_VARS_BYTES 0x40
+#define PLANET_ORBIT_COUNT 5
+#define TRIGGERED_EVENT_LOG_SIZE 50
+
+typedef enum SceneId {
+    SCENE_INIT = 0,
+    SCENE_FIELD_1 = 1,
+    SCENE_FIELD_2 = 2,
+    SCENE_FIELD_3 = 3,
+    SCENE_FIELD_4 = 4,
+    SCENE_FIELD_5 = 5,
+    SCENE_FIELD_6 = 6,
+    SCENE_FIELD_7 = 7,
+    SCENE_BATTLE = 8,
+    SCENE_MENU = 9,
+    SCENE_TITLE = 10,
+    SCENE_MOVIE = 11,
+    SCENE_LOBBY = 12,
+    SCENE_WIRELESS = 13,
+    SCENE_DEMO = 14,
+    SCENE_NONE_15 = 15,
+    SCENE_AMIGO = 16
+} SceneId;
+
+/* Main live game state (0xB40 bytes, g_GameState at 0x02074DA8). */
+typedef struct GameState {
+    /* 0x000 */ u32 flags;          /* bits 0..1: hero gender, bit 2: Light/Dark, bit 8: cycle phase */
+    /* 0x004 */ u8 partyMemberIds[PARTY_MAX_MEMBERS];
+    /* 0x00A */ u16 currentMapId;
+    /* 0x00C */ u16 partyPosX[PARTY_MAX_MEMBERS];
+    /* 0x018 */ u16 partyPosY[PARTY_MAX_MEMBERS];
+    /* 0x024 */ u16 partyDir[PARTY_MAX_MEMBERS];
+    /* 0x030 */ u8 battleFormation[BATTLE_FORMATION_SLOTS];
+    /* 0x038 */ u16 heroName[8];
+    /* 0x048 */ u16 classmateNames[5][8];
+    /* 0x098 */ u16 extraNames[7][8];
+    /* 0x108 */ u32 playTimeFrames; /* 60 Hz frame counter */
+    /* 0x10C */ u32 money;          /* Kira (capped at 999999) */
+    /* 0x110 */ u16 inventory[INVENTORY_MAX_ITEMS];
+    /* 0x510 */ u32 lightDarkCounter;
+    /* 0x514 */ u32 planetOrbitAngles[PLANET_ORBIT_COUNT]; /* fixed-point << 16 */
+    /* 0x528 */ u8 storyFlags[STORY_FLAGS_BYTES];          /* 2048 1-bit story flags */
+    /* 0x628 */ u8 eventVars[EVENT_VARS_BYTES];            /* 128 4-bit nibble vars */
+    /* 0x668 */ u8 auxFlagsB[0x40];
+    /* 0x6A8 */ u8 auxFlagsC[0x40];
+    /* 0x6E8 */ u8 auxFlagsD[0x80];
+    /* 0x768 */ u32 unk_768[4];
+    /* 0x778 */ u8 unk_778[0x73];
+    /* 0x7EB */ u8 defaultStateTable[800];
+    /* 0xB0B */ u8 triggeredEventLog[TRIGGERED_EVENT_LOG_SIZE];
+    /* 0xB3D */ u8 pad_B3D[3];
+} GameState;
+
+STATIC_ASSERT(sizeof(GameState) == 0xB40, GameState_size);
+
+extern s16 g_GameMode;
+extern s16 g_SceneSubState;
+extern s16 g_BattleResult;
+extern u32 g_InitialMapId;
+extern s16 g_DemoRequest[2];
+extern s16 g_FieldExitReason;
+extern s16 g_CurrentSceneId;
+extern s16 g_BattleSkipFlag;
+extern u32 g_MagicSlots[7];
+extern GameState g_GameState;
+
+void NewGame_Init(void);
+void NewGame_RandomizeHero(void);
+void NewGame_InitMagicSlots(void);
+void GameState_Init(void);
+
+u32 StoryFlag_Get(u32 flagId);
+void StoryFlag_Set(u32 flagId, u32 value);
+u32 EventVar_GetNibble(u32 varId);
+
+u32 Planet_UpdateLightDarkCycle(u32 unused);
+void Planet_SetOrbitAngle(u32 planetIndex, u32 angle);
+
+u32 RNG_Next(void);
+void RNG_Seed(u32 seed);
+
+void Mem_Fill(void *dst, u32 size, u32 value);
+void Mem_Zero(void *dst, u32 size);
+
+#endif /* MAGICAL_STARSIGN_GAME_STATE_H */
