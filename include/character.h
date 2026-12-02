@@ -31,7 +31,9 @@ typedef struct Character {
     /* 0x28 */ s32 spirit;
     /* 0x2C */ s32 magicDef;
     /* 0x30 */ s32 agility;
-    /* 0x34 */ u16 equip[CHAR_EQUIP_SLOTS];
+    /* 0x34 */ u8 unk_34;
+    /* 0x35 */ u8 unk_35;
+    /* 0x36 */ u16 equip[5];
     /* 0x40 */ u8 status;
     /* 0x41 */ u8 unk_41[3];
 } Character;

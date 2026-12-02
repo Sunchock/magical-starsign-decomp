@@ -42,9 +42,11 @@ typedef struct GameState {
         struct {
             u32 heroGender : 2;     /* bits 0..1: hero gender */
             u32 heroElement : 1;    /* bit 2: Light/Dark */
-            u32 unk_3 : 5;
+            u32 unk_3 : 4;          /* bits 3..6 */
+            u32 unk_7 : 1;          /* bit 7 */
             u32 lightDarkPhase : 1; /* bit 8: cycle phase */
-            u32 unk_9 : 23;
+            u32 unk_9 : 1;          /* bit 9 */
+            u32 unk_10 : 22;
         } bits;
     } flags;
     /* 0x004 */ u8 partyMemberIds[PARTY_MAX_MEMBERS];
@@ -70,7 +72,8 @@ typedef struct GameState {
     /* 0x778 */ u8 unk_778[0x73];
     /* 0x7EB */ u8 defaultStateTable[800];
     /* 0xB0B */ u8 triggeredEventLog[TRIGGERED_EVENT_LOG_SIZE];
-    /* 0xB3D */ u8 pad_B3D[3];
+    /* 0xB3D */ u8 pad_B3D;
+    /* 0xB3E */ u16 unk_B3E;
 } GameState;
 
 STATIC_ASSERT(sizeof(GameState) == 0xB40, GameState_size);
