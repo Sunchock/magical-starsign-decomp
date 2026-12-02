@@ -18,6 +18,10 @@ src/new_game.c:
     .text       start:0x02001c14 end:0x02002424
     complete
 
+src/file.c:
+    .text       start:0x020024f8 end:0x02002710
+    complete
+
 src/mem.c:
     .text       start:0x02002788 end:0x02002850
     complete
