@@ -26,6 +26,10 @@ src/mem.c:
     .text       start:0x02002788 end:0x02002850
     complete
 
+src/dma_sys.c:
+    .text       start:0x02002850 end:0x02002af0
+    complete
+
 src/flags.c:
     .text       start:0x02003608 end:0x02003894
     complete
