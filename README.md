@@ -22,8 +22,8 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
 
 * [x] **Phase 1 — Socle technique & Outillage** : extraction/rebuild SHA-256 validé, configuration `ds-decomp` générée (`arm9`, `itcm`, `dtcm`, 13 overlays), relink matching **16/16 modules OK** via `mwldarm` + `scripts/build.py`.
 * [x] **Phase 2 — Cartographie du binaire** : memory map NDS (ITCM/DTCM, I/O, VRAM, OAM), frontières NitroSDK `3.0.30002` / code jeu / MSL identifiées, **13 overlays** et boucle principale (`Scene_MainLoop`) cartographiés, 70 symboles ARM9 synchronisés.
-* [ ] **Phase 3 — Analyse dynamique & structures clés** : repérage des structures RAM (équipe, stats, inventaire, carte, combat, dialogues) et modélisation des `struct` C.
-* [ ] **Phase 4 — Décompilation incrémentale en C** : réécriture et validation `objdiff` module par module.
+* [ ] **Phase 3 — Analyse dynamique & structures clés** *(en cours : 3.1 à 3.5 terminées)* : structures RAM majeures (`g_GameState`, `g_Characters`, `g_Inventory`, `g_StoryFlags`, `g_EventVars`, RNG MT19937), sauvegarde FLASH 128 Ko (`ov001`), moteur d'exploration / VM de scripts / dialogues (`ov000`), 139 symboles ARM9 + 16 `ov000` + 14 `ov001` synchronisés, headers C dans `include/`. Reste le combat (`ov002`).
+* [ ] **Phase 4 — Décompilation incrémentale en C** : intégration `mwccarm` dans `scripts/build.py`, découpage `.c` dans `delinks.txt`, puis réécriture et validation `objdiff` module par module.
 * [ ] **Phase 5 — Formats de données & Modding** : documentation des archives propriétaires, puis création d'un fork dédié au modding.
 
 ---
@@ -36,8 +36,11 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
   * [docs/install.md](docs/install.md) — Guide d'installation de l'environnement et extraction de la ROM.
   * [docs/architecture.md](docs/architecture.md) — Résumé vulgarisé du fonctionnement interne du jeu et index des docs.
   * [docs/overlays.md](docs/overlays.md) — Carte mémoire ARM9 détaillée et rôle des 13 overlays (`ov000` à `ov012`).
+  * [docs/ram_map.md](docs/ram_map.md) — Cartographie des structures RAM majeures, sauvegarde FLASH 128 Ko, flags et RNG.
+  * [docs/field_scripts.md](docs/field_scripts.md) — Moteur d'exploration (`ov000`), archives `.dat`, dialogues localisés et VM de scripts (15 opcodes).
   * [docs/glossary.md](docs/glossary.md) — Glossaire des termes matériels NDS, concepts logiciels et outils de décompilation.
-* `src/` & `include/` — *(à venir)* Code source C/C++ et en-têtes décompilés.
+* `include/` — En-têtes C des structures clés (`types.h`, `character.h`, `game_state.h`, `save.h`, `map_info.h`), vérifiés avec `mwccarm`.
+* `src/` — *(à venir en Phase 4)* Code source C/C++ décompilé.
 
 ---
 
