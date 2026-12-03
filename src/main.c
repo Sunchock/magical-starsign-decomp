@@ -1,4 +1,4 @@
-#include "game_state.h"
+﻿#include "game_state.h"
 
 #define REG_KEYINPUT    (*(vu16 *)0x04000130)
 #define HW_BUTTON_XY_BUF (*(vu16 *)0x027FFFA8)
@@ -14,7 +14,7 @@ extern "C" {
 #endif
 extern void func_020034f4(void);
 extern void func_0200569c(void);
-extern void func_020054f0(void);
+extern void Arena_InitMainHeap(void);
 extern void func_02006e68(void);
 extern void func_0200345c(void);
 extern void func_02001688(void);
@@ -34,7 +34,7 @@ void NitroMain(void) {
 
     func_020034f4();
     func_0200569c();
-    func_020054f0();
+    Arena_InitMainHeap();
     func_02006e68();
     func_0200345c();
     func_02001688();

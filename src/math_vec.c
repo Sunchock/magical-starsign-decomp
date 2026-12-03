@@ -1,14 +1,14 @@
-#include "gfx.h"
+﻿#include "gfx.h"
 #include "types.h"
 
 extern s32 func_02024b2c(s32 x);
 
-s16 func_020053f0(s32 a, s32 b);
-s16 func_020053cc(s32 x);
+s16 Math_MulQ8(s32 a, s32 b);
+s16 Math_InvQ8(s32 x);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
-BOOL func_02005400(Mtx2x2 *mtx, u16 sx, u16 sy, u32 angle) {
+BOOL Mtx2x2_SetInvScaleRot(Mtx2x2 *mtx, u16 sx, u16 sy, u32 angle) {
     u16 sinVal;
     u16 cosVal;
     s16 ssx;
@@ -18,26 +18,26 @@ BOOL func_02005400(Mtx2x2 *mtx, u16 sx, u16 sy, u32 angle) {
         mtx->pa = mtx->pb = mtx->pc = mtx->pd = 0;
         return FALSE;
     }
-    sinVal = (u16)func_02005278(angle);
-    cosVal = (u16)func_0200525c(angle);
+    sinVal = (u16)Math_Sin256(angle);
+    cosVal = (u16)Math_Cos256(angle);
     ssx = (s16)sx;
-    mtx->pa = func_020053f0((s16)cosVal, func_020053cc(ssx));
-    mtx->pb = func_020053f0((s16)sinVal, func_020053cc(ssx));
+    mtx->pa = Math_MulQ8((s16)cosVal, Math_InvQ8(ssx));
+    mtx->pb = Math_MulQ8((s16)sinVal, Math_InvQ8(ssx));
     ssy = (s16)sy;
-    mtx->pc = func_020053f0((s16)-(s32)sinVal, func_020053cc(ssy));
-    mtx->pd = func_020053f0((s16)cosVal, func_020053cc(ssy));
+    mtx->pc = Math_MulQ8((s16)-(s32)sinVal, Math_InvQ8(ssy));
+    mtx->pd = Math_MulQ8((s16)cosVal, Math_InvQ8(ssy));
     return TRUE;
 }
 
-s16 func_020053f0(s32 a, s32 b) {
+s16 Math_MulQ8(s32 a, s32 b) {
     return (s16)((a * b) >> 8);
 }
 
-s16 func_020053cc(s32 x) {
-    return (s16)func_020051d4(0x10000, x);
+s16 Math_InvQ8(s32 x) {
+    return (s16)HW_Div(0x10000, x);
 }
 
-u32 func_02005384(s32 dx, s32 dy) {
+u32 Math_ApproxDist(s32 dx, s32 dy) {
     s32 ax = func_02024b2c(dx);
     s32 ay = func_02024b2c(dy);
     u32 maxV;
@@ -55,25 +55,25 @@ u32 func_02005384(s32 dx, s32 dy) {
     return (maxV - (maxV >> 5) - (maxV >> 7)) + (t >> 2) + (t >> 6);
 }
 
-void func_02005360(const Vec2s *a, const Vec2s *b, Vec2s *out) {
+void Vec2s_Sub(const Vec2s *a, const Vec2s *b, Vec2s *out) {
     out->x = (s16)(a->x - b->x);
     out->y = (s16)(a->y - b->y);
 }
 
-s32 func_02005340(const Vec2s *a, const Vec2s *b) {
+s32 Vec2s_Cross(const Vec2s *a, const Vec2s *b) {
     return a->x * b->y - a->y * b->x;
 }
 
-s32 func_02005310(s32 a, s32 b, s32 t, s32 tMax) {
+s32 Math_Lerp(s32 a, s32 b, s32 t, s32 tMax) {
     if (tMax == 0) {
         return a;
     }
-    return func_020051d4((tMax - t) * a + b * t, tMax);
+    return HW_Div((tMax - t) * a + b * t, tMax);
 }
 
-s32 func_020052e0(s32 a, s32 b, s32 t, s32 tMax) {
+s32 Math_LerpAlt(s32 a, s32 b, s32 t, s32 tMax) {
     if (tMax == 0) {
         return a;
     }
-    return func_020051d4((tMax - t) * a + b * t, tMax);
+    return HW_Div((tMax - t) * a + b * t, tMax);
 }

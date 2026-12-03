@@ -1,4 +1,4 @@
-#include "character.h"
+﻿#include "character.h"
 #include "game_state.h"
 #include "save.h"
 
@@ -40,7 +40,7 @@ extern void func_02001828(void);
 extern void func_020018e8(void);
 extern void func_020019c0(u32 mapId);
 extern void func_02002a34(void);
-extern void func_020054f0(void);
+extern void Arena_InitMainHeap(void);
 extern void Overlay_LoadMainSlot(s32 overlayId);
 extern void func_02006004(s32 arg);
 extern void func_020063d0(s32 arg);
@@ -209,7 +209,7 @@ void Scene_RunBattle(void) {
     }
 
     func_02017e8c(0);
-    func_020054f0();
+    Arena_InitMainHeap();
     func_020063d0(0);
 }
 
@@ -374,7 +374,7 @@ void Scene_RunCharMake(void) {
     g_CurrentSceneId = SCENE_FIELD_7;
     g_SceneSubState = 3;
     func_02017e8c(0);
-    func_020054f0();
+    Arena_InitMainHeap();
 }
 
 void Scene_RunAmigo(void) {

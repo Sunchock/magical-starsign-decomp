@@ -1,4 +1,4 @@
-#include "gfx.h"
+﻿#include "gfx.h"
 #include "types.h"
 
 extern u32 RNG_Next(void);
@@ -39,7 +39,7 @@ u8 func_02004e04(void *bank, u16 idx, u16 time) {
     u16 sum;
 
     if (time >= total) {
-        time = (u16)func_02005170(time, total);
+        time = (u16)HW_DivMod(time, total);
     }
     frame = seq + 2;
     sum = 0;
@@ -137,7 +137,7 @@ u8 func_02004c50(void *bank, u16 idx, u16 time) {
     u16 sum;
 
     if (time >= total) {
-        time = (u16)func_02005170(time, total);
+        time = (u16)HW_DivMod(time, total);
     }
     frame = seq + 6;
     sum = 0;
@@ -158,7 +158,7 @@ u8 func_02004bec(void *bank, u16 idx, u16 time) {
     u16 sum;
 
     if (time >= total) {
-        time = (u16)func_02005170(time, total);
+        time = (u16)HW_DivMod(time, total);
     }
     frame = seq + 2;
     sum = 0;
@@ -179,7 +179,7 @@ u8 func_02004b88(void *bank, u16 idx, u16 time) {
     u16 sum;
 
     if (time >= total) {
-        time = (u16)func_02005170(time, total);
+        time = (u16)HW_DivMod(time, total);
     }
     frame = seq + 2;
     sum = 0;

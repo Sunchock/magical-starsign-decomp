@@ -1,4 +1,4 @@
-#include "types.h"
+﻿#include "types.h"
 
 typedef struct LcgState {
     u32 seed;
@@ -14,19 +14,19 @@ extern u16 FX_Atan2Idx(s32 y, s32 x);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
-s16 func_02005278(u32 angle) {
+s16 Math_Sin256(u32 angle) {
     return data_020318f0[angle & 0xFF];
 }
 
-s16 func_0200525c(u32 angle) {
+s16 Math_Cos256(u32 angle) {
     return data_020318f0[(angle & 0xFF) + 0x40];
 }
 
-s16 func_02005238(s32 y, s32 x) {
+s16 Math_Atan2(s32 y, s32 x) {
     return (s16)FX_Atan2Idx(y << 12, x << 12);
 }
 
-s32 func_020051d4(s32 num, s32 den) {
+s32 HW_Div(s32 num, s32 den) {
     if (den == 0) {
         return 0;
     }
@@ -38,7 +38,7 @@ s32 func_020051d4(s32 num, s32 den) {
     return *(vs32 *)0x040002A0;
 }
 
-s32 func_02005170(s32 num, s32 den) {
+s32 HW_DivMod(s32 num, s32 den) {
     if (den == 0) {
         return 0;
     }
@@ -50,7 +50,7 @@ s32 func_02005170(s32 num, s32 den) {
     return *(vs32 *)0x040002A8;
 }
 
-u32 func_0200512c(u32 val) {
+u32 HW_Sqrt(u32 val) {
     if (val == 0) {
         return 0;
     }
@@ -61,7 +61,7 @@ u32 func_0200512c(u32 val) {
     return *(vu32 *)0x040002B4;
 }
 
-u16 func_020050ac(void) {
+u16 LCG_Next(void) {
     u32 next;
 
     if (data_020a26b4 == 0) {

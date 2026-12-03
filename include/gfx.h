@@ -1,4 +1,4 @@
-#ifndef MAGICAL_STARSIGN_GFX_H
+﻿#ifndef MAGICAL_STARSIGN_GFX_H
 #define MAGICAL_STARSIGN_GFX_H
 
 #include "types.h"
@@ -142,10 +142,10 @@ typedef struct BgAnimObj {
 } BgAnimObj;
 
 /* Math / HW divider / trig */
-s32 func_02005170(s32 num, s32 den);
-s32 func_020051d4(s32 num, s32 den);
-s16 func_0200525c(u32 angle);
-s16 func_02005278(u32 angle);
+s32 HW_DivMod(s32 num, s32 den);
+s32 HW_Div(s32 num, s32 den);
+s16 Math_Cos256(u32 angle);
+s16 Math_Sin256(u32 angle);
 
 /* Shared SDK / DMA / memory helpers */
 void func_020028d4(void *dst, u32 size);

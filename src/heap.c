@@ -1,4 +1,4 @@
-#include "types.h"
+﻿#include "types.h"
 
 typedef struct HeapBlock {
     u32 size;
@@ -70,7 +70,7 @@ void Heap_Free(void *ptr) {
     block->used = 0;
 }
 
-void func_020054f0(void) {
+void Arena_InitMainHeap(void) {
     void *arenaHi = OS_GetArenaHi(0);
     void *arenaLo = OS_GetArenaLo(0);
     void *nstart;
