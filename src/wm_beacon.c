@@ -23,6 +23,7 @@ typedef struct WmCommBeaconCtrl {
 extern WmCommBeaconCtrl data_021531ac;
 extern u8 data_021531e0[];
 
+extern void func_020029c8(void);
 extern void func_02002a34(void);
 extern void func_02006b98(void);
 extern BOOL func_02007550(void);
@@ -46,22 +47,24 @@ void Wm_Shutdown(void) {
 
     for (i = 0; i < 600; i++) {
         if (func_02007f98() == 1) {
-            u32 j;
-            for (j = 0; j < 600; j++) {
-                if (func_02007550()) {
-                    return;
-                }
-                func_02018b64();
-                if ((((REG_KEYINPUT | HW_BUTTON_XY_BUF) ^ PAD_KEY_MASK) & PAD_KEY_MASK) == PAD_BOOT_RESET) {
-                    func_0201ec60(0);
-                    func_02002a34();
-                }
-            }
-            func_02022af0(NULL);
+            goto wait_disconnect;
+        }
+        func_020029c8();
+        if ((u16)(((REG_KEYINPUT | HW_BUTTON_XY_BUF) ^ PAD_KEY_MASK) & PAD_KEY_MASK) == PAD_BOOT_RESET) {
+            func_0201ec60(0);
+            func_02002a34();
+        }
+    }
+    func_02022af0(NULL);
+    return;
+
+wait_disconnect:
+    for (i = 0; i < 600; i++) {
+        if (func_02007550()) {
             return;
         }
-        func_02018b64();
-        if ((((REG_KEYINPUT | HW_BUTTON_XY_BUF) ^ PAD_KEY_MASK) & PAD_KEY_MASK) == PAD_BOOT_RESET) {
+        func_020029c8();
+        if ((u16)(((REG_KEYINPUT | HW_BUTTON_XY_BUF) ^ PAD_KEY_MASK) & PAD_KEY_MASK) == PAD_BOOT_RESET) {
             func_0201ec60(0);
             func_02002a34();
         }
