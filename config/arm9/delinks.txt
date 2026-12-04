@@ -77,6 +77,9 @@ src/rect_util.c:
     .text       start:0x020040fc end:0x020041e8
     complete
 
+src/glyph_blit.c:
+    .text       start:0x020041e8 end:0x02004444
+
 src/save_checksum.c:
     .text       start:0x02004444 end:0x02004484
     complete
@@ -95,6 +98,9 @@ src/glyph_util.c:
 src/text.c:
     .text       start:0x02004734 end:0x020047bc
     complete
+
+src/name_resolve.c:
+    .text       start:0x020047bc end:0x020048d4
 
 src/nametable.c:
     .text       start:0x020048d4 end:0x020049dc
@@ -242,6 +248,9 @@ src/nns_res.cpp:
     .text       start:0x0200c2e0 end:0x0200c5b8
     complete
 
+src/nns_res_load.c:
+    .text       start:0x0200c5b8 end:0x0200c664
+
 src/nns_util.c:
     .text       start:0x0200c664 end:0x0200c7cc
     complete
@@ -273,6 +282,9 @@ src/sys_table.c:
 src/fs_view.c:
     .text       start:0x0200dde0 end:0x0200de24
     complete
+
+src/fs_arc.c:
+    .text       start:0x0200de24 end:0x0200deac
 
 src/fs_loader.cpp:
     .text       start:0x0200deac end:0x0200e080

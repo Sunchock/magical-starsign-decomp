@@ -196,7 +196,7 @@ CharResMgr *func_0200d74c(CharResMgr *self);
 /* fs_view / fs_loader */
 void func_0200dde0(FsView *view, const FsLoaderBase *src);
 void func_0200de08(FsLoaderBase *self);
-BOOL func_0200de24(FsLoaderBase *self, s32 fileId);
+BOOL FsArc_LoadEntry(FsLoaderBase *self, s32 fileId);
 FsLoaderBase *func_0200deac(FsLoaderBase *self);
 FsLoaderBase *func_0200df04(FsLoaderBase *self);
 FsLoaderBase *func_0200df2c(FsLoaderBase *self);

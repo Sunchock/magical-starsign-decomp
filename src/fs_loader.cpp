@@ -34,7 +34,7 @@ FsLoaderDerived *func_0200dff8(FsLoaderDerived *self) {
 BOOL func_0200df80(FsLoaderDerived *self, s32 fileId) {
     FsView view;
 
-    func_0200de24(&self->base, fileId);
+    FsArc_LoadEntry(&self->base, fileId);
     func_0200dde0(&view, &self->base);
     self->sub.vfn_08(&view);
     view.vtable = &data_02060ee4;
