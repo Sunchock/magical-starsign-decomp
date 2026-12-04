@@ -13,7 +13,7 @@ typedef struct RtcTimeBuf {
 extern "C" {
 #endif
 extern void func_020034f4(void);
-extern void func_0200569c(void);
+extern void Heap_Init(void);
 extern void Arena_InitMainHeap(void);
 extern void func_02006e68(void);
 extern void func_0200345c(void);
@@ -33,7 +33,7 @@ void NitroMain(void) {
     RtcTimeBuf rtcBuf;
 
     func_020034f4();
-    func_0200569c();
+    Heap_Init();
     Arena_InitMainHeap();
     func_02006e68();
     func_0200345c();

@@ -77,3 +77,8 @@ s32 Math_LerpAlt(s32 a, s32 b, s32 t, s32 tMax) {
     }
     return HW_Div((tMax - t) * a + b * t, tMax);
 }
+
+void Math_LerpVec2(const Vec2s *a, const Vec2s *b, Vec2s *out, s32 t, s32 tMax) {
+    out->x = (s16)Math_Lerp(a->x, b->x, t, tMax);
+    out->y = (s16)Math_Lerp(a->y, b->y, t, tMax);
+}

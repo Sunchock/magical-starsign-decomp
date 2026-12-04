@@ -35,8 +35,7 @@ src/gfx_pad.c:
     complete
 
 src/gfx_2d.c:
-    .text       start:0x02002ff8 end:0x0200309c
-    complete
+    .text       start:0x02002f58 end:0x0200309c
 
 src/gfx_oam.c:
     .text       start:0x0200309c end:0x0200330c
@@ -69,6 +68,9 @@ src/time_util.c:
     .text       start:0x02003f58 end:0x02004080
     complete
 
+src/text_fmt.c:
+    .text       start:0x02004080 end:0x020040fc
+
 src/rect_util.c:
     .text       start:0x020040fc end:0x020041e8
     complete
@@ -80,6 +82,9 @@ src/save_checksum.c:
 src/pack_load.c:
     .text       start:0x02004484 end:0x02004650
     complete
+
+src/text_lines.c:
+    .text       start:0x02004650 end:0x02004694
 
 src/glyph_util.c:
     .text       start:0x02004694 end:0x02004734
@@ -106,19 +111,17 @@ src/math_fx.c:
     complete
 
 src/math_vec.c:
-    .text       start:0x020052e0 end:0x020054f0
-    complete
+    .text       start:0x02005290 end:0x020054f0
 
 src/heap.c:
-    .text       start:0x020054f0 end:0x0200569c
-    complete
+    .text       start:0x020054f0 end:0x020056f4
 
 src/overlay.c:
     .text       start:0x020056f4 end:0x020058dc
     complete
 
 src/lz.c:
-    .text       start:0x020058e8 end:0x02005900
+    .text       start:0x020058dc end:0x02005900
     complete
 
 src/pal_anim.c:
