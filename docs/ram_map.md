@@ -25,7 +25,7 @@ Ce document recense les structures RAM majeures identifiées par analyse dynamiq
 
 - **`0x0207306C` (`g_SaveSlotHeaders`, `SaveHeaderBlock`, `0x1F0` octets)** : bloc d'en-tête commun aux 3 slots de sauvegarde :
   - `+0x00` : `u16 version` (`1`), `+0x02` : signature ASCII `"MV2 "` (*Magical Vacation 2*), `+0x06` : `u8 lastUsedSlot`
-  - `+0x0C` : tableau `SaveSlotSummary slots[3]` (**3 × `0x50` = 80 octets chacun**, mis à jour par `SaveHeader_UpdateSlotSummary` en `ov001:0x021BE81C`) : temps de jeu, Kira, drapeaux/planète, `mapId`, `partyCount`, `partyMemberIds[6]`, nom/niveau/PV/PM du héros, `slotFlags` (bit 0 = slot valide en `+0x4C` → offsets `+0x58`, `+0xA8`, `+0xF8`)
+  - `+0x0C` : tableau `SaveSlotSummary slots[3]` (**3 × `0x50` = 80 octets chacun**, mis à jour par `SaveHeader_UpdateSlotSummary` en `ov001:0x021BE81C`) : temps de jeu, Biras, drapeaux/planète, `mapId`, `partyCount`, `partyMemberIds[6]`, nom/niveau/PV/PM du héros, `slotFlags` (bit 0 = slot valide en `+0x4C` → offsets `+0x58`, `+0xA8`, `+0xF8`)
   - `+0x1EC` : `u16 checksum` = `~Save_CalcChecksum16(header, 0x1F0)` (somme 16 bits complémentée à 1 : la somme incluant le checksum vaut `0xFFFF`)
 - **`0x021880C8` (`g_SaveBuffer`, 16 Ko = `0x4000` octets)** : tampon sérialisé par `Save_PackSlotBuffer` (`ov001:0x021BE630`) / désérialisé par `Save_LoadSlotFromCard` (`ov001:0x021BEC60`), regroupant `g_GameState`, `g_Characters[30]` et les données d'`ov010`, avec checksum `~sum16` en `+0x06`.
 - **Disposition FLASH 128 Ko (32 secteurs × 4 Ko, `Save_GetSlotSector(slot, copy) = slot * 8 + 8 + copy * 4`)** :
@@ -76,7 +76,7 @@ Structure globale initialisée par `GameState_Init` (`0x020020CC`) et référenc
 | `+0x030` | `0x02074DD8` | `g_BattleFormation` | `u8[8]` | Formation de combat (ligne avant / arrière, `0xFF` = vide) |
 | `+0x038` | `0x02074DE0` | — | `u16[...]` | Noms personnalisés (héros, 5 camarades, 7 noms additionnels ; `0x10` octets/nom) |
 | `+0x108` | `0x02074EB0` | — | `u32` | `playTimeFrames` — temps de jeu en frames (60 Hz) |
-| `+0x10C` | `0x02074EB4` | — | `u32` | `money` — argent en Kira (plafonné à `999 999`) |
+| `+0x10C` | `0x02074EB4` | — | `u32` | `money` — argent en Biras (plafonné à `999 999`) |
 | `+0x110` | `0x02074EB8` | `g_Inventory` | `u16[512]` | Quantités d'objets en inventaire, indexées par ID d'objet (`0x400` octets) |
 | `+0x510` | `0x020752B8` | — | `u32` | Compteur de ticks du cycle Lumière/Ténèbres (`Planet_UpdateLightDarkCycle`) |
 | `+0x514` | `0x020752BC` | — | `u32[5]` | Angles orbitaux des 5 planètes élémentaires en virgule fixe `<< 16` (`Planet_SetOrbitAngle`) |
@@ -89,6 +89,7 @@ Structure globale initialisée par `GameState_Init` (`0x020020CC`) et référenc
 
 ## 5. Autres Structures Clés
 
-- **`0x020758E8` (`g_AmigoRecords`)** : 101 fiches Amigo/Wireless de `0x70` octets (`0x2C30` octets au total, initialisées par `Amigo_InitRecords`).
+- **`0x020758E8` (`g_AmigoRecords`)** : 101 fiches Amigo/Wireless de `0x70` octets (`0x2C30` octets au total, initialisées par `Amigo_InitRecords`, identifiant généré par `Amigo_GenerateProfileId`).
+- **`0x02190704` (`WxcDriverWork` / contexte sans-fil)** : pointeur vers le contexte de pilote WXC/WH (`+0x50EC..0x5206` : état de connexion MP, bitmap des AID connectés `Wxc_GetConnectedAidBitmap`, taille max de paquet ; `+0x5760` : registre des protocoles `WxcProtocolCtx`).
 - **`0x020A26B8` (`g_RngIndex`) & `0x020A26C8` (`g_RngState[624]`)** : générateur aléatoire **Mersenne Twister MT19937** (`RNG_Next` `0x02004EBC`, `RNG_Seed` `0x02005034`, constante `g_RngMag01` en `0x020604A8`).
 - **État de combat (`ov002`)** : réside dans les sections `.data` (`0x0223D500`–`0x0226BF40`) et `.bss` (`0x0226BF40`–`0x0226F8C0`) de `ov002` (31 constructeurs statiques C++ dans `.ctor`), avec accès direct à `g_GameState` (`0x02074DA8`) et `g_BattleResult` (`0x02072EE0`).

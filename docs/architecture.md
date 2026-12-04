@@ -27,13 +27,26 @@ Sur Nintendo DS, le jeu repose sur un **squelette permanent** (`arm9`) complét�
 Le binaire principal `arm9` (`0x02000000` – `0x0202CE58`) est relativement compact (**1 473 fonctions** au total) :
 - **18 fonctions** : trampolines BIOS SWI (`0x02000000`–`0x020007FF`).
 - **8 fonctions** : démarrage `crt0` (`0x02000800`–`0x02000B48`).
-- **711 fonctions** : **code propre au jeu** écrit par Brownie Brown (`0x02000B9C`–`~0x02013B20`).
+- **512 fonctions** : **code propre au jeu** écrit par Brownie Brown (`0x02000B9C`–`0x0200E398`, 100 % décompilé en C/C++).
+- **199 fonctions** : **middleware & bibliothèques** (`0x0200E398`–`~0x02013B20` : pile sans-fil/WXC/WH/DWC, audio `NNS_Snd` et décodage vidéo Actimagine VX).
 - **669 fonctions** : **NitroSDK `3.0.30002`** + lecteur vidéo **Actimagine VX** (`~0x02013B24`–`0x0202AE73`).
 - **67 fonctions** : bibliothèque standard **MSL** (`0x0202AE74`–`0x0202CE58`).
 
 ---
 
-## 2. Index de la documentation du dépôt
+## 2. Sous-systèmes identifiés dans `arm9`
+
+La décompilation intégrale des 512 fonctions de code jeu (`0x02000B9C`–`0x0200E398`) révèle l'architecture des modules résidents en mémoire :
+
+- **Scènes & initialisation (`game_init`, `scene_dispatch`, `overlay_mgr`)** : `Game_InitSession` et `Scene_InitFirst` préparent la langue firmware, les tables de noms localisées et la graine `RNG_Seed(0x1105)` avant que `Scene_MainLoop` ne dispatche vers les overlays (`ov000`–`ov012`) via `Overlay_LoadMainSlot`.
+- **État de partie, progression & planètes (`game_state`, `party_init`, `planet`, `flags`, `item_inv`)** : `g_GameState` (`0x02074DA8`) centralise les **Biras** (monnaie plafonnée à `999 999`), l'inventaire (`512` IDs d'objets), `2 048` flags d'histoire, `128` variables 4 bits, la formation de combat, les 5 planètes élémentaires (angles orbitaux en virgule fixe `<< 16`) et le cycle Lumière/Ténèbres. Les 30 personnages (`0x44` o) stockent leurs PV/PM en virgule fixe **Q4** (`* 16`) et calculent leurs stats depuis `g_CharBaseStatsTable`.
+- **Rendu 2D, OAM, polices & tactile (`gfx_2d`, `gfx_oam`, `oam_cache`, `char_res_init`, `pal_anim`, `glyph_blit`, `text_fmt`, `touch_ctrl`)** : gestion des deux écrans 2D (`Gx2dState`), cache de tuiles/OAM (`CharResMgr`, `OamMgr`), animations de palettes, blitting de glyphes et formatage décimal via division matérielle NDS (`HW_Div`), ainsi que le filtrage de l'écran tactile (`Touch_UpdateState`).
+- **Système de fichiers, compression & RNG (`file`, `fs_arc`, `pack`, `rng`, `math_vec`)** : lecture d'archives, décompression de données (`pack`), trigonométrie 256 pas / interpolation linéaire et générateur **Mersenne Twister MT19937** (`RNG_Next` / `RNG_Seed`).
+- **Sans-fil local, Mode Amigo & WXC (`wh_*`, `wxc_*`, `amigo_*`, `dwc_proto`)** : couche `WH` (*Wireless Helper*) au-dessus de `NitroSDK WM`, machine à états **WXC** (*Chance Encounter*) pour les échanges automatiques du **Mode Amigo** (101 fiches de `0x70` o, génération d'identifiant de profil `Amigo_GenerateProfileId`) et polling réseau cadencé sur l'interruption **VBlank** (`Irq_VBlankHandler` / `Amigo_PollCommState`).
+
+---
+
+## 3. Index de la documentation du dépôt
 
 | Fichier | Description |
 | :--- | :--- |
