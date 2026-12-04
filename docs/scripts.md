@@ -94,3 +94,20 @@ python scripts/extract_sound.py
 ```
 
 *(Voir [docs/assets.md](assets.md) pour les détails audio et pistes de conversion MIDI/WAV.)*
+
+---
+
+## 5. `scripts/dump_items.py` — Catalogue & vérification des 512 objets
+
+Extrait les 512 entrées `ItemDataEntry` (`0x48` o) depuis `nds/arm9.bin` (`0x0204a300`–`0x02053300`) et les 12 sets d'équipement (`0x02053300`), décode les tables `8` (noms) et `14` (descriptions) de `nds/filesystem/hiraishi/mv2name_{uk,fr}.dat` via la table glyphe → Unicode, vérifie l'intégrité des structures/glyphes et génère `docs/items.md` (ou un JSON via `--json`).
+
+```powershell
+# Vérifier et régénérer docs/items.md
+python scripts/dump_items.py
+
+# Vérification seule sans écriture
+python scripts/dump_items.py --check-only
+
+# Export JSON optionnel
+python scripts/dump_items.py --json build/items.json
+```

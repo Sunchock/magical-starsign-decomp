@@ -1,6 +1,6 @@
 #include "item.h"
 
-extern void func_ov001_021a6824(s32 spriteId, s32 pal, s32 x, s32 y, s32 flags);
+extern void Menu_DrawSubSprite(s32 spriteId, s32 frame, s32 x, s32 y, u16 flags);
 
 void Item_DrawSubTypeIcon(s32 itemId, s32 x, s32 y, s32 isSelected) {
     u16 spriteId;
@@ -56,5 +56,5 @@ void Item_DrawSubTypeIcon(s32 itemId, s32 x, s32 y, s32 isSelected) {
     if (isSelected != 0) {
         spriteId++;
     }
-    func_ov001_021a6824(spriteId, 0, x, y, 0);
+    Menu_DrawSubSprite(spriteId, 0, x, y, 0);
 }

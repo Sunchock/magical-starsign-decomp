@@ -18,6 +18,9 @@ src/ov001/menu_party_refresh.c:
 src/ov001/menu_draw_num.c:
     .text       start:0x0219c1cc end:0x0219c324
 
+src/ov001/menu_tile_rect.c:
+    .text       start:0x0219c7ac end:0x0219c88c
+
 src/ov001/menu_draw_label.c:
     .text       start:0x0219c88c end:0x0219c8c0
     complete
@@ -28,6 +31,10 @@ src/ov001/menu_sprite.c:
 
 src/ov001/item_icon.c:
     .text       start:0x0219d074 end:0x0219d280
+    complete
+
+src/ov001/menu_subsprite.c:
+    .text       start:0x021a6824 end:0x021a689c
     complete
 
 src/ov001/item_subicon.c:
