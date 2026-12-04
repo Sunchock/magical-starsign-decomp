@@ -60,7 +60,7 @@ typedef struct GameState {
     /* 0x048 */ u16 classmateNames[5][8];
     /* 0x098 */ u16 extraNames[7][8];
     /* 0x108 */ u32 playTimeFrames; /* 60 Hz frame counter */
-    /* 0x10C */ u32 money;          /* Kira (capped at 999999) */
+    /* 0x10C */ u32 money;          /* Biras (capped at 999999) */
     /* 0x110 */ u16 inventory[INVENTORY_MAX_ITEMS];
     /* 0x510 */ u32 lightDarkCounter;
     /* 0x514 */ u32 planetOrbitAngles[PLANET_ORBIT_COUNT]; /* fixed-point << 16 */
