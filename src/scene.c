@@ -43,7 +43,7 @@ extern void func_02002a34(void);
 extern void Arena_InitMainHeap(void);
 extern void Overlay_LoadMainSlot(s32 overlayId);
 extern void func_02006004(s32 arg);
-extern void func_020063d0(s32 arg);
+extern void Snd_ReloadBank(s32 arg);
 extern void func_020065e0(void);
 extern void func_02017e8c(s32 arg);
 
@@ -181,7 +181,7 @@ void Scene_RunBattle(void) {
         return;
     }
 
-    func_020063d0(1);
+    Snd_ReloadBank(1);
     func_02006004(0);
     Overlay_LoadMainSlot(2);
     Battle_Main();
@@ -210,7 +210,7 @@ void Scene_RunBattle(void) {
 
     func_02017e8c(0);
     Arena_InitMainHeap();
-    func_020063d0(0);
+    Snd_ReloadBank(0);
 }
 
 void Scene_RunMenu(void) {

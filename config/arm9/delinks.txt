@@ -121,12 +121,19 @@ src/lz.c:
     .text       start:0x020058e8 end:0x02005900
     complete
 
+src/pal_anim.c:
+    .text       start:0x02005900 end:0x02005cfc
+
 src/bg_clear.c:
     .text       start:0x02005cfc end:0x02005f38
     complete
 
 src/snd_mgr.c:
     .text       start:0x02005f38 end:0x020063d0
+    complete
+
+src/snd_init.c:
+    .text       start:0x020063d0 end:0x02006560
     complete
 
 src/wm_buf.c:

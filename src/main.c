@@ -21,7 +21,7 @@ extern void func_02001688(void);
 extern void func_020024ac(void);
 extern void func_0201e528(void);
 extern void func_0201e4d0(RtcTimeBuf *time);
-extern void func_0200647c(void);
+extern void Snd_InitSystem(void);
 extern void func_02002424(void);
 extern void Scene_MainLoop(void);
 extern void func_02002a34(void);
@@ -46,7 +46,7 @@ void NitroMain(void) {
 
     func_0201e528();
     func_0201e4d0(&rtcBuf);
-    func_0200647c();
+    Snd_InitSystem();
     func_02002424();
     Scene_MainLoop();
     func_02002a34();
