@@ -25,15 +25,23 @@ s32 Wxc_DriverCommand(s32 cmd, u32 arg);
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
 BOOL Wxc_IsIgnorableError(const WxcCbArg *arg) {
-    if (arg->errcode == 0) {
-        return TRUE;
-    }
-    if (arg->apiid == 0x0E) {
+    u16 apiid = arg->apiid;
+    BOOL ret = (arg->errcode == 0);
+
+    if (ret) {
+        if (apiid == 0x80) {
+            ret = TRUE;
+        } else if (apiid == 0x0E) {
+            if (arg->state == 10) {
+                ret = TRUE;
+            }
+        }
+    } else if (apiid == 0x0E) {
         if (arg->errcode == 9 || arg->errcode == 13 || arg->errcode == 15) {
-            return TRUE;
+            ret = TRUE;
         }
     }
-    return FALSE;
+    return ret;
 }
 
 u16 Wxc_PickNextChannel(u16 channel) {
