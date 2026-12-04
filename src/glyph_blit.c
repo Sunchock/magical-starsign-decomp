@@ -48,25 +48,35 @@ void Glyph_Blit4bppMasked(u32 *dst, const u8 *src, s32 colorIdx, u16 count) {
 void Glyph_ShiftRightPair(u32 *a, u32 *b, u32 shift) {
     u8 bufA[24];
     u8 bufB[24];
+    const u8 *srcA;
+    const u8 *srcB;
+    u8 *dstA;
+    u8 *dstB;
     u32 lshift;
     u16 i;
 
     for (i = 0; i < 8; i++) {
-        bufA[i] = (u8)(((const u8 *)a)[i] >> shift);
-        bufB[i] = (u8)(((const u8 *)b)[i] >> shift);
+        bufA[i] = ((const u8 *)a)[i] >> shift;
+        bufB[i] = ((const u8 *)b)[i] >> shift;
     }
     lshift = 8 - shift;
+    dstA = bufA + 8;
+    dstB = bufB + 8;
     for (i = 0; i < 8; i++) {
-        bufA[i + 8] = (u8)(((const u8 *)a)[i] << lshift);
-        bufB[i + 8] = (u8)(((const u8 *)b)[i] << lshift);
+        dstA[i] = (u8)(((const u8 *)a)[i] << lshift);
+        dstB[i] = (u8)(((const u8 *)b)[i] << lshift);
     }
+    srcA = (const u8 *)a + 8;
+    srcB = (const u8 *)b + 8;
     for (i = 0; i < 8; i++) {
-        bufA[i + 8] |= (u8)(((const u8 *)a)[i + 8] >> shift);
-        bufB[i + 8] |= (u8)(((const u8 *)b)[i + 8] >> shift);
+        dstA[i] |= srcA[i] >> shift;
+        dstB[i] |= srcB[i] >> shift;
     }
+    dstA = bufA + 16;
+    dstB = bufB + 16;
     for (i = 0; i < 8; i++) {
-        bufA[i + 16] = (u8)(((const u8 *)a)[i + 8] << lshift);
-        bufB[i + 16] = (u8)(((const u8 *)b)[i + 8] << lshift);
+        dstA[i] = (u8)(srcA[i] << lshift);
+        dstB[i] = (u8)(srcB[i] << lshift);
     }
     a[0] = *(u32 *)&bufA[0];
     b[0] = *(u32 *)&bufB[0];

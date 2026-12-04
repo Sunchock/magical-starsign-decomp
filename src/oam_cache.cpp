@@ -20,15 +20,16 @@ typedef struct OamSprEntry {
     u8 w;
     u8 h;
     u8 flags;
-    s16 tileIdx;
-    s16 palIdx;
+    u16 tileIdx;
+    u8 palIdx;
+    u8 pad_0B;
 } OamSprEntry;
 
 typedef struct OamScreenCtx {
     u16 unk_00;
     u16 unk_02;
-    s16 palBase;
-    s16 unk_06;
+    u16 palBase;
+    u16 unk_06;
     s16 baseX;
     s16 baseY;
     u16 tileCount;
@@ -106,12 +107,12 @@ void OamMgr_BuildOamList(OamMgrWork *self) {
         OamSprEntry *spr = self->list_58.getEntry(i);
         u16 tile = OamMgr_AllocTiles(self, spr->tileIdx, spr->w, spr->h);
         u16 pal = OamMgr_AllocPalette(self, spr->palIdx);
-        s16 palBase = data_02072f20.palBase;
+        u16 palBase = data_02072f20.palBase;
         u16 unk02 = data_02072f20.unk_02;
-        u32 objMode = (spr->flags & 7) >> 2;
+        u32 objMode = (spr->flags & 4) ? 1 : 0;
         u32 shapeBits = OamMgr_GetShapeSizeBits(self, spr->w, spr->h);
-        u32 flipBits = OamMgr_GetFlipBits(self, (spr->flags >> 5) & 1, (spr->flags >> 6) & 1);
-        s16 unk06 = data_02072f20.unk_06;
+        u32 flipBits = OamMgr_GetFlipBits(self, (spr->flags & 0x20) ? 1 : 0, (spr->flags & 0x40) ? 1 : 0);
+        u16 unk06 = data_02072f20.unk_06;
         u8 attrByte = spr->attrByte;
         u32 prio = spr->flags & 3;
         s32 y = data_02072f20.baseY + spr->y;
