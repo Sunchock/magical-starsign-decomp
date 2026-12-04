@@ -17,7 +17,7 @@ extern void Heap_Init(void);
 extern void Arena_InitMainHeap(void);
 extern void func_02006e68(void);
 extern void func_0200345c(void);
-extern void func_02001688(void);
+extern void Irq_DisableVBlankAndDisp(void);
 extern void Game_InitSession(void);
 extern void func_0201e528(void);
 extern void func_0201e4d0(RtcTimeBuf *time);
@@ -37,7 +37,7 @@ void NitroMain(void) {
     Arena_InitMainHeap();
     func_02006e68();
     func_0200345c();
-    func_02001688();
+    Irq_DisableVBlankAndDisp();
     Game_InitSession();
 
     if (((u16)(((REG_KEYINPUT | HW_BUTTON_XY_BUF) ^ PAD_KEY_MASK) & PAD_KEY_MASK)) == PAD_BOOT_RESET) {

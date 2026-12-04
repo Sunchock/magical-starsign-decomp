@@ -34,11 +34,11 @@ extern Character data_02073278[MAX_CHARACTERS];
 extern GameState data_02074268;
 
 extern void func_02000c2c(void);
-extern void func_02001688(void);
-extern void func_0200174c(void);
-extern void func_02001828(void);
-extern void func_020018e8(void);
-extern void func_020019c0(u32 mapId);
+extern void Irq_DisableVBlankAndDisp(void);
+extern void GameState_LoadFirmwareLanguage(void);
+extern void Amigo_SyncSelfRecord(void);
+extern void Amigo_InitSelfRecord(void);
+extern void Amigo_GenerateProfileId(u32 mapId);
 extern void func_02002a34(void);
 extern void Arena_InitMainHeap(void);
 extern void Overlay_LoadMainSlot(s32 overlayId);
@@ -87,8 +87,8 @@ void Scene_MainLoop(void) {
             if (g_GameMode != 6) {
                 Scene_RunCharMake();
             }
-            func_020019c0(g_InitialMapId);
-            func_020018e8();
+            Amigo_GenerateProfileId(g_InitialMapId);
+            Amigo_InitSelfRecord();
             g_CurrentSceneId = SCENE_FIELD_1;
             g_SceneSubState = 0;
             break;
@@ -128,7 +128,7 @@ void Scene_MainLoop(void) {
             Scene_RunAmigo();
             break;
         }
-        func_02001688();
+        Irq_DisableVBlankAndDisp();
     }
 }
 
@@ -274,8 +274,8 @@ void Scene_RunMenu(void) {
     case SCENE_FIELD_2:
     case SCENE_LOBBY:
     case SCENE_WIRELESS:
-        func_02001828();
-        func_0200174c();
+        Amigo_SyncSelfRecord();
+        GameState_LoadFirmwareLanguage();
         break;
     }
 }

@@ -39,7 +39,7 @@ extern u8 data_02153260[];
 extern WmRecvSlot data_02153460[];
 
 extern u16 func_020220c4(void);
-extern void func_02001624(void);
+extern void Irq_InitVBlank(void);
 extern void func_02010588(s32 arg);
 
 void *func_02006588(void);
@@ -61,7 +61,7 @@ void func_020065e0(void) {
     if (!data_021531ac.flags.bits.active) {
         return;
     }
-    func_02001624();
+    Irq_InitVBlank();
     func_02010588(0);
 }
 

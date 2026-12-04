@@ -19,8 +19,8 @@ extern u16 data_02072ecc;
 extern u16 g_CurrentSceneId;
 extern SaveHeaderFlags data_0207326c;
 
-extern void func_02001688(void);
-extern void func_0200174c(void);
+extern void Irq_DisableVBlankAndDisp(void);
+extern void GameState_LoadFirmwareLanguage(void);
 extern void func_02004970(void);
 extern void NameTable_LoadLocalized(void);
 extern void RNG_Seed(u32 seed);
@@ -34,7 +34,7 @@ void Game_InitSession(void) {
     g_CurrentSceneId = 10;
     *(u32 *)(&g_CurrentSceneId + 2) = 0;
     data_02072ecc = 0;
-    func_0200174c();
+    GameState_LoadFirmwareLanguage();
     func_02004970();
     NameTable_LoadLocalized();
     RNG_Seed(0x1105);
@@ -46,7 +46,7 @@ void Scene_InitFirst(void) {
     if (data_0207326c.flags.bits.bit2 != 0) {
         *(&g_CurrentSceneId + 4) = 9;
         func_ov001_02197e4c();
-        func_02001688();
+        Irq_DisableVBlankAndDisp();
         func_ov001_021bf690(0);
         return;
     }

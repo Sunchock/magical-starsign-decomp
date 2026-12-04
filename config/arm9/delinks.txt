@@ -14,6 +14,12 @@ src/scene.c:
     .text       start:0x02000d3c end:0x020015e4
     complete
 
+src/vblank_irq.c:
+    .text       start:0x020015e4 end:0x0200174c
+
+src/amigo_profile.c:
+    .text       start:0x0200174c end:0x02001c14
+
 src/new_game.c:
     .text       start:0x02001c14 end:0x02002424
     complete
