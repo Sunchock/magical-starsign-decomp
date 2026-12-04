@@ -125,7 +125,7 @@ void Wxc_ChildConnectCallback(u8 *arg) {
         return;
     }
 
-    switch (*(s16 *)(arg + 8)) {
+    switch (*(u16 *)(arg + 8)) {
     case 6:
     case 8:
         return;

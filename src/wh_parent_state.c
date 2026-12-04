@@ -119,12 +119,12 @@ void Wh_StateInStartParentMP(WhCallbackArg *arg) {
             }
         } else if (data_0218e178 == 4) {
             res = func_02023bf0(data_0218efe0, 13, 0x3F, 0x20, 1);
-            if (res == 0) {
-                func_02009388(5);
+            if (res != 0) {
+                func_02009364((u32)res);
+                func_02009388(9);
                 return;
             }
-            func_02009364((u32)res);
-            func_02009388(9);
+            func_02009388(5);
             return;
         }
         func_02009388(4);
