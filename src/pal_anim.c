@@ -127,27 +127,27 @@ void PalAnim_FadeRange(const u16 *src, u16 *dst, s32 delta, s32 palIdx, u16 star
     }
     do {
         u16 col = *s;
-        u16 r;
+        u16 r = col & 0x1F;
         u16 g = (col >> 5) & 0x1F;
         u16 b = (col >> 10) & 0x1F;
 
-        if (delta <= 0) {
-            s32 rv = (col & 0x1F) + delta;
-            s32 gv = g + delta;
-            s32 bv = b + delta;
-            if (rv < 0) rv = 0;
-            if (gv < 0) gv = 0;
-            if (bv < 0) bv = 0;
-            r = (u16)rv;
-            g = (u16)gv;
-            b = (u16)bv;
-        } else {
-            s32 rv = (col & 0x1F) + delta;
+        if (delta > 0) {
+            s32 rv = r + delta;
             s32 gv = g + delta;
             s32 bv = b + delta;
             if (rv > 0x1F) rv = 0x1F;
             if (gv > 0x1F) gv = 0x1F;
             if (bv > 0x1F) bv = 0x1F;
+            r = (u16)rv;
+            g = (u16)gv;
+            b = (u16)bv;
+        } else {
+            s32 rv = r + delta;
+            s32 gv = g + delta;
+            s32 bv = b + delta;
+            if (rv < 0) rv = 0;
+            if (gv < 0) gv = 0;
+            if (bv < 0) bv = 0;
             r = (u16)rv;
             g = (u16)gv;
             b = (u16)bv;
