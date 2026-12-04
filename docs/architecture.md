@@ -52,11 +52,12 @@ La décompilation intégrale des 512 fonctions de code jeu (`0x02000B9C`–`0x02
 | :--- | :--- |
 | [README.md](../README.md) | Présentation générale du projet, informations techniques, avancement global et utilisation de `scripts/build.py`. |
 | [docs/install.md](install.md) | Guide pas à pas pour installer les prérequis, extraire sa ROM légale et lancer la chaîne de build *matching*. |
-| [docs/scripts.md](scripts.md) | Guide complet des scripts Python (`build.py`, `sync_symbols.py`, `extract_graphics.py`, `extract_sound.py`). |
+| [docs/scripts.md](scripts.md) | Guide complet des scripts Python (`build.py`, `sync_symbols.py`, `extract_graphics.py`, `extract_sound.py`, `dump_items.py`). |
 | [docs/architecture.md](architecture.md) | *(Ce fichier)* Vue d'ensemble vulgarisée du fonctionnement interne du jeu et index de la documentation. |
 | [docs/overlays.md](overlays.md) | Référence technique détaillée de la carte mémoire ARM9, des 3 slots d'overlays et du rôle des 13 modules (`ov000` à `ov012`). |
 | [docs/ram_map.md](ram_map.md) | Cartographie des structures RAM majeures (`g_GameState`, `g_Characters`, sauvegarde, inventaire, flags, RNG, scènes). |
 | [docs/field_scripts.md](field_scripts.md) | Moteur d'exploration (`ov000`), archives `.dat`, dialogues localisés et VM de scripts à pile (15 opcodes). |
 | [docs/battle.md](battle.md) | Architecture C++ du moteur de combat (`ov002`), boucle `BattleScene` et structure `BattleUnit`. |
 | [docs/assets.md](assets.md) | Guide d'extraction et conversion des assets (sprites PNG, tilesets, portraits, musiques SDAT/WAV et vidéos). |
+| [docs/items.md](items.md) | Catalogue complet des **512 objets** (noms UK/FR, catégories, prix, stats, conditions d'équipement, descriptions). |
 | [docs/glossary.md](glossary.md) | Glossaire vulgarisé des termes matériels NDS, concepts logiciels et outils de décompilation *matching*. |

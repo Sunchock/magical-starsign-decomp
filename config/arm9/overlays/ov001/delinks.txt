@@ -4,6 +4,60 @@
     .data       start:0x021c7540 end:0x021d3140 kind:data align:32
     .bss        start:0x021d3140 end:0x02265420 kind:bss align:32
 
+src/ov001/menu_party_sync.c:
+    .text       start:0x0219af70 end:0x0219b018
+    complete
+
+src/ov001/menu_party_stats.c:
+    .text       start:0x0219b830 end:0x0219bad4
+    complete
+
+src/ov001/menu_party_refresh.c:
+    .text       start:0x0219bae0 end:0x0219bc0c
+
+src/ov001/menu_draw_num.c:
+    .text       start:0x0219c1cc end:0x0219c324
+
+src/ov001/menu_tile_rect.c:
+    .text       start:0x0219c7ac end:0x0219c88c
+
+src/ov001/menu_draw_label.c:
+    .text       start:0x0219c88c end:0x0219c8c0
+    complete
+
+src/ov001/menu_sprite.c:
+    .text       start:0x0219cffc end:0x0219d074
+    complete
+
+src/ov001/item_icon.c:
+    .text       start:0x0219d074 end:0x0219d280
+    complete
+
+src/ov001/menu_subsprite.c:
+    .text       start:0x021a6824 end:0x021a689c
+    complete
+
+src/ov001/item_subicon.c:
+    .text       start:0x021a689c end:0x021a69ac
+    complete
+
+src/ov001/menu_equip_dispatch.c:
+    .text       start:0x021a8f64 end:0x021a9008
+
+src/ov001/glyph_len.c:
+    .text       start:0x021abac8 end:0x021abb2c
+
+src/ov001/glyph_ctrl.c:
+    .text       start:0x021abb2c end:0x021abbbc
+    complete
+
+src/ov001/menu_text_queue_fmt_wip.c:
+    .text       start:0x021acbdc end:0x021accd4
+
+src/ov001/menu_text_queue.c:
+    .text       start:0x021accd4 end:0x021acfc0
+    complete
+
 src/ov001/save_card.c:
     .text       start:0x021bdf34 end:0x021be4ac
     complete
@@ -114,6 +168,13 @@ src/ov001/menu_party_order_wip.c:
 
 src/ov001/menu_amigo_compact.c:
     .text       start:0x021c3268 end:0x021c3320
+    complete
+
+src/ov001/shop_afford_wip.c:
+    .text       start:0x021c398c end:0x021c3a54
+
+src/ov001/shop_build_list.c:
+    .text       start:0x021c3a54 end:0x021c3b88
     complete
 
 src/ov001/item_sort.c:
