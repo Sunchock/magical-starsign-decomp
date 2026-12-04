@@ -27,8 +27,8 @@ s32 Save_InitOrLoadSharedBlock(void) {
         Mem_Fill(g_AmigoRecords[i].unk_1C, 0x52, 0xFFFFFFFF);
     }
 
-    data_0207326c.flags.bits.sharedDirty = 1;
     g_AmigoRecords[0].flags.bits.isValid = 1;
+    data_0207326c.flags.bits.sharedDirty = 1;
     data_0207326c.flags.bits.needsSharedFlush = 1;
     return 1;
 }
