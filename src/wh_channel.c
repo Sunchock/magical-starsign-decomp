@@ -19,7 +19,7 @@ BOOL Wh_StartMeasureChannel(void) {
     u16 res;
 
     func_02018d64(buf);
-    data_0218e170 = (s32)(buf[2] + buf[1] + buf[0] + *(vu32 *)0x027FFC3C);
+    data_0218e170 = (s32)(buf[0] + *(vu32 *)0x027FFC3C + buf[1] + buf[2]);
     data_0218e170 = data_0218e170 * 0x10DCD + 0x3039;
     data_0218e144 = 0;
     data_0218e13c = 0x65;
@@ -77,14 +77,15 @@ void Wh_MeasureChannelCallback(WhMeasureCbArg *arg) {
         data_0218e154(data_02060a88, arg->channel, arg->ccaBusyRatio);
     }
 
-    if (arg->ccaBusyRatio < data_0218e13c) {
+    channel = arg->channel;
+    if (data_0218e13c > arg->ccaBusyRatio) {
         data_0218e13c = arg->ccaBusyRatio;
-        data_0218e140 = (u16)(1 << (arg->channel - 1));
+        data_0218e140 = (u16)(1 << (channel - 1));
     } else if (data_0218e13c == arg->ccaBusyRatio) {
-        data_0218e140 |= 1 << (arg->channel - 1);
+        data_0218e140 |= 1 << (channel - 1);
     }
 
-    res = Wh_MeasureNextChannel((u16)(arg->channel + 1));
+    res = Wh_MeasureNextChannel((u16)(channel + 1));
     if (res == 0x18) {
         func_02009388(7);
         return;
