@@ -37,7 +37,7 @@ extern char data_02060b50[];
 extern char data_02060b6c[];
 extern char data_02060b84[];
 
-extern s32 func_020075a8(void);
+extern void Wh_Finalize(void);
 extern s32 func_020081fc(void);
 extern u32 func_020093f8(void);
 extern s32 func_0202252c(void (*cb)(void *), void *bssDesc, u32, u32, u16);
@@ -157,14 +157,14 @@ void func_02008268(WhMpCbArg *arg) {
                 if (data_0218e154 != NULL) {
                     data_0218e154(data_02060aa0);
                 }
-                func_020075a8();
+                Wh_Finalize();
                 return;
             }
         } else if (data_0218e178 == 5) {
             res = func_02023bf0(data_0218efe0, 13, 0x3f, 0x20, 1);
             if (res != 0) {
                 func_02009364((u32)res);
-                func_020075a8();
+                Wh_Finalize();
                 return;
             }
             if (data_0218e154 != NULL) {

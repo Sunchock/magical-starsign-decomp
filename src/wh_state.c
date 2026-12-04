@@ -8,7 +8,7 @@ extern u32 data_0218e168;
 extern WhChildParam data_0218e1e0;
 extern u8 data_0218e7c0[];
 
-extern void func_020075a8(void);
+extern void Wh_Finalize(void);
 extern s32 func_02022b38(void (*cb)(void *));
 extern s32 func_02022424(void (*cb)(void *), u32 arg);
 extern s32 func_02022d24(void (*cb)(void *));
@@ -71,7 +71,7 @@ BOOL func_02008158(void) {
 void func_02008114(WhCallbackArg *arg) {
     if (arg->errcode != 0) {
         func_02009364(arg->errcode);
-        func_020075a8();
+        Wh_Finalize();
         return;
     }
     if (!func_020080d0()) {
