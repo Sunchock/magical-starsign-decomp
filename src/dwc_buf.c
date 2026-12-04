@@ -17,7 +17,7 @@ void func_0200be6c(void) {
 }
 
 void func_0200be58(void *arg) {
-    func_0200b9d4(arg, data_02190724);
+    WxcProto_UnpackBlock(arg, data_02190724);
 }
 
 void func_0200be48(WxcWorkBuf *work) {

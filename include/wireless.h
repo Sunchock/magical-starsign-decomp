@@ -209,7 +209,7 @@ BOOL func_0200afcc(WxcDriverWork *work, const WxcCbArg *arg);
 void func_0200b044(void *work, u32 apiid, s32 err);
 WxcProtocolReg *func_0200b2b8(WxcProtocolCtx *ctx, WxcProtocolReg *cur, u32 ggid, BOOL match);
 void func_0200b3c8(WxcProtocolImpl *impl);
-void func_0200b9d4(void *a, void *b);
+void WxcProto_UnpackBlock(void *a, void *b);
 
 /* SDK / NitroSystem helpers */
 u32 OS_DisableInterrupts(void);

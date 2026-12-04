@@ -18,15 +18,15 @@ extern void func_02019454(u8 data, void *dest, u32 size);
 extern void MI_CpuCopy8(const void *src, void *dest, u32 size);
 extern u16 func_02024760(void *data, u32 size);
 
-u16 func_0200bc98(const WxcProtocolCtx *ctx);
-void func_0200bc48(const WxcBlockBuf *src, u8 *dst);
-void func_0200bb94(const WxcProtocolCtx *ctx, s32 idx, WxcBlockBuf *dst, const WxcWorkBuf *unused);
-BOOL func_0200b8ec(const WxcProtocolCtx *ctx, s32 idx);
-void func_0200b858(const WxcProtocolCtx *ctx, const WxcBlockBuf *src, WxcWorkBuf *work);
+u16 WxcProto_FindNextUnsentBlock(const WxcProtocolCtx *ctx);
+void WxcProto_PackBlock(const WxcBlockBuf *src, u8 *dst);
+void WxcProto_FillBlockData(const WxcProtocolCtx *ctx, s32 idx, WxcBlockBuf *dst, const WxcWorkBuf *unused);
+BOOL WxcProto_MarkBlockReceived(const WxcProtocolCtx *ctx, s32 idx);
+void WxcProto_StoreBlockData(const WxcProtocolCtx *ctx, const WxcBlockBuf *src, WxcWorkBuf *work);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
-u16 func_0200bc98(const WxcProtocolCtx *ctx) {
+u16 WxcProto_FindNextUnsentBlock(const WxcProtocolCtx *ctx) {
     WxcWorkBuf *work = (WxcWorkBuf *)ctx->curReg->impl->work;
     s32 idx;
 
@@ -49,25 +49,24 @@ u16 func_0200bc98(const WxcProtocolCtx *ctx) {
     }
 }
 
-void func_0200bc48(const WxcBlockBuf *src, u8 *dst) {
+void WxcProto_PackBlock(const WxcBlockBuf *src, u8 *dst) {
     s32 i = 0;
 
-    dst[0] = (u8)(src->unk_00 >> 8);
-    dst[1] = (u8)src->unk_00;
-    dst[2] = (u8)(src->unk_02 >> 8);
-    dst[3] = (u8)src->unk_02;
-    dst += 4;
+    *dst++ = (u8)(src->unk_00 >> 8);
+    *dst++ = (u8)src->unk_00;
+    *dst++ = (u8)(src->unk_02 >> 8);
+    *dst++ = (u8)src->unk_02;
     do {
         *dst++ = src->data[i];
         i++;
     } while (i < 0x1FC);
 }
 
-void func_0200bb94(const WxcProtocolCtx *ctx, s32 idx, WxcBlockBuf *dst, const WxcWorkBuf *unused) {
+void WxcProto_FillBlockData(const WxcProtocolCtx *ctx, s32 idx, WxcBlockBuf *dst, const WxcWorkBuf *unused) {
     WxcWorkBuf *work = (WxcWorkBuf *)ctx->curReg->impl->work;
-    s32 blockSize;
     const u8 *src;
     u8 *dstData;
+    s32 blockSize;
 
     dst->unk_02 = (u16)idx;
     if (idx == 0xFFFF) {
@@ -94,7 +93,7 @@ void func_0200bb94(const WxcProtocolCtx *ctx, s32 idx, WxcBlockBuf *dst, const W
     }
 }
 
-void func_0200ba40(const WxcProtocolCtx *ctx, WxcPacket *pkt) {
+void WxcProto_BuildSendPacket(const WxcProtocolCtx *ctx, WxcPacket *pkt) {
     WxcWorkBuf *work = (WxcWorkBuf *)ctx->curReg->impl->work;
 
     if (func_02009518()) {
@@ -108,14 +107,14 @@ void func_0200ba40(const WxcProtocolCtx *ctx, WxcPacket *pkt) {
                 work->buf0.unk_00 = 0xFFFD;
             }
         } else {
-            work->buf0.unk_00 = func_0200bc98(ctx);
+            work->buf0.unk_00 = WxcProto_FindNextUnsentBlock(ctx);
             if (work->buf0.unk_00 == 0xFFFF) {
                 work->unk_0c = 1;
             }
         }
         idx = (work->unk_08 == 0) ? (s32)work->buf1.unk_00 : 0xFFFE;
-        func_0200bb94(ctx, idx, &work->buf0, (const WxcWorkBuf *)&work->sendSize);
-        func_0200bc48(&work->buf0, ptr);
+        WxcProto_FillBlockData(ctx, idx, &work->buf0, (const WxcWorkBuf *)&work->sendSize);
+        WxcProto_PackBlock(&work->buf0, ptr);
         pkt->size = (u16)((work->blockSendSize + 5) & ~1);
         return;
     }
@@ -127,35 +126,33 @@ void func_0200ba40(const WxcProtocolCtx *ctx, WxcPacket *pkt) {
             work->buf0.unk_00 = 0xFFFD;
         }
     } else {
-        work->buf0.unk_00 = func_0200bc98(ctx);
+        work->buf0.unk_00 = WxcProto_FindNextUnsentBlock(ctx);
         if (work->buf0.unk_00 == 0xFFFF) {
             work->unk_0c = 1;
         }
     }
-    func_0200bb94(ctx, work->buf1.unk_00, &work->buf0, (const WxcWorkBuf *)&work->sendSize);
-    func_0200bc48(&work->buf0, (u8 *)pkt->ptr);
+    WxcProto_FillBlockData(ctx, work->buf1.unk_00, &work->buf0, (const WxcWorkBuf *)&work->sendSize);
+    WxcProto_PackBlock(&work->buf0, (u8 *)pkt->ptr);
     pkt->size = (u16)((work->blockSendSize + 5) & ~1);
 }
 
-void func_0200b9d4(void *srcPtr, void *dstPtr) {
+void WxcProto_UnpackBlock(void *srcPtr, void *dstPtr) {
     const u8 *src = (const u8 *)srcPtr;
     WxcBlockBuf *dst = (WxcBlockBuf *)dstPtr;
-    const u8 *p;
     s32 i;
 
-    dst->unk_00 = (u16)(src[0] << 8);
-    dst->unk_00 += src[1];
-    dst->unk_02 = (u16)(src[2] << 8);
-    dst->unk_02 += src[3];
-    p = src + 4;
+    dst->unk_00 = (u16)(*src++ << 8);
+    dst->unk_00 += *src++;
+    dst->unk_02 = (u16)(*src++ << 8);
+    dst->unk_02 += *src++;
     i = 0;
     do {
-        dst->data[i] = *p++;
+        dst->data[i] = *src++;
         i++;
     } while (i < 0x1FC);
 }
 
-BOOL func_0200b8ec(const WxcProtocolCtx *ctx, s32 idx) {
+BOOL WxcProto_MarkBlockReceived(const WxcProtocolCtx *ctx, s32 idx) {
     WxcWorkBuf *work = (WxcWorkBuf *)ctx->curReg->impl->work;
     u32 mask;
 
@@ -170,25 +167,23 @@ BOOL func_0200b8ec(const WxcProtocolCtx *ctx, s32 idx) {
         return FALSE;
     }
     work->bitmask |= mask;
-    if ((work->bitmask & (1U << (work->baseIdx % 32))) != 0) {
-        do {
-            work->baseIdx++;
-            work->bitmask &= ~(1U << ((work->baseIdx - 1) % 32));
-        } while ((work->bitmask & (1U << (work->baseIdx % 32))) != 0);
+    while ((work->bitmask & (1U << (work->baseIdx % 32))) != 0) {
+        work->bitmask &= ~(1U << (work->baseIdx++ % 32));
     }
     return TRUE;
 }
 
-void func_0200b858(const WxcProtocolCtx *ctx, const WxcBlockBuf *src, WxcWorkBuf *work) {
+void WxcProto_StoreBlockData(const WxcProtocolCtx *ctx, const WxcBlockBuf *src, WxcWorkBuf *work) {
     WxcWorkBuf *w = (WxcWorkBuf *)ctx->curReg->impl->work;
     const u8 *data = src->data;
+    u16 idx = src->unk_02;
     u8 *dst;
 
     if (work->recvData == NULL) {
         return;
     }
-    dst = (u8 *)work->recvData + src->unk_02 * 0x1FC;
-    if ((s32)src->unk_02 == w->numBlocks - 1) {
+    dst = (u8 *)work->recvData + idx * 0x1FC;
+    if ((s32)idx == w->numBlocks - 1) {
         u16 recvSize = w->blockRecvSize;
         s32 rem = (s32)w->sendSize % (s32)recvSize;
         if (rem != 0) {
@@ -201,7 +196,7 @@ void func_0200b858(const WxcProtocolCtx *ctx, const WxcBlockBuf *src, WxcWorkBuf
     }
 }
 
-BOOL func_0200b65c(const WxcProtocolCtx *ctx, const WxcPacket *pkt) {
+BOOL WxcProto_OnRecvPacket(const WxcProtocolCtx *ctx, const WxcPacket *pkt) {
     WxcWorkBuf *work = (WxcWorkBuf *)ctx->curReg->impl->work;
 
     if (func_02009518()) {
@@ -209,7 +204,7 @@ BOOL func_0200b65c(const WxcProtocolCtx *ctx, const WxcPacket *pkt) {
         if (pkt->ptr == NULL || pkt->size == 0) {
             return FALSE;
         }
-        func_0200b9d4(pkt->ptr, &work->buf1);
+        WxcProto_UnpackBlock(pkt->ptr, &work->buf1);
         if (work->buf1.unk_00 == 0xFFFD) {
             work->field_58c = 0;
             return TRUE;
@@ -217,8 +212,8 @@ BOOL func_0200b65c(const WxcProtocolCtx *ctx, const WxcPacket *pkt) {
         if (work->unk_04 == 1) {
             if (work->unk_0c == 0) {
                 if ((s32)work->buf1.unk_02 < work->numBlocks &&
-                    func_0200b8ec(ctx, work->buf1.unk_02) == TRUE) {
-                    func_0200b858(ctx, &work->buf1, work);
+                    WxcProto_MarkBlockReceived(ctx, work->buf1.unk_02) == TRUE) {
+                    WxcProto_StoreBlockData(ctx, &work->buf1, work);
                 }
             } else {
                 if (work->buf1.unk_00 == 0xFFFF) {
@@ -242,7 +237,7 @@ BOOL func_0200b65c(const WxcProtocolCtx *ctx, const WxcPacket *pkt) {
     if (pkt->ptr == NULL || pkt->size == 0) {
         return FALSE;
     }
-    func_0200b9d4(pkt->ptr, &work->buf1);
+    WxcProto_UnpackBlock(pkt->ptr, &work->buf1);
     if (work->buf1.unk_00 == 0xFFFD) {
         work->field_58c = 0;
         return TRUE;
@@ -253,8 +248,8 @@ BOOL func_0200b65c(const WxcProtocolCtx *ctx, const WxcPacket *pkt) {
         }
         if (work->unk_0c == 0) {
             if ((s32)work->buf1.unk_02 < work->numBlocks &&
-                func_0200b8ec(ctx, work->buf1.unk_02) == TRUE) {
-                func_0200b858(ctx, &work->buf1, work);
+                WxcProto_MarkBlockReceived(ctx, work->buf1.unk_02) == TRUE) {
+                WxcProto_StoreBlockData(ctx, &work->buf1, work);
             }
         } else {
             if (work->buf1.unk_00 == 0xFFFF) {
@@ -269,7 +264,7 @@ BOOL func_0200b65c(const WxcProtocolCtx *ctx, const WxcPacket *pkt) {
     return FALSE;
 }
 
-void func_0200b604(const WxcProtocolCtx *ctx, s16 sendSize, s16 recvSize) {
+void WxcProto_InitBlockSizes(const WxcProtocolCtx *ctx, s16 sendSize, s16 recvSize) {
     WxcWorkBuf *work = (WxcWorkBuf *)ctx->curReg->impl->work;
 
     work->blockSendSize = (u16)(sendSize - 4);
@@ -281,7 +276,7 @@ void func_0200b604(const WxcProtocolCtx *ctx, s16 sendSize, s16 recvSize) {
     work->field_58c = 1;
 }
 
-BOOL func_0200b528(WxcProtocolCtx *ctx, void *arg1, u32 arg2, void *recvData, u32 recvSize) {
+BOOL WxcProto_StartTransfer(WxcProtocolCtx *ctx, void *arg1, u32 arg2, void *recvData, u32 recvSize) {
     WxcWorkBuf *work = (WxcWorkBuf *)ctx->curReg->impl->work;
 
     func_0200bddc(work);
