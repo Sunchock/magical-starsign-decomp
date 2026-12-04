@@ -129,18 +129,24 @@ typedef struct WxcBlockBuf {
 } WxcBlockBuf;
 
 typedef struct WxcWorkBuf {
-    u8 unk_00;
-    u8 state;
-    u8 pad_02[2];
+    void *recvData;
     u32 unk_04;
     u32 unk_08;
     u32 unk_0c;
     u32 unk_10;
     WxcBlockBuf buf0;
     WxcBlockBuf buf1;
-    u32 unk_414;
+    s32 curIdx;
     u32 bitmask;
     s32 baseIdx;
+    u32 sendSize;
+    s32 numBlocks;
+    void *sendData;
+    u8 unk_42c[0x158];
+    u16 blockSendSize;
+    u16 blockRecvSize;
+    u32 unk_588;
+    u32 field_58c;
 } WxcWorkBuf;
 
 typedef struct WxcWorkProto2 {

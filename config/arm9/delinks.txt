@@ -197,6 +197,9 @@ src/dwc_beacon.c:
     .text       start:0x0200b328 end:0x0200b528
     complete
 
+src/dwc_proto.c:
+    .text       start:0x0200b528 end:0x0200bd20
+
 src/dwc_pkt.c:
     .text       start:0x0200bd20 end:0x0200bddc
     complete
