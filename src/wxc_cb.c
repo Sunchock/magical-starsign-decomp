@@ -11,7 +11,7 @@ void func_0200ac9c(const WxcCbArg *arg) {
     func_0200afcc(work, arg);
     work->busy = 0;
     if (work->pending != 0) {
-        func_0200af00(work);
+        Wxc_SendMpData(work);
     }
 }
 

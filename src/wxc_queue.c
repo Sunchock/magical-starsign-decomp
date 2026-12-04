@@ -36,7 +36,7 @@ void func_02009e94(WxcDriverWork *work, u32 target) {
     if (work->state == work->targetState) {
         return;
     }
-    func_0200acdc(work, (s32)work->state, NULL);
+    Wxc_TransitionState(work, (s32)work->state, NULL);
 }
 
 BOOL func_02009e7c(void *unused, s32 err) {
