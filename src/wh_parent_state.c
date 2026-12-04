@@ -26,7 +26,7 @@ void Wh_StateInStartParentMP(WhCallbackArg *arg);
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
 void Wh_StateInStartParent(WhCallbackArg *arg) {
-    u16 aidBit;
+    u16 aidBit = (u16)(1 << *(u16 *)((u8 *)arg + 0x10));
     u16 state;
     s32 res;
 
@@ -37,44 +37,39 @@ void Wh_StateInStartParent(WhCallbackArg *arg) {
     }
 
     state = *(u16 *)((u8 *)arg + 8);
-    aidBit = (u16)(1 << *(u16 *)((u8 *)arg + 0x10));
-    if (state < 8) {
-        if (state > 6) {
-            if (data_0218e154 != NULL) {
-                data_0218e154(data_02060cf8, *(u16 *)((u8 *)arg + 0x10));
+    switch (state) {
+    case 0:
+        if (!Wh_StartParentMP()) {
+            func_02009388(9);
+        }
+        return;
+    case 2:
+        return;
+    case 7:
+        if (data_0218e154 != NULL) {
+            data_0218e154(data_02060cf8, *(u16 *)((u8 *)arg + 0x10));
+        }
+        if (data_0218e17c != NULL && !data_0218e17c(arg)) {
+            res = func_02022424(NULL, *(u16 *)((u8 *)arg + 0x10));
+            if (res != 2) {
+                func_02009364((u32)res);
+                func_02009388(9);
             }
-            if (data_0218e17c != NULL && !data_0218e17c(arg)) {
-                res = func_02022424(NULL, *(u16 *)((u8 *)arg + 0x10));
-                if (res != 2) {
-                    func_02009364((u32)res);
-                    func_02009388(9);
-                }
-                return;
-            }
-            data_0218e148 |= aidBit;
             return;
         }
-        if (state < 3) {
-            if (state == 0) {
-                if (!Wh_StartParentMP()) {
-                    func_02009388(9);
-                }
-                return;
-            }
-            if (state == 2) {
-                return;
-            }
-        }
-    } else if (state == 9) {
+        data_0218e148 |= aidBit;
+        return;
+    case 9:
         if (data_0218e154 != NULL) {
             data_0218e154(data_02060d24, *(u16 *)((u8 *)arg + 0x10));
         }
         data_0218e148 &= ~aidBit;
         return;
-    }
-
-    if (data_0218e154 != NULL) {
-        data_0218e154(data_02060afc, state);
+    default:
+        if (data_0218e154 != NULL) {
+            data_0218e154(data_02060afc, state);
+        }
+        return;
     }
 }
 
