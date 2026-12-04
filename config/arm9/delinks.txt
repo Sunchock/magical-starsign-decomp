@@ -295,6 +295,10 @@ src/nns_util.c:
     .text       start:0x0200c664 end:0x0200c7cc
     complete
 
+src/nns_obj_load.c:
+    .text       start:0x0200c7cc end:0x0200c92c
+    complete
+
 src/nns_res2.c:
     .text       start:0x0200c92c end:0x0200cb48
     complete
@@ -307,9 +311,15 @@ src/item_effect.cpp:
     .text       start:0x0200cdb0 end:0x0200d124
     complete
 
+src/oam_cache.cpp:
+    .text       start:0x0200d124 end:0x0200d74c
+
 src/char_res.cpp:
     .text       start:0x0200d74c end:0x0200d83c
     complete
+
+src/char_res_init.cpp:
+    .text       start:0x0200d83c end:0x0200d98c
 
 src/char_stats.c:
     .text       start:0x0200d98c end:0x0200dc10

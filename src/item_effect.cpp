@@ -40,9 +40,9 @@ extern void *data_02191028;
 
 extern void *MSL_OperatorNew(u32 size);
 extern void func_0202c748(void *ptr);
-extern void func_0200d500(void *obj);
+extern void OamMgr_BuildOamList(void *obj);
 extern void func_0200d74c(void *obj);
-extern void *func_0200d83c(void *obj);
+extern void *CharResMgr_Ctor(void *obj);
 
 void func_0200d070(ItemEffectObj *self);
 void func_0200d080(ItemEffectObj *self, s32 itemId);
@@ -60,13 +60,13 @@ void func_0200ce00(ItemEffectObj *self, ItemTargetStats *target);
 void func_0200d0f4(void) {
     void *obj = MSL_OperatorNew(0x98);
     if (obj != NULL) {
-        obj = func_0200d83c(obj);
+        obj = CharResMgr_Ctor(obj);
     }
     data_02191028 = obj;
 }
 
 void func_0200d0dc(void) {
-    func_0200d500(data_02191028);
+    OamMgr_BuildOamList(data_02191028);
 }
 
 void func_0200d0a4(void) {
