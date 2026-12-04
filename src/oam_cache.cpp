@@ -81,6 +81,7 @@ extern "C" {
 
 extern OamScreenCtx data_02072f20;
 
+extern void func_0202c710(void *ptr);
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 
 u16 OamMgr_AllocPalette(OamMgrWork *self, s32 palIdx);
@@ -227,7 +228,7 @@ u16 OamMgr_AllocTiles(OamMgrWork *self, s32 tileIdx, s32 w, s32 h) {
         for (i = 0; i < self->tileCount; i++) {
             newArr[i] = self->tileCache[i];
         }
-        func_0202c748(self->tileCache);
+        func_0202c710(self->tileCache);
         self->tileCap = newCap;
         self->tileCache = newArr;
     }
@@ -244,12 +245,12 @@ u16 OamMgr_AllocTiles(OamMgrWork *self, s32 tileIdx, s32 w, s32 h) {
 }
 
 u16 OamMgr_AllocPalette(OamMgrWork *self, s32 palIdx) {
-    s32 base = self->buf_60.getBase();
+    s32 key = self->buf_60.getBase() + palIdx;
     u16 cur = self->palCursor;
     s32 i;
 
     for (i = 0; i < self->palCount; i++) {
-        if (base + palIdx == self->palCache[i].key) {
+        if (key == self->palCache[i].key) {
             return self->palCache[i].val;
         }
     }
@@ -265,17 +266,16 @@ u16 OamMgr_AllocPalette(OamMgrWork *self, s32 palIdx) {
             newArr[i].key = self->palCache[i].key;
             newArr[i].val = self->palCache[i].val;
         }
-        func_0202c748(self->palCache);
+        func_0202c710(self->palCache);
         self->palCap = newCap;
         self->palCache = newArr;
     }
 
     i = self->palCount++;
-    self->palCache[i].key = base + palIdx;
+    self->palCache[i].key = key;
     self->palCache[i].val = cur;
 
-    base = self->buf_60.getBase();
-    MI_CpuCopy8((const void *)(base + palIdx * 0x20), self->palDst + cur * 0x20, 0x20);
+    MI_CpuCopy8((const void *)(self->buf_60.getBase() + palIdx * 0x20), self->palDst + cur * 0x20, 0x20);
     self->palCursor++;
     return cur;
 }
