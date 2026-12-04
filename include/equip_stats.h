@@ -27,4 +27,13 @@ typedef struct EquipTargetStats {
     /* 0x22 */ s16 critBonus;
 } EquipTargetStats;
 
+typedef struct PartyEquipStats {
+    /* 0x00 */ EquipTargetStats base;
+    /* 0x24 */ s32 savedMaxHp;
+    /* 0x28 */ s16 savedMaxMp;
+    /* 0x2A */ u16 pad_2A;
+} PartyEquipStats;
+
+STATIC_ASSERT(sizeof(PartyEquipStats) == 0x2C, PartyEquipStats_size);
+
 #endif /* EQUIP_STATS_H */

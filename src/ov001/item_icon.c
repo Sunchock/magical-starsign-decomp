@@ -1,6 +1,6 @@
 #include "item.h"
 
-extern void func_ov001_0219cffc(s32 spriteId, s32 pal, s32 x, s32 y, s32 flags);
+extern void Menu_DrawIconSprite(s32 spriteId, s32 pal, s32 x, s32 y, s32 flags);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -58,7 +58,7 @@ void Item_DrawTypeIcon(s32 itemId, s32 x, s32 y, s32 isSelected) {
     if (isSelected != 0) {
         spriteId++;
     }
-    func_ov001_0219cffc(spriteId, 0, x, y, 0);
+    Menu_DrawIconSprite(spriteId, 0, x, y, 0);
 }
 
 void Item_DrawIcon(s32 itemId, s32 x, s32 y) {
@@ -112,5 +112,5 @@ void Item_DrawIcon(s32 itemId, s32 x, s32 y) {
         break;
     }
 
-    func_ov001_0219cffc(spriteId, 0, x, y, 0);
+    Menu_DrawIconSprite(spriteId, 0, x, y, 0);
 }
