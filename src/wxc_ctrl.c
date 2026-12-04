@@ -17,15 +17,14 @@ extern s32 func_02022cb8(void (*cb)(void *));
 
 void Wxc_PortCallback(u8 *arg) {
     u8 *work = data_0219070c;
-    u16 cmd;
 
     if (!func_0200afcc((WxcDriverWork *)work, (const WxcCbArg *)arg)) {
         return;
     }
 
-    cmd = *(u16 *)(arg + 4);
-    if (cmd < 0x16) {
-        if (cmd > 0x14) {
+    switch (*(u16 *)(arg + 4)) {
+    case 0x15:
+        {
             struct {
                 u32 unk_00;
                 u16 unk_04;
@@ -37,12 +36,14 @@ void Wxc_PortCallback(u8 *arg) {
             if (*(void (**)(s32, void *))(work + 0x50F8) != NULL) {
                 (*(void (**)(s32, void *))(work + 0x50F8))(8, &evt);
             }
-            return;
         }
-        if (cmd > 9 || cmd < 7 || cmd == 7 || cmd != 9) {
-            return;
-        }
-    } else if (cmd != 0x1A) {
+        return;
+    case 7:
+        return;
+    case 9:
+    case 0x1A:
+        break;
+    default:
         return;
     }
 

@@ -30,7 +30,7 @@ extern s32 func_02007f98(void);
 extern void func_02018b64(void);
 extern void func_0201ec60(s32 arg);
 extern void func_02022af0(void *cb);
-extern void func_02023f24(void (*cb)(void), void *data, u32 size, u32 ggid, u16 tgid, u8 attr);
+extern void func_02023f24(void (*cb)(void), void *data, u32 size, u32 ggid, u16 tgid, u32 attr);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -69,9 +69,9 @@ void Wm_Shutdown(void) {
     func_02022af0(NULL);
 }
 
-void Wm_SetUserGameInfo(const void *src, s32 updateBeacon, u8 attr) {
+void Wm_SetUserGameInfo(const void *src, s32 updateBeacon, s32 attr) {
     Mem_Copy(src, data_021531e0, 0x70);
     if (updateBeacon != 0) {
-        func_02023f24(func_02006b98, data_021531e0, 0x70, data_021531ac.ggid, data_021531ac.tgid, attr);
+        func_02023f24(func_02006b98, data_021531e0, 0x70, data_021531ac.ggid, data_021531ac.tgid, (u8)attr);
     }
 }
