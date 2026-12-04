@@ -198,7 +198,7 @@ void func_02009364(u32 err);
 void func_02009388(s32 state);
 
 /* WXC / DWC functions */
-u16 func_020094e8(void);
+u16 Wxc_GetConnectedAidBitmap(void);
 u32 func_0200953c(void);
 BOOL func_02009e18(const WxcCbArg *arg);
 BOOL func_02009e7c(void *unused, s32 err);
@@ -206,8 +206,8 @@ void func_02009e94(WxcDriverWork *work, u32 target);
 void func_0200acdc(WxcDriverWork *work, s32 state, void *arg);
 void func_0200af00(WxcDriverWork *work);
 BOOL func_0200afcc(WxcDriverWork *work, const WxcCbArg *arg);
-void func_0200b044(void *work, u32 apiid, s32 err);
-WxcProtocolReg *func_0200b2b8(WxcProtocolCtx *ctx, WxcProtocolReg *cur, u32 ggid, BOOL match);
+void Wxc_HandleWmError(void *work, u32 apiid, s32 err);
+WxcProtocolReg *Wxc_FindProtocolReg(WxcProtocolCtx *ctx, WxcProtocolReg *cur, u32 ggid, BOOL match);
 void func_0200b3c8(WxcProtocolImpl *impl);
 void WxcProto_UnpackBlock(void *a, void *b);
 

@@ -35,7 +35,7 @@ void func_0200954c(void) {
     case 2:
     case 3:
         Wxc_SetState(1);
-        if (func_020094e8() == 0) {
+        if (Wxc_GetConnectedAidBitmap() == 0) {
             func_02009e94((WxcDriverWork *)data_02190704->driverWork, 0);
         }
         break;

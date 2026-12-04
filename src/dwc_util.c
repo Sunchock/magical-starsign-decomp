@@ -12,7 +12,7 @@ s32 func_0200b23c(WxcProtocolCtx *ctx, const void *bssDesc) {
     s32 res = 0;
 
     if (ggid != 0) {
-        WxcProtocolReg *reg = func_0200b2b8(ctx, NULL, ggid, TRUE);
+        WxcProtocolReg *reg = Wxc_FindProtocolReg(ctx, NULL, ggid, TRUE);
         if (reg != NULL) {
             res = reg->impl->fn_08(ctx, (void *)bssDesc);
             if (res != 0) {

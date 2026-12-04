@@ -211,9 +211,15 @@ src/wh_child.c:
     .text       start:0x02008c34 end:0x02008de8
     complete
 
+src/wh_parent_state.c:
+    .text       start:0x02008de8 end:0x02009174
+
 src/wh_misc.c:
     .text       start:0x02009174 end:0x02009414
     complete
+
+src/wxc_proto_reg.c:
+    .text       start:0x02009414 end:0x02009518
 
 src/wxc_lock.c:
     .text       start:0x02009518 end:0x0200966c
@@ -231,9 +237,15 @@ src/wxc_err.c:
     .text       start:0x0200afcc end:0x0200b044
     complete
 
+src/wxc_fatal.c:
+    .text       start:0x0200b044 end:0x0200b17c
+
 src/dwc_util.c:
     .text       start:0x0200b17c end:0x0200b2b8
     complete
+
+src/wxc_reg_find.c:
+    .text       start:0x0200b2b8 end:0x0200b328
 
 src/dwc_beacon.c:
     .text       start:0x0200b328 end:0x0200b528

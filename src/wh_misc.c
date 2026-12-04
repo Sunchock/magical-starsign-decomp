@@ -15,7 +15,7 @@ extern char data_020605ec[];
 extern char data_02060d50[];
 extern char data_02060d58[];
 
-extern void func_02008fdc(void *arg);
+extern void Wh_StateInStartParent(void *arg);
 extern s32 func_02022918(void (*cb)(void *));
 extern s32 func_02023fec(void (*cb)(void *), u32 mode, void *keyBuf);
 extern s32 func_020229e8(void (*cb)(void *), void *param);
@@ -115,7 +115,7 @@ BOOL func_02009174(void) {
     if (data_0218e168 == 4 || data_0218e168 == 5 || data_0218e168 == 6) {
         return TRUE;
     }
-    res = func_02022918((void (*)(void *))func_02008fdc);
+    res = func_02022918((void (*)(void *))Wh_StateInStartParent);
     if (res != 2) {
         func_02009364((u32)res);
         return FALSE;
