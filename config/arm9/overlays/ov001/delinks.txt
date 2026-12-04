@@ -3,3 +3,19 @@
     .ctor       start:0x021c752c end:0x021c752c kind:rodata align:4
     .data       start:0x021c7540 end:0x021d3140 kind:data align:32
     .bss        start:0x021d3140 end:0x02265420 kind:bss align:32
+
+src/ov001/save_header.c:
+    .text       start:0x021be4ac end:0x021be568
+    complete
+
+src/ov001/save_pack.c:
+    .text       start:0x021be580 end:0x021be6ec
+    complete
+
+src/ov001/save_verify.c:
+    .text       start:0x021beb0c end:0x021beba0
+    complete
+
+src/ov001/save_load.c:
+    .text       start:0x021bebac end:0x021bed2c
+    complete
