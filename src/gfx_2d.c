@@ -3,7 +3,7 @@
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
-void func_02002ff8(Gx2dState *gx) {
+void Gx2d_ResetState(Gx2dState *gx) {
     u16 i;
 
     gx->dispCnt = 0;

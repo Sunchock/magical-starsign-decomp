@@ -3,22 +3,22 @@
 
 extern u32 RNG_Next(void);
 
-u16 func_02004d80(const void *seq);
-void *func_02004dd4(void *bank, u16 idx);
-u16 func_02004a9c(const void *seq);
-void *func_02004b54(void *bank, u16 idx);
-u16 func_02004a48(const void *seq);
-void *func_02004b24(void *bank, u16 idx);
-u16 func_020049f4(const void *seq);
-void *func_02004af0(void *bank, u16 idx);
+u16 AnimSeq4_GetDuration(const void *seq);
+void *AnimSeq4_GetEntry(void *bank, u16 idx);
+u16 AnimSeq6_GetDuration(const void *seq);
+void *AnimSeq6_GetEntry(void *bank, u16 idx);
+u16 AnimSeq2_GetDuration(const void *seq);
+void *AnimSeq2_GetEntry(void *bank, u16 idx);
+u16 AnimSeq14_GetDuration(const void *seq);
+void *AnimSeq14_GetEntry(void *bank, u16 idx);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
-u16 func_02004ea0(void) {
+u16 Anim_RandU16(void) {
     return (u16)RNG_Next();
 }
 
-void *func_02004e68(void *bank, u16 idx) {
+void *CellBank_GetEntry(void *bank, u16 idx) {
     u8 *p = (u8 *)bank + 2;
     u8 *res;
     u16 i = 0;
@@ -32,9 +32,9 @@ void *func_02004e68(void *bank, u16 idx) {
     return res;
 }
 
-u8 func_02004e04(void *bank, u16 idx, u16 time) {
-    u8 *seq = (u8 *)func_02004dd4(bank, idx);
-    u16 total = func_02004d80(seq);
+u8 AnimSeq4_SampleFrame(void *bank, u16 idx, u16 time) {
+    u8 *seq = (u8 *)AnimSeq4_GetEntry(bank, idx);
+    u16 total = AnimSeq4_GetDuration(seq);
     u8 *frame;
     u16 sum;
 
@@ -53,7 +53,7 @@ u8 func_02004e04(void *bank, u16 idx, u16 time) {
     return *frame;
 }
 
-void *func_02004dd4(void *bank, u16 idx) {
+void *AnimSeq4_GetEntry(void *bank, u16 idx) {
     u8 *p = (u8 *)bank + 2;
     u16 i;
 
@@ -65,7 +65,7 @@ void *func_02004dd4(void *bank, u16 idx) {
     return p;
 }
 
-u16 func_02004d80(const void *seq) {
+u16 AnimSeq4_GetDuration(const void *seq) {
     u8 count = *(const u8 *)seq;
     const u8 *p = (const u8 *)seq + 2;
     u16 sum = 0;
@@ -130,9 +130,9 @@ void *func_02004cb4(void *bank, u16 idx) {
     return res;
 }
 
-u8 func_02004c50(void *bank, u16 idx, u16 time) {
-    u8 *seq = (u8 *)func_02004b54(bank, idx);
-    u16 total = func_02004a9c(seq);
+u8 AnimSeq6_SampleFrame(void *bank, u16 idx, u16 time) {
+    u8 *seq = (u8 *)AnimSeq6_GetEntry(bank, idx);
+    u16 total = AnimSeq6_GetDuration(seq);
     u8 *frame;
     u16 sum;
 
@@ -151,9 +151,9 @@ u8 func_02004c50(void *bank, u16 idx, u16 time) {
     return *frame;
 }
 
-u8 func_02004bec(void *bank, u16 idx, u16 time) {
-    u8 *seq = (u8 *)func_02004b24(bank, idx);
-    u16 total = func_02004a48(seq);
+u8 AnimSeq2_SampleFrame(void *bank, u16 idx, u16 time) {
+    u8 *seq = (u8 *)AnimSeq2_GetEntry(bank, idx);
+    u16 total = AnimSeq2_GetDuration(seq);
     u8 *frame;
     u16 sum;
 
@@ -172,9 +172,9 @@ u8 func_02004bec(void *bank, u16 idx, u16 time) {
     return *frame;
 }
 
-u8 func_02004b88(void *bank, u16 idx, u16 time) {
-    u8 *seq = (u8 *)func_02004af0(bank, idx);
-    u16 total = func_020049f4(seq);
+u8 AnimSeq14_SampleFrame(void *bank, u16 idx, u16 time) {
+    u8 *seq = (u8 *)AnimSeq14_GetEntry(bank, idx);
+    u16 total = AnimSeq14_GetDuration(seq);
     u8 *frame;
     u16 sum;
 
@@ -193,7 +193,7 @@ u8 func_02004b88(void *bank, u16 idx, u16 time) {
     return *frame;
 }
 
-void *func_02004b54(void *bank, u16 idx) {
+void *AnimSeq6_GetEntry(void *bank, u16 idx) {
     u8 *p = (u8 *)bank + 2;
     u16 i;
 
@@ -205,7 +205,7 @@ void *func_02004b54(void *bank, u16 idx) {
     return p;
 }
 
-void *func_02004b24(void *bank, u16 idx) {
+void *AnimSeq2_GetEntry(void *bank, u16 idx) {
     u8 *p = (u8 *)bank + 2;
     u16 i;
 
@@ -217,7 +217,7 @@ void *func_02004b24(void *bank, u16 idx) {
     return p;
 }
 
-void *func_02004af0(void *bank, u16 idx) {
+void *AnimSeq14_GetEntry(void *bank, u16 idx) {
     u8 *p = (u8 *)bank + 2;
     u16 i;
 
@@ -229,7 +229,7 @@ void *func_02004af0(void *bank, u16 idx) {
     return p;
 }
 
-u16 func_02004a9c(const void *seq) {
+u16 AnimSeq6_GetDuration(const void *seq) {
     u8 count = *((const u8 *)seq + 4);
     const u8 *p = (const u8 *)seq + 6;
     u16 sum = 0;
@@ -242,7 +242,7 @@ u16 func_02004a9c(const void *seq) {
     return sum;
 }
 
-u16 func_02004a48(const void *seq) {
+u16 AnimSeq2_GetDuration(const void *seq) {
     const u8 *p = (const u8 *)seq + 2;
     u16 sum = 0;
     u16 i;
@@ -254,7 +254,7 @@ u16 func_02004a48(const void *seq) {
     return sum;
 }
 
-u16 func_020049f4(const void *seq) {
+u16 AnimSeq14_GetDuration(const void *seq) {
     const u8 *p = (const u8 *)seq + 2;
     u16 sum = 0;
     u16 i;
