@@ -18,12 +18,12 @@ u16 *NameTable_GetPartyOrNpcName(s32 id, u32 arg1, u32 arg2) {
 
     if (id == 1 && g_GameState.flags.bits.heroGender == 0) {
         start = data_02074de0;
-        end = data_02074de0 + 8;
+        end = start + 8;
         goto copy;
     }
     if (id == 2 && g_GameState.flags.bits.heroGender == 1) {
         start = data_02074de0;
-        end = data_02074de0 + 8;
+        end = start + 8;
         goto copy;
     }
     switch (id) {
