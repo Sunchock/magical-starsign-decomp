@@ -78,6 +78,7 @@ src/oam_size.c:
 
 src/planet.c:
     .text       start:0x020039f4 end:0x02003f58
+    complete
 
 src/time_util.c:
     .text       start:0x02003f58 end:0x02004080

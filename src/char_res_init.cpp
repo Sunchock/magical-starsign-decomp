@@ -101,6 +101,7 @@ CharResInitObj *CharResMgr_Ctor(CharResInitObj *self) {
 
     self->sub_24.getView(&view1);
     self->sub_60.vfn_08(&view1);
+    view1.vtable = &data_02060ee4;
 
     return self;
 }

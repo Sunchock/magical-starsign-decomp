@@ -63,8 +63,8 @@ BOOL Planet_IsInAlignment(s32 planetIndex) {
 void Planet_GetOrbitPos(s32 planetIndex, s16 *outX, s16 *outY) {
     s32 radius;
     u16 angle;
-    s32 s;
-    s32 c;
+    s32 dx;
+    s32 dy;
 
     switch (planetIndex) {
     case 0:
@@ -97,10 +97,10 @@ void Planet_GetOrbitPos(s32 planetIndex, s16 *outX, s16 *outY) {
         *outY = 0;
         return;
     }
-    s = Math_Sin256(angle);
-    c = Math_Cos256(angle);
-    *outX = (s16)(HW_Div((s16)((radius * s * 0x100) >> 16) * 0x87, 100) + 0x74);
-    *outY = (s16)(((radius * c * 0x100) >> 16) + 0x54);
+    dx = (radius * Math_Sin256(angle) * 0x100) >> 16;
+    dy = (radius * Math_Cos256(angle) * 0x100) >> 16;
+    *outX = (s16)((s16)HW_Div((s16)dx * 0x87, 100) + 0x74);
+    *outY = (s16)(dy + 0x54);
 }
 
 void Planet_SetOrbitAngle(s32 planetIndex, s32 angle) {
