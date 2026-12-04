@@ -109,5 +109,26 @@ src/ov001/menu_item_tabs.c:
     .text       start:0x021c4800 end:0x021c48f8
     complete
 
+src/ov001/menu_item_collect_a_wip.c:
+    .text       start:0x021c48f8 end:0x021c4ac8
+
+src/ov001/menu_item_collect.c:
+    .text       start:0x021c4ac8 end:0x021c4cec
+    complete
+
+src/ov001/menu_item_collect_b_wip.c:
+    .text       start:0x021c4cec end:0x021c4dd4
+
+src/ov001/menu_item_collect_heal.c:
+    .text       start:0x021c4dd4 end:0x021c4ec4
+    complete
+
 src/ov001/menu_item_cats.c:
     .text       start:0x021c4ec4 end:0x021c4f38
+
+src/ov001/pal_fade.c:
+    .text       start:0x021c4f38 end:0x021c5140
+    complete
+
+src/ov001/pal_fade_step_wip.c:
+    .text       start:0x021c5140 end:0x021c52e0
