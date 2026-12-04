@@ -4,6 +4,20 @@
     .data       start:0x021c7540 end:0x021d3140 kind:data align:32
     .bss        start:0x021d3140 end:0x02265420 kind:bss align:32
 
+src/ov001/item_icon.c:
+    .text       start:0x0219d074 end:0x0219d280
+    complete
+
+src/ov001/item_subicon.c:
+    .text       start:0x021a689c end:0x021a69ac
+    complete
+
+src/ov001/menu_equip_dispatch.c:
+    .text       start:0x021a8f64 end:0x021a9008
+
+src/ov001/glyph_len.c:
+    .text       start:0x021abac8 end:0x021abb2c
+
 src/ov001/save_card.c:
     .text       start:0x021bdf34 end:0x021be4ac
     complete
@@ -115,6 +129,9 @@ src/ov001/menu_party_order_wip.c:
 src/ov001/menu_amigo_compact.c:
     .text       start:0x021c3268 end:0x021c3320
     complete
+
+src/ov001/shop_item_list.c:
+    .text       start:0x021c398c end:0x021c3b88
 
 src/ov001/item_sort.c:
     .text       start:0x021c41c4 end:0x021c4654
