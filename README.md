@@ -23,8 +23,8 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
 * [x] **Phase 1 — Socle technique & Outillage** : extraction/rebuild SHA-256 validé, configuration `ds-decomp` générée (`arm9`, `itcm`, `dtcm`, 13 overlays), relink matching **16/16 modules OK** via `mwldarm` + `scripts/build.py`.
 * [x] **Phase 2 — Cartographie du binaire** : memory map NDS (ITCM/DTCM, I/O, VRAM, OAM), frontières NitroSDK `3.0.30002` / code jeu / MSL identifiées, **13 overlays** et boucle principale (`Scene_MainLoop`) cartographiés, 70 symboles ARM9 synchronisés.
 * [x] **Phase 3 — Analyse dynamique & structures clés** : structures RAM majeures (`g_GameState`, `g_Characters`, `g_Inventory`, `g_StoryFlags`, `g_EventVars`, RNG MT19937), sauvegarde FLASH 128 Ko (`ov001`), moteur d'exploration / VM de scripts / dialogues (`ov000`), moteur de combat C++ (`ov002`), headers C dans `include/` vérifiés par `mwccarm`.
-* [ ] **Phase 4 — Décompilation incrémentale en C/C++** *(en cours — 56,3 % des 711 fns de code jeu `arm9`, 310 restantes)* : pipeline C/C++ `mwccarm 1.2/sp4` opérationnel (`scripts/build.py`), outil de synchro symboles (`scripts/sync_symbols.py`), **58 unités `.c`/`.cpp` 100 % matching** liées dans `arm9.bin` (+ `pack.c` WIP 98,6 %) — **400 fonctions, 28 660 octets, 16/16 modules OK**.
-* [ ] **Phase 5 — Formats de données & Modding** : documentation des archives propriétaires, puis création d'un fork dédié au modding.
+* [x] **Phase 4 — Décompilation incrémentale en C/C++ (`arm9`)** : code jeu `arm9` (`0x02000B9C`–`0x0200E398`, 512 fonctions) **100 % décompilé en C/C++** (**66 unités `complete`** + 31 unités WIP, **453 / 512 fonctions à 100,00 % matching**, **38 876 / 55 292 o**, 16/16 modules OK via `python scripts/build.py --report` ; zone middleware `0x0200E398`–`~0x02013B20` laissée de côté).
+* [ ] **Phase 5 — Décompilation des overlays, Formats de données & Modding** *(en cours — démarrage sur `ov001`)* : **4 unités `complete` 100 % matching** sur `ov001` (`save_header.c`, `save_pack.c`, `save_verify.c`, `save_load.c` — 13 fonctions / 1 084 o), puis poursuite sur les 13 overlays (`ov000`–`ov012`), documentation des formats propriétaires et création d'un fork dédié au modding.
 
 ---
 
@@ -42,8 +42,8 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
   * [docs/battle.md](docs/battle.md) — Architecture C++ du moteur de combat (`ov002`), boucle `BattleScene` et structure `BattleUnit`.
   * [docs/assets.md](docs/assets.md) — Guide d'extraction et de conversion des sprites, tilesets, portraits, musiques et vidéos.
   * [docs/glossary.md](docs/glossary.md) — Glossaire des termes matériels NDS, concepts logiciels et outils de décompilation.
-* `include/` — En-têtes C des structures clés (`types.h`, `character.h`, `game_state.h`, `save.h`, `map_info.h`), vérifiés avec `mwccarm`.
-* `src/` — Code source C/C++ décompilé (**58 unités 100 % matching** + `pack.c` WIP : cœur logique, scènes, initialisation, fichiers, mémoire, DMA/2D/pad, flags, planètes, sauvegarde, textes/polices, animations, RNG/maths/heap, overlays/LZ, son, Amigo/wireless `WH`/`WXC`, stats/objets/rencontres, lecteurs de ressources C++).
+* `include/` — En-têtes C des structures clés (`types.h`, `character.h`, `game_state.h`, `save.h`, `map_info.h`, `file.h`, `gfx.h`, `nns_res.h`, `wireless.h`), vérifiés avec `mwccarm`.
+* `src/` — Code source C/C++ décompilé (**97 unités `arm9`** [66 `complete`, 31 WIP] + **4 unités `ov001` `complete`** : cœur logique, scènes, initialisation, fichiers, mémoire, DMA/2D/pad, flags, planètes, sauvegarde, textes/polices, animations, RNG/maths/heap, overlays/LZ, son, Amigo/wireless `WH`/`WXC`, stats/objets/rencontres, lecteurs de ressources C++).
 
 ---
 
