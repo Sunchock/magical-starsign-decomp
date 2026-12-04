@@ -18,11 +18,11 @@ extern void Arena_InitMainHeap(void);
 extern void func_02006e68(void);
 extern void func_0200345c(void);
 extern void func_02001688(void);
-extern void func_020024ac(void);
+extern void Game_InitSession(void);
 extern void func_0201e528(void);
 extern void func_0201e4d0(RtcTimeBuf *time);
 extern void Snd_InitSystem(void);
-extern void func_02002424(void);
+extern void Scene_InitFirst(void);
 extern void Scene_MainLoop(void);
 extern void func_02002a34(void);
 #ifdef __cplusplus
@@ -38,7 +38,7 @@ void NitroMain(void) {
     func_02006e68();
     func_0200345c();
     func_02001688();
-    func_020024ac();
+    Game_InitSession();
 
     if (((u16)(((REG_KEYINPUT | HW_BUTTON_XY_BUF) ^ PAD_KEY_MASK) & PAD_KEY_MASK)) == PAD_BOOT_RESET) {
         ((u32 *)&g_CurrentSceneId)[1] = 1;
@@ -47,7 +47,7 @@ void NitroMain(void) {
     func_0201e528();
     func_0201e4d0(&rtcBuf);
     Snd_InitSystem();
-    func_02002424();
+    Scene_InitFirst();
     Scene_MainLoop();
     func_02002a34();
 }

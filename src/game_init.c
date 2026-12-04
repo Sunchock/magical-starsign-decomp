@@ -1,0 +1,57 @@
+#include "game_state.h"
+#include "types.h"
+
+typedef struct SaveHeaderFlags {
+    u8 pad_00[8];
+    u16 unk_08;
+    union {
+        u16 raw;
+        struct {
+            u16 bit0 : 1;
+            u16 bit1 : 1;
+            u16 bit2 : 1;
+            u16 rest : 13;
+        } bits;
+    } flags;
+} SaveHeaderFlags;
+
+extern u16 data_02072ecc;
+extern u16 g_CurrentSceneId;
+extern SaveHeaderFlags data_0207326c;
+
+extern void func_02001688(void);
+extern void func_0200174c(void);
+extern void func_02004970(void);
+extern void NameTable_LoadLocalized(void);
+extern void RNG_Seed(u32 seed);
+extern void Overlay_LoadMainSlot(s32 id);
+extern void func_ov001_02197e4c(void);
+extern void func_ov001_021bf690(s32 arg);
+
+/* Reverse emission order for mwccarm 1.2/sp4 */
+
+void Game_InitSession(void) {
+    g_CurrentSceneId = 10;
+    *(u32 *)(&g_CurrentSceneId + 2) = 0;
+    data_02072ecc = 0;
+    func_0200174c();
+    func_02004970();
+    NameTable_LoadLocalized();
+    RNG_Seed(0x1105);
+}
+
+void Scene_InitFirst(void) {
+    Overlay_LoadMainSlot(1);
+    func_ov001_021bf690(1);
+    if (data_0207326c.flags.bits.bit2 != 0) {
+        *(&g_CurrentSceneId + 4) = 9;
+        func_ov001_02197e4c();
+        func_02001688();
+        func_ov001_021bf690(0);
+        return;
+    }
+    if (data_0207326c.unk_08 == 1 || data_0207326c.unk_08 == 4) {
+        *(&g_CurrentSceneId + 4) = 11;
+        func_ov001_02197e4c();
+    }
+}

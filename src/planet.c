@@ -12,6 +12,97 @@ typedef struct UnkSysState {
 
 extern UnkSysState data_021531ac;
 
+extern s32 Math_Sin256(u32 angle);
+extern s32 Math_Cos256(u32 angle);
+extern s32 HW_Div(s32 numer, s32 denom);
+
+BOOL Planet_IsInAlignment(s32 planetIndex) {
+    u16 angle;
+
+    switch (planetIndex) {
+    case 0:
+        angle = (u16)((g_GameState.planetOrbitAngles[4] >> 16) & 0xFF);
+        if (angle >= 0x80 && angle < 0xB3) {
+            return TRUE;
+        }
+        break;
+    case 1:
+        angle = (u16)((g_GameState.planetOrbitAngles[3] >> 16) & 0xFF);
+        if (angle >= 0x4D && angle < 0x80) {
+            return TRUE;
+        }
+        break;
+    case 2:
+        angle = (u16)((g_GameState.planetOrbitAngles[2] >> 16) & 0xFF);
+        if (angle >= 0x1A && angle < 0x4D) {
+            return TRUE;
+        }
+        break;
+    case 3:
+        angle = (u16)((g_GameState.planetOrbitAngles[0] >> 16) & 0xFF);
+        if (angle < 0x1A) {
+            return TRUE;
+        }
+        if (angle >= 0xE6 && angle <= 0xFF) {
+            return TRUE;
+        }
+        break;
+    case 4:
+        angle = (u16)((g_GameState.planetOrbitAngles[1] >> 16) & 0xFF);
+        if (angle >= 0xB3 && angle < 0xE6) {
+            return TRUE;
+        }
+        break;
+    case 5:
+    case 6:
+        break;
+    }
+    return FALSE;
+}
+
+void Planet_GetOrbitPos(s32 planetIndex, s16 *outX, s16 *outY) {
+    s32 radius;
+    u16 angle;
+    s32 s;
+    s32 c;
+
+    switch (planetIndex) {
+    case 0:
+        radius = 0x14;
+        angle = (u16)(g_GameState.planetOrbitAngles[4] >> 16);
+        break;
+    case 1:
+        radius = 0x20;
+        angle = (u16)(g_GameState.planetOrbitAngles[3] >> 16);
+        break;
+    case 2:
+        radius = 0x30;
+        angle = (u16)(g_GameState.planetOrbitAngles[2] >> 16);
+        break;
+    case 3:
+        radius = 0x50;
+        angle = (u16)(g_GameState.planetOrbitAngles[0] >> 16);
+        break;
+    case 4:
+        radius = 0x40;
+        angle = (u16)(g_GameState.planetOrbitAngles[1] >> 16);
+        break;
+    case 5:
+    case 6:
+        *outX = 0x74;
+        *outY = 0x54;
+        return;
+    default:
+        *outX = 0;
+        *outY = 0;
+        return;
+    }
+    s = Math_Sin256(angle);
+    c = Math_Cos256(angle);
+    *outX = (s16)(HW_Div((s16)((radius * s * 0x100) >> 16) * 0x87, 100) + 0x74);
+    *outY = (s16)(((radius * c * 0x100) >> 16) + 0x54);
+}
+
 void Planet_SetOrbitAngle(s32 planetIndex, s32 angle) {
     switch (planetIndex) {
     case 0:

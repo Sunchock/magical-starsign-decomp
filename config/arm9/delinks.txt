@@ -18,8 +18,11 @@ src/new_game.c:
     .text       start:0x02001c14 end:0x02002424
     complete
 
+src/game_init.c:
+    .text       start:0x02002424 end:0x020024f8
+
 src/file.c:
-    .text       start:0x020024f8 end:0x02002710
+    .text       start:0x020024f8 end:0x02002788
     complete
 
 src/mem.c:
@@ -61,8 +64,7 @@ src/oam_size.c:
     complete
 
 src/planet.c:
-    .text       start:0x020039f4 end:0x02003ce0
-    complete
+    .text       start:0x020039f4 end:0x02003f58
 
 src/time_util.c:
     .text       start:0x02003f58 end:0x02004080

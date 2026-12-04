@@ -15,7 +15,7 @@ extern u8 data_020796a4[];
 extern u8 data_02079eac[];
 extern u8 data_0207a6b4[];
 
-extern void func_02002710(const char *path, void *dst, u32 size);
+extern void File_ReadAll(const char *path, void *dst, u32 size);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -50,5 +50,5 @@ void NameTable_LoadLocalized(void) {
         path = data_020603d4;
         break;
     }
-    func_02002710(path, data_0207a6b4, 0x28000);
+    File_ReadAll(path, data_0207a6b4, 0x28000);
 }

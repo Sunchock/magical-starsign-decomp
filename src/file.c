@@ -1,6 +1,24 @@
 #include "file.h"
 #include "types.h"
 
+BOOL File_ReadAll(const char *path, void *buf, s32 size) {
+    FSFile file;
+
+    if (buf == NULL || size == 0) {
+        return FALSE;
+    }
+
+    FS_InitFile(&file);
+    if (!func_0201c890(&file, path)) {
+        return FALSE;
+    }
+
+    if (FS_ReadFile(&file, buf, size) == -1) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
 BOOL File_ReadHeader(FSFileID fileId, void *buf, s32 size) {
     FSFile file;
 
