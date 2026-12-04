@@ -45,6 +45,7 @@ src/dma_sys.c:
 
 src/touch_ctrl.c:
     .text       start:0x02002af0 end:0x02002cfc
+    complete
 
 src/gfx_pad.c:
     .text       start:0x02002cfc end:0x02002f58

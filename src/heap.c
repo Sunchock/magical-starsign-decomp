@@ -23,21 +23,19 @@ extern s32 OS_SetCurrentHeap(s32 id, s32 heap);
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
 void Heap_Init(void) {
-    HeapBlock *b1 = &data_020a30a0;
-    HeapBlock *b0 = &data_020a3088;
     u16 magic = 0x564D;
 
-    b0->size = 0x14;
-    b0->magic = magic;
-    b0->used = 1;
-    b0->prev = b1;
-    b0->next = b1;
+    data_020a3088.size = 0x14;
+    data_020a3088.magic = magic;
+    data_020a3088.used = 1;
+    data_020a3088.prev = &data_020a30a0;
+    data_020a3088.next = &data_020a30a0;
 
-    b1->size = 0x10000;
-    b1->magic = magic;
-    b1->used = 0;
-    b1->prev = b0;
-    b1->next = b1->prev;
+    data_020a30a0.size = 0x10000;
+    data_020a30a0.magic = magic;
+    data_020a30a0.used = 0;
+    data_020a30a0.prev = &data_020a3088;
+    data_020a30a0.next = data_020a30a0.prev;
 }
 
 void *Heap_Alloc(u32 size) {

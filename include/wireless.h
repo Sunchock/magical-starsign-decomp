@@ -206,7 +206,7 @@ void func_02009e94(WxcDriverWork *work, u32 target);
 void Wxc_TransitionState(WxcDriverWork *work, s32 state, void *arg);
 void Wxc_SendMpData(WxcDriverWork *work);
 BOOL func_0200afcc(WxcDriverWork *work, const WxcCbArg *arg);
-void Wxc_HandleWmError(void *work, u32 apiid, s32 err);
+void Wxc_HandleWmError(void *work, s32 apiid, s32 err);
 WxcProtocolReg *Wxc_FindProtocolReg(WxcProtocolCtx *ctx, WxcProtocolReg *cur, u32 ggid, BOOL match);
 void func_0200b3c8(WxcProtocolImpl *impl);
 void WxcProto_UnpackBlock(void *a, void *b);

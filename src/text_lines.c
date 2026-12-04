@@ -2,7 +2,7 @@
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
-s16 GlyphStr_CountLines(const u16 *str) {
+u16 GlyphStr_CountLines(const u16 *str) {
     u16 lines = 0;
     u16 ch;
 
@@ -12,5 +12,5 @@ s16 GlyphStr_CountLines(const u16 *str) {
             lines++;
         }
     } while (ch != 0xFFFF);
-    return (s16)(lines + 1);
+    return (u16)(lines + 1);
 }

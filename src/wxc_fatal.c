@@ -5,7 +5,7 @@ extern void func_0200b17c(void);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
-void Wxc_HandleWmError(void *work, u32 apiid, s32 err) {
+void Wxc_HandleWmError(void *work, s32 apiid, s32 err) {
     if (err == 0) {
         return;
     }
@@ -55,7 +55,6 @@ void Wxc_HandleWmError(void *work, u32 apiid, s32 err) {
     case 0x0D:
     case 0x0E:
     case 0x1E:
-    case 0x26:
         func_0200b17c();
         break;
     case 0x80:
