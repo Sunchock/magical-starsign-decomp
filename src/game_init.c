@@ -17,6 +17,7 @@ typedef struct SaveHeaderFlags {
 
 extern u16 data_02072ecc;
 extern u16 g_CurrentSceneId;
+extern u16 data_02072f00;
 extern SaveHeaderFlags data_0207326c;
 
 extern void Irq_DisableVBlankAndDisp(void);
@@ -44,14 +45,14 @@ void Scene_InitFirst(void) {
     Overlay_LoadMainSlot(1);
     func_ov001_021bf690(1);
     if (data_0207326c.flags.bits.bit2 != 0) {
-        *(&g_CurrentSceneId + 4) = 9;
+        data_02072f00 = 9;
         func_ov001_02197e4c();
         Irq_DisableVBlankAndDisp();
         func_ov001_021bf690(0);
         return;
     }
     if (data_0207326c.unk_08 == 1 || data_0207326c.unk_08 == 4) {
-        *(&g_CurrentSceneId + 4) = 11;
+        data_02072f00 = 11;
         func_ov001_02197e4c();
     }
 }

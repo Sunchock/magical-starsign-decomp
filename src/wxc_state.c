@@ -12,7 +12,7 @@ extern void Wxc_StatePowerOff(s16 *arg);
 extern void Wxc_StatePowerOn(s16 *arg);
 extern void Wxc_StateEnable(s16 *arg);
 extern void func_0200ac9c(void *arg);
-extern s32 func_02022db0(void (*cb)(void *), u32 seqNo, void *buf, u16 size, u16 bitmap);
+extern s32 func_02022db0(void (*cb)(void *), u32 seqNo, void *buf, u16 size, u16 bitmap, u32 port, u32 prio);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -25,7 +25,7 @@ void Wxc_SendMpData(WxcDriverWork *work) {
         return;
     }
 
-    if (*(s16 *)(base + 0x50E4) == 0) {
+    if (*(u16 *)(base + 0x50E4) == 0) {
         maxSize = *(u16 *)(*(u8 **)(base + 0x50FC) + 0x34);
     } else {
         maxSize = *(u16 *)(base + 0x5100 + 0x6E);
@@ -40,7 +40,7 @@ void Wxc_SendMpData(WxcDriverWork *work) {
     }
 
     if (sendArg.size <= maxSize) {
-        s32 res = func_02022db0((void (*)(void *))func_0200ac9c, 0, sendArg.buf, sendArg.size, sendArg.bitmap);
+        s32 res = func_02022db0((void (*)(void *))func_0200ac9c, 0, sendArg.buf, sendArg.size, sendArg.bitmap, 4, 2);
         *(s32 *)(base + 0x50EC) = func_0200b000(work, 0x0F, res);
     }
 }
