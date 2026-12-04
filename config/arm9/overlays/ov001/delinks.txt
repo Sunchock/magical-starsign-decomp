@@ -4,6 +4,10 @@
     .data       start:0x021c7540 end:0x021d3140 kind:data align:32
     .bss        start:0x021d3140 end:0x02265420 kind:bss align:32
 
+src/ov001/save_card.c:
+    .text       start:0x021bdf34 end:0x021be4ac
+    complete
+
 src/ov001/save_header.c:
     .text       start:0x021be4ac end:0x021be568
     complete

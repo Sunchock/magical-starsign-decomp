@@ -2,7 +2,7 @@
 
 extern void Mem_Zero(void *dst, u32 size);
 extern void Mem_Fill(void *dst, u32 byteSize, u32 value);
-extern s32 func_ov001_021be410(void);
+extern s32 SaveCard_CheckAndProbe(void);
 extern u16 Save_GetSharedSector(u16 copy);
 extern s32 Save_LoadSharedFromCard(u16 sector);
 
@@ -10,7 +10,7 @@ s32 Save_InitOrLoadSharedBlock(void) {
     u16 i;
 
     data_0207326c.flags.bits.sharedDirty = 0;
-    if (func_ov001_021be410() == 0) {
+    if (SaveCard_CheckAndProbe() == 0) {
         return 0;
     }
 

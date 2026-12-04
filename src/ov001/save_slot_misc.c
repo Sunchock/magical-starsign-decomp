@@ -1,7 +1,7 @@
 #include "save.h"
 
-extern s32 func_ov001_021be410(void);
-extern s32 func_ov001_021bdf34(s32 arg0);
+extern s32 SaveCard_CheckAndProbe(void);
+extern void SaveCard_EraseAllSectors(void);
 extern u16 func_ov001_021be4dc(u32 arg0);
 extern void SaveHeader_Init(void);
 extern void SaveHeader_WriteBothSectors(u16 sector0, u16 sector1, s32 slot, u32 isValid, s32 copyLiveData);
@@ -13,7 +13,7 @@ s32 Save_ClearSlotSummary(s32 slot) {
     u16 s0;
     u16 s1;
 
-    if (func_ov001_021be410() != 0) {
+    if (SaveCard_CheckAndProbe() != 0) {
         s0 = func_ov001_021be4dc(0);
         s1 = func_ov001_021be4dc(1);
         SaveHeader_WriteBothSectors(s0, s1, slot, 0, 1);
@@ -25,9 +25,9 @@ s32 Save_ClearSlotSummary(s32 slot) {
 s32 Save_EraseCardAndResetHeader(void) {
     s32 res;
 
-    res = func_ov001_021be410();
+    res = SaveCard_CheckAndProbe();
     if (res != 0) {
-        func_ov001_021bdf34(res);
+        SaveCard_EraseAllSectors();
         SaveHeader_Init();
         return 1;
     }

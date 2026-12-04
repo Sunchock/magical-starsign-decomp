@@ -1,7 +1,7 @@
 #include "save.h"
 
-extern s32 func_ov001_021be410(void);
-extern s32 SaveCard_WriteSectors(u16 sector, const void *src, s32 count);
+extern s32 SaveCard_CheckAndProbe(void);
+extern s32 SaveCard_WriteSectors(u16 sector, const void *src, u16 count);
 extern u16 Save_GetSlotSector(s32 slot, s32 copy);
 extern void Save_PackSharedBuffer(u8 *buf);
 extern void SaveHeader_PackSectorBuffer(void *buf, s32 slot, u32 isValid, s32 copyLiveData);
@@ -16,7 +16,7 @@ s32 Save_WriteFullSlot(s32 slot) {
     u8 *sharedBuf;
     u16 sector;
 
-    if (func_ov001_021be410() == 0) {
+    if (SaveCard_CheckAndProbe() == 0) {
         return 0;
     }
 
@@ -53,7 +53,7 @@ s32 Save_WriteQuickSlot(s32 slot) {
     u8 *sharedBuf;
     u16 sector;
 
-    if (func_ov001_021be410() == 0) {
+    if (SaveCard_CheckAndProbe() == 0) {
         return 0;
     }
 

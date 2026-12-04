@@ -2,7 +2,7 @@
 
 extern void Mem_Zero(void *dst, u32 size);
 extern void Save_InitBufferHeader(void *buf);
-extern s32 func_ov001_021be164(s16 sector, const void *src, s16 count);
+extern s32 SaveCard_WriteSectorsSync(u16 sector, const void *src, u16 count);
 
 extern u8 data_ov001_021d3158[];
 
@@ -24,6 +24,6 @@ void Save_WriteSharedBlock(s16 sector0, s16 sector1) {
 
     checksum = Save_CalcChecksum16((const u16 *)buf, 0x3000);
     *(u16 *)(buf + 6) = ~checksum;
-    func_ov001_021be164(sector0, buf, 3);
-    func_ov001_021be164(sector1, buf, 3);
+    SaveCard_WriteSectorsSync((u16)sector0, buf, 3);
+    SaveCard_WriteSectorsSync((u16)sector1, buf, 3);
 }
