@@ -22,6 +22,7 @@ src/ov001/save_shared_pack.c:
 
 src/ov001/save_shared_write.c:
     .text       start:0x021be768 end:0x021be81c
+    complete
 
 src/ov001/save_summary.c:
     .text       start:0x021be81c end:0x021bea88

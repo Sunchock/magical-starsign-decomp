@@ -13,15 +13,15 @@ extern u8 data_ov001_021d3158[];
 extern u8 data_ov001_021d3160[];
 
 void Save_WriteSharedBlock(u16 sector0, u16 sector1) {
-    u8 *buf;
     SaveSharedBuf *hdr;
+    u8 *buf;
     u8 *dst;
     u16 i;
     volatile s32 checksum;
 
     buf = data_ov001_021d3158;
-    Mem_Zero(buf, 0x3000);
     dst = data_ov001_021d3160;
+    Mem_Zero(buf, 0x3000);
     hdr = (SaveSharedBuf *)buf;
     Save_InitBufferHeader(hdr);
 
