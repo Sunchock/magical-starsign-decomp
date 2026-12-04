@@ -24,7 +24,7 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
 * [x] **Phase 2 — Cartographie du binaire** : memory map NDS (ITCM/DTCM, I/O, VRAM, OAM), frontières NitroSDK `3.0.30002` / code jeu / MSL identifiées, **13 overlays** et boucle principale (`Scene_MainLoop`) cartographiés, 70 symboles ARM9 synchronisés.
 * [x] **Phase 3 — Analyse dynamique & structures clés** : structures RAM majeures (`g_GameState`, `g_Characters`, `g_Inventory`, `g_StoryFlags`, `g_EventVars`, RNG MT19937), sauvegarde FLASH 128 Ko (`ov001`), moteur d'exploration / VM de scripts / dialogues (`ov000`), moteur de combat C++ (`ov002`), headers C dans `include/` vérifiés par `mwccarm`.
 * [x] **Phase 4 — Décompilation incrémentale en C/C++ (`arm9`)** : code jeu `arm9` (`0x02000B9C`–`0x0200E398`, 512 fonctions) **100 % décompilé en C/C++** (**66 unités `complete`** + 31 unités WIP, **453 / 512 fonctions à 100,00 % matching**, **38 876 / 55 292 o**, 16/16 modules OK via `python scripts/build.py --report` ; zone middleware `0x0200E398`–`~0x02013B20` laissée de côté).
-* [ ] **Phase 5 — Décompilation des overlays, Formats de données & Modding** *(en cours — démarrage sur `ov001`)* : **4 unités `complete` 100 % matching** sur `ov001` (`save_header.c`, `save_pack.c`, `save_verify.c`, `save_load.c` — 13 fonctions / 1 084 o), puis poursuite sur les 13 overlays (`ov000`–`ov012`), documentation des formats propriétaires et création d'un fork dédié au modding.
+* [ ] **Phase 5 — Décompilation des overlays, Formats de données & Modding** *(jalon **`v1.1.0`** validé sur `ov001`)* : **33 unités `complete` 100 % matching** sur `ov001` (**95 / 780 fonctions = 12,2 %, 14 560 octets** + 6 WIP — dont **100 % du sous-système de sauvegarde FLASH**, chargeurs d'archives menu, panier boutique, utilitaires inventaire/équipement & stats d'équipement, tri/catégories d'objets et fondu palette ; **548 / 8 285 fonctions / 53 436 o** au global, build **16/16 modules OK**), puis poursuite sur `ov001` (catalogue objets `v1.2.0`, bestiaire `v1.3.0`) et les 12 autres overlays, documentation des formats propriétaires et création d'un fork dédié au modding.
 
 ---
 
@@ -42,8 +42,8 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
   * [docs/battle.md](docs/battle.md) — Architecture C++ du moteur de combat (`ov002`), boucle `BattleScene` et structure `BattleUnit`.
   * [docs/assets.md](docs/assets.md) — Guide d'extraction et de conversion des sprites, tilesets, portraits, musiques et vidéos.
   * [docs/glossary.md](docs/glossary.md) — Glossaire des termes matériels NDS, concepts logiciels et outils de décompilation.
-* `include/` — En-têtes C des structures clés (`types.h`, `character.h`, `game_state.h`, `save.h`, `map_info.h`, `file.h`, `gfx.h`, `nns_res.h`, `wireless.h`), vérifiés avec `mwccarm`.
-* `src/` — Code source C/C++ décompilé (**97 unités `arm9`** [66 `complete`, 31 WIP] + **4 unités `ov001` `complete`** : cœur logique, scènes, initialisation, fichiers, mémoire, DMA/2D/pad, flags, planètes, sauvegarde, textes/polices, animations, RNG/maths/heap, overlays/LZ, son, Amigo/wireless `WH`/`WXC`, stats/objets/rencontres, lecteurs de ressources C++).
+* `include/` — En-têtes C des structures clés (`types.h`, `character.h`, `game_state.h`, `save.h`, `map_info.h`, `file.h`, `gfx.h`, `nns_res.h`, `wireless.h`, `shop_cart.h`, `menu_item_collect.h`, `equip_stats.h`), vérifiés avec `mwccarm`.
+* `src/` — Code source C/C++ décompilé (**98 unités `arm9`** [66 `complete`, 32 WIP] + **39 unités `ov001`** [33 `complete`, 6 WIP] : cœur logique, scènes, initialisation, fichiers, mémoire, DMA/2D/pad, flags, planètes, sauvegarde FLASH, menus/inventaire/boutique/équipement, textes/polices, animations, RNG/maths/heap, overlays/LZ, son, Amigo/wireless `WH`/`WXC`, stats/objets/rencontres, lecteurs de ressources C++).
 
 ---
 

@@ -4,12 +4,32 @@
     .data       start:0x021c7540 end:0x021d3140 kind:data align:32
     .bss        start:0x021d3140 end:0x02265420 kind:bss align:32
 
+src/ov001/save_card.c:
+    .text       start:0x021bdf34 end:0x021be4ac
+    complete
+
 src/ov001/save_header.c:
     .text       start:0x021be4ac end:0x021be568
     complete
 
 src/ov001/save_pack.c:
     .text       start:0x021be580 end:0x021be6ec
+    complete
+
+src/ov001/save_shared_pack.c:
+    .text       start:0x021be6ec end:0x021be768
+    complete
+
+src/ov001/save_shared_write.c:
+    .text       start:0x021be768 end:0x021be81c
+    complete
+
+src/ov001/save_summary.c:
+    .text       start:0x021be81c end:0x021bea88
+    complete
+
+src/ov001/save_summary_write.c:
+    .text       start:0x021bea88 end:0x021beb0c
     complete
 
 src/ov001/save_verify.c:
@@ -19,3 +39,117 @@ src/ov001/save_verify.c:
 src/ov001/save_load.c:
     .text       start:0x021bebac end:0x021bed2c
     complete
+
+src/ov001/save_shared_load.c:
+    .text       start:0x021bed2c end:0x021bee98
+    complete
+
+src/ov001/save_header_load.c:
+    .text       start:0x021bee98 end:0x021bef14
+    complete
+
+src/ov001/save_slot_misc.c:
+    .text       start:0x021bef14 end:0x021bf048
+    complete
+
+src/ov001/save_slot_write.c:
+    .text       start:0x021bf048 end:0x021bf298
+    complete
+
+src/ov001/save_shared_sync.c:
+    .text       start:0x021bf298 end:0x021bf2d4
+    complete
+
+src/ov001/save_shared_init.c:
+    .text       start:0x021bf2d4 end:0x021bf3c8
+    complete
+
+src/ov001/menu_archive.c:
+    .text       start:0x021c181c end:0x021c1b70
+    complete
+
+src/ov001/shop_cart_canadd_wip.c:
+    .text       start:0x021c1d34 end:0x021c1dec
+
+src/ov001/shop_cart_ops.c:
+    .text       start:0x021c1dec end:0x021c1f70
+    complete
+
+src/ov001/shop_cart_price_wip.c:
+    .text       start:0x021c1f70 end:0x021c2008
+
+src/ov001/shop_cart.c:
+    .text       start:0x021c2008 end:0x021c22b8
+    complete
+
+src/ov001/menu_equip_stat_top.c:
+    .text       start:0x021c22b8 end:0x021c245c
+    complete
+
+src/ov001/menu_equip_stat_diff_wip.c:
+    .text       start:0x021c245c end:0x021c25e4
+
+src/ov001/menu_equip_stats.c:
+    .text       start:0x021c25e4 end:0x021c2c74
+    complete
+
+src/ov001/menu_inv.c:
+    .text       start:0x021c2c74 end:0x021c2e5c
+    complete
+
+src/ov001/menu_equip.c:
+    .text       start:0x021c2e5c end:0x021c2fd4
+    complete
+
+src/ov001/menu_equip_swap.c:
+    .text       start:0x021c2fd4 end:0x021c30a4
+    complete
+
+src/ov001/menu_equip_nav.c:
+    .text       start:0x021c30a4 end:0x021c3168
+    complete
+
+src/ov001/menu_party_order_wip.c:
+    .text       start:0x021c3168 end:0x021c3268
+
+src/ov001/menu_amigo_compact.c:
+    .text       start:0x021c3268 end:0x021c3320
+    complete
+
+src/ov001/item_sort.c:
+    .text       start:0x021c41c4 end:0x021c4654
+    complete
+
+src/ov001/menu_equip_list.c:
+    .text       start:0x021c4654 end:0x021c4800
+    complete
+
+src/ov001/menu_item_tabs.c:
+    .text       start:0x021c4800 end:0x021c48f8
+    complete
+
+src/ov001/menu_item_collect_a.c:
+    .text       start:0x021c48f8 end:0x021c4ac8
+    complete
+
+src/ov001/menu_item_collect.c:
+    .text       start:0x021c4ac8 end:0x021c4cec
+    complete
+
+src/ov001/menu_item_collect_b.c:
+    .text       start:0x021c4cec end:0x021c4dd4
+    complete
+
+src/ov001/menu_item_collect_heal.c:
+    .text       start:0x021c4dd4 end:0x021c4ec4
+    complete
+
+src/ov001/menu_item_cats.c:
+    .text       start:0x021c4ec4 end:0x021c4f38
+
+src/ov001/pal_fade.c:
+    .text       start:0x021c4f38 end:0x021c5140
+    complete
+
+src/ov001/pal_fade_step_wip.c:
+    .text       start:0x021c5140 end:0x021c52e0

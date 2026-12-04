@@ -23,7 +23,7 @@ extern u16 data_02060340[7];
 extern u8 data_020758a8[];
 
 extern void Overlay_LoadMainSlot(s32 overlayId);
-extern void func_ov001_021bf2d4(void);
+extern s32 Save_InitOrLoadSharedBlock(void);
 extern void Party_ResetInventoryAndStats(void);
 extern const u16 *NameTable_GetStringPtr(s32 tableId, u16 index);
 extern void GlyphStr_CopyRange(u16 *dst, const u16 *start, const u16 *end);
@@ -39,7 +39,7 @@ void NewGame_Init(void) {
     Party_InitCharacters();
     Amigo_InitRecords();
     Overlay_LoadMainSlot(1);
-    func_ov001_021bf2d4();
+    Save_InitOrLoadSharedBlock();
     NewGame_InitMagicSlots();
     Party_ResetInventoryAndStats();
 }

@@ -49,7 +49,7 @@ extern void func_02017e8c(s32 arg);
 
 extern void Field_Main(void);
 extern void func_ov001_02197e4c(void);
-extern void func_ov001_021bef14(s32 arg);
+extern void SaveHeader_SyncActiveSlotFlag(u32 bit);
 extern void Battle_Main(void);
 extern void func_ov003_021965e0(void);
 extern void func_ov004_021964c0(void);
@@ -160,7 +160,7 @@ void Scene_RunField(void) {
         g_CurrentSceneId = SCENE_DEMO;
         if ((u16)g_DemoRequest[0] == 0) {
             Overlay_LoadMainSlot(1);
-            func_ov001_021bef14(1);
+            SaveHeader_SyncActiveSlotFlag(1);
         }
         break;
     case 6:

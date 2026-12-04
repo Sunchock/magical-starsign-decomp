@@ -25,7 +25,15 @@ extern "C" {
 typedef struct SaveSlotSummary {
     /* 0x00 */ u32 playTimeFrames;
     /* 0x04 */ u32 money;
-    /* 0x08 */ u16 flags;            /* bit 0: state bit7, bit 1: EventVar(0x47)!=0, bits 2..8: planetId */
+    /* 0x08 */ union {
+        u16 raw;
+        struct {
+            u16 unk_0 : 1;
+            u16 unk_1 : 1;
+            u16 planetId : 7;
+            u16 unk_9 : 7;
+        } bits;
+    } flags;                         /* bit 0: state bit7, bit 1: EventVar(0x47)!=0, bits 2..8: planetId */
     /* 0x0A */ u16 mapId;
     /* 0x0C */ u16 partyCount;
     /* 0x0E */ u8 partyMemberIds[6];
@@ -40,7 +48,13 @@ typedef struct SaveSlotSummary {
     /* 0x38 */ u16 heroMp;
     /* 0x3A */ u16 heroMaxMp;
     /* 0x3C */ u8 unk_3C[16];
-    /* 0x4C */ u16 slotFlags;        /* bit 0: isValid */
+    /* 0x4C */ union {
+        u16 raw;
+        struct {
+            u16 isValid : 1;
+            u16 unk_1 : 15;
+        } bits;
+    } slotFlags;                     /* bit 0: isValid */
     /* 0x4E */ u16 unk_4E;
 } SaveSlotSummary;
 
@@ -60,7 +74,42 @@ typedef struct SaveHeaderBlock {
 
 STATIC_ASSERT(sizeof(SaveHeaderBlock) == 0x1F0, SaveHeaderBlock_size);
 
+/* Runtime save card status flags (0x0207326C). */
+typedef struct SaveCardState {
+    /* 0x00 */ u8 unk_00[8];
+    /* 0x08 */ u16 lastError;
+    /* 0x0A */ union {
+        u16 raw;
+        struct {
+            u16 cardDetected : 1;
+            u16 headerCorrupt : 1;
+            u16 unk_2 : 2;
+            u16 sharedDirty : 1;
+            u16 needsSharedFlush : 1;
+            u16 unk_6 : 10;
+        } bits;
+    } flags;
+} SaveCardState;
+
+/* Shared Amigo record entry (0x70 bytes, g_AmigoRecords[101] at 0x020758E8). */
+typedef struct AmigoRecord {
+    /* 0x00 */ union {
+        u32 raw;
+        struct {
+            u32 isValid : 1;
+            u32 unk_1 : 31;
+        } bits;
+    } flags;
+    /* 0x04 */ u8 unk_04[8];
+    /* 0x0C */ u16 name[8];
+    /* 0x1C */ u8 unk_1C[0x54];
+} AmigoRecord;
+
+STATIC_ASSERT(sizeof(AmigoRecord) == 0x70, AmigoRecord_size);
+
 extern SaveHeaderBlock g_SaveSlotHeaders;
+extern SaveCardState data_0207326c;
+extern AmigoRecord g_AmigoRecords[];
 extern u8 g_SaveBuffer[SAVE_BUFFER_SIZE];
 
 s32 Save_CalcChecksum16(const u16 *data, u32 byteSize);
