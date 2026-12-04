@@ -20,7 +20,7 @@ void *Gx2d_AllocOam(u8 *gx, u16 count) {
 
     *(u16 *)(gx + 0x4B10) += count;
     if (*(u16 *)(gx + 0x4B10) > 0x80) {
-        ptr = data_0207851c;
+        return data_0207851c;
     }
     return ptr;
 }
@@ -82,19 +82,20 @@ void Gx2d_ClearBgRect(u8 *gx, const Rect16 *rect, s32 bg, s32 markDirty) {
 }
 
 void *Gx2d_GetBgTilePtr(void *gx, s32 bg, u32 tx, u32 ty) {
-    u8 *base = (u8 *)gx;
+    u8 *base;
 
     switch (bg) {
     case 0:
+        base = (u8 *)gx;
         break;
     case 1:
-        base += 0x1000;
+        base = (u8 *)gx + 0x1000;
         break;
     case 2:
-        base += 0x2000;
+        base = (u8 *)gx + 0x2000;
         break;
     case 3:
-        base += 0x3000;
+        base = (u8 *)gx + 0x3000;
         break;
     default:
         return NULL;

@@ -72,9 +72,9 @@ void PalAnim_StepRotate(PalAnimState *state, s32 start, s32 end) {
     }
 }
 
-void PalAnim_StepFade(PalAnimState *state, s32 start, s32 end) {
+void PalAnim_StepFade(PalAnimState *state, u16 start, u16 end) {
     if (state->step != state->prevStep) {
-        PalAnim_FadeRange(state->srcPal, state->dstPal, state->step, state->flags.bits.palIdx, (u16)start, (u16)(end - start + 1));
+        PalAnim_FadeRange(state->srcPal, state->dstPal, state->step, state->flags.bits.palIdx, start, (u16)(end - start + 1));
     }
     state->timer++;
     if (HW_DivMod(state->timer, state->speed) == 0) {
@@ -97,11 +97,16 @@ void PalAnim_RotateRange(const u16 *src, u16 *dst, s32 palIdx, s32 offset, u16 s
     u16 i;
 
     dst += palIdx * 16;
-    for (i = start; i <= end; i++) {
-        if (idx > end) {
-            idx = start;
-        }
-        buf[i] = src[idx++];
+    i = start;
+    if (start <= end) {
+        do {
+            if (idx > end) {
+                idx = start;
+            }
+            buf[i] = src[idx];
+            idx++;
+            i++;
+        } while (i <= end);
     }
     if (start <= end) {
         i = start;
