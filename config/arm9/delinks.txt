@@ -157,13 +157,22 @@ src/wm_buf.c:
     .text       start:0x02006560 end:0x02006660
     complete
 
+src/wm_mp_poll.c:
+    .text       start:0x02006660 end:0x02006b78
+
 src/wm_ctrl.c:
     .text       start:0x02006b78 end:0x02006b9c
     complete
 
+src/wm_beacon.c:
+    .text       start:0x02006b9c end:0x02006d18
+
 src/wm_util2.c:
     .text       start:0x02006d18 end:0x02006d40
     complete
+
+src/wm_init.c:
+    .text       start:0x02006d40 end:0x02006e68
 
 src/amigo_comm.c:
     .text       start:0x02006e68 end:0x0200731c

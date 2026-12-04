@@ -20,7 +20,7 @@ extern "C" {
 #endif
 extern u32 data_020728d8;
 
-extern void func_02006c00(void);
+extern void Wm_Shutdown(void);
 extern void func_0200fa04(void);
 extern void func_020178b8(const void *startAddr, u32 nBytes);
 extern void func_02018b64(void);
@@ -58,7 +58,7 @@ void func_02002a44(InputState *input) {
     }
 
     if (input->held == 0x030C) {
-        func_02006c00();
+        Wm_Shutdown();
         func_020029c8();
         func_0201ec60(0);
         func_02002a34();

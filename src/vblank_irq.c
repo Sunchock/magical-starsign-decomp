@@ -9,9 +9,9 @@ extern DtcmIrqReg data_027e0000;
 extern u32 data_02078518;
 
 extern void func_020063c4(void);
-extern void func_02006708(s32 a, s32 b);
-extern void func_02006780(void);
-extern void func_020067fc(void);
+extern void Wm_QueueSendPacket(s32 a, s32 b);
+extern void Wm_PollAmigoState(void);
+extern void Wm_StepMpTransfer(void);
 extern void func_02014360(s32 enable);
 extern void func_02014390(s32 enable);
 extern void func_0201616c(s32 irq);
@@ -70,9 +70,9 @@ void Irq_InitVBlank(void) {
 }
 
 void Irq_VBlankHandler(void) {
-    func_020067fc();
-    func_02006780();
-    func_02006708(2, 0);
+    Wm_StepMpTransfer();
+    Wm_PollAmigoState();
+    Wm_QueueSendPacket(2, 0);
     func_020063c4();
     data_027e0000.irqCheck |= 1;
 }
