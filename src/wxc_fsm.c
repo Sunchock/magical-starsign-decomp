@@ -98,23 +98,19 @@ void Wxc_StateParentConnect(u16 *arg) {
         return;
     }
 
-    switch (*arg) {
-    case 7:
+    if (*arg == 7) {
         res = func_02022918((void (*)(void *))Wxc_ParentConnectCallback);
         func_0200b000((WxcDriverWork *)work, 8, res);
-        break;
-    case 8:
+    } else if (*arg == 8) {
         *(u16 *)(work + 0x50E4) = 0;
         *(u16 *)(work + 0x50E6) = 0;
         res = func_02022f2c((void (*)(void *))Wxc_StateParentConnect, work + 0x1120, *(u16 *)(work + 0x50EA), work + 0xF00,
-                            *(u16 *)(work + 0x50E8), (u32)(*(u16 *)(*(u8 **)(work + 0x50FC) + 0x16) == 0));
+                            *(u16 *)(work + 0x50E8), (u16)(*(u16 *)(*(u8 **)(work + 0x50FC) + 0x16) == 0));
         func_0200b000((WxcDriverWork *)work, 0x0E, res);
-        break;
-    case 0x0E:
+    } else if (*arg == 0x0E) {
         if (arg[2] == 10) {
             Wxc_TransitionState((WxcDriverWork *)work, 4, NULL);
         }
-        break;
     }
 }
 
@@ -167,7 +163,7 @@ void Wxc_StateChildConnect(u16 *arg) {
     if (*arg == 0x0C) {
         *(u16 *)(work + 0x50E4) = arg[5];
         res = func_02022f2c((void (*)(void *))Wxc_StateChildConnect, work + 0x1120, *(u16 *)(work + 0x50EA), work + 0xF00,
-                            *(u16 *)(work + 0x50E8), 0);
+                            *(u16 *)(work + 0x50E8), (u16)(*(u16 *)(*(u8 **)(work + 0x50FC) + 0x16) == 0));
         func_0200b000((WxcDriverWork *)work, 0x0E, res);
     } else if (*arg == 0x0E) {
         if (arg[2] == 10) {
