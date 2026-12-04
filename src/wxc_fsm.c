@@ -188,7 +188,7 @@ void Wxc_StateMeasureChannel(u8 *arg) {
             u32 topBit = 0;
             u32 tmp;
             ch = *(u16 *)(arg + 8);
-            if (*(u16 *)(arg + 10) < *(s32 *)(work + 0x5104)) {
+            if (*(s32 *)(work + 0x5104) > *(u16 *)(arg + 10)) {
                 *(s32 *)(work + 0x5104) = *(u16 *)(arg + 10);
                 *(u16 *)(work + 0x50E2) = ch;
             }
@@ -218,18 +218,16 @@ void Wxc_StateScan(u16 *arg) {
     }
 
     if (arg == NULL) {
-        u16 bitmap;
-        u16 lowBit;
-
         *(u32 *)(work + 0x50F0) = 1;
         *(u32 *)(work + 0x5108) = 0;
         *(void **)(work + 0x55E0) = work + 0x51E0;
         *(u16 *)(work + 0x55E4) = 0x400;
-        bitmap = (u16)func_0202216c();
-        data_02190708 = bitmap;
-        lowBit = (u16)(bitmap & -bitmap);
-        *(u16 *)(work + 0x55E6) = lowBit;
-        data_02190708 ^= lowBit;
+        data_02190708 = (u16)func_0202216c();
+        {
+            u32 lowBit = data_02190708 & -data_02190708;
+            *(u16 *)(work + 0x55E6) = (u16)lowBit;
+            data_02190708 ^= (u16)lowBit;
+        }
         *(u16 *)(work + 0x55E8) = 0x6E;
         MI_CpuFill8(work + 0x55EA, 0xFF, 6);
         *(u16 *)(work + 0x55F0) = 1;
@@ -261,7 +259,7 @@ void Wxc_StateScan(u16 *arg) {
             u16 *desc = (u16 *)(work + 0x51E0);
             for (i = 0; i < *(s32 *)(work + 0x5108); i++) {
                 u16 len = *desc;
-                if ((u32)len * 2 > 0x47) {
+                if ((s32)len * 2 >= 0x48) {
                     found = 0;
                     if (*(s32 (**)(s32, u16 *))(work + 0x50F8) != NULL) {
                         found = (*(s32 (**)(s32, u16 *))(work + 0x50F8))(6, desc);
@@ -274,11 +272,11 @@ void Wxc_StateScan(u16 *arg) {
                 desc = (u16 *)((u8 *)desc + (((u32)len * 2 + 3) & ~3));
             }
             if (found == 0) {
-                u16 lowBit = (u16)(data_02190708 & -data_02190708);
+                u32 lowBit = data_02190708 & -data_02190708;
                 if (lowBit != 0) {
                     *(u32 *)(work + 0x5108) = 0;
-                    *(u16 *)(work + 0x55E6) = lowBit;
-                    data_02190708 ^= lowBit;
+                    *(u16 *)(work + 0x55E6) = (u16)lowBit;
+                    data_02190708 ^= (u16)lowBit;
                     res = func_02022650((void (*)(void *))Wxc_StateScan, work + 0x55E0);
                     func_0200b000((WxcDriverWork *)work, 0x26, res);
                     return;
