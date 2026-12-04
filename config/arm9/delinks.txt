@@ -204,9 +204,16 @@ src/dwc_pkt.c:
     .text       start:0x0200bd20 end:0x0200bddc
     complete
 
+src/dwc_reset.c:
+    .text       start:0x0200bddc end:0x0200be24
+    complete
+
 src/dwc_buf.c:
     .text       start:0x0200be24 end:0x0200be94
     complete
+
+src/wxc_proto2.c:
+    .text       start:0x0200be94 end:0x0200c2e0
 
 src/nns_res.cpp:
     .text       start:0x0200c2e0 end:0x0200c5b8

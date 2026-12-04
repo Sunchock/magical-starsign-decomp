@@ -11,7 +11,7 @@ extern char data_02060d84[];
 extern char data_02060d90[];
 
 extern BOOL func_02009518(void);
-extern void func_0200bddc(WxcWorkBuf *work);
+extern void WxcProto_ResetWorkBuf(WxcWorkBuf *work);
 extern void func_0200be58(void *arg, const char *str);
 extern BOOL func_0200bd20(const WxcProtocolCtx *ctx, s32 idx);
 extern void func_02019454(u8 data, void *dest, u32 size);
@@ -279,7 +279,7 @@ void WxcProto_InitBlockSizes(const WxcProtocolCtx *ctx, s16 sendSize, s16 recvSi
 BOOL WxcProto_StartTransfer(WxcProtocolCtx *ctx, void *arg1, u32 arg2, void *recvData, u32 recvSize) {
     WxcWorkBuf *work = (WxcWorkBuf *)ctx->curReg->impl->work;
 
-    func_0200bddc(work);
+    WxcProto_ResetWorkBuf(work);
     ctx->unk_00 = (u32)arg1;
     ctx->unk_04 = (u16)arg2;
     *(u16 *)&ctx->unk_0c = func_02024760(arg1, arg2);

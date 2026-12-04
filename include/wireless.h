@@ -152,16 +152,16 @@ typedef struct WxcWorkBuf {
 typedef struct WxcWorkProto2 {
     u8 unk_00;
     u8 state;
-    u8 pad_02[2];
+    u16 reqBlock;
     u8 unk_04;
     u8 unk_05;
-    u8 pad_06[2];
+    u16 ackBlock;
     u32 unk_08;
     u32 unk_0c;
-    u8 buf_10[0x158];
+    u32 bitmask[0x158 / 4];
     u16 unk_168;
     u16 unk_16a;
-    u32 pad_16c;
+    u16 recentBlocks[2];
     u32 unk_170;
 } WxcWorkProto2;
 
