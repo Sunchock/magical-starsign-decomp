@@ -119,7 +119,7 @@ s32 Wm_StepMpTransfer(void) {
 
     if (func_02007f98() != 5) {
         data_021531ac.counter++;
-        if (data_021531ac.counter > 0xEF) {
+        if (data_021531ac.counter >= 0xF0) {
             func_02006b78(7);
         }
         for (i = 0; i < 6; i++) {
@@ -135,7 +135,7 @@ s32 Wm_StepMpTransfer(void) {
 
     if (!func_02007710(data_02153260)) {
         data_021531ac.counter++;
-        if (data_021531ac.counter > 0xEF) {
+        if (data_021531ac.counter >= 0xF0) {
             func_02006b78(7);
         }
         for (i = 0; i < 6; i++) {
@@ -149,19 +149,14 @@ s32 Wm_StepMpTransfer(void) {
         return 1;
     }
 
-    if (func_020065a4()) {
-        for (i = 0; i < 6; i++) {
-            void *src = func_020077b4(i);
-            u32 *slot = (u32 *)func_02006594(i);
-            if (src == NULL) {
-                *slot &= ~0x18;
-                data_02153194[i] = 0;
-            } else {
-                Mem_Copy(src, slot, 0x20);
-                data_02153194[i] = 1;
-            }
+    if (!func_020065a4()) {
+        data_021531ac.counter++;
+        if (data_021531ac.counter >= 0xF0) {
+            func_02006b78(7);
         }
-        data_021531ac.counter = 0;
+        for (i = 0; i < 6; i++) {
+            data_02153194[i] = 0;
+        }
         data_021531ac.flags.bits.bit1 = 0;
         if (data_021531ac.state == 7) {
             StoryFlag_Set(0x72, 1);
@@ -170,13 +165,18 @@ s32 Wm_StepMpTransfer(void) {
         return 1;
     }
 
-    data_021531ac.counter++;
-    if (data_021531ac.counter > 0xEF) {
-        func_02006b78(7);
-    }
     for (i = 0; i < 6; i++) {
-        data_02153194[i] = 0;
+        void *src = func_020077b4(i);
+        u32 *slot = (u32 *)func_02006594(i);
+        if (src == NULL) {
+            *slot &= ~0x18;
+            data_02153194[i] = 0;
+        } else {
+            Mem_Copy(src, slot, 0x20);
+            data_02153194[i] = 1;
+        }
     }
+    data_021531ac.counter = 0;
     data_021531ac.flags.bits.bit1 = 0;
     if (data_021531ac.state == 7) {
         StoryFlag_Set(0x72, 1);
