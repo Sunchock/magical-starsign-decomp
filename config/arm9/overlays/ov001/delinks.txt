@@ -12,6 +12,20 @@ src/ov001/save_pack.c:
     .text       start:0x021be580 end:0x021be6ec
     complete
 
+src/ov001/save_shared_pack.c:
+    .text       start:0x021be6ec end:0x021be768
+    complete
+
+src/ov001/save_shared_write.c:
+    .text       start:0x021be768 end:0x021be81c
+
+src/ov001/save_summary.c:
+    .text       start:0x021be81c end:0x021bea88
+    complete
+
+src/ov001/save_summary_write.c:
+    .text       start:0x021bea88 end:0x021beb0c
+
 src/ov001/save_verify.c:
     .text       start:0x021beb0c end:0x021beba0
     complete
@@ -19,3 +33,24 @@ src/ov001/save_verify.c:
 src/ov001/save_load.c:
     .text       start:0x021bebac end:0x021bed2c
     complete
+
+src/ov001/save_shared_load.c:
+    .text       start:0x021bed2c end:0x021bee98
+    complete
+
+src/ov001/save_header_load.c:
+    .text       start:0x021bee98 end:0x021bef14
+
+src/ov001/save_slot_misc.c:
+    .text       start:0x021bef14 end:0x021bf048
+    complete
+
+src/ov001/save_slot_write.c:
+    .text       start:0x021bf048 end:0x021bf298
+
+src/ov001/save_shared_sync.c:
+    .text       start:0x021bf298 end:0x021bf2d4
+    complete
+
+src/ov001/save_shared_init.c:
+    .text       start:0x021bf2d4 end:0x021bf3c8
