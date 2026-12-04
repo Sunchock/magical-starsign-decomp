@@ -24,7 +24,7 @@ void Wxc_StateParentConnect(u16 *arg);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
-void Wxc_StateDisconnect(s16 *arg) {
+void Wxc_StateDisconnect(u16 *arg) {
     u8 *work = data_0219070c;
 
     if (arg != NULL && !func_0200afcc((WxcDriverWork *)work, (const WxcCbArg *)arg)) {
@@ -213,7 +213,7 @@ void Wxc_StateMeasureChannel(u8 *arg) {
     }
 }
 
-void Wxc_StateScan(s16 *arg) {
+void Wxc_StateScan(u16 *arg) {
     u8 *work = data_0219070c;
     s32 res;
 

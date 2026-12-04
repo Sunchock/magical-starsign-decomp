@@ -53,7 +53,7 @@ void Wxc_PortCallback(u8 *arg) {
     }
 }
 
-void Wxc_StateEnable(s16 *arg) {
+void Wxc_StateEnable(u16 *arg) {
     u8 *work = data_0219070c;
     s32 res;
 
@@ -83,7 +83,7 @@ void Wxc_StateEnable(s16 *arg) {
     }
 }
 
-void Wxc_StatePowerOn(s16 *arg) {
+void Wxc_StatePowerOn(u16 *arg) {
     u8 *work = data_0219070c;
 
     if (arg != NULL && !func_0200afcc((WxcDriverWork *)work, (const WxcCbArg *)arg)) {
@@ -103,7 +103,7 @@ void Wxc_StatePowerOn(s16 *arg) {
     }
 }
 
-void Wxc_StatePowerOff(s16 *arg) {
+void Wxc_StatePowerOff(u16 *arg) {
     u8 *work = data_0219070c;
 
     if (arg != NULL && !func_0200afcc((WxcDriverWork *)work, (const WxcCbArg *)arg)) {
@@ -123,7 +123,7 @@ void Wxc_StatePowerOff(s16 *arg) {
     }
 }
 
-void Wxc_StateDisable(s16 *arg) {
+void Wxc_StateDisable(u16 *arg) {
     u8 *work = data_0219070c;
 
     if (arg != NULL && !func_0200afcc((WxcDriverWork *)work, (const WxcCbArg *)arg)) {
