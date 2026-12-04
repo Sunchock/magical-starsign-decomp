@@ -18,15 +18,10 @@ void WxcProto2_ReceiveBlock(WxcProtocolCtx *ctx, s32 blockIdx, const void *data)
 void WxcProto2_BuildSendPacket(const WxcProtocolCtx *ctx, WxcPacket2 *pkt) {
     WxcWorkProto2 *work = (WxcWorkProto2 *)ctx->curReg->impl->work;
     u16 *hdr = (u16 *)pkt->ptr;
-    u16 a = *(u16 *)&work->unk_00;
-    u16 b = work->reqBlock;
-    u16 c = *(u16 *)&work->unk_04;
-    u16 d = work->ackBlock;
-
-    hdr[0] = a;
-    hdr[1] = b;
-    hdr[2] = c;
-    hdr[3] = d;
+    hdr[0] = *(u16 *)&work->unk_00;
+    hdr[1] = work->reqBlock;
+    hdr[2] = *(u16 *)&work->unk_04;
+    hdr[3] = work->ackBlock;
     if (work->unk_04 == work->unk_00) {
         u8 *payload = (u8 *)pkt->ptr + 8;
         switch (work->unk_05) {
