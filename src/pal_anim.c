@@ -32,9 +32,9 @@ void PalAnim_FadeRange(const u16 *src, u16 *dst, s32 delta, s32 palIdx, u16 star
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
-void PalAnim_StepRotate(PalAnimState *state, s32 start, s32 end) {
+void PalAnim_StepRotate(PalAnimState *state, u16 start, u16 end) {
     if (state->step != state->prevStep) {
-        PalAnim_RotateRange(state->srcPal, state->dstPal, state->flags.bits.palIdx, state->step, (u16)start, (u16)end);
+        PalAnim_RotateRange(state->srcPal, state->dstPal, state->flags.bits.palIdx, state->step, start, end);
     }
     state->timer++;
     if (state->timer < state->speed) {

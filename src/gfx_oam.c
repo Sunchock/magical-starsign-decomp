@@ -28,11 +28,8 @@ void *Gx2d_AllocOam(u8 *gx, u16 count) {
 void Gx2d_OffsetOam(u8 *gx, s32 dx, s32 dy) {
     u32 *oam = (u32 *)(gx + 0x4000);
     u16 i = 0;
-    u16 count = 0x80;
+    u16 count = (*(u16 *)(gx + 0x4B10) < 0x80) ? *(u16 *)(gx + 0x4B10) : 0x80;
 
-    if (*(u16 *)(gx + 0x4B10) < 0x80) {
-        count = *(u16 *)(gx + 0x4B10);
-    }
     if (count == 0) {
         return;
     }
@@ -61,17 +58,17 @@ void Gx2d_OffsetOam(u8 *gx, s32 dx, s32 dy) {
 
 void Gx2d_ClearBgRect(u8 *gx, const Rect16 *rect, s32 bg, s32 markDirty) {
     if (rect != NULL) {
-        u16 h = (u16)rect->h;
-        u16 w = (u16)rect->w;
+        u16 rows = (u16)((u16)rect->h >> 3);
+        u16 cols = (u16)((u16)rect->w >> 3);
         u8 *ptr = (u8 *)Gx2d_GetBgTilePtr(gx, bg, (u16)(rect->x / 8), (u16)(rect->y / 8));
         u16 i = 0;
 
-        if ((u16)(h >> 3) != 0) {
+        if (rows != 0) {
             do {
-                func_020028d4(ptr, (u32)(u16)(w >> 3) << 1);
+                func_020028d4(ptr, (u32)cols << 1);
                 i++;
                 ptr += 0x40;
-            } while (i < (u16)(h >> 3));
+            } while (i < rows);
         }
     } else {
         func_020028d4(Gx2d_GetBgTilePtr(gx, bg, 0, 0), 0x1000);
