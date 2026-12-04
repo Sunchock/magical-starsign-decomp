@@ -13,7 +13,6 @@ extern u8 data_ov001_021d5158[2][0x3000];
 extern u8 data_ov001_0223329c[];
 
 s32 Save_WriteFullSlot(s32 slot) {
-    u8 (*sharedPair)[0x3000];
     u16 sector;
 
     if (SaveCard_CheckAndProbe() == 0) {
@@ -30,10 +29,10 @@ s32 Save_WriteFullSlot(s32 slot) {
     Mem_Copy(&g_SaveSlotHeaders, data_ov001_0223329c, sizeof(SaveHeaderBlock));
 
     if (data_0207326c.flags.bits.needsSharedFlush != 0) {
-        sharedPair = data_ov001_021d5158;
-        Save_PackSharedBuffer(sharedPair[0]);
-        Mem_Copy(sharedPair[0], sharedPair[1], 0x3000);
-        SaveCard_WriteSectors(2, sharedPair[0], 6);
+        u32 sharedBuf = (u32)data_ov001_021d5158;
+        Save_PackSharedBuffer((u8 *)sharedBuf);
+        Mem_Copy((void *)sharedBuf, (void *)(sharedBuf + 0x3000), 0x3000);
+        SaveCard_WriteSectors(2, (const void *)sharedBuf, 6);
         data_0207326c.flags.bits.needsSharedFlush = 0;
     }
 
@@ -50,7 +49,6 @@ s32 Save_WriteFullSlot(s32 slot) {
 }
 
 s32 Save_WriteQuickSlot(s32 slot) {
-    u8 (*sharedPair)[0x3000];
     u16 sector;
 
     if (SaveCard_CheckAndProbe() == 0) {
@@ -62,10 +60,12 @@ s32 Save_WriteQuickSlot(s32 slot) {
     SaveHeader_PackSectorBuffer(data_ov001_021d3158, slot, 1, 1);
     Mem_Copy(data_ov001_021d3158, data_ov001_021d4158, 0x1000);
 
-    sharedPair = data_ov001_021d5158;
-    Save_PackSharedBuffer(sharedPair[0]);
-    Mem_Copy(sharedPair[0], sharedPair[1], 0x3000);
-    SaveCard_WriteSectors(0, data_ov001_021d3158, 8);
+    {
+        u32 sharedBuf = (u32)data_ov001_021d5158;
+        Save_PackSharedBuffer((u8 *)sharedBuf);
+        Mem_Copy((void *)sharedBuf, (void *)(sharedBuf + 0x3000), 0x3000);
+        SaveCard_WriteSectors(0, data_ov001_021d3158, 8);
+    }
 
     Save_PackSlotBuffer(0);
     sector = Save_GetSlotSector(slot, 0);

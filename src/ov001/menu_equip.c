@@ -13,7 +13,8 @@ typedef struct EquipTargetStats {
 
 extern void func_0200cdb0(s32 itemId, Character *ch);
 extern void Inventory_RemoveItem(s32 itemId, u32 amount);
-extern void func_ov001_021c2958(Character *ch, EquipTargetStats *stats, u32 a2, u32 a3, u32 a4);
+extern void Menu_ComputeEquipStats(const Character *ch, EquipTargetStats *stats, s32 previewItemId,
+                                   s32 isUnequip, u16 unequipSlot);
 
 extern ItemFieldStride data_0204a304[];
 extern ItemFieldStride data_0204a308[];
@@ -21,7 +22,7 @@ extern ItemFieldStride data_0204a314[];
 
 void Menu_EquipItemAndClampStats(Character *ch, EquipTargetStats *stats, s32 slot, u16 itemId) {
     ch->equip[slot] = itemId;
-    func_ov001_021c2958(ch, stats, 0, 0, 0);
+    Menu_ComputeEquipStats(ch, stats, 0, 0, 0);
     if ((ch->hpQ4 >> 4) > stats->hp) {
         ch->hpQ4 = stats->hp << 4;
     }
@@ -68,6 +69,6 @@ s32 Menu_UseConsumableItem(Character *ch, EquipTargetStats *stats, s32 itemId) {
     }
     ch->maxHpQ4 = savedMaxHp;
     ch->maxMpQ4 = savedMaxMp;
-    func_ov001_021c2958(ch, stats, 0, 0, 0);
+    Menu_ComputeEquipStats(ch, stats, 0, 0, 0);
     return consumed;
 }

@@ -8,17 +8,16 @@ extern void SaveHeader_Init(void);
 extern u8 data_ov001_021db158[];
 
 s32 SaveHeader_LoadFromCard(u16 sector) {
-    u8 *buf;
+    u32 buf = (u32)data_ov001_021db158;
 
-    buf = data_ov001_021db158;
-    Mem_Zero(buf, 0x1000);
+    Mem_Zero((void *)buf, 0x1000);
     Mem_Zero(&g_SaveSlotHeaders, sizeof(SaveHeaderBlock));
-    SaveCard_ReadSectors(sector, buf, 1);
+    SaveCard_ReadSectors(sector, (void *)buf, 1);
 
     if (SaveHeader_VerifyBuffer((const SaveHeaderBlock *)buf) == 0) {
         SaveHeader_Init();
         return 0;
     }
-    Mem_Copy(buf, &g_SaveSlotHeaders, sizeof(SaveHeaderBlock));
+    Mem_Copy((const void *)buf, &g_SaveSlotHeaders, sizeof(SaveHeaderBlock));
     return 1;
 }

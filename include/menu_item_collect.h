@@ -6,7 +6,10 @@
 typedef struct ItemCatInfo {
     u8 unk_00[4];
     u32 type;
-    u8 unk_08[0x40];
+    u32 element;
+    u8 unk_0C[8];
+    s32 hasElementReq;
+    u8 unk_18[0x30];
 } ItemCatInfo;
 
 typedef struct MenuItemListEntry {
@@ -14,7 +17,8 @@ typedef struct MenuItemListEntry {
     u32 qty     : 10;
     u32 itemType: 5;
     u32 isValid : 1;
-    u32 unk_1A  : 6;
+    u32 canEquip: 1;
+    u32 unk_1B  : 5;
 } MenuItemListEntry;
 
 extern ItemCatInfo data_0204a300[];
