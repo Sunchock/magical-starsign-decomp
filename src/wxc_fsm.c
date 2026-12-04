@@ -10,17 +10,17 @@ extern void func_0200b17c(void *work);
 extern void func_02017880(void *addr, u32 size);
 extern u16 func_02021f04(void);
 extern u32 func_0202216c(void);
-extern s32 func_0202252c(void (*cb)(void *), void *bssDesc);
+extern s32 func_0202252c(void (*cb)(void *), void *bssDesc, void *ssid, u32 powerSave, u16 authMode);
 extern s32 func_02022608(void (*cb)(void *));
 extern s32 func_02022650(void (*cb)(void *), void *param);
 extern s32 func_02022918(void (*cb)(void *));
 extern s32 func_020229e8(void (*cb)(void *), void *param);
 extern s32 func_02022b38(void (*cb)(void *));
-extern s32 func_02022f2c(void (*cb)(void *), void *recvBuf, u16 recvSize, void *sendBuf);
-extern s32 func_02023ea4(void (*cb)(void *), u32 a, u32 b, u16 ch);
+extern s32 func_02022f2c(void (*cb)(void *), void *recvBuf, u16 recvSize, void *sendBuf, u16 sendSize, u32 freq);
+extern s32 func_02023ea4(void (*cb)(void *), u32 a, u32 b, u16 ch, u32 measureTime);
 
-void Wxc_StateChildConnect(s16 *arg);
-void Wxc_StateParentConnect(s16 *arg);
+void Wxc_StateChildConnect(u16 *arg);
+void Wxc_StateParentConnect(u16 *arg);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -53,17 +53,12 @@ void Wxc_ParentConnectCallback(u8 *arg) {
         Wxc_StateParentConnect(NULL);
         return;
     }
-    if (*(s16 *)(arg + 2) != 0) {
+    if (*(u16 *)(arg + 2) != 0) {
         return;
     }
 
-    if (state > 7) {
-        if (state < 10) {
-            return;
-        }
-        return;
-    }
-    if (state > 6) {
+    switch (state) {
+    case 7: {
         u16 prev = *(u16 *)(work + 0x50E6);
         *(u16 *)(work + 0x50E6) = (u16)(prev | (1 << *(u16 *)(arg + 0x10)));
         if (*(void (**)(s32))(work + 0x50F8) != NULL) {
@@ -74,15 +69,19 @@ void Wxc_ParentConnectCallback(u8 *arg) {
         }
         return;
     }
-    if (state > 2 || state == 0 || state != 2) {
+    case 2:
+        if (*(void (**)(s32, u32))(work + 0x50F8) != NULL) {
+            (*(void (**)(s32, u32))(work + 0x50F8))(5, *(u32 *)(work + 0x50FC));
+        }
         return;
-    }
-    if (*(void (**)(s32, u32))(work + 0x50F8) != NULL) {
-        (*(void (**)(s32, u32))(work + 0x50F8))(5, *(u32 *)(work + 0x50FC));
+    case 8:
+    case 9:
+    case 0x1A:
+        return;
     }
 }
 
-void Wxc_StateParentConnect(s16 *arg) {
+void Wxc_StateParentConnect(u16 *arg) {
     u8 *work = data_0219070c;
     s32 res;
 
@@ -107,7 +106,8 @@ void Wxc_StateParentConnect(s16 *arg) {
     case 8:
         *(u16 *)(work + 0x50E4) = 0;
         *(u16 *)(work + 0x50E6) = 0;
-        res = func_02022f2c((void (*)(void *))Wxc_StateParentConnect, work + 0x1120, *(u16 *)(work + 0x50EA), work + 0xF00);
+        res = func_02022f2c((void (*)(void *))Wxc_StateParentConnect, work + 0x1120, *(u16 *)(work + 0x50EA), work + 0xF00,
+                            *(u16 *)(work + 0x50E8), (u32)(*(u16 *)(*(u8 **)(work + 0x50FC) + 0x16) == 0));
         func_0200b000((WxcDriverWork *)work, 0x0E, res);
         break;
     case 0x0E:
@@ -131,7 +131,7 @@ void Wxc_ChildConnectCallback(u8 *arg) {
         return;
     case 7:
         if (*(u32 *)(work + 0x50F0) != 5) {
-            Wxc_StateChildConnect((s16 *)arg);
+            Wxc_StateChildConnect((u16 *)arg);
         }
         return;
     case 9:
@@ -149,7 +149,7 @@ void Wxc_ChildConnectCallback(u8 *arg) {
     }
 }
 
-void Wxc_StateChildConnect(s16 *arg) {
+void Wxc_StateChildConnect(u16 *arg) {
     u8 *work = data_0219070c;
     s32 res;
 
@@ -159,14 +159,15 @@ void Wxc_StateChildConnect(s16 *arg) {
 
     if (arg == NULL) {
         *(u32 *)(work + 0x50F0) = 1;
-        res = func_0202252c((void (*)(void *))Wxc_ChildConnectCallback, work + 0x5120);
+        res = func_0202252c((void (*)(void *))Wxc_ChildConnectCallback, work + 0x5120, NULL, 1, 0);
         func_0200b000((WxcDriverWork *)work, 0x0C, res);
         return;
     }
 
     if (*arg == 0x0C) {
-        *(s16 *)(work + 0x50E4) = arg[5];
-        res = func_02022f2c((void (*)(void *))Wxc_StateChildConnect, work + 0x1120, *(u16 *)(work + 0x50EA), work + 0xF00);
+        *(u16 *)(work + 0x50E4) = arg[5];
+        res = func_02022f2c((void (*)(void *))Wxc_StateChildConnect, work + 0x1120, *(u16 *)(work + 0x50EA), work + 0xF00,
+                            *(u16 *)(work + 0x50E8), 0);
         func_0200b000((WxcDriverWork *)work, 0x0E, res);
     } else if (*arg == 0x0E) {
         if (arg[2] == 10) {
@@ -196,11 +197,7 @@ void Wxc_StateMeasureChannel(u8 *arg) {
                 *(u16 *)(work + 0x50E2) = ch;
             }
             bitmap = func_0202216c();
-            tmp = bitmap;
-            while (tmp != 0) {
-                tmp >>= 1;
-                topBit++;
-            }
+            topBit = (u32)(32 - __clz(bitmap));
             if (ch == topBit) {
                 *(u32 *)(work + 0x5100) = 0;
                 Wxc_StateParentConnect(NULL);
@@ -211,7 +208,7 @@ void Wxc_StateMeasureChannel(u8 *arg) {
 
     if (*(u32 *)(work + 0x5100) != 0) {
         u16 nextCh = Wxc_PickNextChannel(ch);
-        s32 res = func_02023ea4((void (*)(void *))Wxc_StateMeasureChannel, 3, 0x11, nextCh);
+        s32 res = func_02023ea4((void (*)(void *))Wxc_StateMeasureChannel, 3, 0x11, nextCh, 0x1E);
         func_0200b000((WxcDriverWork *)work, 0x1E, res);
     }
 }
