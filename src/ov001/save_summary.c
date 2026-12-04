@@ -7,7 +7,7 @@ extern void Mem_Fill(void *dst, u32 byteSize, u32 value);
 extern void GlyphStr_CopyRange(u16 *dst, const u16 *start, const u16 *end);
 extern u16 Map_GetCurrentPlanetId(void);
 
-extern Character *func_ov001_021c1950(u16 partyIdx);
+extern Character *Party_GetCharacter(u16 partyIdx);
 
 extern Character g_Characters[MAX_CHARACTERS];
 extern u16 data_02074de0[];
@@ -57,7 +57,7 @@ void SaveHeader_UpdateSlotSummary(SaveHeaderBlock *hdr, s32 slot, u32 isValid, s
         }
 
         for (i = 0; i < *(u16 *)(data_ov001_021e5958 + 0xA2); i++) {
-            summary->partyMemberIds[i] = func_ov001_021c1950(i)->charId;
+            summary->partyMemberIds[i] = Party_GetCharacter(i)->charId;
         }
 
         hero = &g_Characters[g_GameState.partyMemberIds[0]];

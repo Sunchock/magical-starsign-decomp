@@ -58,3 +58,11 @@ src/ov001/save_shared_sync.c:
 
 src/ov001/save_shared_init.c:
     .text       start:0x021bf2d4 end:0x021bf3c8
+
+src/ov001/menu_archive.c:
+    .text       start:0x021c181c end:0x021c1b70
+    complete
+
+src/ov001/menu_inv.c:
+    .text       start:0x021c2c74 end:0x021c2e5c
+    complete
