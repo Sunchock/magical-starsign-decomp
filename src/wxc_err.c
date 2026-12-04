@@ -13,7 +13,7 @@ BOOL func_0200b000(void *work, u32 apiid, s32 err) {
 }
 
 BOOL func_0200afcc(WxcDriverWork *work, const WxcCbArg *arg) {
-    BOOL ok = func_02009e18(arg);
+    BOOL ok = Wxc_IsIgnorableError(arg);
 
     if (!ok) {
         Wxc_HandleWmError(work, arg->apiid, arg->errcode);

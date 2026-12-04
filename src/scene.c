@@ -33,7 +33,7 @@ extern AmigoState g_AmigoState;
 extern Character data_02073278[MAX_CHARACTERS];
 extern GameState data_02074268;
 
-extern void func_02000c2c(void);
+extern void GameState_RestoreFieldSnapshot(void);
 extern void Irq_DisableVBlankAndDisp(void);
 extern void GameState_LoadFirmwareLanguage(void);
 extern void Amigo_SyncSelfRecord(void);
@@ -220,7 +220,7 @@ void Scene_RunMenu(void) {
         Mem_Copy(data_02073278, g_Characters, sizeof(g_Characters));
         break;
     case 6:
-        func_02000c2c();
+        GameState_RestoreFieldSnapshot();
         data_02072f00 = 7;
         break;
     }

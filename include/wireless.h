@@ -200,7 +200,7 @@ void func_02009388(s32 state);
 /* WXC / DWC functions */
 u16 Wxc_GetConnectedAidBitmap(void);
 u32 func_0200953c(void);
-BOOL func_02009e18(const WxcCbArg *arg);
+BOOL Wxc_IsIgnorableError(const WxcCbArg *arg);
 BOOL func_02009e7c(void *unused, s32 err);
 void func_02009e94(WxcDriverWork *work, u32 target);
 void func_0200acdc(WxcDriverWork *work, s32 state, void *arg);
