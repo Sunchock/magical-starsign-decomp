@@ -4,6 +4,8 @@ Projet de décompilation *matching* en C/C++ de **Magical Starsign** sur Nintend
 
 L'objectif est de reconstruire un code source propre et fidèle au binaire d'origine, compilable octet par octet avec le compilateur Metrowerks CodeWarrior ARM de l'époque. Aucun fichier propriétaire (ROM, BIOS, assets) n'est inclus dans ce dépôt.
 
+[![Listed on PlayPorted](https://playported.com/badge.svg)](https://playported.com/ports/3015-magical-starsign/)
+
 ---
 
 ## Informations techniques
