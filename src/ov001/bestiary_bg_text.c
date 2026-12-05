@@ -37,7 +37,7 @@ extern void func_ov001_021abd2c(s32 a, s32 b);
 
 void Bestiary_QueueBgText(BestiaryMenuListParam *param) {
     if (data_ov001_021ed158.bits.detailOpen == 0) {
-        u32 visCount = Menu_ClampAddU16(param->scrollOffset, param->count, 8);
+        u16 visCount = Menu_ClampAddU16(param->scrollOffset, param->count, 8);
         u16 i;
         BestiaryEntry *entry = &data_ov001_021e946c[param->scrollOffset];
 

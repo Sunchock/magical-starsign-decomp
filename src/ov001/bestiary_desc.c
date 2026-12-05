@@ -26,7 +26,6 @@ void Bestiary_LoadEnemyDesc(s32 enemyId, s16 lineIdx) {
     const u8 *start;
     const u8 *end;
     u32 len;
-    u16 *dst;
 
     data_ov001_021ed458.endMarker = 0xFFFF;
     text = BestiaryMsg_GetDescPtr(enemyId);
@@ -41,8 +40,7 @@ void Bestiary_LoadEnemyDesc(s32 enemyId, s16 lineIdx) {
     }
     len = (u16)((u32)end - (u32)start);
     Mem_Copy(start, buf, len);
-    dst = data_ov001_021ed4e0;
-    buf[(u16)(len >> 1)] = 0xFFFF;
-    Mem_Fill(dst, 0x640, 0xFFFFFFFF);
-    func_ov001_021ac570(dst, buf);
+    buf[len >> 1] = 0xFFFF;
+    Mem_Fill(data_ov001_021ed4e0, 0x640, 0xFFFFFFFF);
+    func_ov001_021ac570(data_ov001_021ed4e0, buf);
 }

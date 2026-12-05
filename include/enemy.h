@@ -15,7 +15,8 @@ extern "C" {
 typedef struct EnemyDataEntry {
     /* 0x00 */ u32 id;
     /* 0x04 */ u32 element;             /* 0..6 element, 7 = none */
-    /* 0x08 */ u32 level;
+    /* 0x08 */ u16 level;
+    /* 0x0A */ u16 unk_0A;
     /* 0x0C */ s32 maxHpQ4;
     /* 0x10 */ s32 maxMpQ4;
     /* 0x14 */ s32 powerQ4;

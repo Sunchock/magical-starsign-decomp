@@ -33,6 +33,9 @@ src/ov001/item_icon.c:
     .text       start:0x0219d074 end:0x0219d280
     complete
 
+src/ov001/bestiary_draw.c:
+    .text       start:0x021a3fa8 end:0x021a487c
+
 src/ov001/menu_subsprite.c:
     .text       start:0x021a6824 end:0x021a689c
     complete
@@ -67,6 +70,9 @@ src/ov001/menu_text_queue.c:
 src/ov001/bestiary_sprite.c:
     .text       start:0x021b3f64 end:0x021b40f4
     complete
+
+src/ov001/encyclopedia_ctrl.c:
+    .text       start:0x021b70f0 end:0x021b7b10
 
 src/ov001/save_card.c:
     .text       start:0x021bdf34 end:0x021be4ac
