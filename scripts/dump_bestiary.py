@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 import argparse
 import json
 import pathlib
@@ -488,8 +489,25 @@ def write_markdown(data: dict, out_path: pathlib.Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Dump and verify all 305 Magical Starsign enemies and encounter tables.")
-    parser.add_argument("--md", type=pathlib.Path, default=ROOT / "docs" / "bestiary.md", help="Output Markdown path")
-    parser.add_argument("--json", type=pathlib.Path, default=None, help="Optional JSON output path")
+    parser.add_argument(
+        "--output",
+        type=pathlib.Path,
+        default=ROOT / "build" / "assets",
+        help="Base output folder (timestamped subfolder created by default)",
+    )
+    parser.add_argument(
+        "--no-timestamp",
+        action="store_true",
+        help="Write directly to --output/bestiary without a date-time subfolder",
+    )
+    parser.add_argument("--md", type=pathlib.Path, default=None, help="Explicit Markdown output path (overrides --output)")
+    parser.add_argument(
+        "--json",
+        nargs="?",
+        const="AUTO",
+        default=None,
+        help="Write JSON output (optional explicit path, otherwise <output>/bestiary.json)",
+    )
     parser.add_argument("--check-only", action="store_true", help="Verify tables without writing files")
     args = parser.parse_args()
 
@@ -503,14 +521,22 @@ def main() -> int:
     )
 
     if not args.check_only:
-        if args.md:
-            write_markdown(data, args.md)
-            print(f"Wrote Markdown bestiary to {args.md}")
-        if args.json:
-            args.json.parent.mkdir(parents=True, exist_ok=True)
+        if args.no_timestamp:
+            out_dir = args.output / "bestiary"
+        else:
+            stamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+            out_dir = args.output / stamp / "bestiary"
+
+        md_path = args.md if args.md is not None else out_dir / "bestiary.md"
+        write_markdown(data, md_path)
+        print(f"Wrote Markdown bestiary to {md_path}")
+
+        if args.json is not None:
+            json_path = out_dir / "bestiary.json" if args.json == "AUTO" else pathlib.Path(args.json)
+            json_path.parent.mkdir(parents=True, exist_ok=True)
             payload = {k: v for k, v in data.items() if k != "enemy_names_uk"}
-            args.json.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            print(f"Wrote JSON bestiary to {args.json}")
+            json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"Wrote JSON bestiary to {json_path}")
     return 0
 
 

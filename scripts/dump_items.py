@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 import argparse
 import json
 import pathlib
@@ -319,8 +320,25 @@ def write_markdown(items: list[dict], out_path: pathlib.Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Dump and verify all 512 Magical Starsign items.")
-    parser.add_argument("--md", type=pathlib.Path, default=ROOT / "docs" / "items.md", help="Output Markdown path")
-    parser.add_argument("--json", type=pathlib.Path, default=None, help="Optional JSON output path")
+    parser.add_argument(
+        "--output",
+        type=pathlib.Path,
+        default=ROOT / "build" / "assets",
+        help="Base output folder (timestamped subfolder created by default)",
+    )
+    parser.add_argument(
+        "--no-timestamp",
+        action="store_true",
+        help="Write directly to --output/items without a date-time subfolder",
+    )
+    parser.add_argument("--md", type=pathlib.Path, default=None, help="Explicit Markdown output path (overrides --output)")
+    parser.add_argument(
+        "--json",
+        nargs="?",
+        const="AUTO",
+        default=None,
+        help="Write JSON output (optional explicit path, otherwise <output>/items.json)",
+    )
     parser.add_argument("--check-only", action="store_true", help="Verify tables without writing files")
     args = parser.parse_args()
 
@@ -333,13 +351,21 @@ def main() -> int:
     print(f"Verified {len(items)} items (0 unmapped glyphs in UK & FR, 0 struct mismatches).")
 
     if not args.check_only:
-        if args.md:
-            write_markdown(items, args.md)
-            print(f"Wrote Markdown catalog to {args.md}")
-        if args.json:
-            args.json.parent.mkdir(parents=True, exist_ok=True)
-            args.json.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            print(f"Wrote JSON catalog to {args.json}")
+        if args.no_timestamp:
+            out_dir = args.output / "items"
+        else:
+            stamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+            out_dir = args.output / stamp / "items"
+
+        md_path = args.md if args.md is not None else out_dir / "items.md"
+        write_markdown(items, md_path)
+        print(f"Wrote Markdown catalog to {md_path}")
+
+        if args.json is not None:
+            json_path = out_dir / "items.json" if args.json == "AUTO" else pathlib.Path(args.json)
+            json_path.parent.mkdir(parents=True, exist_ok=True)
+            json_path.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"Wrote JSON catalog to {json_path}")
     return 0
 
 

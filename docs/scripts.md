@@ -99,32 +99,32 @@ python scripts/extract_sound.py
 
 ## 5. `scripts/dump_items.py` — Catalogue & vérification des 512 objets
 
-Extrait les 512 entrées `ItemDataEntry` (`0x48` o) depuis `nds/arm9.bin` (`0x0204a300`–`0x02053300`) et les 12 sets d'équipement (`0x02053300`), décode les tables `8` (noms) et `14` (descriptions) de `nds/filesystem/hiraishi/mv2name_{uk,fr}.dat` via la table glyphe → Unicode, vérifie l'intégrité des structures/glyphes et génère `docs/items.md` (ou un JSON via `--json`).
+Extrait les 512 entrées `ItemDataEntry` (`0x48` o) depuis `nds/arm9.bin` (`0x0204a300`–`0x02053300`) et les 12 sets d'équipement (`0x02053300`), décode les tables `8` (noms) et `14` (descriptions) de `nds/filesystem/hiraishi/mv2name_{uk,fr}.dat` via la table glyphe → Unicode, vérifie l'intégrité des structures/glyphes et génère par défaut `items.md` (et `items.json` avec `--json`) dans `build/assets/<YYYY-MM-DD_HH-MM-SS>/items/`.
 
 ```powershell
-# Vérifier et régénérer docs/items.md
-python scripts/dump_items.py
+# Vérifier et exporter dans build/assets/<horodatage>/items/
+python scripts/dump_items.py --json
 
 # Vérification seule sans écriture
 python scripts/dump_items.py --check-only
 
-# Export JSON optionnel
-python scripts/dump_items.py --json build/items.json
+# Surcharge explicite vers docs/items.md
+python scripts/dump_items.py --md docs/items.md
 ```
 
 ---
 
 ## 6. `scripts/dump_bestiary.py` — Bestiaire & rencontres (305 ennemis)
 
-Extrait les 305 entrées `EnemyDataEntry` (`0x78` o) depuis `nds/arm9.bin` (`0x02036fd0`–`0x0203fec8`), les 86 groupes de rencontre (`0x02041b60`, `0x98` o), les 800 lignes `MapEncounterRow` (`0x02054e6c`, `0x12` o) et l'ordre du Bestiaire (`g_BestiaryOrderTable`, 255 entrées dans `ov001`), décode les tables `mv2name_{uk,fr}.dat` (`0`, `3`, `5`, `6`, `8`, `12`) + `menu_mes_{uk,fr}.dat` (`[2]`, `[3]`) + `map_btlID.dat`, vérifie l'intégrité des structures/glyphes et génère `docs/bestiary.md` (ou un JSON via `--json`).
+Extrait les 305 entrées `EnemyDataEntry` (`0x78` o) depuis `nds/arm9.bin` (`0x02036fd0`–`0x0203fec8`), les 86 groupes de rencontre (`0x02041b60`, `0x98` o), les 800 lignes `MapEncounterRow` (`0x02054e6c`, `0x12` o) et l'ordre du Bestiaire (`g_BestiaryOrderTable`, 255 entrées dans `ov001`), décode les tables `mv2name_{uk,fr}.dat` (`0`, `3`, `5`, `6`, `8`, `12`) + `menu_mes_{uk,fr}.dat` (`[2]`, `[3]`) + `map_btlID.dat`, vérifie l'intégrité des structures/glyphes et génère par défaut `bestiary.md` (et `bestiary.json` avec `--json`) dans `build/assets/<YYYY-MM-DD_HH-MM-SS>/bestiary/`.
 
 ```powershell
-# Vérifier et régénérer docs/bestiary.md
-python scripts/dump_bestiary.py
+# Vérifier et exporter dans build/assets/<horodatage>/bestiary/
+python scripts/dump_bestiary.py --json
 
 # Vérification seule sans écriture
 python scripts/dump_bestiary.py --check-only
 
-# Export JSON optionnel
-python scripts/dump_bestiary.py --json build/bestiary.json
+# Surcharge explicite vers docs/bestiary.md
+python scripts/dump_bestiary.py --md docs/bestiary.md
 ```
