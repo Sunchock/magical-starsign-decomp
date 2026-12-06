@@ -137,8 +137,8 @@ extern void Gx2d_ResetState(Gx2dState *gx);
 extern void *Gx2d_GetBgTilePtr(void *gx, s32 bg, u32 tx, u32 ty);
 extern void *Gx2d_AllocOam(void *gx, u16 count);
 
-extern void func_ov001_0219896c(void *flags);
-extern void func_ov001_02198a9c(void *flags);
+extern void Menu_ProcessSubGfxDirtyReqs(void *flags);
+extern void Menu_ProcessMainGfxDirtyReqs(void *flags);
 extern void func_ov001_0219b68c(void);
 extern void Party_RefreshAllEquipStats(void);
 extern void Menu_InitPartyList(MenuPartyCtx *list);
@@ -317,8 +317,8 @@ void Menu_SetupInitialDirtyFlags(void) {
         break;
     }
 
-    func_ov001_02198a9c(data_ov001_02233280);
-    func_ov001_0219896c(data_ov001_02233294);
+    Menu_ProcessMainGfxDirtyReqs(data_ov001_02233280);
+    Menu_ProcessSubGfxDirtyReqs(data_ov001_02233294);
 }
 
 void Menu_SyncPartyState(MenuPartyCtx *list) {

@@ -5,7 +5,7 @@ extern u16 data_02072f00;
 extern void Heap_Init(void);
 extern void func_0200340c(void);
 extern void func_02003364(void);
-extern void func_ov001_021980b8(void);
+extern void MenuGfx_InitIrqs(void);
 extern void func_ov001_021c1b70(void);
 extern void func_ov001_021bdbcc(void);
 extern void MenuMsg_LoadArchive(void);
@@ -22,7 +22,7 @@ void func_ov001_02197e4c(void) {
     Heap_Init();
     func_0200340c();
     func_02003364();
-    func_ov001_021980b8();
+    MenuGfx_InitIrqs();
     func_ov001_021c1b70();
     func_ov001_021bdbcc();
     MenuMsg_LoadArchive();
