@@ -165,7 +165,7 @@ func_ov001_021a2994 kind:function(arm,size=0x2bc) addr:0x021a2994
 func_ov001_021a2c50 kind:function(arm,size=0xcc0) addr:0x021a2c50
 func_ov001_021a3910 kind:function(arm,size=0x34c) addr:0x021a3910
 func_ov001_021a3c5c kind:function(arm,size=0x34c) addr:0x021a3c5c
-func_ov001_021a3fa8 kind:function(arm,size=0x8d4) addr:0x021a3fa8
+Bestiary_DrawScreen kind:function(arm,size=0x8d4) addr:0x021a3fa8
 func_ov001_021a487c kind:function(arm,size=0x138) addr:0x021a487c
 func_ov001_021a49b4 kind:function(arm,size=0xb4) addr:0x021a49b4
 func_ov001_021a4a68 kind:function(arm,size=0x194) addr:0x021a4a68
@@ -262,7 +262,7 @@ func_ov001_021aa114 kind:function(arm,size=0x14) addr:0x021aa114
 func_ov001_021aa128 kind:function(arm,size=0xcc) addr:0x021aa128
 func_ov001_021aa1f4 kind:function(arm,size=0x120) addr:0x021aa1f4
 func_ov001_021aa314 kind:function(arm,size=0x120) addr:0x021aa314
-func_ov001_021aa434 kind:function(arm,size=0x244) addr:0x021aa434
+Bestiary_QueueBgText kind:function(arm,size=0x244) addr:0x021aa434
 func_ov001_021aa678 kind:function(arm,size=0x14) addr:0x021aa678
 func_ov001_021aa68c kind:function(arm,size=0x4) addr:0x021aa68c
 func_ov001_021aa690 kind:function(arm,size=0x238) addr:0x021aa690
@@ -335,7 +335,7 @@ func_ov001_021ac6f8 kind:function(arm,size=0x120) addr:0x021ac6f8
 func_ov001_021ac818 kind:function(arm,size=0x48) addr:0x021ac818
 func_ov001_021ac860 kind:function(arm,size=0xdc) addr:0x021ac860
 func_ov001_021ac93c kind:function(arm,size=0xdc) addr:0x021ac93c
-func_ov001_021aca18 kind:function(arm,size=0xcc) addr:0x021aca18
+Bestiary_LoadEnemyDesc kind:function(arm,size=0xcc) addr:0x021aca18
 func_ov001_021acae4 kind:function(arm,size=0xf8) addr:0x021acae4
 MenuText_QueueFormattedSub kind:function(arm,size=0xf8) addr:0x021acbdc
 MenuText_QueueRangeMain kind:function(arm,size=0xf8) addr:0x021accd4
@@ -501,7 +501,7 @@ func_ov001_021b3dcc kind:function(arm,size=0x8) addr:0x021b3dcc
 func_ov001_021b3dd4 kind:function(arm,size=0x54) addr:0x021b3dd4
 func_ov001_021b3e28 kind:function(arm,size=0x100) addr:0x021b3e28
 func_ov001_021b3f28 kind:function(arm,size=0x3c) addr:0x021b3f28
-func_ov001_021b3f64 kind:function(arm,size=0x190) addr:0x021b3f64
+Bestiary_SetEnemySprite kind:function(arm,size=0x190) addr:0x021b3f64
 func_ov001_021b40f4 kind:function(arm,size=0x100) addr:0x021b40f4
 func_ov001_021b41f4 kind:function(arm,size=0x60) addr:0x021b41f4
 func_ov001_021b4254 kind:function(arm,size=0x38) addr:0x021b4254
@@ -536,8 +536,8 @@ func_ov001_021b6b8c kind:function(arm,size=0xe8) addr:0x021b6b8c
 func_ov001_021b6c74 kind:function(arm,size=0x80) addr:0x021b6c74
 func_ov001_021b6cf4 kind:function(arm,size=0x190) addr:0x021b6cf4
 func_ov001_021b6e84 kind:function(arm,size=0x26c) addr:0x021b6e84
-func_ov001_021b70f0 kind:function(arm,size=0x2b4) addr:0x021b70f0
-func_ov001_021b73a4 kind:function(arm,size=0x76c) addr:0x021b73a4
+Encyclopedia_HandleSelect kind:function(arm,size=0x2b4) addr:0x021b70f0
+Encyclopedia_HandleAction kind:function(arm,size=0x76c) addr:0x021b73a4
 func_ov001_021b7b10 kind:function(arm,size=0x394) addr:0x021b7b10
 func_ov001_021b7ea4 kind:function(arm,size=0x38) addr:0x021b7ea4
 func_ov001_021b7edc kind:function(arm,size=0xc4) addr:0x021b7edc
@@ -698,7 +698,7 @@ func_ov001_021c147c kind:function(arm,size=0x7c) addr:0x021c147c
 func_ov001_021c14f8 kind:function(arm,size=0x25c) addr:0x021c14f8
 func_ov001_021c1754 kind:function(arm,size=0x44) addr:0x021c1754
 func_ov001_021c1798 kind:function(arm,size=0x44) addr:0x021c1798
-func_ov001_021c17dc kind:function(arm,size=0x40) addr:0x021c17dc
+BestiaryMsg_GetDescPtr kind:function(arm,size=0x40) addr:0x021c17dc
 MenuMsg_GetStringPtr kind:function(arm,size=0x44) addr:0x021c181c
 MenuMsg_LoadArchive kind:function(arm,size=0x9c) addr:0x021c1860
 Party_FindMemberSlot kind:function(arm,size=0x40) addr:0x021c18fc
@@ -752,7 +752,7 @@ Shop_BuildItemList kind:function(arm,size=0x134) addr:0x021c3a54
 func_ov001_021c3b88 kind:function(arm,size=0xbc) addr:0x021c3b88
 func_ov001_021c3c44 kind:function(arm,size=0xe4) addr:0x021c3c44
 func_ov001_021c3d28 kind:function(arm,size=0xd4) addr:0x021c3d28
-func_ov001_021c3dfc kind:function(arm,size=0x15c) addr:0x021c3dfc
+Bestiary_BuildEntryList kind:function(arm,size=0x15c) addr:0x021c3dfc
 func_ov001_021c3f58 kind:function(arm,size=0xac) addr:0x021c3f58
 func_ov001_021c4004 kind:function(arm,size=0xdc) addr:0x021c4004
 func_ov001_021c40e0 kind:function(arm,size=0xe4) addr:0x021c40e0
@@ -854,7 +854,7 @@ data_ov001_021c5ac0 kind:data(any) addr:0x021c5ac0
 data_ov001_021c5ad0 kind:data(any) addr:0x021c5ad0
 data_ov001_021c5ae0 kind:data(any) addr:0x021c5ae0
 data_ov001_021c5b40 kind:data(any) addr:0x021c5b40
-data_ov001_021c5da0 kind:data(any) addr:0x021c5da0
+g_BestiaryOrderTable kind:data(any) addr:0x021c5da0
 data_ov001_021c6004 kind:data(any) addr:0x021c6004
 data_ov001_021c64c8 kind:data(any) addr:0x021c64c8
 data_ov001_021c6bd0 kind:data(any) addr:0x021c6bd0

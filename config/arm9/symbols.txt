@@ -1603,7 +1603,7 @@ data_020361d8 kind:data(any) addr:0x020361d8
 g_CharBaseStatsTable kind:data(any) addr:0x02036418
 data_02036438 kind:data(any) addr:0x02036438
 data_0203645a kind:data(any) addr:0x0203645a
-data_02036fd0 kind:data(any) addr:0x02036fd0
+g_EnemyDataTable kind:data(any) addr:0x02036fd0
 data_02037034 kind:data(any) addr:0x02037034
 data_020394d0 kind:data(any) addr:0x020394d0
 data_0203fec8 kind:data(any) addr:0x0203fec8

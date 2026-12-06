@@ -52,7 +52,7 @@ La décompilation intégrale des 512 fonctions de code jeu (`0x02000B9C`–`0x02
 | :--- | :--- |
 | [README.md](../README.md) | Présentation générale du projet, informations techniques, avancement global et utilisation de `scripts/build.py`. |
 | [docs/install.md](install.md) | Guide pas à pas pour installer les prérequis, extraire sa ROM légale et lancer la chaîne de build *matching*. |
-| [docs/scripts.md](scripts.md) | Guide complet des scripts Python (`build.py`, `sync_symbols.py`, `extract_graphics.py`, `extract_sound.py`, `dump_items.py`). |
+| [docs/scripts.md](scripts.md) | Guide complet des scripts Python (`build.py`, `sync_symbols.py`, `extract_graphics.py`, `extract_sound.py`, `dump_items.py`, `dump_bestiary.py`). |
 | [docs/architecture.md](architecture.md) | *(Ce fichier)* Vue d'ensemble vulgarisée du fonctionnement interne du jeu et index de la documentation. |
 | [docs/overlays.md](overlays.md) | Référence technique détaillée de la carte mémoire ARM9, des 3 slots d'overlays et du rôle des 13 modules (`ov000` à `ov012`). |
 | [docs/ram_map.md](ram_map.md) | Cartographie des structures RAM majeures (`g_GameState`, `g_Characters`, sauvegarde, inventaire, flags, RNG, scènes). |
@@ -60,4 +60,5 @@ La décompilation intégrale des 512 fonctions de code jeu (`0x02000B9C`–`0x02
 | [docs/battle.md](battle.md) | Architecture C++ du moteur de combat (`ov002`), boucle `BattleScene` et structure `BattleUnit`. |
 | [docs/assets.md](assets.md) | Guide d'extraction et conversion des assets (sprites PNG, tilesets, portraits, musiques SDAT/WAV et vidéos). |
 | [docs/items.md](items.md) | Catalogue complet des **512 objets** (noms UK/FR, catégories, prix, stats, conditions d'équipement, descriptions). |
+| [docs/bestiary.md](bestiary.md) | Bestiaire complet des **305 ennemis** (ordre `#1..255`, noms UK/FR, stats Q4, résistances, capacités Jour/Nuit, EXP/Biras, drops, habitats, 86 groupes et 181 cartes de rencontre). |
 | [docs/glossary.md](glossary.md) | Glossaire vulgarisé des termes matériels NDS, concepts logiciels et outils de décompilation *matching*. |

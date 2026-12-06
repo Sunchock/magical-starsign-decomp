@@ -111,3 +111,20 @@ python scripts/dump_items.py --check-only
 # Export JSON optionnel
 python scripts/dump_items.py --json build/items.json
 ```
+
+---
+
+## 6. `scripts/dump_bestiary.py` — Bestiaire & rencontres (305 ennemis)
+
+Extrait les 305 entrées `EnemyDataEntry` (`0x78` o) depuis `nds/arm9.bin` (`0x02036fd0`–`0x0203fec8`), les 86 groupes de rencontre (`0x02041b60`, `0x98` o), les 800 lignes `MapEncounterRow` (`0x02054e6c`, `0x12` o) et l'ordre du Bestiaire (`g_BestiaryOrderTable`, 255 entrées dans `ov001`), décode les tables `mv2name_{uk,fr}.dat` (`0`, `3`, `5`, `6`, `8`, `12`) + `menu_mes_{uk,fr}.dat` (`[2]`, `[3]`) + `map_btlID.dat`, vérifie l'intégrité des structures/glyphes et génère `docs/bestiary.md` (ou un JSON via `--json`).
+
+```powershell
+# Vérifier et régénérer docs/bestiary.md
+python scripts/dump_bestiary.py
+
+# Vérification seule sans écriture
+python scripts/dump_bestiary.py --check-only
+
+# Export JSON optionnel
+python scripts/dump_bestiary.py --json build/bestiary.json
+```
