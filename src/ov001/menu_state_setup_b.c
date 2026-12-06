@@ -50,7 +50,7 @@ extern u16 data_ov001_021e9c8c[];
 extern u16 data_ov001_021ea63c[];
 
 extern void GlyphStr_CopyRange(u16 *dst, const u16 *start, const u16 *end);
-extern s16 func_ov001_021aba50(const u16 *start, const u16 *end);
+extern s16 GlyphStr_CountChars(const u16 *start, const u16 *end);
 extern void Menu_InitScrollbar(u32 totalRows, u32 visibleRows);
 extern BOOL func_ov001_021bfa04(void);
 extern void func_ov001_021bfb74(void);
@@ -80,7 +80,7 @@ void Menu_EnterState15_NameInput(void) {
     data_ov001_021e9d58.unk_3A = -1;
     Mem_Fill(data_ov001_021e9c8c, 0x52, 0xFFFFFFFF);
     GlyphStr_CopyRange(data_ov001_021e9c8c, data_ov001_021ea63c, data_ov001_021ea63c + 0x29);
-    data_ov001_021e9d58.flags3C.unk_00 = func_ov001_021aba50(data_ov001_021ea63c, data_ov001_021ea63c + 0x29);
+    data_ov001_021e9d58.flags3C.unk_00 = GlyphStr_CountChars(data_ov001_021ea63c, data_ov001_021ea63c + 0x29);
     if (data_ov001_021e9d58.flags3C.unk_00 != 0 &&
         data_ov001_021e9d58.flags3C.unk_00 < 0x29 &&
         func_ov001_021bfa04() == 0) {
@@ -130,7 +130,7 @@ void Menu_EnterState18_NameInput(void) {
     data_ov001_021e9d58.unk_3A = -1;
     Mem_Fill(data_ov001_021e9c8c, 0x52, 0xFFFFFFFF);
     GlyphStr_CopyRange(data_ov001_021e9c8c, data_ov001_021ea63c, data_ov001_021ea63c + 0x29);
-    data_ov001_021e9d58.flags3C.unk_00 = func_ov001_021aba50(data_ov001_021ea63c, data_ov001_021ea63c + 0x29);
+    data_ov001_021e9d58.flags3C.unk_00 = GlyphStr_CountChars(data_ov001_021ea63c, data_ov001_021ea63c + 0x29);
     if (data_ov001_021e9d58.flags3C.unk_00 != 0 &&
         data_ov001_021e9d58.flags3C.unk_00 < 0x29 &&
         func_ov001_021bfa04() == 0) {

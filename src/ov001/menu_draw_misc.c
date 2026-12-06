@@ -142,7 +142,7 @@ extern void func_ov001_02198a9c(void *flags);
 extern void func_ov001_0219b68c(void);
 extern void Party_RefreshAllEquipStats(void);
 extern void Menu_InitPartyList(MenuPartyCtx *list);
-extern void func_ov001_021ab7f4(void *p);
+extern void GlyphVars_Reset(void *p);
 extern void func_ov001_021ad310(void *p);
 extern void func_ov001_021af810(void *p);
 extern void Menu_InitWorkspace(void *p);
@@ -229,7 +229,7 @@ void Menu_InitAllSubsystems(void) {
     Menu_ClearFlagBit0(&data_0218e0d8);
     Menu_SyncPartyState(&data_ov001_021e58c0);
     Menu_InitWorkspace(data_ov001_021e59fc);
-    func_ov001_021ab7f4(data_ov001_021edb80);
+    GlyphVars_Reset(data_ov001_021edb80);
     func_ov001_021ad310(data_ov001_021edb98);
     func_ov001_021ad310(data_ov001_02209804);
     func_ov001_021bd7f8();

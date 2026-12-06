@@ -59,7 +59,7 @@ extern void func_ov001_021a7028(void);
 extern void func_ov001_021a7364(s32 selectedIdx);
 extern void func_ov001_021a7440(s32 arg0, s32 arg1);
 extern void func_ov001_021a8688(void);
-extern u16 func_ov001_021aba50(const u16 *start, const u16 *end);
+extern u16 GlyphStr_CountChars(const u16 *start, const u16 *end);
 extern void MenuText_QueueRangeMain(const u16 *start, const u16 *end, u16 x, u16 y, u16 color, u16 align);
 extern void func_ov001_021bd674(void);
 extern const u16 *MenuMsg_GetStringPtr(s32 index);
@@ -131,7 +131,7 @@ void Menu_DrawPlanetMapWidgets(void) {
             if (data_ov001_02233258.flags24.bit0 == 0 && data_ov001_02233258.flags24.bit1 == 0) {
                 const u16 *strStart = MenuMsg_GetStringPtr((u16)(i + 0x10));
                 const u16 *strEnd = MenuMsg_GetStringPtr((u16)(i + 0x11));
-                u16 len = func_ov001_021aba50(strStart, strEnd);
+                u16 len = GlyphStr_CountChars(strStart, strEnd);
 
                 if (len >= 6) {
                     MenuText_QueueRangeMain(strStart, strEnd, pt->x + 0x10, pt->y + 0x32, 0xD, 0);

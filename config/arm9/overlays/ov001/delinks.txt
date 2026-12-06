@@ -73,6 +73,22 @@ src/ov001/menu_widget_d.c:
 src/ov001/bestiary_bg_text.c:
     .text       start:0x021aa434 end:0x021aa678
 
+src/ov001/menu_widget_e.c:
+    .text       start:0x021aa678 end:0x021aabf0
+
+src/ov001/menu_widget_f.c:
+    .text       start:0x021aabf0 end:0x021ab27c
+
+src/ov001/menu_widget_g.c:
+    .text       start:0x021ab27c end:0x021ab354
+    complete
+
+src/ov001/menu_widget_h.c:
+    .text       start:0x021ab354 end:0x021ab85c
+
+src/ov001/glyph_measure.c:
+    .text       start:0x021ab85c end:0x021abac8
+
 src/ov001/glyph_len.c:
     .text       start:0x021abac8 end:0x021abb2c
 

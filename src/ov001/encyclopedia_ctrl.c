@@ -85,7 +85,7 @@ extern void func_ov001_021ac93c(u16 id, u16 page);
 extern void func_ov001_021ac860(u16 id, u16 page);
 extern void func_ov001_021ac818(u16 id, u16 page);
 extern void func_020060fc(s32 a, s32 b);
-extern void func_ov001_021aad7c(void);
+extern void Menu_UpdateMainAltText(void);
 extern void Bestiary_SetEnemySprite(u16 id);
 extern s32 Menu_SelectPrevOwnedOrbOrSkill(void);
 extern s32 Menu_SelectNextOwnedOrbOrSkill(void);
@@ -140,7 +140,7 @@ void Encyclopedia_HandleAction(EncyclopediaActionParam *param) {
             }
         }
         data_ov001_021eda58.subMode = 0x15;
-        func_ov001_021aad7c();
+        Menu_UpdateMainAltText();
         break;
     case 1:
         if (mode == 0x11 && table[data_ov001_021eda58.index].state == 0) {
@@ -156,7 +156,7 @@ void Encyclopedia_HandleAction(EncyclopediaActionParam *param) {
             entry = &table[idx];
             loadFn((u16)entry->enemyId, data_ov001_021edb58);
             data_ov001_021eda58.subMode = 0x15;
-            func_ov001_021aad7c();
+            Menu_UpdateMainAltText();
             switch (data_ov001_021eda58.mode) {
             case 0x11:
                 Bestiary_SetEnemySprite((u16)entry->enemyId);
@@ -189,7 +189,7 @@ void Encyclopedia_HandleAction(EncyclopediaActionParam *param) {
             loadFn((u16)entry->enemyId, data_ov001_021edb58);
             data_ov001_021eda58.subMode = 0x15;
             data_ov001_021eda58.unk_CE = -1;
-            func_ov001_021aad7c();
+            Menu_UpdateMainAltText();
             switch (data_ov001_021eda58.mode) {
             case 0x11:
                 Bestiary_SetEnemySprite((u16)entry->enemyId);
@@ -226,7 +226,7 @@ void Encyclopedia_HandleAction(EncyclopediaActionParam *param) {
             loadFn((u16)entry->enemyId, data_ov001_021edb58);
             data_ov001_021eda58.subMode = 0x15;
             data_ov001_021eda58.unk_CE = -1;
-            func_ov001_021aad7c();
+            Menu_UpdateMainAltText();
             switch (data_ov001_021eda58.mode) {
             case 0x11:
                 Bestiary_SetEnemySprite((u16)entry->enemyId);
@@ -261,7 +261,7 @@ void Encyclopedia_HandleAction(EncyclopediaActionParam *param) {
             func_020060fc(4, 0x65);
             data_ov001_021eda58.index--;
         }
-        func_ov001_021aad7c();
+        Menu_UpdateMainAltText();
         break;
     case 5:
         if (param->count < 8) {
@@ -298,7 +298,7 @@ void Encyclopedia_HandleAction(EncyclopediaActionParam *param) {
                 param->scrollOffset++;
             }
         }
-        func_ov001_021aad7c();
+        Menu_UpdateMainAltText();
         break;
     case 6:
         break;
@@ -312,7 +312,7 @@ void Encyclopedia_HandleAction(EncyclopediaActionParam *param) {
             u16 idx = data_ov001_021eda58.index;
             data_ov001_021eda58.subMode = 0x15;
             data_ov001_021ed358.index = idx;
-            func_ov001_021aad7c();
+            Menu_UpdateMainAltText();
             Menu_ApplyMainBgCntPreset(data_ov001_021dc158.unk_00, 1);
         }
         }
@@ -326,7 +326,7 @@ void Encyclopedia_HandleAction(EncyclopediaActionParam *param) {
         }
         func_ov001_0219711c(0x10);
         Menu_EnterState10_Encyclopedia();
-        func_ov001_021aad7c();
+        Menu_UpdateMainAltText();
         break;
     }
 
@@ -351,7 +351,7 @@ void Encyclopedia_HandleSelect(EncyclopediaActionParam *param) {
             data_ov001_021eda58.index = sel;
             Bestiary_LoadEnemyDesc((u16)entry->enemyId, data_ov001_021edb58);
             data_ov001_021eda58.subMode = 0x15;
-            func_ov001_021aad7c();
+            Menu_UpdateMainAltText();
             Bestiary_SetEnemySprite((u16)entry->enemyId);
         }
         break;
@@ -361,7 +361,7 @@ void Encyclopedia_HandleSelect(EncyclopediaActionParam *param) {
         data_ov001_021eda58.index = param->scrollOffset + (param->action - 9);
         func_ov001_021ac93c((u16)data_ov001_021e9930[data_ov001_021eda58.index].enemyId, data_ov001_021edb58);
         data_ov001_021eda58.subMode = 0x15;
-        func_ov001_021aad7c();
+        Menu_UpdateMainAltText();
         break;
     case 0x13:
         func_020060fc(4, 0x65);
@@ -369,7 +369,7 @@ void Encyclopedia_HandleSelect(EncyclopediaActionParam *param) {
         data_ov001_021eda58.index = param->scrollOffset + (param->action - 9);
         func_ov001_021ac860((u16)data_ov001_021e99f8[data_ov001_021eda58.index].enemyId, data_ov001_021edb58);
         data_ov001_021eda58.subMode = 0x15;
-        func_ov001_021aad7c();
+        Menu_UpdateMainAltText();
         break;
     case 0x14:
         func_020060fc(4, 0x65);
@@ -381,7 +381,7 @@ void Encyclopedia_HandleSelect(EncyclopediaActionParam *param) {
 
             func_ov001_021ac818((u16)table[sel].enemyId, data_ov001_021edb58);
             data_ov001_021eda58.subMode = 0x15;
-            func_ov001_021aad7c();
+            Menu_UpdateMainAltText();
             data_ov001_02233158.flags |= 0x200000;
             data_ov001_02233258.unk_3A = (u16)((data_ov001_021ea620[table[sel].enemyId].raw << 7) >> 0x1C);
             data_ov001_02209758.flags |= 0x80;
