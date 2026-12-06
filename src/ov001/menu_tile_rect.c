@@ -10,7 +10,7 @@ typedef struct MenuTileRect {
     /* 0x0E */ s16 y;
 } MenuTileRect;
 
-extern u16 *func_ov001_0219c0ac(u16 tileX, u16 tileY);
+extern u16 *Menu_GetMainBg0TilePtr(u16 tileX, u16 tileY);
 
 void Menu_DrawTileRect(const MenuTileRect *rect) {
     u16 tileX = (u16)(rect->x / 8);
@@ -19,7 +19,7 @@ void Menu_DrawTileRect(const MenuTileRect *rect) {
     u16 row;
 
     for (row = 0; row < rect->height; row++) {
-        u16 *dst = func_ov001_0219c0ac(tileX, (u16)(tileY + row));
+        u16 *dst = Menu_GetMainBg0TilePtr(tileX, (u16)(tileY + row));
         u16 rowBase = tile;
         u16 col;
 

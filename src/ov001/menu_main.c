@@ -10,7 +10,7 @@ extern void func_ov001_021c1b70(void);
 extern void func_ov001_021bdbcc(void);
 extern void MenuMsg_LoadArchive(void);
 extern s32 Save_InitOrLoadSharedBlock(void);
-extern void func_ov001_0219bea4(void);
+extern void Menu_InitAllSubsystems(void);
 extern void func_ov001_02197e24(void);
 extern void func_ov001_02197dfc(void);
 extern void func_ov001_02197dd4(void);
@@ -35,7 +35,7 @@ void func_ov001_02197e4c(void) {
         }
     }
 
-    func_ov001_0219bea4();
+    Menu_InitAllSubsystems();
 
     switch (data_02072f00) {
     case 0:

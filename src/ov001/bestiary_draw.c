@@ -77,7 +77,7 @@ extern void Menu_DrawLabel16(const void *src, s16 x, u16 y);
 extern u8 func_0200dcb0(u16 id);
 extern const u16 *MenuMsg_GetStringPtr(s32 index);
 extern void MenuText_QueueRangeSub(const u16 *start, const u16 *end, s16 x, u16 y, u16 color, u16 align);
-extern void func_ov001_0219c104(void);
+extern void Bestiary_FlushEnemyOam(void);
 extern const u16 *NameTable_GetStringPtr(s32 tableId, u16 index);
 
 void Bestiary_DrawScreen(BestiaryDrawParam *param) {
@@ -179,7 +179,7 @@ void Bestiary_DrawScreen(BestiaryDrawParam *param) {
         entry = &data_ov001_021e946c[data_ov001_021eda58.index];
         enemy = &g_EnemyDataTable[entry->enemyId];
         if (entry->state >= 1) {
-            func_ov001_0219c104();
+            Bestiary_FlushEnemyOam();
         }
         if (entry->state >= 1) {
             s0 = NameTable_GetStringPtr(3, entry->enemyId);

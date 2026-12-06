@@ -91,10 +91,10 @@ extern s32 Menu_SelectPrevOwnedOrbOrSkill(void);
 extern s32 Menu_SelectNextOwnedOrbOrSkill(void);
 extern void func_ov001_021ad1a0(void *p);
 extern void func_ov001_02196598(s32 a, s32 b);
-extern void func_ov001_021b2ef8(EncyclopediaActionParam *param, s32 b);
-extern void func_ov001_0219bdc4(void *p, s32 b);
+extern void Menu_OpenSubWindow(EncyclopediaActionParam *param, s32 b);
+extern void Menu_ApplyMainBgCntPreset(void *p, s32 b);
 extern void func_ov001_0219711c(s32 a);
-extern void func_ov001_021b3810(void);
+extern void Menu_EnterState10_Encyclopedia(void);
 extern void func_ov001_021b41f4(EncyclopediaActionParam *param, void *p);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
@@ -307,13 +307,13 @@ void Encyclopedia_HandleAction(EncyclopediaActionParam *param) {
         if (data_ov001_021eda58.index == 0) {
             func_ov001_02196598(0x15, 1);
         } else {
-            func_ov001_021b2ef8(param, 5);
+            Menu_OpenSubWindow(param, 5);
         {
             u16 idx = data_ov001_021eda58.index;
             data_ov001_021eda58.subMode = 0x15;
             data_ov001_021ed358.index = idx;
             func_ov001_021aad7c();
-            func_ov001_0219bdc4(data_ov001_021dc158.unk_00, 1);
+            Menu_ApplyMainBgCntPreset(data_ov001_021dc158.unk_00, 1);
         }
         }
         break;
@@ -325,7 +325,7 @@ void Encyclopedia_HandleAction(EncyclopediaActionParam *param) {
             data_ov001_02233158.flags |= 0x2000000;
         }
         func_ov001_0219711c(0x10);
-        func_ov001_021b3810();
+        Menu_EnterState10_Encyclopedia();
         func_ov001_021aad7c();
         break;
     }

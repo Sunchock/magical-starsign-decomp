@@ -23,6 +23,9 @@ src/ov001/menu_party_stats.c:
 src/ov001/menu_party_refresh.c:
     .text       start:0x0219bae0 end:0x0219bc0c
 
+src/ov001/menu_draw_misc.c:
+    .text       start:0x0219bc0c end:0x0219c1cc
+
 src/ov001/menu_draw_num.c:
     .text       start:0x0219c1cc end:0x0219c324
 
@@ -107,6 +110,18 @@ src/ov001/menu_main_handlers_b.c:
 src/ov001/menu_dispatch_sub.c:
     .text       start:0x021b2e94 end:0x021b2ef8
     complete
+
+src/ov001/menu_state_setup_a.c:
+    .text       start:0x021b2ef8 end:0x021b3288
+
+src/ov001/menu_state_setup_b.c:
+    .text       start:0x021b3288 end:0x021b3708
+
+src/ov001/menu_state_setup_c.c:
+    .text       start:0x021b3708 end:0x021b3a30
+
+src/ov001/menu_state_setup_d.c:
+    .text       start:0x021b3a30 end:0x021b3f64
 
 src/ov001/bestiary_sprite.c:
     .text       start:0x021b3f64 end:0x021b40f4
