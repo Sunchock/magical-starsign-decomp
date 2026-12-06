@@ -137,7 +137,7 @@ extern void Menu_Popup_ConfirmExitAction(void);
 extern void Menu_Popup_SaveSlot(void);
 extern void Menu_Popup_EraseSaveSlot(void);
 extern void Menu_Popup_LoadSaveSlot(void);
-extern void func_ov001_021bde74(s32 a);
+extern void MenuPartySprites_SetAnimSeqAll(s32 a);
 extern s32 Save_BackupSharedBlock(void);
 extern Character *Party_GetCharacter(s32 index);
 extern void func_ov001_021c4004(void);
@@ -385,7 +385,7 @@ void Menu_HandleRootFullAction(MenuStateDesc *param) {
     case 4:
         data_ov001_02233158.flags_128.bit12 = 1;
         data_ov001_021ed158.flagsA24.bit10 = 1;
-        func_ov001_021bde74(0);
+        MenuPartySprites_SetAnimSeqAll(0);
         func_ov001_0219b5f8();
         func_ov001_02197464(0x16);
         Menu_EnterState16();

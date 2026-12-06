@@ -99,8 +99,8 @@ extern void func_020162b8(u32 mask, void (*handler)(void));
 extern void func_020178b8(const void *buf, u32 size);
 extern u32 func_02018ae0(void);
 extern void MenuText_ClearBuffers(MenuTextTileMgr *mgr, u16 flag);
-extern MenuSpritePackHdr *func_ov001_021bd8f4(u16 animId);
-extern void func_ov001_021bdaac(u16 animId, u16 bank, u16 srcOffset, u16 size, u32 dstOffset);
+extern MenuSpritePackHdr *MenuObj_GetSpritePackEntry(u16 animId);
+extern void MenuObj_LoadNcgSlice(u16 animId, u16 bank, u16 srcOffset, u16 size, u32 dstOffset);
 
 void MenuGfx_CopyTileRows(const void *src, void *dst, u32 cols, u32 rows);
 void MenuGfx_DummyVBlankIrqHandler(void);
@@ -125,7 +125,7 @@ void MenuGfx_FlushSpriteSlots(MenuSpriteSlot *slots) {
 
     do {
         if (slots->flags34.bit0 && slots->chunkCount != 0) {
-            MenuSpritePackHdr *hdr = func_ov001_021bd8f4(slots->animId);
+            MenuSpritePackHdr *hdr = MenuObj_GetSpritePackEntry(slots->animId);
             u16 maxBytes = hdr->tileCount << 5;
             u16 totalBytes = 0;
             u16 j = 0;
@@ -139,7 +139,7 @@ void MenuGfx_FlushSpriteSlots(MenuSpriteSlot *slots) {
                 if (totalBytes > maxBytes) {
                     break;
                 }
-                func_ov001_021bdaac(slots->animId, slots->flags34.bank, chunk->srcOffset,
+                MenuObj_LoadNcgSlice(slots->animId, slots->flags34.bank, chunk->srcOffset,
                                     chunkBytes, dstOffset);
                 dstOffset += chunkBytes;
             }

@@ -92,7 +92,7 @@ extern void func_020044f4(void *dst, u16 id);
 extern void Heap_Free(void *ptr);
 extern void *Heap_Alloc(u32 size);
 extern void LZ_Decompress16(const void *src, void *dst);
-extern MenuGfxSprite *func_ov001_021bdd5c(s32 idx);
+extern MenuGfxSprite *MenuGfxSprite_GetPtr(s32 idx);
 extern Character *Party_GetCharacter(s32 index);
 extern void Menu_LoadLangEntry(s32 entryIdx, void *dst, s32 size);
 extern void Menu_LoadCommonEntry(s32 entryIdx, void *dst, s32 size);
@@ -108,7 +108,7 @@ void Menu_InitMagicSlotSprites(void) {
 
     do {
         u16 slotIdx = (u16)(slot->unk_00 - 8);
-        MenuGfxSprite *spr = func_ov001_021bdd5c(slotIdx);
+        MenuGfxSprite *spr = MenuGfxSprite_GetPtr(slotIdx);
         MagicSlotBits *magic = (MagicSlotBits *)g_MagicSlots;
 
         spr->flags34.bits.bit1 = 0;

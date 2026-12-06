@@ -146,7 +146,7 @@ extern void GlyphVars_Reset(void *p);
 extern void MenuText_InitEngine(void *p);
 extern void MenuLayout_ResetFlags(void *p);
 extern void Menu_InitWorkspace(void *p);
-extern void func_ov001_021bd7f8(void);
+extern void MenuAnim_BindResourceTable(void);
 
 void Menu_InitMainDisplay(Gx2dState *gx);
 void Menu_InitSubDisplay(Gx2dState *gx);
@@ -232,7 +232,7 @@ void Menu_InitAllSubsystems(void) {
     GlyphVars_Reset(data_ov001_021edb80);
     MenuText_InitEngine(data_ov001_021edb98);
     MenuText_InitEngine(data_ov001_02209804);
-    func_ov001_021bd7f8();
+    MenuAnim_BindResourceTable();
     MenuLayout_ResetFlags(data_ov001_02232a30);
     Menu_SetupInitialDirtyFlags();
 }

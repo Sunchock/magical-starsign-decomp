@@ -142,8 +142,8 @@ extern void AmigoMsgInput_HandleKeyPress(MenuStateDesc *desc);
 extern void AmigoMsgInput_HandleAction(MenuStateDesc *desc);
 extern void Encyclopedia_HandleSelect(MenuStateDesc *desc);
 extern void Encyclopedia_HandleAction(MenuStateDesc *desc);
-extern MenuPartySprite *func_ov001_021bdd70(u16 idx);
-extern void func_ov001_021bde74(u32 arg);
+extern MenuPartySprite *MenuPartySprite_GetPtr(u16 idx);
+extern void MenuPartySprites_SetAnimSeqAll(u32 arg);
 extern void func_ov001_021c12a4(MenuPartySprite *sprite);
 extern s32 ShopCart_GetTotalQty(void);
 extern u16 Menu_ClampAddU16(u16 cur, u16 max, u16 delta);
@@ -455,7 +455,7 @@ void PartyOrder_UpdateDragTouch(PadState *pad, MenuTouchState *touch) {
     s16 diffY;
 
     spriteIdx = data_ov001_021e59e0[data_ov001_021eda58.unk_D8];
-    sprite = func_ov001_021bdd70(spriteIdx);
+    sprite = MenuPartySprite_GetPtr(spriteIdx);
     data_ov001_021eda58.unk_DA = spriteIdx;
 
     if (touch->touch != 0) {
@@ -480,7 +480,7 @@ void PartyOrder_UpdateDragTouch(PadState *pad, MenuTouchState *touch) {
             }
         }
     } else {
-        func_ov001_021bde74(0);
+        MenuPartySprites_SetAnimSeqAll(0);
         if (data_ov001_021ed158.flags_A24.bit11) {
             func_020060fc(4, 0x67);
         }

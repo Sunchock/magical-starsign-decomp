@@ -215,6 +215,18 @@ src/ov001/menu_touch_handlers_c.c:
 src/ov001/menu_touch_handlers_d.c:
     .text       start:0x021ba1ec end:0x021bb730
 
+src/ov001/menu_touch_handlers_e.c:
+    .text       start:0x021bb730 end:0x021bc300
+
+src/ov001/menu_touch_handlers_f.c:
+    .text       start:0x021bc300 end:0x021bce34
+
+src/ov001/menu_anim_a.c:
+    .text       start:0x021bce34 end:0x021bd7f8
+
+src/ov001/menu_anim_b.c:
+    .text       start:0x021bd7f8 end:0x021bdf34
+
 src/ov001/save_card.c:
     .text       start:0x021bdf34 end:0x021be4ac
     complete

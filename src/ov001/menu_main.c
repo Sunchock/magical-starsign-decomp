@@ -7,7 +7,7 @@ extern void func_0200340c(void);
 extern void func_02003364(void);
 extern void MenuGfx_InitIrqs(void);
 extern void func_ov001_021c1b70(void);
-extern void func_ov001_021bdbcc(void);
+extern void MenuObj_OpenArchives(void);
 extern void MenuMsg_LoadArchive(void);
 extern s32 Save_InitOrLoadSharedBlock(void);
 extern void Menu_InitAllSubsystems(void);
@@ -24,7 +24,7 @@ void func_ov001_02197e4c(void) {
     func_02003364();
     MenuGfx_InitIrqs();
     func_ov001_021c1b70();
-    func_ov001_021bdbcc();
+    MenuObj_OpenArchives();
     MenuMsg_LoadArchive();
 
     if (data_02072f00 == 1) {

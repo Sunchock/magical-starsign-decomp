@@ -144,12 +144,12 @@ extern void Menu_LoadMainObjLangTiles1B(void);
 extern void Menu_LoadMainObjLangPal1F(void);
 extern void Menu_LoadAllMainGfx(void);
 extern void Menu_RequestExit(s32 exitCode);
-extern void func_ov001_021bc9dc(void);
-extern void func_ov001_021bca44(void);
-extern void func_ov001_021bcb1c(u16 arg);
-extern void func_ov001_021bcb6c(void);
-extern void func_ov001_021bcbe4(void);
-extern void func_ov001_021bce28(void);
+extern void MenuObj_LoadSubMagicOrbs(void);
+extern void MenuObj_LoadMainMagicOrbs(void);
+extern void MenuObj_LoadMainThemePalette12(u16 arg);
+extern void MenuObj_ReloadMainPartyPalettes(void);
+extern void MenuObj_ResetPartySpriteAnims(void);
+extern void MenuObj_InitMainPartySpritesEntry(void);
 
 void Menu_FlushMainDisplayRegs(Gx2dState *gx, ScreenBuf *screen);
 void Menu_FlushSubDisplayRegs(Gx2dState *gx, ScreenBuf *screen);
@@ -396,22 +396,22 @@ void Menu_ProcessMainGfxDirtyReqs(MenuMainGfxDirtyReq *req) {
         Menu_LoadSubBgSlotPortraitGfx(1);
     }
     if (req->flags.bits.bit11) {
-        func_ov001_021bce28();
+        MenuObj_InitMainPartySpritesEntry();
     }
     if (req->flags.bits.bit12) {
-        func_ov001_021bcb6c();
+        MenuObj_ReloadMainPartyPalettes();
     }
     if (req->flags.bits.bit13) {
-        func_ov001_021bcb1c(req->unk_0E);
+        MenuObj_LoadMainThemePalette12(req->unk_0E);
     }
     if (req->flags.bits.bit14) {
         Menu_LoadMainObjLangPal1F();
     }
     if (req->flags.bits.bit15) {
-        func_ov001_021bca44();
+        MenuObj_LoadMainMagicOrbs();
     }
     if (req->flags.bits.bit16) {
-        func_ov001_021bcbe4();
+        MenuObj_ResetPartySpriteAnims();
         Menu_UploadSubPartyPortraitGfx();
     }
     if (req->flags.bits.bit17) {
@@ -424,7 +424,7 @@ void Menu_ProcessMainGfxDirtyReqs(MenuMainGfxDirtyReq *req) {
         Bestiary_UploadSubEnemySpriteGfx();
     }
     if (req->flags.bits.bit20) {
-        func_ov001_021bcbe4();
+        MenuObj_ResetPartySpriteAnims();
         Menu_UploadSubPartyPortraitPalettes();
         Menu_LoadMainObjCommonTiles4C();
     }
@@ -438,7 +438,7 @@ void Menu_ProcessMainGfxDirtyReqs(MenuMainGfxDirtyReq *req) {
         Menu_UploadSubPartyPortraitGfx();
     }
     if (req->flags.bits.bit26) {
-        func_ov001_021bcbe4();
+        MenuObj_ResetPartySpriteAnims();
         Menu_UploadSubPartyPortraitGfx();
     }
     req->flags.raw = 0;
@@ -469,7 +469,7 @@ void Menu_ProcessSubGfxDirtyReqs(MenuSubGfxDirtyReq *req) {
         Menu_LoadMainBgSlotPortraitGfx(1);
     }
     if (req->flags.bits.bit7) {
-        func_ov001_021bc9dc();
+        MenuObj_LoadSubMagicOrbs();
     }
     if (req->flags.bits.bit8) {
         Menu_UploadMainPartyPortraitGfx();

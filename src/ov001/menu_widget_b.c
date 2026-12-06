@@ -61,7 +61,7 @@ extern void func_ov001_021a7440(s32 arg0, s32 arg1);
 extern void func_ov001_021a8688(void);
 extern u16 GlyphStr_CountChars(const u16 *start, const u16 *end);
 extern void MenuText_QueueRangeMain(const u16 *start, const u16 *end, u16 x, u16 y, u16 color, u16 align);
-extern void func_ov001_021bd674(void);
+extern void MenuAnim_UpdateSubGfxSprites(void);
 extern const u16 *MenuMsg_GetStringPtr(s32 index);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
@@ -216,7 +216,7 @@ void Menu_DrawFormationWidgets(void) {
 
     if (data_ov001_021ed158.flagsA24.bit15 != 0) {
         func_ov001_021a67ac(0x19, 0, data_ov001_021c5300[1].x, data_ov001_021c5300[1].y, 0);
-        func_ov001_021bd674();
+        MenuAnim_UpdateSubGfxSprites();
     } else {
         func_ov001_021a67ac(0x18, 0, data_ov001_021c5300[0].x, data_ov001_021c5300[0].y, 0);
     }

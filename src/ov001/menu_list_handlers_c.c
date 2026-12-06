@@ -138,8 +138,8 @@ extern void Menu_OpenSubWindow(MenuStateDesc *param, s32 mode);
 extern void Menu_EnterRootState(void);
 extern void Menu_RequestExit(s32 exitCode);
 extern void Menu_Scrollbar_UpdateThumbPos(MenuStateDesc *param, void *p);
-extern MenuPartySprite *func_ov001_021bdd70(s32 idx);
-extern void func_ov001_021bdec0(MenuPartySprite *sprite, u32 a);
+extern MenuPartySprite *MenuPartySprite_GetPtr(s32 idx);
+extern void MenuSprite_SetAnimSeq(MenuPartySprite *sprite, u32 a);
 extern s32 Save_BackupSharedBlock(void);
 extern void func_ov001_021bf914(void);
 extern s32 func_ov001_021bfa58(void);
@@ -274,13 +274,13 @@ void PartyOrder_BeginDragSlot(MenuDragInput *drag, MenuStateDesc *param) {
         return;
     }
     func_020060fc(4, 0x65);
-    sprite = func_ov001_021bdd70(spriteIdx);
+    sprite = MenuPartySprite_GetPtr(spriteIdx);
     sprite->unk_00 = sprite->unk_04;
     sprite->unk_02 = sprite->unk_06;
     data_ov001_021eda58.unk_D8 = (s16)slot;
     data_ov001_021ed158.flags_A24.raw |= 0x200;
     data_ov001_021eda58.unk_DE = 0;
-    func_ov001_021bdec0(sprite, 1);
+    MenuSprite_SetAnimSeq(sprite, 1);
     sprite->unk_08 = (s16)((sprite->unk_00 >> 4) - drag->x);
     sprite->unk_0A = (s16)((sprite->unk_02 >> 4) - drag->y);
     func_ov001_021c13f8();
