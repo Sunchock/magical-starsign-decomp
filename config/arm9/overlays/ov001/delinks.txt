@@ -75,8 +75,18 @@ src/ov001/menu_text_queue.c:
     .text       start:0x021accd4 end:0x021acfc0
     complete
 
+src/ov001/menu_bg_layout_a.c:
+    .text       start:0x021b1050 end:0x021b1594
+
+src/ov001/menu_bg_layout_b.c:
+    .text       start:0x021b1594 end:0x021b1c90
+
 src/ov001/menu_state_handlers_a.c:
     .text       start:0x021b1c90 end:0x021b1ec0
+    complete
+
+src/ov001/menu_sub_handlers.c:
+    .text       start:0x021b1ec0 end:0x021b23e8
     complete
 
 src/ov001/menu_dispatch_main.c:
@@ -86,6 +96,13 @@ src/ov001/menu_dispatch_main.c:
 src/ov001/menu_state_handlers_b.c:
     .text       start:0x021b244c end:0x021b26ac
     complete
+
+src/ov001/menu_main_handlers_a.c:
+    .text       start:0x021b26ac end:0x021b2a48
+    complete
+
+src/ov001/menu_main_handlers_b.c:
+    .text       start:0x021b2a48 end:0x021b2e94
 
 src/ov001/menu_dispatch_sub.c:
     .text       start:0x021b2e94 end:0x021b2ef8
