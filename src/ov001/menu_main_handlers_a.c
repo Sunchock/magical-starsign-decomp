@@ -19,7 +19,7 @@ extern MenuSelectedState data_ov001_021ed358;
 extern MenuStateDesc data_ov001_021e59fc[];
 extern MenuSubBgField3C data_ov001_021e9d58;
 
-extern void func_ov001_021affbc(s32 arrowId);
+extern void Menu_ClearSubBg2PageArrow(s32 arrowId);
 extern void Menu_ClearSubBg2Layout(void);
 extern void Menu_LoadSubBg3LangLayoutOnce(s32 entryIdx);
 extern void Menu_LoadLangBg2TilemapRows(s32 langId, s32 startIdx, s32 count);
@@ -79,10 +79,10 @@ void Menu_SetupSubBg_Encyclopedia(void) {
             break;
         }
         if ((u16)data_ov001_021eda58.unk_FE == 0) {
-            func_ov001_021affbc(2);
+            Menu_ClearSubBg2PageArrow(2);
         }
         if ((u16)data_ov001_021eda58.unk_FE == desc->unk_02 - 1) {
-            func_ov001_021affbc(3);
+            Menu_ClearSubBg2PageArrow(3);
         }
     }
     data_ov001_021eda58.subState = 0xC;
@@ -133,10 +133,10 @@ void Menu_SetupSubBg_State17(void) {
             Menu_LoadLangBg2Tilemap(0x17);
         }
         if ((u16)data_ov001_021eda58.unk_FE == 0) {
-            func_ov001_021affbc(2);
+            Menu_ClearSubBg2PageArrow(2);
         }
         if ((u16)data_ov001_021eda58.unk_FE == desc->unk_02 - 1) {
-            func_ov001_021affbc(3);
+            Menu_ClearSubBg2PageArrow(3);
         }
     }
     Menu_LoadSubBg3LangLayoutOnce(3);

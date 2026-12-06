@@ -47,9 +47,9 @@ extern void Menu_LoadLangEntry(s32 entryIdx, void *dst, s32 size);
 extern void AreaMap_LoadCommonEntry(s32 entryIdx, void *dst, s32 size);
 extern void AreaMap_LoadLangEntry(s32 entryIdx, void *dst, s32 size);
 
-extern BgTileEntry *func_ov001_021af90c(u32 tx, u32 ty);
-extern BgTileEntry *func_ov001_021af9bc(u32 tx, u32 ty);
-extern void *func_ov001_021afa6c(u32 tx, u32 ty);
+extern BgTileEntry *Menu_GetMainBg1TilePtr_2(u32 tx, u32 ty);
+extern BgTileEntry *Menu_GetMainBg1TilePtr_3(u32 tx, u32 ty);
+extern void *Menu_GetMainBg2TilePtr(u32 tx, u32 ty);
 extern void Menu_LoadMainBg3LangLayoutOnce(s32 layoutId);
 
 void AreaMap_LoadLangOverlayTilemap(s32 entryIdx);
@@ -141,7 +141,7 @@ void Menu_LoadLangBg2Tilemap(s32 entryIdx) {
     dst = Heap_Alloc(0x800);
     Menu_LoadLangEntry(entryIdx, src, -1);
     LZ_Decompress(src, dst);
-    bgDst = func_ov001_021afa6c(0, 0);
+    bgDst = Menu_GetMainBg2TilePtr(0, 0);
     Mem_Copy(dst, bgDst, 0x800);
     Heap_Free(src);
     Heap_Free(dst);
@@ -158,7 +158,7 @@ void Menu_LoadLangBg2TilemapRows(s32 entryIdx, s32 startRow, s32 rowCount) {
     Menu_LoadLangEntry(entryIdx, src, -1);
     LZ_Decompress(src, dst);
     srcRow = (u8 *)dst + (startRow << 6);
-    Mem_Copy(srcRow, func_ov001_021afa6c(0, (u32)startRow), (u32)(rowCount << 6));
+    Mem_Copy(srcRow, Menu_GetMainBg2TilePtr(0, (u32)startRow), (u32)(rowCount << 6));
     Heap_Free(src);
     Heap_Free(dst);
     data_ov001_021e0158.unk_BD0 = 1;
@@ -181,7 +181,7 @@ void Menu_LoadCommonBg1Tilemap(s32 entryIdx) {
     Menu_LoadCommonEntry(entryIdx, src, -1);
     LZ_Decompress(src, dst);
     srcRow = dst;
-    dstRow = func_ov001_021af9bc(0, 0);
+    dstRow = Menu_GetMainBg1TilePtr_3(0, 0);
     row = 0;
     do {
         col = 0;
@@ -216,7 +216,7 @@ void AreaMap_LoadBg1Tilemap(s32 entryIdx) {
     }
     LZ_Decompress(src, dst);
     srcRow = dst;
-    dstRow = func_ov001_021af90c(0, 0);
+    dstRow = Menu_GetMainBg1TilePtr_2(0, 0);
     row = 0;
     do {
         col = 0;
@@ -252,7 +252,7 @@ void AreaMap_LoadLangOverlayTilemap(s32 entryIdx) {
     AreaMap_LoadLangEntry(entryIdx, src, -1);
     LZ_Decompress(src, dst);
     srcRow = dst;
-    dstRow = func_ov001_021af90c(0, 0);
+    dstRow = Menu_GetMainBg1TilePtr_2(0, 0);
     row = 0;
     do {
         col = 0;

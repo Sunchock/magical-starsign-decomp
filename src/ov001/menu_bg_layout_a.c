@@ -48,11 +48,11 @@ extern void Mem_Zero(void *dst, u32 size);
 extern void *Gx2d_GetBgTilePtr(void *gx, s32 bg, u32 tx, u32 ty);
 extern void Menu_LoadLangEntry(s32 entryIdx, void *dst, s32 size);
 extern void Menu_LoadCommonEntry(s32 entryIdx, void *dst, s32 size);
-extern void *func_ov001_021af85c(u32 tx, u32 ty);
-extern void *func_ov001_021af8b4(u32 tx, u32 ty);
-extern void *func_ov001_021af964(u32 tx, u32 ty);
-extern void *func_ov001_021afa14(u32 tx, u32 ty);
-extern void *func_ov001_021afa6c(u32 tx, u32 ty);
+extern void *Menu_GetSubBg1TilePtr(u32 tx, u32 ty);
+extern void *Menu_GetMainBg1TilePtr_1(u32 tx, u32 ty);
+extern void *Menu_GetSubBg1TilePtr_2(u32 tx, u32 ty);
+extern void *Menu_GetSubBg2TilePtr(u32 tx, u32 ty);
+extern void *Menu_GetMainBg2TilePtr(u32 tx, u32 ty);
 
 static inline void Menu_CopyTilemapWithPal12(const MenuBgTile *src, MenuBgTile *dst) {
     u16 row;
@@ -81,7 +81,7 @@ void Menu_LoadSubBg1CommonLayout(s32 entryIdx) {
 
     Menu_LoadCommonEntry(entryIdx, compBuf, -1);
     LZ_Decompress(compBuf, decompBuf);
-    dst = (MenuBgTile *)func_ov001_021af8b4(0, 0);
+    dst = (MenuBgTile *)Menu_GetMainBg1TilePtr_1(0, 0);
     Menu_CopyTilemapWithPal12((const MenuBgTile *)decompBuf, dst);
     Heap_Free(compBuf);
     Heap_Free(decompBuf);
@@ -118,7 +118,7 @@ void Menu_LoadMainBg2LangLayoutCached(s32 entryIdx) {
     decompBuf = Heap_Alloc(0x800);
     Menu_LoadLangEntry(entryIdx, compBuf, -1);
     LZ_Decompress(compBuf, decompBuf);
-    Mem_Copy(decompBuf, func_ov001_021afa14(0, 0), 0x800);
+    Mem_Copy(decompBuf, Menu_GetSubBg2TilePtr(0, 0), 0x800);
     Heap_Free(compBuf);
     Heap_Free(decompBuf);
     data_ov001_021e5158.bg2Dirty = 1;
@@ -137,7 +137,7 @@ void Menu_LoadMainBg1CommonLayoutCached(s32 entryIdx) {
     decompBuf = Heap_Alloc(0x800);
     Menu_LoadCommonEntry(entryIdx, compBuf, -1);
     LZ_Decompress(compBuf, decompBuf);
-    dst = (MenuBgTile *)func_ov001_021af964(0, 0);
+    dst = (MenuBgTile *)Menu_GetSubBg1TilePtr_2(0, 0);
     Menu_CopyTilemapWithPal12((const MenuBgTile *)decompBuf, dst);
     Heap_Free(compBuf);
     Heap_Free(decompBuf);
@@ -151,7 +151,7 @@ void Menu_LoadMainBg1CommonLayout(s32 entryIdx) {
 
     Menu_LoadCommonEntry(entryIdx, compBuf, -1);
     LZ_Decompress(compBuf, decompBuf);
-    dst = (MenuBgTile *)func_ov001_021af85c(0, 0);
+    dst = (MenuBgTile *)Menu_GetSubBg1TilePtr(0, 0);
     Menu_CopyTilemapWithPal12((const MenuBgTile *)decompBuf, dst);
     Heap_Free(compBuf);
     Heap_Free(decompBuf);
@@ -181,7 +181,7 @@ void Menu_ClearSubBg2Layout(void) {
         return;
     }
     data_ov001_021eda58.unk_CE = 0x2D;
-    Mem_Zero(func_ov001_021afa6c(0, 0), 0x800);
+    Mem_Zero(Menu_GetMainBg2TilePtr(0, 0), 0x800);
     data_ov001_021e0158.bg2Dirty = 1;
 }
 
@@ -190,6 +190,6 @@ void Menu_ClearMainBg2Layout(void) {
         return;
     }
     data_ov001_021eda58.unk_D0 = 0x2D;
-    Mem_Zero(func_ov001_021afa14(0, 0), 0x800);
+    Mem_Zero(Menu_GetSubBg2TilePtr(0, 0), 0x800);
     data_ov001_021e5158.bg2Dirty = 1;
 }

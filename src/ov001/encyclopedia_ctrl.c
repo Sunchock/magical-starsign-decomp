@@ -89,7 +89,7 @@ extern void Menu_UpdateMainAltText(void);
 extern void Bestiary_SetEnemySprite(u16 id);
 extern s32 Menu_SelectPrevOwnedOrbOrSkill(void);
 extern s32 Menu_SelectNextOwnedOrbOrSkill(void);
-extern void func_ov001_021ad1a0(void *p);
+extern void MenuText_ResetSlots(void *p);
 extern void func_ov001_02196598(s32 a, s32 b);
 extern void Menu_OpenSubWindow(EncyclopediaActionParam *param, s32 b);
 extern void Menu_ApplyMainBgCntPreset(void *p, s32 b);
@@ -199,7 +199,7 @@ void Encyclopedia_HandleAction(EncyclopediaActionParam *param) {
                 if (data_ov001_021ed158.flags.bits.detailOpen == 1) {
                     data_ov001_02233158.flags |= 0x200000;
                     data_ov001_02233258.unk_3A = (u16)((data_ov001_021ea620[entry->enemyId].raw << 7) >> 0x1C);
-                    func_ov001_021ad1a0(data_ov001_021edb98);
+                    MenuText_ResetSlots(data_ov001_021edb98);
                 }
                 break;
             }
@@ -236,7 +236,7 @@ void Encyclopedia_HandleAction(EncyclopediaActionParam *param) {
                 if (data_ov001_021ed158.flags.bits.detailOpen == 1) {
                     data_ov001_02233158.flags |= 0x200000;
                     data_ov001_02233258.unk_3A = (u16)((data_ov001_021ea620[entry->enemyId].raw << 7) >> 0x1C);
-                    func_ov001_021ad1a0(data_ov001_021edb98);
+                    MenuText_ResetSlots(data_ov001_021edb98);
                 }
                 break;
             }

@@ -16,7 +16,7 @@ typedef struct GlyphRenderState {
 extern GlyphRenderState data_ov001_02209758;
 
 extern u16 GlyphCtrl_GetArgCount(u16 opcode);
-extern u16 func_ov001_021ad380(u16 ch);
+extern u16 MenuText_GetSubGlyphWidth(u16 ch);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -57,7 +57,7 @@ u16 GlyphStr_MeasureLineWidth(const u16 *start, const u16 *end) {
                 break;
             }
             if (ch < 0xFF00) {
-                totalWidth += func_ov001_021ad380(ch);
+                totalWidth += MenuText_GetSubGlyphWidth(ch);
                 start++;
             } else {
                 start += GlyphCtrl_GetArgCount(ch) + 1;
@@ -117,7 +117,7 @@ void GlyphStr_MeasureEndPos(u16 *start, const u16 *end, const MenuTextPos *start
             if (ch >= 0xFF00) {
                 *start += GlyphCtrl_GetArgCount(ch);
             }
-            endPos->x += func_ov001_021ad380(*start);
+            endPos->x += MenuText_GetSubGlyphWidth(*start);
             start++;
         }
         i++;

@@ -106,6 +106,24 @@ src/ov001/menu_text_queue.c:
     .text       start:0x021accd4 end:0x021acfc0
     complete
 
+src/ov001/menu_text_a.c:
+    .text       start:0x021acfc0 end:0x021ad494
+
+src/ov001/menu_text_b.c:
+    .text       start:0x021ad494 end:0x021ae52c
+
+src/ov001/menu_text_c.c:
+    .text       start:0x021ae52c end:0x021af684
+
+src/ov001/menu_text_d.c:
+    .text       start:0x021af684 end:0x021afac4
+
+src/ov001/menu_text_e.c:
+    .text       start:0x021afac4 end:0x021b0078
+
+src/ov001/menu_bg_border.c:
+    .text       start:0x021b0078 end:0x021b1050
+
 src/ov001/menu_bg_layout_a.c:
     .text       start:0x021b1050 end:0x021b1594
 
