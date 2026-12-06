@@ -30,8 +30,7 @@ s32 ShopCart_CanAddToCart(s32 itemId, s32 qty, s32 isBuy) {
         if ((u32)(qty + (cartQty + invQty)) > 99) {
             return 0;
         }
-        totalPrice = ShopCart_GetTotalPrice(1);
-        totalPrice += data_0204a338[itemId].buyPrice * qty;
+        totalPrice = data_0204a338[itemId].buyPrice * qty + ShopCart_GetTotalPrice(1);
         return g_GameState.money >= (u32)totalPrice;
     }
 
