@@ -203,6 +203,18 @@ src/ov001/menu_list_handlers_c.c:
 src/ov001/encyclopedia_ctrl.c:
     .text       start:0x021b70f0 end:0x021b7b10
 
+src/ov001/menu_touch_handlers_a.c:
+    .text       start:0x021b7b10 end:0x021b8980
+
+src/ov001/menu_touch_handlers_b.c:
+    .text       start:0x021b8980 end:0x021b93a0
+
+src/ov001/menu_touch_handlers_c.c:
+    .text       start:0x021b93a0 end:0x021ba1ec
+
+src/ov001/menu_touch_handlers_d.c:
+    .text       start:0x021ba1ec end:0x021bb730
+
 src/ov001/save_card.c:
     .text       start:0x021bdf34 end:0x021be4ac
     complete
