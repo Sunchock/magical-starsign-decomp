@@ -95,7 +95,7 @@ extern void Menu_OpenSubWindow(EncyclopediaActionParam *param, s32 b);
 extern void Menu_ApplyMainBgCntPreset(void *p, s32 b);
 extern void func_ov001_0219711c(s32 a);
 extern void Menu_EnterState10_Encyclopedia(void);
-extern void func_ov001_021b41f4(EncyclopediaActionParam *param, void *p);
+extern void Menu_Scrollbar_UpdateThumbPos(EncyclopediaActionParam *param, void *p);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -331,7 +331,7 @@ void Encyclopedia_HandleAction(EncyclopediaActionParam *param) {
     }
 
     if (param->action == 4 || param->action == 0 || param->action == 5) {
-        func_ov001_021b41f4(param, data_ov001_021e9c54);
+        Menu_Scrollbar_UpdateThumbPos(param, data_ov001_021e9c54);
     }
 }
 

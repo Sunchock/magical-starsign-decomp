@@ -173,6 +173,18 @@ src/ov001/bestiary_sprite.c:
     .text       start:0x021b3f64 end:0x021b40f4
     complete
 
+src/ov001/menu_list_scroll.c:
+    .text       start:0x021b40f4 end:0x021b4a7c
+
+src/ov001/menu_list_handlers_a.c:
+    .text       start:0x021b4a7c end:0x021b5648
+
+src/ov001/menu_list_handlers_b.c:
+    .text       start:0x021b5648 end:0x021b6434
+
+src/ov001/menu_list_handlers_c.c:
+    .text       start:0x021b6434 end:0x021b70f0
+
 src/ov001/encyclopedia_ctrl.c:
     .text       start:0x021b70f0 end:0x021b7b10
 
