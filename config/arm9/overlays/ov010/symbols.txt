@@ -1,13 +1,13 @@
 Ov010_CopyDualBuffers kind:function(arm,size=0x34) addr:0x02265420
 Ov010_PackStub kind:function(arm,size=0x4) addr:0x02265454
-func_ov010_02265458 kind:function(arm,size=0x3f4) addr:0x02265458
+Ov010_PackActorStates kind:function(arm,size=0x3f4) addr:0x02265458
 Ov010_PackWindowState kind:function(arm,size=0x60) addr:0x0226584c
 Ov010_PackFieldMiscState kind:function(arm,size=0x160) addr:0x022658ac
-func_ov010_02265a0c kind:function(arm,size=0xcf8) addr:0x02265a0c
+Ov010_PackFieldObjects kind:function(arm,size=0xcf8) addr:0x02265a0c
 Ov010_PackSnapshot kind:function(arm,size=0x94) addr:0x02266704
 Ov010_UnpackStub kind:function(arm,size=0x4) addr:0x02266798
-func_ov010_0226679c kind:function(arm,size=0x418) addr:0x0226679c
+Ov010_UnpackActorStates kind:function(arm,size=0x418) addr:0x0226679c
 Ov010_UnpackWindowState kind:function(arm,size=0x5c) addr:0x02266bb4
 Ov010_UnpackFieldMiscState kind:function(arm,size=0x15c) addr:0x02266c10
-func_ov010_02266d6c kind:function(arm,size=0xaf0) addr:0x02266d6c
+Ov010_UnpackFieldObjects kind:function(arm,size=0xaf0) addr:0x02266d6c
 Ov010_UnpackSnapshot kind:function(arm,size=0x98) addr:0x0226785c

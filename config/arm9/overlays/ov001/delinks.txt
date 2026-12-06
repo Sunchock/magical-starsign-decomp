@@ -4,6 +4,14 @@
     .data       start:0x021c7540 end:0x021d3140 kind:data align:32
     .bss        start:0x021d3140 end:0x02265420 kind:bss align:32
 
+src/ov001/menu_session.c:
+    .text       start:0x02197c54 end:0x02197cac
+    complete
+
+src/ov001/menu_main.c:
+    .text       start:0x02197e4c end:0x02197f5c
+    complete
+
 src/ov001/menu_party_sync.c:
     .text       start:0x0219af70 end:0x0219b018
     complete
@@ -65,6 +73,22 @@ src/ov001/menu_text_queue_fmt_wip.c:
 
 src/ov001/menu_text_queue.c:
     .text       start:0x021accd4 end:0x021acfc0
+    complete
+
+src/ov001/menu_state_handlers_a.c:
+    .text       start:0x021b1c90 end:0x021b1ec0
+    complete
+
+src/ov001/menu_dispatch_main.c:
+    .text       start:0x021b23e8 end:0x021b244c
+    complete
+
+src/ov001/menu_state_handlers_b.c:
+    .text       start:0x021b244c end:0x021b26ac
+    complete
+
+src/ov001/menu_dispatch_sub.c:
+    .text       start:0x021b2e94 end:0x021b2ef8
     complete
 
 src/ov001/bestiary_sprite.c:
