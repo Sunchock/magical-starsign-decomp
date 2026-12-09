@@ -156,12 +156,12 @@ extern void func_ov001_0219cd30(u16 a, u16 b, s16 x, s16 y, u16 flags);
 extern void func_ov001_0219cda8(s32 spriteId, s32 x, s16 y);
 extern void func_ov001_0219ce1c(u16 idx, u16 frame, s16 x, s16 y, u16 flags);
 extern void func_ov001_0219cf84(u16 spriteId, u16 frame, s16 x, s16 y, u16 flags);
-extern void func_ov001_0219d4c8(void);
-extern void func_ov001_0219dc58(void);
-extern void func_ov001_0219df94(s16 idx);
-extern void func_ov001_0219e090(const Character *ch, const EquipTargetStats *a,
+extern void Menu_DrawMainMoneyAndPlayTime(void);
+extern void Menu_DrawPlanetOrMagicMainList(void);
+extern void Menu_DrawMainPlanetNotesMarkers(s16 idx);
+extern void Menu_DrawMainEquipStatComparison(const Character *ch, const EquipTargetStats *a,
                                 const EquipTargetStats *b);
-extern void func_ov001_0219f364(void);
+extern void Menu_DrawPartySummaryMainCards(void);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -222,8 +222,8 @@ void Menu_DrawRootPartyIcons(MenuStateDesc *desc) {
             Menu_DrawIconSprite((u16)(sel + 0x2E), 0, pos->x, pos->y, 0);
         }
     }
-    func_ov001_0219d4c8();
-    func_ov001_0219f364();
+    Menu_DrawMainMoneyAndPlayTime();
+    Menu_DrawPartySummaryMainCards();
 }
 
 void Menu_DrawAmigoRootIcons(MenuStateDesc *desc) {
@@ -248,8 +248,8 @@ void Menu_DrawAmigoRootIcons(MenuStateDesc *desc) {
             }
         }
     }
-    func_ov001_0219d4c8();
-    func_ov001_0219f364();
+    Menu_DrawMainMoneyAndPlayTime();
+    Menu_DrawPartySummaryMainCards();
 }
 
 void Menu_DrawCharEquipDetail(MenuStateDesc *desc) {
@@ -270,7 +270,7 @@ void Menu_DrawCharEquipDetail(MenuStateDesc *desc) {
     {
         const EquipTargetStats *stats = (const EquipTargetStats *)Item_GetDataPtr(desc->unk_0A);
 
-        func_ov001_0219e090(ch, stats, stats);
+        Menu_DrawMainEquipStatComparison(ch, stats, stats);
     }
 
     if (ch->unk_34 != 0) {
@@ -463,7 +463,7 @@ void Menu_DrawMagicScreenWidgets(MenuStateDesc *desc) {
         }
         Menu_DrawIconSprite(0, 0, 0xE8, 0xA8, 0);
     }
-    func_ov001_0219df94(desc->unk_04);
+    Menu_DrawMainPlanetNotesMarkers(desc->unk_04);
 }
 
 void Menu_DrawBackPromptOnly(MenuStateDesc *desc) {
@@ -506,7 +506,7 @@ void Menu_DrawFormationPartySelect(MenuStateDesc *desc) {
         }
     }
 
-    func_ov001_0219dc58();
+    Menu_DrawPlanetOrMagicMainList();
 
     if (!data_ov001_021ed158.flagsA24.bit15) {
         func_ov001_0219cf84(0x18, 0, data_ov001_021c5300[0].x, data_ov001_021c5300[0].y, 0);
@@ -543,7 +543,7 @@ void Menu_DrawCharStatusSummary(MenuStateDesc *desc) {
     }
 
     Menu_ComputeEquipStats(ch, &stats.base, 0, 0, 0);
-    func_ov001_0219e090(ch, &stats.base, &stats.base);
+    Menu_DrawMainEquipStatComparison(ch, &stats.base, &stats.base);
 
     if (ch->unk_34 != 0) {
         const u16 *s0 = NameTable_GetStringPtr(5, ch->unk_34);

@@ -59,6 +59,18 @@ src/ov001/item_icon.c:
     .text       start:0x0219d074 end:0x0219d280
     complete
 
+src/ov001/menu_main_draw_a.c:
+    .text       start:0x0219d280 end:0x0219ece4
+
+src/ov001/menu_main_draw_b.c:
+    .text       start:0x0219ece4 end:0x021a07d8
+
+src/ov001/menu_main_draw_c.c:
+    .text       start:0x021a07d8 end:0x021a1ff0
+
+src/ov001/menu_main_draw_d.c:
+    .text       start:0x021a1ff0 end:0x021a3fa8
+
 src/ov001/bestiary_draw.c:
     .text       start:0x021a3fa8 end:0x021a487c
 
