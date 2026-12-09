@@ -50,8 +50,8 @@ extern void GlyphStr_MeasureEndPos(const u16 *start, const u16 *end, const MenuT
                                 MenuTextPos *endPos);
 extern s16 GlyphStr_MeasureLineWidth(const u16 *start, const u16 *end);
 extern u16 GlyphStr_CountChars(const u16 *start, const u16 *end);
-extern void func_ov001_021abbbc(u16 a, u32 b);
-extern void func_ov001_021acae4(const u16 *start, const u16 *end, u16 x, u16 y, u16 color, u16 align);
+extern void MenuText_SetLastBgEntryFlagsMain(u16 a, u32 b);
+extern void MenuText_QueueFormattedMain(const u16 *start, const u16 *end, u16 x, u16 y, u16 color, u16 align);
 extern void MenuText_QueueRangeMain(const u16 *start, const u16 *end, u16 x, u16 y, u16 color,
                                     u16 align);
 extern BOOL AmigoMsg_CanInsertNewline(void);
@@ -136,7 +136,7 @@ void Menu_DrawNameInput(void) {
         const u16 *bufEnd = buf + 0x29;
 
         MenuText_QueueRangeMain(buf, bufEnd, startPos.x, startPos.y, 0xD, 1);
-        func_ov001_021abbbc(0, 1);
+        MenuText_SetLastBgEntryFlagsMain(0, 1);
         GlyphStr_MeasureEndPos(buf, bufEnd, &startPos, &endPos);
         Menu_DrawSubPackSprite630(0x12, (u16)data_0218e0c8.unk_14, (s16)(endPos.x + 2),
                             (s16)(endPos.y + 2), 1);
@@ -167,7 +167,7 @@ void Menu_DrawNameInput(void) {
     if (data_ov001_021edb58.unk_28 != 0) {
         s0 = MenuMsg_GetStringPtr(0x29);
         s1 = MenuMsg_GetStringPtr(0x2A);
-        func_ov001_021acae4(s0, s1, 0x7E, 0x82, 0xD, 1);
+        MenuText_QueueFormattedMain(s0, s1, 0x7E, 0x82, 0xD, 1);
     } else {
         s0 = MenuMsg_GetStringPtr(0x2A);
         s1 = MenuMsg_GetStringPtr(0x2B);
@@ -178,7 +178,7 @@ void Menu_DrawNameInput(void) {
         }
     }
 
-    func_ov001_021abbbc(0, 1);
+    MenuText_SetLastBgEntryFlagsMain(0, 1);
     data_ov001_021edb58.unk_28 = 0;
 }
 

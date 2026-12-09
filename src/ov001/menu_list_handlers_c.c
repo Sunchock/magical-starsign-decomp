@@ -126,13 +126,13 @@ extern void func_02002a1c(void);
 extern void Gx2d_ClearBgRect(void *screen, const void *rect, s32 bg, s32 markDirty);
 extern void GlyphStr_CopyRange(u16 *dst, const u16 *start, const u16 *end);
 extern void func_020060fc(s32 ch, s32 seId);
-extern void func_ov001_02196598(s32 state, s32 b);
-extern void func_ov001_02196c90(s32 frames);
-extern void func_ov001_0219711c(s32 a);
+extern void Menu_FadeTransitionToState(s32 state, s32 b);
+extern void Menu_WaitFramesOrTouch(s32 frames);
+extern void Menu_SlideOutState(s32 a);
 extern void Menu_ApplyMainBgCntPreset(void *gx, s32 preset);
 extern void Menu_UpdateMainAltText(void);
 extern s16 GlyphStr_FindNewlineIndex(const u16 *start, const u16 *end);
-extern void func_ov001_021ac818(u16 id, u16 page);
+extern void Encyclopedia_LoadCharProfileDesc(u16 id, u16 page);
 extern void MenuText_ResetSlots(void *ctx);
 extern void Menu_OpenSubWindow(MenuStateDesc *param, s32 mode);
 extern void Menu_EnterRootState(void);
@@ -181,12 +181,12 @@ void AmigoMsgInput_HandleAction(MenuStateDesc *param) {
         data_ov001_021e9d58.unk_3A = -1;
         GlyphStr_CopyRange(data_ov001_021ea63c, data_ov001_021e9c8c, data_ov001_021e9c8c + 0x29);
         GlyphStr_CopyRange(data_02075904, data_ov001_021e9c8c, data_ov001_021e9c8c + 0x29);
-        func_ov001_02196598(0x14, 1);
+        Menu_FadeTransitionToState(0x14, 1);
         return;
     case 5:
         func_020060fc(4, 0x66);
         data_ov001_021e9d58.unk_3A = -1;
-        func_ov001_02196598(0x14, 1);
+        Menu_FadeTransitionToState(0x14, 1);
         return;
     case 6:
     case 7:
@@ -257,7 +257,7 @@ void PartyOrder_HandleAction(MenuStateDesc *param) {
         return;
     }
     func_020060fc(4, 0x66);
-    func_ov001_0219711c(0);
+    Menu_SlideOutState(0);
     Menu_EnterRootState();
     Menu_UpdateMainAltText();
     data_ov001_02233158.flags_128 |= 0x4000;
@@ -290,7 +290,7 @@ void PartyOrder_BeginDragSlot(MenuDragInput *drag, MenuStateDesc *param) {
 
 void AmigoList_HandleAction(MenuStateDesc *param) {
     BestiaryEntry *table = data_ov001_021e9ac0;
-    EncyclopediaLoadFn loadFn = func_ov001_021ac818;
+    EncyclopediaLoadFn loadFn = Encyclopedia_LoadCharProfileDesc;
 
     switch (param->unk_04) {
     case 0:
@@ -428,7 +428,7 @@ void AmigoList_HandleAction(MenuStateDesc *param) {
     case 7:
         func_020060fc(4, 0x65);
         if (data_ov001_021eda58.unk_FE == 0) {
-            func_ov001_02196598(0x18, 1);
+            Menu_FadeTransitionToState(0x18, 1);
         } else {
             Menu_OpenSubWindow(param, 5);
             data_ov001_021eda58.subState = 0x15;
@@ -448,7 +448,7 @@ void AmigoList_HandleAction(MenuStateDesc *param) {
         Menu_OpenSubWindow(param, 6);
         data_ov001_021eda58.subState = 0x15;
         Menu_ApplyMainBgCntPreset(data_ov001_021dc158, 1);
-        func_ov001_02196c90(1);
+        Menu_WaitFramesOrTouch(1);
         if (Save_BackupSharedBlock() != 0) {
             func_020060fc(4, 0xB7);
             Menu_RequestExit(5);
@@ -463,7 +463,7 @@ void AmigoList_HandleAction(MenuStateDesc *param) {
             } else {
                 data_ov001_021ed358.unk_9E = 0x49;
                 Menu_OpenSubWindow(NULL, 6);
-                func_ov001_02196c90(1);
+                Menu_WaitFramesOrTouch(1);
                 func_02002a1c();
             }
         }
@@ -482,7 +482,7 @@ void AmigoList_HandleSelect(MenuStateDesc *param) {
     data_ov001_021ed158.flags_A24.raw |= 0x10000;
     data_ov001_021eda58.unk_FE = (u16)(param->unk_08 + (param->unk_04 - 9));
     idx = data_ov001_021eda58.unk_FE;
-    func_ov001_021ac818((u16)data_ov001_021e9ac0[idx].enemyId, data_ov001_021edb58);
+    Encyclopedia_LoadCharProfileDesc((u16)data_ov001_021e9ac0[idx].enemyId, data_ov001_021edb58);
     data_ov001_021eda58.subState = 0x15;
     Menu_UpdateMainAltText();
     data_ov001_02233158.flags_128 |= 0x200000;

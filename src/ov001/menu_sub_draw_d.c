@@ -122,7 +122,7 @@ extern const u16 *NameTable_GetStringPtr(s32 tableId, u16 index);
 extern const u16 *NameTable_GetPartyOrNpcName(u8 charId);
 extern const u16 *MenuMsg_GetStringPtr(s32 index);
 extern void MenuText_QueueRangeMain(const u16 *start, const u16 *end, u16 x, u16 y, u16 color, u16 align);
-extern void func_ov001_021acae4(const u16 *start, const u16 *end, u16 x, u16 y, u16 color, u16 align);
+extern void MenuText_QueueFormattedMain(const u16 *start, const u16 *end, u16 x, u16 y, u16 color, u16 align);
 extern void Menu_DrawSubSprite(s32 spriteId, s32 frame, s32 x, s32 y, u16 flags);
 extern u16 Menu_ClampAddU16(s32 cur, s32 max, u16 delta);
 extern void Menu_DrawMainBg2RowSlots(u32 x, u32 y, u32 cols, u32 rows, u32 visRows);
@@ -192,21 +192,21 @@ void Menu_DrawInvListSubPanel(MenuSubDrawDesc *desc) {
                     if (elem != 7) {
                         const u16 *s0 = MenuMsg_GetStringPtr((u16)(elem + 7));
                         const u16 *s1 = MenuMsg_GetStringPtr((u16)(elem + 8));
-                        func_ov001_021acae4(s0, s1, 0x18, 0x88, 0xA, 1);
+                        MenuText_QueueFormattedMain(s0, s1, 0x18, 0x88, 0xA, 1);
                     }
                     break;
                 }
                 case 9: {
                     const u16 *s0 = MenuMsg_GetStringPtr(data_ov001_021ed358.unk_9E);
                     const u16 *s1 = MenuMsg_GetStringPtr((u16)(data_ov001_021ed358.unk_9E + 1));
-                    func_ov001_021acae4(s0, s1, 0x18, 0x94, 0xD, 1);
+                    MenuText_QueueFormattedMain(s0, s1, 0x18, 0x94, 0xD, 1);
                     break;
                 }
                 }
             } else {
                 const u16 *s0 = NameTable_GetStringPtr(0xE, itemId);
                 const u16 *s1 = NameTable_GetStringPtr(0xE, (u16)(itemId + 1));
-                func_ov001_021acae4(s0, s1, 0xA, 0x88, 0xD, 1);
+                MenuText_QueueFormattedMain(s0, s1, 0xA, 0x88, 0xD, 1);
             }
         }
     }

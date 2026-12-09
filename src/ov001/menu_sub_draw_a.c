@@ -151,11 +151,11 @@ extern void MenuText_QueueRangeSub(const u16 *start, const u16 *end, u16 x, u16 
 extern void MenuText_QueueFormattedSub(const u16 *str, const u16 *unused, s16 x, s16 y, u16 color,
                                        u16 align);
 extern void MenuAnim_UpdateMainGfxSprites(void);
-extern void func_ov001_0219ca34(u16 count, u16 scrollOffset, s32 x, s32 y);
-extern void func_ov001_0219cd30(u16 a, u16 b, s16 x, s16 y, u16 flags);
-extern void func_ov001_0219cda8(s32 spriteId, s32 x, s16 y);
-extern void func_ov001_0219ce1c(u16 idx, u16 frame, s16 x, s16 y, u16 flags);
-extern void func_ov001_0219cf84(u16 spriteId, u16 frame, s16 x, s16 y, u16 flags);
+extern void Menu_DrawPageIndicator(u16 count, u16 scrollOffset, s32 x, s32 y);
+extern void Menu_DrawPackSprite63CPalE(u16 a, u16 b, s16 x, s16 y, u16 flags);
+extern void Menu_DrawIconSpritePrio2(s32 spriteId, s32 x, s16 y);
+extern void Menu_DrawPackSprite638(u16 idx, u16 frame, s16 x, s16 y, u16 flags);
+extern void Menu_DrawPackSprite62C(u16 spriteId, u16 frame, s16 x, s16 y, u16 flags);
 extern void Menu_DrawMainMoneyAndPlayTime(void);
 extern void Menu_DrawPlanetOrMagicMainList(void);
 extern void Menu_DrawMainPlanetNotesMarkers(s16 idx);
@@ -262,7 +262,7 @@ void Menu_DrawCharEquipDetail(MenuStateDesc *desc) {
         if (sel == 0) {
             Menu_DrawIconSprite(1, 0, pos->x, pos->y, 0);
         } else if (sel >= 1 && sel <= 6) {
-            func_ov001_0219cda8(0x2C, 0x90, (s16)((sel - 1) * data_ov001_02209758.lineHeight + 8));
+            Menu_DrawIconSpritePrio2(0x2C, 0x90, (s16)((sel - 1) * data_ov001_02209758.lineHeight + 8));
         }
     }
 
@@ -331,7 +331,7 @@ void Menu_DrawEquipItemList(MenuStateDesc *desc) {
 
     tabIdx = (u16)(data_ov001_021eda58.state - 4);
     if (data_ov001_021eda58.unk_D4 != -1) {
-        func_ov001_0219cda8(
+        Menu_DrawIconSpritePrio2(
             0x2C, 0x78, (s16)(data_ov001_021eda58.unk_D4 * data_ov001_02209758.lineHeight + 8));
 
         if (!data_ov001_02233258.flags24.bit2 && !data_ov001_021ed158.flags2A4.bit0) {
@@ -377,7 +377,7 @@ void Menu_DrawEquipItemList(MenuStateDesc *desc) {
 
         MenuText_QueueRangeSub(s0, s1, (u16)(0x80 - (w >> 1)), 0x94, 0xD, 1);
     } else {
-        func_ov001_0219ca34(data_ov001_021edb38[tabIdx], desc->scrollOffset, 0, 0);
+        Menu_DrawPageIndicator(data_ov001_021edb38[tabIdx], desc->scrollOffset, 0, 0);
     }
 
     Menu_DrawIconSprite(0, 0, 0xE8, 0xA8, 0);
@@ -409,7 +409,7 @@ void Menu_DrawPlanetMapSelect(MenuStateDesc *desc) {
     do {
         if (StoryFlag_Get((u16)(i + 0x44D)) != 0) {
             if (curPlanet == i) {
-                func_ov001_0219cf84(0x1A, 0, (s16)(pos->x + 0xA), (s16)(pos->y + 0x26), 1);
+                Menu_DrawPackSprite62C(0x1A, 0, (s16)(pos->x + 0xA), (s16)(pos->y + 0x26), 1);
             }
 
             if (!data_ov001_02233258.flags24.bit0 && !data_ov001_02233258.flags24.bit1) {
@@ -424,22 +424,22 @@ void Menu_DrawPlanetMapSelect(MenuStateDesc *desc) {
             if (i == 1) {
                 if (desc->unk_04 == 1) {
                     if (StoryFlag_Get(0x44A) != 0) {
-                        func_ov001_0219cf84(0x13, 0, pos->x, pos->y, 1);
+                        Menu_DrawPackSprite62C(0x13, 0, pos->x, pos->y, 1);
                     } else {
-                        func_ov001_0219cf84(0xD, 0, pos->x, pos->y, 1);
+                        Menu_DrawPackSprite62C(0xD, 0, pos->x, pos->y, 1);
                     }
                 } else {
                     if (StoryFlag_Get(0x44A) != 0) {
-                        func_ov001_0219cf84(7, 0, pos->x, pos->y, 1);
+                        Menu_DrawPackSprite62C(7, 0, pos->x, pos->y, 1);
                     } else {
-                        func_ov001_0219cf84(1, 0, pos->x, pos->y, 1);
+                        Menu_DrawPackSprite62C(1, 0, pos->x, pos->y, 1);
                     }
                 }
             } else {
                 if (desc->unk_04 == i) {
-                    func_ov001_0219cf84((u16)(i + 0xC), 0, pos->x, pos->y, 1);
+                    Menu_DrawPackSprite62C((u16)(i + 0xC), 0, pos->x, pos->y, 1);
                 } else {
-                    func_ov001_0219cf84(i, 0, pos->x, pos->y, 1);
+                    Menu_DrawPackSprite62C(i, 0, pos->x, pos->y, 1);
                 }
             }
         }
@@ -488,10 +488,10 @@ void Menu_DrawFormationPartySelect(MenuStateDesc *desc) {
 
             switch (sel) {
             case 0:
-                func_ov001_0219cf84(0x18, 0, pos->x, pos->y, 0);
+                Menu_DrawPackSprite62C(0x18, 0, pos->x, pos->y, 0);
                 break;
             case 1:
-                func_ov001_0219cf84(0x19, 0, pos->x, pos->y, 0);
+                Menu_DrawPackSprite62C(0x19, 0, pos->x, pos->y, 0);
                 break;
             case 2:
                 Menu_DrawIconSprite(1, 0, pos->x, pos->y, 0);
@@ -502,16 +502,16 @@ void Menu_DrawFormationPartySelect(MenuStateDesc *desc) {
                                             ? &data_ov001_021c5604[sel - 3]
                                             : &data_ov001_021c564c[sel - 3];
 
-            func_ov001_0219cf84(0x1B, 0, (s16)(slot->x - 4), (s16)(slot->y - 6), 2);
+            Menu_DrawPackSprite62C(0x1B, 0, (s16)(slot->x - 4), (s16)(slot->y - 6), 2);
         }
     }
 
     Menu_DrawPlanetOrMagicMainList();
 
     if (!data_ov001_021ed158.flagsA24.bit15) {
-        func_ov001_0219cf84(0x18, 0, data_ov001_021c5300[0].x, data_ov001_021c5300[0].y, 0);
+        Menu_DrawPackSprite62C(0x18, 0, data_ov001_021c5300[0].x, data_ov001_021c5300[0].y, 0);
     } else {
-        func_ov001_0219cf84(0x19, 0, data_ov001_021c5304[0].x, data_ov001_021c5304[0].y, 0);
+        Menu_DrawPackSprite62C(0x19, 0, data_ov001_021c5304[0].x, data_ov001_021c5304[0].y, 0);
         MenuAnim_UpdateMainGfxSprites();
     }
 
@@ -573,7 +573,7 @@ void Menu_DrawGfxSpriteAnim(MenuStateDesc *desc) {
     }
 
     spr = &data_ov001_02225748;
-    func_ov001_0219cd30(spr->unk_24, spr->unk_2C, spr->unk_00, spr->unk_02, 0);
+    Menu_DrawPackSprite63CPalE(spr->unk_24, spr->unk_2C, spr->unk_00, spr->unk_02, 0);
     spr->unk_2C++;
     if (spr->unk_24 == 2) {
         if (spr->unk_2C >= 0x26) {
@@ -612,7 +612,7 @@ void Menu_DrawSaveLoadSlotSelect(MenuStateDesc *desc) {
         u16 i = 0;
 
         do {
-            func_ov001_0219ce1c((u16)(i + 0), 0, pos->x, pos->y, 0);
+            Menu_DrawPackSprite638((u16)(i + 0), 0, pos->x, pos->y, 0);
             i++;
             pos++;
         } while (i < 4);

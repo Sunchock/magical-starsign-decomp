@@ -87,7 +87,7 @@ extern void func_0200ddc4(s32 id, s32 flag);
 extern s32 func_0201ec44(void);
 extern void func_0201ec60(s32 arg);
 
-extern void func_ov001_0219b018(u16 slot, Vec2s *outPos);
+extern void PartyOrder_GetSlotScreenPos(u16 slot, Vec2s *outPos);
 extern SavePartySprite *MenuPartySprite_GetPtr(s32 idx);
 extern s16 GlyphStr_FindNewlineIndex(const u16 *start, const u16 *end);
 extern const u16 *MenuMsg_GetStringPtr(s32 index);
@@ -141,7 +141,7 @@ void PartyOrder_MoveSlotSprite(u16 slot, u16 targetSlot) {
         }
     }
 
-    func_ov001_0219b018(targetSlot, &pt);
+    PartyOrder_GetSlotScreenPos(targetSlot, &pt);
     sprite->unk_04 = (s16)(pt.x << 4);
     sprite->unk_06 = (s16)(pt.y << 4);
     data_ov001_021e5958.unk_98 = saved98;
@@ -162,7 +162,7 @@ void PartyOrder_SnapRowSprites(u16 row) {
 
         if (spriteIdx != 0xFF && spriteIdx != data_ov001_021eda58.unk_DA) {
             SavePartySprite *sprite = MenuPartySprite_GetPtr(spriteIdx);
-            func_ov001_0219b018((u16)slot, &pt);
+            PartyOrder_GetSlotScreenPos((u16)slot, &pt);
             sprite->unk_04 = (s16)(pt.x << 4);
             sprite->unk_06 = (s16)(pt.y << 4);
         }

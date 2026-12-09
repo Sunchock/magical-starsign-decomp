@@ -128,7 +128,7 @@ extern void func_02002a1c(void);
 extern void func_02002a44(void *input);
 extern void func_020060fc(s32 ch, s16 seId);
 extern void func_02024e68(void *dst, const void *src, u32 size);
-extern void func_ov001_02196c90(u32 frames);
+extern void Menu_WaitFramesOrTouch(u32 frames);
 extern void Menu_OpenSubWindow(void *param, s32 mode);
 extern s32 Save_WriteQuickSlot(s32 slot);
 extern void Menu_RebuildItemCategories(void);
@@ -164,11 +164,11 @@ void Menu_HandleQuickSave(void) {
     }
     data_ov001_021ed358.unk_9E = 0x30;
     Menu_OpenSubWindow(NULL, 6);
-    func_ov001_02196c90(1);
+    Menu_WaitFramesOrTouch(1);
     if (Save_WriteQuickSlot(data_0218e0c8.unk_02) != 0) {
         func_020060fc(4, 0xB7);
         data_ov001_021ed158.flags2A4.bit0 = 0;
-        func_ov001_02196c90(0x3C);
+        Menu_WaitFramesOrTouch(0x3C);
         Menu_RequestExit(5);
         return;
     }
@@ -179,7 +179,7 @@ void Menu_HandleQuickSave(void) {
     } else {
         data_ov001_021ed358.unk_9E = 0x49;
         Menu_OpenSubWindow(NULL, 6);
-        func_ov001_02196c90(1);
+        Menu_WaitFramesOrTouch(1);
         func_02002a1c();
     }
 }

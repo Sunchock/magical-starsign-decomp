@@ -85,10 +85,10 @@ extern void Item_GetTopTwoStatBonuses(s32 itemId, u16 *outStat1, u16 *outVal1, u
 extern s32 Char_GetCoreStat(const PartyEquipStats *stats, s32 statIdx);
 extern u16 SaveSummary_GetPlanetId(const SaveSlotSummary *summary);
 extern u16 PlanetMap_ResolveEntryMapId(s32 entryId);
-extern void func_ov001_0219c408(s32 val, s16 x, s16 y, u32 digits, u16 zeroPad, u16 zeroChar, u16 pal,
+extern void Menu_DrawOamNumber(s32 val, s16 x, s16 y, u32 digits, u16 zeroPad, u16 zeroChar, u16 pal,
                                 s32 a7, s32 a8, s32 a9);
-extern void func_ov001_0219cc48(s16 x, s16 y, s32 partySlot, s32 a3);
-extern void func_ov001_0219ce94(u16 spriteId, u16 frame, s16 x, s16 y, u16 flags);
+extern void Menu_DrawPortraitOam(s16 x, s16 y, s32 partySlot, s32 a3);
+extern void Menu_DrawPackSprite634(u16 spriteId, u16 frame, s16 x, s16 y, u16 flags);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -105,10 +105,10 @@ void Menu_DrawSaveSlotLoadConfirmFooter(void) {
 
         switch (sel) {
         case 0:
-            func_ov001_0219ce94(5, 0, pt->x, pt->y, 0);
+            Menu_DrawPackSprite634(5, 0, pt->x, pt->y, 0);
             break;
         case 1:
-            func_ov001_0219ce94(7, 0, pt->x, pt->y, 0);
+            Menu_DrawPackSprite634(7, 0, pt->x, pt->y, 0);
             break;
         case 2:
             Menu_DrawIconSprite(1, 0, 0xE8, 0xA8, 0);
@@ -136,9 +136,9 @@ void Menu_DrawSaveSlotLoadConfirmFooter(void) {
         MenuText_QueueRangeSub(s0, s1, 0x10, 0x82, 0xD, 1);
     }
 
-    func_ov001_0219ce94(4, 0, data_ov001_021ed158.unk_294->unk_08.x,
+    Menu_DrawPackSprite634(4, 0, data_ov001_021ed158.unk_294->unk_08.x,
                         data_ov001_021ed158.unk_294->unk_08.y, 0);
-    func_ov001_0219ce94(6, 0, data_ov001_021ed158.unk_294->unk_0C.x,
+    Menu_DrawPackSprite634(6, 0, data_ov001_021ed158.unk_294->unk_0C.x,
                         data_ov001_021ed158.unk_294->unk_0C.y, 0);
     Menu_DrawIconSprite(0, 0, 0xE8, 0xA8, 0);
 }
@@ -170,12 +170,12 @@ void Menu_DrawSaveSlotActionFooter(void) {
 
     switch (data_02072f00) {
     case 4:
-        func_ov001_0219ce94(8, 0, 0x6C, 0xA8, 0);
+        Menu_DrawPackSprite634(8, 0, 0x6C, 0xA8, 0);
         s0 = MenuMsg_GetStringPtr(0x44);
         s1 = MenuMsg_GetStringPtr(0x45);
         break;
     case 5:
-        func_ov001_0219ce94(8, 0, 0x6C, 0xA8, 0);
+        Menu_DrawPackSprite634(8, 0, 0x6C, 0xA8, 0);
         s0 = MenuMsg_GetStringPtr(0x45);
         s1 = MenuMsg_GetStringPtr(0x46);
         break;
@@ -441,15 +441,15 @@ void Menu_DrawPartySummaryMainCards(void) {
             MenuText_QueueRangeSub(name, name + 8, (u16)(x + 8), (u16)(y + 0x44), 0xD, 1);
         }
         if (hide == 0) {
-            func_ov001_0219cc48((s16)(x + 8), (s16)(y + 0x18), i, 0);
+            Menu_DrawPortraitOam((s16)(x + 8), (s16)(y + 0x18), i, 0);
         }
-        func_ov001_0219c408(ch->hpQ4 >> 4, (s16)(x + 0x30), (s16)(y + 0x20), 4, 1, 0x2E0, 2,
+        Menu_DrawOamNumber(ch->hpQ4 >> 4, (s16)(x + 0x30), (s16)(y + 0x20), 4, 1, 0x2E0, 2,
                             0, 0, 0);
-        func_ov001_0219c408(ch->mpQ4 >> 4, (s16)(x + 0x38), (s16)(y + 0x30), 3, 1, 0x2E0, 2,
+        Menu_DrawOamNumber(ch->mpQ4 >> 4, (s16)(x + 0x38), (s16)(y + 0x30), 3, 1, 0x2E0, 2,
                             0, 0, 0);
-        func_ov001_0219c408(ch->level, (s16)(x + 0x18), (s16)(y + 0x3A), 2, 0, 0x2E0, 2, 0, 0,
+        Menu_DrawOamNumber(ch->level, (s16)(x + 0x18), (s16)(y + 0x3A), 2, 0, 0x2E0, 2, 0, 0,
                             0);
-        func_ov001_0219c408((u16)HW_DivMod(ch->exp, 100), (s16)(x + 0x3E), (s16)(y + 0x3A), 2,
+        Menu_DrawOamNumber((u16)HW_DivMod(ch->exp, 100), (s16)(x + 0x3E), (s16)(y + 0x3A), 2,
                             1, 0x2E0, 2, 0, 0, 0);
 
         if (i == 2) {
@@ -476,7 +476,7 @@ void Menu_DrawPartyHpMpMainCards(s32 itemId) {
         const u16 *name = NameTable_GetPartyOrNpcName(ch->charId);
 
         MenuText_QueueRangeSub(name, name + 8, (u16)(x + 0xA), (u16)(y + 0x2A), 0xD, 1);
-        func_ov001_0219cc48((s16)(x + 8), (s16)(y + 8), i, 0);
+        Menu_DrawPortraitOam((s16)(x + 8), (s16)(y + 8), i, 0);
         Menu_DrawNumber(ch->level, (u16)(x + 0x40), (u16)(y + 8), 2, 0, 0xC0, 0);
         Menu_DrawLabel16(&data_ov001_021c5790[data_ov001_021c7558[ch->flags.bits.element] * 0x10],
                          (u16)(x + 0x30), (u16)(y + 0x18));
@@ -520,7 +520,7 @@ void Menu_DrawPartyStatBoostMainCards(s32 itemId) {
         const u16 *name = NameTable_GetPartyOrNpcName(ch->charId);
 
         MenuText_QueueRangeSub(name, name + 8, (u16)(x + 0xA), (u16)(y + 0x2A), 0xD, 1);
-        func_ov001_0219cc48((s16)(x + 8), (s16)(y + 8), i, 0);
+        Menu_DrawPortraitOam((s16)(x + 8), (s16)(y + 8), i, 0);
         Menu_DrawNumber(ch->level, (u16)(x + 0x40), (u16)(y + 8), 2, 0, 0xC0, 0);
         Menu_DrawLabel16(&data_ov001_021c5790[data_ov001_021c7558[ch->flags.bits.element] * 0x10],
                          (u16)(x + 0x30), (u16)(y + 0x18));

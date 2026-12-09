@@ -112,8 +112,8 @@ extern void func_02002a1c(void);
 extern void func_020060fc(s32 ch, s16 seId);
 extern void GlyphStr_CopyRange(u16 *dst, const u16 *start, const u16 *end);
 extern s32 GlyphStr_FindNewlineIndex(const u16 *start, const u16 *end);
-extern void func_ov001_02196598(s32 a, s32 b);
-extern void func_ov001_02196c90(u32 frames);
+extern void Menu_FadeTransitionToState(s32 a, s32 b);
+extern void Menu_WaitFramesOrTouch(u32 frames);
 extern void Menu_SyncBattleFormation(void);
 extern void Menu_UpdateMainAltText(void);
 extern void Menu_OpenSubWindow(MenuStateDesc *desc, s32 mode);
@@ -174,12 +174,12 @@ void Menu_HandleAmigoCommentAction(MenuStateDesc *desc) {
         data_ov001_021e9d58.unk_3A = -1;
         GlyphStr_CopyRange(data_ov001_021ea63c, data_ov001_021e9c8c, data_ov001_021e9c8c + 0x29);
         GlyphStr_CopyRange(data_02075904, data_ov001_021e9c8c, data_ov001_021e9c8c + 0x29);
-        func_ov001_02196598(0x17, 1);
+        Menu_FadeTransitionToState(0x17, 1);
         return;
     case 5:
         func_020060fc(4, 0x66);
         data_ov001_021e9d58.unk_3A = -1;
-        func_ov001_02196598(0x17, 1);
+        Menu_FadeTransitionToState(0x17, 1);
         return;
     case 6:
     case 7:
@@ -543,7 +543,7 @@ void Menu_HandleSaveSlotSelect(MenuStateDesc *desc) {
     }
     data_ov001_021ed358.unk_9E = 0x30;
     Menu_OpenSubWindow(desc, 6);
-    func_ov001_02196c90(1);
+    Menu_WaitFramesOrTouch(1);
     Menu_SyncBattleFormation();
     if (Save_WriteFullSlot((u16)(desc->unk_08 + desc->unk_04)) != 0) {
         func_020060fc(4, 0xB7);
@@ -557,7 +557,7 @@ void Menu_HandleSaveSlotSelect(MenuStateDesc *desc) {
     } else {
         data_ov001_021ed358.unk_9E = 0x49;
         Menu_OpenSubWindow(NULL, 6);
-        func_ov001_02196c90(1);
+        Menu_WaitFramesOrTouch(1);
         func_02002a1c();
     }
 }

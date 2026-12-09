@@ -36,7 +36,7 @@ extern MenuTextMgrSub data_ov001_02203158;
 
 extern void Mem_Fill(void *dst, u32 size, u32 value);
 extern u16 GlyphStr_LenUntilDelim(const u16 *start, const u16 *end);
-extern void func_ov001_021ac570(u16 *dst, const u16 *src);
+extern void GlyphStr_FormatAndExpand(u16 *dst, const u16 *src);
 
 void MenuText_QueueFormattedSub(const u16 *str, const u16 *unused, s16 x, s16 y, u16 color,
                                 u16 align) {
@@ -51,7 +51,7 @@ void MenuText_QueueFormattedSub(const u16 *str, const u16 *unused, s16 x, s16 y,
     buf = data_ov001_021ed418;
     entry = &data_ov001_02203158.queue->entries[idx];
     Mem_Fill(buf, 200, 0xFFFFFFFF);
-    func_ov001_021ac570(buf, str);
+    GlyphStr_FormatAndExpand(buf, str);
     entry->len = GlyphStr_LenUntilDelim(buf, data_ov001_021ed4e0);
     entry->textPtr = buf;
     entry->flags.color = color;

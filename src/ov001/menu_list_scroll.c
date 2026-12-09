@@ -105,11 +105,11 @@ extern MenuLayoutState data_ov001_02233258;
 extern void func_02002a1c(void);
 extern void Gx2d_ClearBgRect(void *gx, const void *rect, s32 bg, s32 markDirty);
 extern void func_020060fc(s32 ch, s16 seId);
-extern void func_ov001_02196c90(u32 frames);
+extern void Menu_WaitFramesOrTouch(u32 frames);
 extern void Menu_SyncBattleFormation(void);
 extern void Menu_ApplyMainBgCntPreset(Gx2dState *gx, s32 preset);
 extern void Menu_UpdateMainAltText(void);
-extern void func_ov001_021ac818(u16 id, u16 page);
+extern void Encyclopedia_LoadCharProfileDesc(u16 id, u16 page);
 extern void MenuText_ResetSlots(void *p);
 extern void Menu_OpenSubWindow(MenuStateDesc *desc, s32 mode);
 extern void Menu_InitScrollbar(u32 totalCount, u32 visibleCount);
@@ -151,7 +151,7 @@ void Menu_Popup_LoadSaveSlot(void) {
         func_020060fc(4, 0x65);
         data_ov001_021ed358.unk_9E = 0x34;
         Menu_OpenSubWindow(NULL, 6);
-        func_ov001_02196c90(1);
+        Menu_WaitFramesOrTouch(1);
         if (Save_LoadFullSlot(data_ov001_021ed358.unk_A0) != 0) {
             if (data_0207326c.flags.bits.sharedDirty != 0) {
                 func_020060fc(4, 0x67);
@@ -170,7 +170,7 @@ void Menu_Popup_LoadSaveSlot(void) {
         } else {
             data_ov001_021ed358.unk_9E = 0x4A;
             Menu_OpenSubWindow(NULL, 6);
-            func_ov001_02196c90(1);
+            Menu_WaitFramesOrTouch(1);
             func_02002a1c();
         }
         break;
@@ -191,7 +191,7 @@ void Menu_Popup_EraseSaveSlot(void) {
         }
         data_ov001_021ed358.unk_9E = 0x38;
         Menu_OpenSubWindow(NULL, 6);
-        func_ov001_02196c90(1);
+        Menu_WaitFramesOrTouch(1);
         if (Save_ClearSlotSummary(data_ov001_021ed358.unk_A0) != 0) {
             data_ov001_021ed158.flags_2A4.bit0 = 0;
             return;
@@ -203,7 +203,7 @@ void Menu_Popup_EraseSaveSlot(void) {
         } else {
             data_ov001_021ed358.unk_9E = 0x4B;
             Menu_OpenSubWindow(NULL, 6);
-            func_ov001_02196c90(1);
+            Menu_WaitFramesOrTouch(1);
             func_02002a1c();
         }
         break;
@@ -220,7 +220,7 @@ void Menu_Popup_SaveSlot(void) {
         func_020060fc(4, 0x65);
         data_ov001_021ed358.unk_9E = 0x30;
         Menu_OpenSubWindow(NULL, 6);
-        func_ov001_02196c90(1);
+        Menu_WaitFramesOrTouch(1);
         Menu_SyncBattleFormation();
         if (Save_WriteFullSlot(data_ov001_021ed358.unk_A0) != 0) {
             func_020060fc(4, 0xB7);
@@ -234,7 +234,7 @@ void Menu_Popup_SaveSlot(void) {
         } else {
             data_ov001_021ed358.unk_9E = 0x49;
             Menu_OpenSubWindow(NULL, 6);
-            func_ov001_02196c90(1);
+            Menu_WaitFramesOrTouch(1);
             func_02002a1c();
         }
         break;
@@ -289,7 +289,7 @@ void Menu_Popup_DeleteAmigoRecord(void) {
             data_ov001_021eda58.unk_FE--;
         }
         idx = data_ov001_021eda58.unk_FE;
-        func_ov001_021ac818((u16)table[idx].enemyId, data_ov001_021edb58.unk_00);
+        Encyclopedia_LoadCharProfileDesc((u16)table[idx].enemyId, data_ov001_021edb58.unk_00);
         data_ov001_021eda58.subState = 0x15;
         data_ov001_021eda58.unk_CE = -1;
         Menu_UpdateMainAltText();

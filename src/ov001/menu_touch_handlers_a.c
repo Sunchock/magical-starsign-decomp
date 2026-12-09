@@ -220,9 +220,9 @@ extern MenuTouchLayoutState data_ov001_02233258;
 extern void func_02002f34(ScreenBuf *scr, const void *src, u32 palIdx, u32 size);
 extern void Gx2d_ClearBgRect(ScreenBuf *screen, const void *rect, s32 bg, s32 markDirty);
 extern void func_020060fc(s32 ch, s16 seId);
-extern void func_ov001_02196598(s32 a, s32 b);
-extern void func_ov001_0219711c(s32 a);
-extern void func_ov001_02197464(s32 a);
+extern void Menu_FadeTransitionToState(s32 a, s32 b);
+extern void Menu_SlideOutState(s32 a);
+extern void Menu_SlideInState(s32 a);
 extern void Menu_ApplyMainBgCntPreset(void *gx, s32 preset);
 extern void Menu_UpdateMainAltText(void);
 extern void Menu_UpdateMainBg1AltText(void);
@@ -311,7 +311,7 @@ void Menu_HandleInvItemSelect(MenuStateDesc *param, s32 confirm) {
         data_ov001_02233158.unk_E2 = data_ov001_021e5958.count;
         data_ov001_02233158.unk_E8 = 0;
         data_ov001_02233158.flags_128.bit26 = 1;
-        func_ov001_02197464(data_ov001_021eda58.state);
+        Menu_SlideInState(data_ov001_021eda58.state);
         data_ov001_021ed158.flagsA24.bit6 = 0;
         data_ov001_021ed158.flagsA24.bit7 = 0;
         data_ov001_021ed158.flagsA24.bit8 = 0;
@@ -359,7 +359,7 @@ void Menu_HandleInvListAction(MenuStateDesc *param) {
         func_020060fc(4, 0x66);
         data_ov001_021e5958.unk_D8 = -1;
         data_ov001_021eda58.unk_D4 = -1;
-        func_ov001_0219711c(0);
+        Menu_SlideOutState(0);
         Menu_EnterRootState();
         Menu_UpdateMainAltText();
         data_ov001_02233158.flags_128.bit26 = 1;
@@ -406,13 +406,13 @@ void Menu_HandlePlanetSelect(MenuStateDesc *param) {
             data_ov001_02233258.unk_32 = 7;
         }
         Menu_BuildPlanetNotesList();
-        func_ov001_02197464(0xB);
+        Menu_SlideInState(0xB);
         Menu_EnterState0B();
         Menu_UpdateMainAltText();
         break;
     case 7:
         func_020060fc(4, 0x66);
-        func_ov001_0219711c(0);
+        Menu_SlideOutState(0);
         Menu_EnterRootState();
         Menu_UpdateMainAltText();
         break;
@@ -427,7 +427,7 @@ void Menu_HandlePlanetEntrySelect(MenuStateDesc *param) {
     if (param->unk_04 == 0) {
         func_020060fc(4, 0x66);
         data_ov001_021e5a58.unk_48 = -1;
-        func_ov001_0219711c(0xA);
+        Menu_SlideOutState(0xA);
         Menu_EnterState0A();
         Menu_UpdateMainAltText();
         return;
@@ -468,7 +468,7 @@ void Menu_HandlePlanetEntrySelect(MenuStateDesc *param) {
     if (entry->type == 1) {
         func_020060fc(4, 0x65);
         data_ov001_021eda58.unk_F0 = entry->unk_06;
-        func_ov001_02196598(0xC, 1);
+        Menu_FadeTransitionToState(0xC, 1);
     }
 }
 
@@ -476,7 +476,7 @@ void Menu_HandlePlanetNoteBack(MenuStateDesc *param) {
     if (param->unk_04 == 0) {
         func_020060fc(4, 0x66);
         data_ov001_021e5a58.unk_58 = -1;
-        func_ov001_02196598(0xB, 1);
+        Menu_FadeTransitionToState(0xB, 1);
     }
 }
 
@@ -505,7 +505,7 @@ void Menu_HandleMagicTabOrSlot(MenuStateDesc *param) {
         return;
     case 2:
         func_020060fc(4, 0x66);
-        func_ov001_0219711c(0);
+        Menu_SlideOutState(0);
         Menu_EnterRootState();
         Menu_UpdateMainAltText();
         func_02002f34(&data_ov001_021dc220, data_ov001_021c54ac, 0xF, 0x20);
@@ -518,7 +518,7 @@ void Menu_HandleMagicTabOrSlot(MenuStateDesc *param) {
             if (!magic[data_ov001_021c564c[param->unk_04 - 3].unk_06].bits.bit1) {
                 data_ov001_02233258.unk_38 =
                     (s16)(magic[data_ov001_021c564c[param->unk_04 - 3].unk_06].bits.element - 1);
-                func_ov001_02196598(0xF, 0);
+                Menu_FadeTransitionToState(0xF, 0);
                 return;
             }
             data_ov001_02233158.flags_13C.bit6 = 1;
@@ -527,7 +527,7 @@ void Menu_HandleMagicTabOrSlot(MenuStateDesc *param) {
             data_ov001_02233158.flags_13C.bit5 = 1;
         }
         data_ov001_021ed358.itemId = (u16)(param->unk_04 - 3);
-        func_ov001_02197464(0xE);
+        Menu_SlideInState(0xE);
         Menu_EnterState0E();
         Menu_UpdateMainAltText();
         func_02002f34(&data_ov001_021dc220, data_ov001_021c54ac, 0xF, 0x20);
@@ -547,7 +547,7 @@ void Menu_HandleMagicDetailBack(MenuStateDesc *param) {
         data_ov001_02233158.flags_128.bit9 = 1;
     }
     Gx2d_ClearBgRect(&data_ov001_021dc220, NULL, 1, 1);
-    func_ov001_0219711c(0xD);
+    Menu_SlideOutState(0xD);
     Menu_EnterState0D();
     Menu_UpdateMainAltText();
     Gx2d_ClearBgRect(&data_ov001_021e0d3c, NULL, 1, 1);
@@ -557,7 +557,7 @@ void Menu_HandleMagicDetailBack(MenuStateDesc *param) {
 void Menu_HandleMagicSlotUnlockBack(MenuStateDesc *param) {
     if (param->unk_04 == 0) {
         func_020060fc(4, 0x66);
-        func_ov001_02196598(0xD, 0);
+        Menu_FadeTransitionToState(0xD, 0);
     }
 }
 
@@ -583,7 +583,7 @@ void Menu_HandleEncyclopediaCategory(MenuStateDesc *param) {
         }
         data_ov001_02233158.flags_128.bit1 = 1;
         data_ov001_02233158.flags_13C.bit2 = 1;
-        func_ov001_02197464(0x11);
+        Menu_SlideInState(0x11);
         Menu_EnterState11_Bestiary();
         Menu_UpdateMainAltText();
         break;
@@ -604,7 +604,7 @@ void Menu_HandleEncyclopediaCategory(MenuStateDesc *param) {
         }
         data_ov001_02233158.flags_128.bit1 = 1;
         data_ov001_02233158.flags_13C.bit2 = 1;
-        func_ov001_02197464(0x12);
+        Menu_SlideInState(0x12);
         Menu_EnterState12();
         Menu_UpdateMainAltText();
         break;
@@ -625,7 +625,7 @@ void Menu_HandleEncyclopediaCategory(MenuStateDesc *param) {
         }
         data_ov001_02233158.flags_128.bit1 = 1;
         data_ov001_02233158.flags_13C.bit2 = 1;
-        func_ov001_02197464(0x13);
+        Menu_SlideInState(0x13);
         Menu_EnterState13();
         Menu_UpdateMainAltText();
         break;
@@ -646,14 +646,14 @@ void Menu_HandleEncyclopediaCategory(MenuStateDesc *param) {
         }
         data_ov001_02233158.flags_128.bit1 = 1;
         data_ov001_02233158.flags_13C.bit2 = 1;
-        func_ov001_02197464(0x14);
+        Menu_SlideInState(0x14);
         Menu_EnterState14();
         Menu_UpdateMainAltText();
         break;
     case 4:
         func_020060fc(4, 0x66);
         data_ov001_02233158.flags_128.bit20 = 1;
-        func_ov001_0219711c(0);
+        Menu_SlideOutState(0);
         Menu_EnterRootState();
         Menu_UpdateMainAltText();
         data_ov001_02233158.flags_128.bit1 = 1;

@@ -33,7 +33,7 @@ extern const u16 *NameTable_GetStringPtr(s32 tableId, u16 index);
 extern const u16 *MenuMsg_GetStringPtr(s32 index);
 extern u8 func_0200dcb0(u16 id);
 extern void MenuText_QueueRangeAltSub(const u16 *start, const u16 *end, u16 x, u16 y, u16 color);
-extern void func_ov001_021abd2c(s32 a, s32 b);
+extern void MenuText_SetLastOamEntryFlagsSub(s32 a, s32 b);
 
 void Bestiary_QueueBgText(BestiaryMenuListParam *param) {
     if (data_ov001_021ed158.bits.detailOpen == 0) {
@@ -53,7 +53,7 @@ void Bestiary_QueueBgText(BestiaryMenuListParam *param) {
                 s1 = MenuMsg_GetStringPtr(0x22);
             }
             MenuText_QueueRangeAltSub(s0, s1, 4, (u16)(i + 2), 0xD);
-            func_ov001_021abd2c(1, 0);
+            MenuText_SetLastOamEntryFlagsSub(1, 0);
             entry++;
         }
     } else {
@@ -65,17 +65,17 @@ void Bestiary_QueueBgText(BestiaryMenuListParam *param) {
         s0 = MenuMsg_GetStringPtr(0x1D);
         s1 = MenuMsg_GetStringPtr(0x1E);
         MenuText_QueueRangeAltSub(s0, s1, 8, 2, 0xD);
-        func_ov001_021abd2c(1, 0);
+        MenuText_SetLastOamEntryFlagsSub(1, 0);
 
         s0 = MenuMsg_GetStringPtr(0x1E);
         s1 = MenuMsg_GetStringPtr(0x1F);
         MenuText_QueueRangeAltSub(s0, s1, 8, 4, 0xD);
-        func_ov001_021abd2c(1, 0);
+        MenuText_SetLastOamEntryFlagsSub(1, 0);
 
         s0 = MenuMsg_GetStringPtr(0x1F);
         s1 = MenuMsg_GetStringPtr(0x20);
         MenuText_QueueRangeAltSub(s0, s1, 8, 5, 0xD);
-        func_ov001_021abd2c(1, 0);
+        MenuText_SetLastOamEntryFlagsSub(1, 0);
 
         if (func_0200dcb0((u16)entry->enemyId) != 0) {
             MenuText_QueueRangeAltSub(data_ov001_021ed4e0, data_ov001_021edb20, 2, 7, 0xD);

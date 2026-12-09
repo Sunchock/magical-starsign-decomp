@@ -205,14 +205,14 @@ extern s32 ShopCart_GetItemQty(u32 itemId);
 extern u16 ShopCart_GetTotalQty(void);
 extern s32 ShopCart_CanAddToCart(s32 itemId, s32 qty, s32 isBuy);
 extern BOOL AmigoMsg_CanInsertNewline(void);
-extern void func_ov001_0219b018(u16 slot, Vec2s *outPos);
-extern void func_ov001_0219c8c0(u16 count, u16 scrollOffset, s32 x, s32 y, s32 mode);
-extern void func_ov001_0219cda8(s32 spriteId, s32 x, s32 y);
-extern void func_ov001_0219cf0c(s32 spriteId, s32 frame, s32 x, s32 y, u16 flags);
-extern void func_ov001_0219cf84(s32 spriteId, s32 frame, s32 x, s32 y, u16 flags);
+extern void PartyOrder_GetSlotScreenPos(u16 slot, Vec2s *outPos);
+extern void Menu_DrawListPageIndicator(u16 count, u16 scrollOffset, s32 x, s32 y, s32 mode);
+extern void Menu_DrawIconSpritePrio2(s32 spriteId, s32 x, s32 y);
+extern void Menu_DrawPackSprite630(s32 spriteId, s32 frame, s32 x, s32 y, u16 flags);
+extern void Menu_DrawPackSprite62C(s32 spriteId, s32 frame, s32 x, s32 y, u16 flags);
 extern void Menu_DrawShopMoneyAndCartTotal(void);
 extern void Menu_DrawMainCharStatsHeader(u16 slot);
-extern void func_ov001_021abc44(s32 a0, s32 a1);
+extern void MenuText_SetLastBgEntryFlagsSub(s32 a0, s32 a1);
 
 void Menu_DrawAmigoCommentEditor(MenuStateDesc *desc);
 void Encyclopedia_DrawCharsScreen(MenuStateDesc *desc);
@@ -227,10 +227,10 @@ void Encyclopedia_DrawOrbsOrItemsScreen(MenuStateDesc *desc) {
 
         switch (sel) {
         case 0:
-            func_ov001_0219cf84(0x14, 0, pos->x, pos->y, 0);
+            Menu_DrawPackSprite62C(0x14, 0, pos->x, pos->y, 0);
             break;
         case 1:
-            func_ov001_0219cf84(0x15, 0, pos->x, pos->y, 0);
+            Menu_DrawPackSprite62C(0x15, 0, pos->x, pos->y, 0);
             break;
         case 4:
             Menu_DrawIconSprite(0x50, 0, pos->x, pos->y, 0);
@@ -261,16 +261,16 @@ void Encyclopedia_DrawOrbsOrItemsScreen(MenuStateDesc *desc) {
         u16 i;
 
         if (data_ov001_02233258.flags24.bit3 == 0) {
-            func_ov001_0219cf84(0x14, 0, data_ov001_021c554c[0].x, data_ov001_021c554c[0].y, 0);
+            Menu_DrawPackSprite62C(0x14, 0, data_ov001_021c554c[0].x, data_ov001_021c554c[0].y, 0);
             if (desc->unk_04 >= 9) {
-                func_ov001_0219cda8(
+                Menu_DrawIconSpritePrio2(
                     0x2D, 8, (s16)((desc->unk_04 - 9) * data_ov001_02209758.lineHeight + 0x28));
             } else {
                 u16 top = desc->scrollOffset;
                 u16 idx = data_ov001_021eda58.index;
 
                 if (idx >= top && (s32)idx < (s32)(top + 8)) {
-                    func_ov001_0219cda8(
+                    Menu_DrawIconSpritePrio2(
                         0x2D, 8, (s16)((idx - top) * data_ov001_02209758.lineHeight + 0x28));
                 }
             }
@@ -288,7 +288,7 @@ void Encyclopedia_DrawOrbsOrItemsScreen(MenuStateDesc *desc) {
         }
     } else {
         if (data_ov001_02233258.flags24.bit3 == 0) {
-            func_ov001_0219cf84(0x15, 0, data_ov001_021c5550[0].x, data_ov001_021c5550[0].y, 0);
+            Menu_DrawPackSprite62C(0x15, 0, data_ov001_021c5550[0].x, data_ov001_021c5550[0].y, 0);
         }
     }
 
@@ -305,10 +305,10 @@ void Encyclopedia_DrawSpellsOrSkillsScreen(MenuStateDesc *desc) {
 
         switch (sel) {
         case 0:
-            func_ov001_0219cf84(0x14, 0, pos->x, pos->y, 0);
+            Menu_DrawPackSprite62C(0x14, 0, pos->x, pos->y, 0);
             break;
         case 1:
-            func_ov001_0219cf84(0x15, 0, pos->x, pos->y, 0);
+            Menu_DrawPackSprite62C(0x15, 0, pos->x, pos->y, 0);
             break;
         case 4:
             Menu_DrawIconSprite(0x50, 0, pos->x, pos->y, 0);
@@ -339,16 +339,16 @@ void Encyclopedia_DrawSpellsOrSkillsScreen(MenuStateDesc *desc) {
         u16 i;
 
         if (data_ov001_02233258.flags24.bit3 == 0) {
-            func_ov001_0219cf84(0x14, 0, data_ov001_021c554c[0].x, data_ov001_021c554c[0].y, 0);
+            Menu_DrawPackSprite62C(0x14, 0, data_ov001_021c554c[0].x, data_ov001_021c554c[0].y, 0);
             if (desc->unk_04 >= 9) {
-                func_ov001_0219cda8(
+                Menu_DrawIconSpritePrio2(
                     0x2D, 8, (s16)((desc->unk_04 - 9) * data_ov001_02209758.lineHeight + 0x28));
             } else {
                 u16 top = desc->scrollOffset;
                 u16 idx = data_ov001_021eda58.index;
 
                 if (idx >= top && (s32)idx < (s32)(top + 8)) {
-                    func_ov001_0219cda8(
+                    Menu_DrawIconSpritePrio2(
                         0x2D, 8, (s16)((idx - top) * data_ov001_02209758.lineHeight + 0x28));
                 }
             }
@@ -366,7 +366,7 @@ void Encyclopedia_DrawSpellsOrSkillsScreen(MenuStateDesc *desc) {
         }
     } else {
         if (data_ov001_02233258.flags24.bit3 == 0) {
-            func_ov001_0219cf84(0x15, 0, data_ov001_021c5550[0].x, data_ov001_021c5550[0].y, 0);
+            Menu_DrawPackSprite62C(0x15, 0, data_ov001_021c5550[0].x, data_ov001_021c5550[0].y, 0);
         }
     }
 
@@ -391,10 +391,10 @@ void Encyclopedia_DrawCharsScreen(MenuStateDesc *desc) {
 
             switch (sel) {
             case 0:
-                func_ov001_0219cf84(0x14, 0, pos->x, pos->y, 0);
+                Menu_DrawPackSprite62C(0x14, 0, pos->x, pos->y, 0);
                 break;
             case 1:
-                func_ov001_0219cf84(0x15, 0, pos->x, pos->y, 0);
+                Menu_DrawPackSprite62C(0x15, 0, pos->x, pos->y, 0);
                 break;
             case 4:
                 Menu_DrawIconSprite(0x50, 0, pos->x, pos->y, 0);
@@ -413,9 +413,9 @@ void Encyclopedia_DrawCharsScreen(MenuStateDesc *desc) {
                 break;
             case 7:
                 if (data_ov001_021eda58.index == 0) {
-                    func_ov001_0219cf84(0x17, 0, pos->x, pos->y, 0);
+                    Menu_DrawPackSprite62C(0x17, 0, pos->x, pos->y, 0);
                 } else {
-                    func_ov001_0219cf84(0x16, 0, pos->x, pos->y, 0);
+                    Menu_DrawPackSprite62C(0x16, 0, pos->x, pos->y, 0);
                 }
                 break;
             case 8:
@@ -431,16 +431,16 @@ void Encyclopedia_DrawCharsScreen(MenuStateDesc *desc) {
         u16 i;
 
         if (data_ov001_02233258.flags24.bit3 == 0) {
-            func_ov001_0219cf84(0x14, 0, data_ov001_021c554c[0].x, data_ov001_021c554c[0].y, 0);
+            Menu_DrawPackSprite62C(0x14, 0, data_ov001_021c554c[0].x, data_ov001_021c554c[0].y, 0);
             if (desc->unk_04 >= 9) {
-                func_ov001_0219cda8(
+                Menu_DrawIconSpritePrio2(
                     0x2D, 8, (s16)((desc->unk_04 - 9) * data_ov001_02209758.lineHeight + 0x28));
             } else {
                 u16 top = desc->scrollOffset;
                 u16 idx = data_ov001_021eda58.index;
 
                 if (idx >= top && (s32)idx < (s32)(top + 8)) {
-                    func_ov001_0219cda8(
+                    Menu_DrawIconSpritePrio2(
                         0x2D, 8, (s16)((idx - top) * data_ov001_02209758.lineHeight + 0x28));
                 }
             }
@@ -468,7 +468,7 @@ void Encyclopedia_DrawCharsScreen(MenuStateDesc *desc) {
         EncyclopediaCharEntry *charInfo;
 
         if (data_ov001_02233258.flags24.bit3 == 0) {
-            func_ov001_0219cf84(0x15, 0, data_ov001_021c5550[0].x, data_ov001_021c5550[0].y, 0);
+            Menu_DrawPackSprite62C(0x15, 0, data_ov001_021c5550[0].x, data_ov001_021c5550[0].y, 0);
         }
 
         data_ov001_02209758.flags |= 0x20;
@@ -531,7 +531,7 @@ void Encyclopedia_DrawCharsScreen(MenuStateDesc *desc) {
             if (data_ov001_021ed458.endMarker != 0xFFFF) {
                 MenuText_QueueRangeSub(data_ov001_021ed4e0, data_ov001_021edb20, 0x38, 0x54, 0xD,
                                        1);
-                func_ov001_021abc44(0, 1);
+                MenuText_SetLastBgEntryFlagsSub(0, 1);
             }
         }
 
@@ -543,18 +543,18 @@ void Encyclopedia_DrawCharsScreen(MenuStateDesc *desc) {
             const u16 *p1;
 
             MenuText_QueueRangeSub(s0, s1, 0x20, 0x44, 0xD, 1);
-            func_ov001_021abc44(0, 1);
+            MenuText_SetLastBgEntryFlagsSub(0, 1);
 
             p0 = NameTable_GetStringPtr(0, (u16)charInfo->bits.unk_04);
             p1 = NameTable_GetStringPtr(0, (u16)(charInfo->bits.unk_04 + 1));
             MenuText_QueueRangeSub(p0, p1, (u16)(w + 0x24), 0x44, 0xD, 1);
-            func_ov001_021abc44(0, 1);
+            MenuText_SetLastBgEntryFlagsSub(0, 1);
 
             data_ov001_021edb58.unk_28 = (u16)charInfo->bits.unk_0E;
             s0 = MenuMsg_GetStringPtr(0x28);
             s1 = MenuMsg_GetStringPtr(0x29);
             MenuText_QueueFormattedSub(s0, s1, 0x18, 0x84, 0xD, 1);
-            func_ov001_021abc44(0, 1);
+            MenuText_SetLastBgEntryFlagsSub(0, 1);
             data_ov001_021edb58.unk_28 = 0;
 
             switch (g_GameState.flags.bits.language) {
@@ -635,12 +635,12 @@ void Menu_DrawAmigoCommentEditor(MenuStateDesc *desc) {
         case 0:
         case 1:
         case 2:
-            func_ov001_0219cf0c((u16)(sel + 0xC), 0, (s16)(btn->x - 4), btn->y, 0);
+            Menu_DrawPackSprite630((u16)(sel + 0xC), 0, (s16)(btn->x - 4), btn->y, 0);
             break;
         case 3:
         case 4:
         case 5:
-            func_ov001_0219cf0c((u16)(sel + 0xC), 0, btn->x, btn->y, 0);
+            Menu_DrawPackSprite630((u16)(sel + 0xC), 0, btn->x, btn->y, 0);
             break;
         }
     }
@@ -649,18 +649,18 @@ void Menu_DrawAmigoCommentEditor(MenuStateDesc *desc) {
         u16 page = data_ov001_021e9d58.flags3C.unk_06;
         const MenuPoint16 *tab = &data_ov001_021c55cc[page];
 
-        func_ov001_0219cf0c((u16)(page + 0xC), 0, (s16)(tab->x - 4), tab->y, 0);
+        Menu_DrawPackSprite630((u16)(page + 0xC), 0, (s16)(tab->x - 4), tab->y, 0);
     }
 
     if (data_ov001_021e9d58.unk_3A >= 0 && data_ov001_021e9d58.unk_3A <= 0x59) {
         s16 x = (s16)(HW_DivMod(data_ov001_021e9d58.unk_3A, 0xF) * 0x10 + 0xB);
         s16 y = (s16)(HW_Div(data_ov001_021e9d58.unk_3A, 0xF) * 0x10 + 0x2A);
 
-        func_ov001_0219cf0c(0xB, 0, (s16)(x - 1), y, 0);
+        Menu_DrawPackSprite630(0xB, 0, (s16)(x - 1), y, 0);
     }
 
     if (AmigoMsg_CanInsertNewline() == 0) {
-        func_ov001_0219cf0c(0x13, 0, 0xE8, 0x80, 0);
+        Menu_DrawPackSprite630(0x13, 0, 0xE8, 0x80, 0);
     }
 
     switch (data_ov001_021edb58.unk_14) {
@@ -684,9 +684,9 @@ void Menu_DrawAmigoCommentEditor(MenuStateDesc *desc) {
             return;
         }
         if ((s32)data_ov001_021ea158.bits4C8.icon == data_ov001_021d3158.unk_1AA04[i]) {
-            func_ov001_0219cf0c(0xA, 0, (s16)(pos->x - 8), (s16)(pos->y - 8), 0);
+            Menu_DrawPackSprite630(0xA, 0, (s16)(pos->x - 8), (s16)(pos->y - 8), 0);
         }
-        func_ov001_0219cf0c((u16)(data_ov001_021d3158.unk_1AA04[i] + 2), 0, pos->x, pos->y, 1);
+        Menu_DrawPackSprite630((u16)(data_ov001_021d3158.unk_1AA04[i] + 2), 0, pos->x, pos->y, 1);
         i++;
         pos++;
     } while (i < 8);
@@ -707,7 +707,7 @@ void Menu_DrawFormationPartyScreen(MenuStateDesc *desc) {
         Vec2s pt;
         u16 spriteIdx;
 
-        func_ov001_0219b018((u16)data_ov001_021eda58.unk_D8, &pt);
+        PartyOrder_GetSlotScreenPos((u16)data_ov001_021eda58.unk_D8, &pt);
         spriteIdx = data_ov001_021e59e0[data_ov001_021eda58.unk_D8];
         if (spriteIdx != 0xFF) {
             Vec2s *spr = MenuPartySprite_GetPtr(spriteIdx);
@@ -804,7 +804,7 @@ void Menu_DrawShopBuyListScreen(MenuStateDesc *desc) {
         const u16 *s0;
         const u16 *s1;
 
-        func_ov001_0219cda8(
+        Menu_DrawIconSpritePrio2(
             0x23, 0x18, (s16)(data_ov001_021eda58.unk_D4 * data_ov001_02209758.lineHeight + 0x32));
         itemId = (u16)data_ov001_021e9da8[desc->scrollOffset + data_ov001_021eda58.unk_D4].itemId;
         cartQty = ShopCart_GetItemQty(itemId);
@@ -835,7 +835,7 @@ void Menu_DrawShopBuyListScreen(MenuStateDesc *desc) {
         const u16 *s0;
         const u16 *s1;
 
-        func_ov001_0219cda8(
+        Menu_DrawIconSpritePrio2(
             0x23, 0x18, (s16)((desc->unk_04 - 6) * data_ov001_02209758.lineHeight + 0x32));
         itemId = (u16)data_ov001_021e9da8[desc->scrollOffset + (desc->unk_04 - 6)].itemId;
         if (ShopCart_CanAddToCart(itemId, 1, 1) != 0) {
@@ -884,7 +884,7 @@ void Menu_DrawShopBuyListScreen(MenuStateDesc *desc) {
     }
 
     Menu_DrawShopMoneyAndCartTotal();
-    func_ov001_0219c8c0(data_ov001_021edb58.shopCount, desc->scrollOffset, 0, 0, 1);
+    Menu_DrawListPageIndicator(data_ov001_021edb58.shopCount, desc->scrollOffset, 0, 0, 1);
     data_ov001_021dc158.bgHofs[0] = 0;
     data_ov001_021dc158.bgVofs[0] = 0;
     data_ov001_021dc158.bgHofs[1] = 0;

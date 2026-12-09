@@ -51,7 +51,7 @@ extern const u16 *NameTable_GetStringPtr(s32 tableId, u16 index);
 extern const u16 *MenuMsg_GetStringPtr(s32 index);
 extern u16 Menu_ClampAddU16(u16 cur, u16 max, u16 delta);
 extern void Menu_DrawSubAmigoBadge(void);
-extern void func_ov001_021abd2c(s32 a, s32 b);
+extern void MenuText_SetLastOamEntryFlagsSub(s32 a, s32 b);
 extern void MenuText_QueueRangeAltSub(const u16 *start, const u16 *end, u16 x, u16 y, u16 color);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
@@ -140,7 +140,7 @@ void Menu_QueueEquipPopupItemNames(MenuStateDesc *desc) {
             s1 = NameTable_GetStringPtr(8, (u16)(entry->itemId + 1));
         }
         MenuText_QueueRangeAltSub(s0, s1, 0xB, i, 0xD);
-        func_ov001_021abd2c(1, 0);
+        MenuText_SetLastOamEntryFlagsSub(1, 0);
         i++;
         entry++;
     } while (i < visCount);

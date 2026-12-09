@@ -139,7 +139,7 @@ extern void *Gx2d_AllocOam(void *gx, u16 count);
 
 extern void Menu_ProcessSubGfxDirtyReqs(void *flags);
 extern void Menu_ProcessMainGfxDirtyReqs(void *flags);
-extern void func_ov001_0219b68c(void);
+extern void PartyOrder_InitFormationSprites(void);
 extern void Party_RefreshAllEquipStats(void);
 extern void Menu_InitPartyList(MenuPartyCtx *list);
 extern void GlyphVars_Reset(void *p);
@@ -326,5 +326,5 @@ void Menu_SyncPartyState(MenuPartyCtx *list) {
     list->money = g_GameState.money;
     list->mapId = g_GameState.currentMapId;
     Party_RefreshAllEquipStats();
-    func_ov001_0219b68c();
+    PartyOrder_InitFormationSprites();
 }

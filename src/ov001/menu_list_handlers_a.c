@@ -87,8 +87,8 @@ extern MenuListDirtyFlags data_ov001_02233158;
 
 extern void func_02002a1c(void);
 extern void func_020060fc(s32 ch, s16 seId);
-extern void func_ov001_02196c90(u32 frames);
-extern void func_ov001_0219711c(s32 a);
+extern void Menu_WaitFramesOrTouch(u32 frames);
+extern void Menu_SlideOutState(s32 a);
 extern void Menu_UpdateMainAltText(void);
 extern void Menu_UpdateMainBg1AltText(void);
 extern void Menu_OpenSubWindow(MenuStateDesc *param, s32 mode);
@@ -115,7 +115,7 @@ void Menu_HandleSaveSlotNavRoot(MenuStateDesc *param) {
     switch (param->unk_04) {
     case 3:
         func_020060fc(4, 0x66);
-        func_ov001_0219711c(0);
+        Menu_SlideOutState(0);
         Menu_EnterRootState();
         Menu_UpdateMainAltText();
         data_ov001_02233158.flags_128.bit1 = 1;
@@ -167,11 +167,11 @@ void Menu_HandleSaveEraseConfirm(MenuStateDesc *param) {
         }
         data_ov001_021ed358.unk_9E = 0x38;
         Menu_OpenSubWindow(param, 6);
-        func_ov001_02196c90(1);
+        Menu_WaitFramesOrTouch(1);
         if (Save_EraseCardAndResetHeader() == 0) {
             data_ov001_021ed358.unk_9E = 0x4B;
             Menu_OpenSubWindow(NULL, 6);
-            func_ov001_02196c90(1);
+            Menu_WaitFramesOrTouch(1);
             func_02002a1c();
         }
         Menu_RequestExit(5);
@@ -189,7 +189,7 @@ void Menu_HandleSharedSaveConfirm(MenuStateDesc *param) {
     }
     func_020060fc(4, 0x65);
     if (data_02072f00[0] == 0xA) {
-        func_ov001_02196c90(1);
+        Menu_WaitFramesOrTouch(1);
         if (Save_BackupSharedBlock() != 0) {
             func_020060fc(4, 0xB7);
             Menu_RequestExit(5);
@@ -201,7 +201,7 @@ void Menu_HandleSharedSaveConfirm(MenuStateDesc *param) {
             } else {
                 data_ov001_021ed358.unk_9E = 0x49;
                 Menu_OpenSubWindow(NULL, 6);
-                func_ov001_02196c90(1);
+                Menu_WaitFramesOrTouch(1);
                 func_02002a1c();
             }
         }
@@ -235,7 +235,7 @@ void Menu_HandlePartyTargetSelect(MenuStateDesc *param, s32 confirm) {
         func_020060fc(4, 0x66);
         param->unk_06 = -1;
         data_ov001_021edb58.flagsDE.bit0 = 0;
-        func_ov001_0219711c(data_ov001_021eda58.state);
+        Menu_SlideOutState(data_ov001_021eda58.state);
         data_ov001_021eda58.subState = 0x15;
         data_ov001_021eda58.unk_CC = 0x13;
         Menu_UpdateMainAltText();
@@ -259,7 +259,7 @@ void Menu_HandlePartyTargetSelect(MenuStateDesc *param, s32 confirm) {
     case 6:
         if (Item_CheckEquipElement(ch, data_ov001_021ed358.itemId) == 0) {
             func_020060fc(4, 0x67);
-            func_ov001_02196c90(0xFFFF);
+            Menu_WaitFramesOrTouch(0xFFFF);
             return;
         }
         func_020060fc(4, 0x65);
@@ -271,14 +271,14 @@ void Menu_HandlePartyTargetSelect(MenuStateDesc *param, s32 confirm) {
             func_020060fc(4, 0x67);
             data_ov001_021ed358.unk_9E = 0xF;
             data_ov001_021edb58.unk_28 = ch->unk_34;
-            func_ov001_02196c90(0xFFFF);
+            Menu_WaitFramesOrTouch(0xFFFF);
             return;
         }
         func_020060fc(4, 0xFE);
         Character_SetElementFromOrb(ch, stats, data_ov001_021ed358.itemId);
         data_ov001_021edb58.unk_28 = ch->unk_34;
         data_ov001_021ed358.unk_9E = 0xE;
-        func_ov001_02196c90(0xFFFF);
+        Menu_WaitFramesOrTouch(0xFFFF);
         data_ov001_021ed158.flagsA24.bit8 = 1;
         break;
     }
@@ -299,7 +299,7 @@ void Menu_HandlePartyTargetSelect(MenuStateDesc *param, s32 confirm) {
     Menu_UpdateMainBg1AltText();
     param->unk_06 = -1;
     data_ov001_021edb58.flagsDE.bit0 = 0;
-    func_ov001_0219711c(data_ov001_021eda58.state);
+    Menu_SlideOutState(data_ov001_021eda58.state);
     data_ov001_021eda58.subState = 0x15;
     data_ov001_021eda58.unk_CC = 0x13;
     Menu_UpdateMainAltText();
@@ -319,7 +319,7 @@ void Menu_HandleEquipListSelect(MenuStateDesc *param, s32 confirm) {
         if (Item_CheckEquipElement(ch, (u16)data_ov001_021e8c6c[param->unk_08 + slot].itemId) == 0) {
             func_020060fc(4, 0x67);
             data_ov001_021ed158.flagsA24.bit8 = 1;
-            func_ov001_02196c90(0xFFFF);
+            Menu_WaitFramesOrTouch(0xFFFF);
             return;
         }
         func_020060fc(4, 0x65);
@@ -335,7 +335,7 @@ void Menu_HandleEquipListSelect(MenuStateDesc *param, s32 confirm) {
         Menu_UpdateMainBg1AltText();
         data_ov001_021eda58.unk_D4 = -1;
         data_ov001_021edb58.flagsDE.bit0 = 0;
-        func_ov001_0219711c(data_ov001_021eda58.state);
+        Menu_SlideOutState(data_ov001_021eda58.state);
         data_ov001_021eda58.unk_D4 = -1;
         data_ov001_021ed158.flagsA24.bit6 = 0;
         data_ov001_021ed158.flagsA24.bit7 = 0;
@@ -383,7 +383,7 @@ void Menu_HandleEquipListAction(MenuStateDesc *param) {
         func_020060fc(4, 0x66);
         data_ov001_021eda58.unk_D4 = -1;
         data_ov001_021edb58.flagsDE.bit0 = 0;
-        func_ov001_0219711c(data_ov001_021eda58.state);
+        Menu_SlideOutState(data_ov001_021eda58.state);
         data_ov001_021eda58.unk_D4 = -1;
         data_ov001_021ed158.flagsA24.bit6 = 0;
         data_ov001_021ed158.flagsA24.bit7 = 0;

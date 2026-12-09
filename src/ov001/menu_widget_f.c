@@ -59,7 +59,7 @@ extern void *Item_GetDataPtr(s32 itemId);
 extern Character *Party_GetCharacter(s32 index);
 extern const CharBaseStats *Char_GetBaseStatsPtr(s32 charId);
 extern u16 Menu_ClampAddU16(s32 cur, s32 max, u16 delta);
-extern void func_ov001_021abccc(s32 a, s32 b);
+extern void MenuText_SetLastOamEntryFlagsMain(s32 a, s32 b);
 extern void MenuText_QueueRangeAltMain(const u16 *start, const u16 *end, u16 x, u16 y, u16 color);
 
 void Menu_QueueEquipTabItemListAltText(MenuStateDesc *desc);
@@ -97,7 +97,7 @@ void Menu_QueueEquipTabItemListAltText(MenuStateDesc *desc) {
         const u16 *s1 = NameTable_GetStringPtr(8, (u16)(entry->itemId + 1));
 
         MenuText_QueueRangeAltMain(s0, s1, 10, i, 0xD);
-        func_ov001_021abccc(1, 0);
+        MenuText_SetLastOamEntryFlagsMain(1, 0);
         i++;
         entry++;
     } while (i < visCount);
@@ -117,7 +117,7 @@ void Menu_QueueCharEquipAndSpellsAltText(MenuStateDesc *desc) {
         const u16 *s1 = MenuMsg_GetStringPtr(1);
 
         MenuText_QueueRangeAltMain(s0, s1, 2, 9, 0xD);
-        func_ov001_021abccc(1, 0);
+        MenuText_SetLastOamEntryFlagsMain(1, 0);
     }
 
     i = 0;
@@ -151,7 +151,7 @@ void Menu_QueueCharEquipAndSpellsAltText(MenuStateDesc *desc) {
             s1 = NameTable_GetStringPtr(5, (u16)(spellId + 1));
         }
         MenuText_QueueRangeAltMain(s0, s1, 0xC, (u16)(i + 5), 0xD);
-        func_ov001_021abccc(1, 1);
+        MenuText_SetLastOamEntryFlagsMain(1, 1);
         i++;
     } while (i < 5);
 }

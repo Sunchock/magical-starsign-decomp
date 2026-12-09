@@ -18,7 +18,7 @@ extern const u8 *BestiaryMsg_GetDescPtr(s32 index);
 extern const u8 *func_02004694(const u8 *str, u16 lineIndex);
 extern void Mem_Copy(const void *src, void *dst, u32 size);
 extern void Mem_Fill(void *dst, u32 size, u32 value);
-extern void func_ov001_021ac570(u16 *dst, const u16 *src);
+extern void GlyphStr_FormatAndExpand(u16 *dst, const u16 *src);
 
 void Bestiary_LoadEnemyDesc(s32 enemyId, s16 lineIdx) {
     u16 buf[800];
@@ -42,5 +42,5 @@ void Bestiary_LoadEnemyDesc(s32 enemyId, s16 lineIdx) {
     Mem_Copy(start, buf, len);
     buf[len >> 1] = 0xFFFF;
     Mem_Fill(data_ov001_021ed4e0, 0x640, 0xFFFFFFFF);
-    func_ov001_021ac570(data_ov001_021ed4e0, buf);
+    GlyphStr_FormatAndExpand(data_ov001_021ed4e0, buf);
 }

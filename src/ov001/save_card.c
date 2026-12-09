@@ -16,7 +16,7 @@ extern s32 func_0202055c(u16 type);
 extern u32 func_020206a4(void);
 extern s32 func_020206b8(u32 src, u32 dst, u32 len, void *callback, void *arg,
                         s32 isAsync, s32 reqType, s32 retryCount, s32 mode);
-extern void func_ov001_02196bcc(void);
+extern void Menu_WaitWirelessSync(void);
 
 extern SaveAsyncCtx data_0218e0c8;
 extern u8 data_ov001_021d3158[];
@@ -150,7 +150,7 @@ s32 SaveCard_WriteSectors(u16 sector, const void *src, u16 count) {
                   (void *)SaveCard_WriteAsyncCallback, 0, 1, 7, 10, 2);
     data_0218e0c8.flags |= 0x20;
     data_0218e0c8.flags &= ~0x40;
-    func_ov001_02196bcc();
+    Menu_WaitWirelessSync();
     CARD_UnlockBackup((u16)lockId);
     OS_ReleaseLockID((u16)lockId);
     return 1;

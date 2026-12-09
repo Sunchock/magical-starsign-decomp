@@ -11,10 +11,10 @@ extern void MenuObj_OpenArchives(void);
 extern void MenuMsg_LoadArchive(void);
 extern s32 Save_InitOrLoadSharedBlock(void);
 extern void Menu_InitAllSubsystems(void);
-extern void func_ov001_02197e24(void);
-extern void func_ov001_02197dfc(void);
-extern void func_ov001_02197dd4(void);
-extern void func_ov001_02197cac(void);
+extern void Menu_StartMainMenuSession(void);
+extern void Menu_StartAmigoSession(void);
+extern void Menu_StartShopSession(void);
+extern void Menu_StartSaveMenuSession(void);
 extern void Menu_SyncBattleFormation(void);
 extern void Party_ApplyComputedMaxHpMp(void);
 
@@ -39,13 +39,13 @@ void func_ov001_02197e4c(void) {
 
     switch (data_02072f00) {
     case 0:
-        func_ov001_02197e24();
+        Menu_StartMainMenuSession();
         break;
     case 1:
-        func_ov001_02197dfc();
+        Menu_StartAmigoSession();
         break;
     case 2:
-        func_ov001_02197dd4();
+        Menu_StartShopSession();
         break;
     case 3:
     case 4:
@@ -55,7 +55,7 @@ void func_ov001_02197e4c(void) {
     case 9:
     case 10:
     case 11:
-        func_ov001_02197cac();
+        Menu_StartSaveMenuSession();
         break;
     }
 

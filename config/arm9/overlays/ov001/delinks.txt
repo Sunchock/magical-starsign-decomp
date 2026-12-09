@@ -4,8 +4,15 @@
     .data       start:0x021c7540 end:0x021d3140 kind:data align:32
     .bss        start:0x021d3140 end:0x02265420 kind:bss align:32
 
+src/ov001/menu_fade.c:
+    .text       start:0x021964c0 end:0x02197c54
+
 src/ov001/menu_session.c:
     .text       start:0x02197c54 end:0x02197cac
+    complete
+
+src/ov001/menu_session_stubs.c:
+    .text       start:0x02197cac end:0x02197e4c
     complete
 
 src/ov001/menu_main.c:
@@ -31,8 +38,16 @@ src/ov001/menu_party_sync.c:
     .text       start:0x0219af70 end:0x0219b018
     complete
 
+src/ov001/menu_party_misc.c:
+    .text       start:0x0219b018 end:0x0219b830
+    complete
+
 src/ov001/menu_party_stats.c:
     .text       start:0x0219b830 end:0x0219bad4
+    complete
+
+src/ov001/menu_party_stub.c:
+    .text       start:0x0219bad4 end:0x0219bae0
     complete
 
 src/ov001/menu_party_refresh.c:
@@ -44,11 +59,18 @@ src/ov001/menu_draw_misc.c:
 src/ov001/menu_draw_num.c:
     .text       start:0x0219c1cc end:0x0219c324
 
+src/ov001/menu_oam_core.c:
+    .text       start:0x0219c324 end:0x0219c7ac
+
 src/ov001/menu_tile_rect.c:
     .text       start:0x0219c7ac end:0x0219c88c
 
 src/ov001/menu_draw_label.c:
     .text       start:0x0219c88c end:0x0219c8c0
+    complete
+
+src/ov001/menu_oam_draw.c:
+    .text       start:0x0219c8c0 end:0x0219cffc
     complete
 
 src/ov001/menu_sprite.c:
@@ -135,8 +157,15 @@ src/ov001/glyph_ctrl.c:
     .text       start:0x021abb2c end:0x021abbbc
     complete
 
+src/ov001/menu_sub_misc.c:
+    .text       start:0x021abbbc end:0x021aca18
+
 src/ov001/bestiary_desc.c:
     .text       start:0x021aca18 end:0x021acae4
+
+src/ov001/menu_fmt_stub.c:
+    .text       start:0x021acae4 end:0x021acbdc
+    complete
 
 src/ov001/menu_text_queue_fmt_wip.c:
     .text       start:0x021acbdc end:0x021accd4

@@ -123,8 +123,8 @@ extern s32 HW_Div(s32 numer, s32 denom);
 extern void func_020060fc(s32 ch, s16 seId);
 extern s32 func_02024b2c(s32 x);
 
-extern void func_ov001_0219b018(u16 slot, Point16 *outPos);
-extern void func_ov001_0219b440(u16 arg0, u16 arg1, s16 arg2);
+extern void PartyOrder_GetSlotScreenPos(u16 slot, Point16 *outPos);
+extern void PartyOrder_MoveAndSyncSprites(u16 arg0, u16 arg1, s16 arg2);
 extern void Menu_Scrollbar_PageStep(MenuTouchState *touch, MenuStateDesc *desc, void *scrollbar);
 extern void Menu_Scrollbar_UpdateDragState(MenuTouchState *touch, void *scrollbar);
 extern void Menu_Scrollbar_HandleDrag(MenuTouchState *touch, MenuStateDesc *desc, void *scrollbar);
@@ -426,7 +426,7 @@ void PartyOrder_HandleTouch(PadState *pad, MenuTouchState *touch, MenuStateDesc 
 
     i = 0;
     do {
-        func_ov001_0219b018(i, &slotPos);
+        PartyOrder_GetSlotScreenPos(i, &slotPos);
         rect.x = (s16)(slotPos.x - 0x10);
         rect.y = (s16)(slotPos.y - 0x20);
         rect.w = 0x20;
@@ -485,7 +485,7 @@ void PartyOrder_UpdateDragTouch(PadState *pad, MenuTouchState *touch) {
             func_020060fc(4, 0x67);
         }
         if (data_ov001_021eda58.unk_DE != 0) {
-            func_ov001_0219b440(data_ov001_021eda58.unk_DA,
+            PartyOrder_MoveAndSyncSprites(data_ov001_021eda58.unk_DA,
                                 data_ov001_021eda58.unk_DC,
                                 data_ov001_021eda58.unk_D8);
         }

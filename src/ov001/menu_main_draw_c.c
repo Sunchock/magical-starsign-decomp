@@ -134,9 +134,9 @@ extern void Menu_DrawSubBg2WindowGrid(u32 x, u32 y, u32 cols, u32 rows, u32 visR
 extern void MenuText_QueueRangeSub(const u16 *start, const u16 *end, u16 x, u16 y, u16 color, u16 align);
 extern void MenuText_QueueFormattedSub(const u16 *str, const u16 *unused, s16 x, s16 y, u16 color, u16 align);
 
-extern void func_ov001_0219c8c0(u16 count, u16 scrollOffset, s32 x, s32 y, u32 arg4);
-extern void func_ov001_0219ca34(u16 count, u16 scrollOffset, s32 x, s32 y);
-extern void func_ov001_0219cda8(s32 spriteId, s32 x, s16 y);
+extern void Menu_DrawListPageIndicator(u16 count, u16 scrollOffset, s32 x, s32 y, u32 arg4);
+extern void Menu_DrawPageIndicator(u16 count, u16 scrollOffset, s32 x, s32 y);
+extern void Menu_DrawIconSpritePrio2(s32 spriteId, s32 x, s16 y);
 extern void Menu_DrawSaveSlotCard(const SaveSlotSummary *slot, u16 slotIdx, s16 x, s16 y, u32 isSelected);
 extern void Menu_DrawShopMoneyAndCartTotal(void);
 extern void Menu_DrawMainPartyHpMpGrid(void);
@@ -243,7 +243,7 @@ void Menu_DrawShopSellItemList(MenuStateDesc *desc) {
         s32 cartQty;
         u32 invQty;
 
-        func_ov001_0219cda8(0x23, 0x18,
+        Menu_DrawIconSpritePrio2(0x23, 0x18,
                             (s16)(data_ov001_021eda58.unk_D4 * data_ov001_02209758.lineHeight + 0x62));
         itemId = (u16)data_ov001_021e5c6c[listIdx][desc->unk_08 + data_ov001_021eda58.unk_D4].itemId;
         cartQty = ShopCart_GetItemQty(itemId);
@@ -268,7 +268,7 @@ void Menu_DrawShopSellItemList(MenuStateDesc *desc) {
         }
         Menu_DrawIconSprite(0x3B, 0, 0x50, 0x18, 0);
     } else if (desc->unk_04 >= 6) {
-        func_ov001_0219cda8(0x23, 0x18,
+        Menu_DrawIconSpritePrio2(0x23, 0x18,
                             (s16)((desc->unk_04 - 6) * data_ov001_02209758.lineHeight + 0x62));
         if (ShopCart_GetTotalQty() != 0) {
             Menu_DrawIconSprite(0x3A, 0, 8, 0x18, 0);
@@ -320,7 +320,7 @@ void Menu_DrawShopSellItemList(MenuStateDesc *desc) {
         s16 w = GlyphStr_MeasureLineWidth(s0, s1);
         MenuText_QueueRangeSub(s0, s1, (u16)(0x80 - (w >> 1)), 0x80, 0xD, 1);
     } else {
-        func_ov001_0219c8c0(data_ov001_021edb38[listIdx], desc->unk_08, 0, 0x20, 0);
+        Menu_DrawListPageIndicator(data_ov001_021edb38[listIdx], desc->unk_08, 0, 0x20, 0);
     }
 
     data_ov001_021dc158.bgHofs[0] = 0;
@@ -591,7 +591,7 @@ void Menu_DrawMainItemList(MenuStateDesc *desc) {
     if (data_ov001_021eda58.unk_D4 != -1) {
         u16 itemId;
 
-        func_ov001_0219cda8(0x2C, 0x80,
+        Menu_DrawIconSpritePrio2(0x2C, 0x80,
                             (s16)(data_ov001_021eda58.unk_D4 * data_ov001_02209758.lineHeight + 8));
         itemId = (u16)data_ov001_021e8c6c[desc->unk_08 + data_ov001_021eda58.unk_D4].itemId;
         if (data_0218e0c8.flags24.bit3 || data_ov001_021ed158.flagsA24.bit8) {
@@ -645,7 +645,7 @@ void Menu_DrawMainItemList(MenuStateDesc *desc) {
         } while (i < visCount);
     }
 
-    func_ov001_0219ca34(data_ov001_021eda58.shopItemCount, desc->unk_08, 0, 0);
+    Menu_DrawPageIndicator(data_ov001_021eda58.shopItemCount, desc->unk_08, 0, 0);
     Menu_DrawIconSprite(0, 0, 0xE8, 0xA8, 0);
     data_ov001_021dc158.bgHofs[0] = 0;
     data_ov001_021dc158.bgVofs[0] = 0xFFFE;

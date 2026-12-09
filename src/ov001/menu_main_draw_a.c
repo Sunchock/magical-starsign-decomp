@@ -164,12 +164,12 @@ extern void MenuText_QueueRangeSub(const u16 *start, const u16 *end, u16 x, u16 
 extern void Menu_DrawIconSprite(u16 spriteId, u16 frame, s16 x, s16 y, u16 flags);
 extern void Menu_DrawNumber(s32 val, u16 x, u32 y, u32 digits, u16 zeroPad, u16 zeroChar, u16 pal);
 extern void Menu_DrawLabel16(const void *src, u16 x, u16 y);
-extern void func_ov001_0219c324(s16 x, s16 y, u32 tile, u32 pal, u32 shape, u32 size, u32 prio);
-extern void func_ov001_0219c408(s32 val, s16 x, s16 y, u32 digits, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
-extern void func_ov001_0219cb98(s16 x, s16 y, u32 palOffset);
-extern void func_ov001_0219cc48(s16 x, s16 y, s32 slot, u32 flip);
-extern void func_ov001_0219ce94(u16 spriteId, u16 frame, s16 x, s16 y, u16 flags);
-extern void func_ov001_0219cf84(u16 spriteId, u16 frame, s16 x, s16 y, u16 flags);
+extern void Menu_DrawOamTile(s16 x, s16 y, u32 tile, u32 pal, u32 shape, u32 size, u32 prio);
+extern void Menu_DrawOamNumber(s32 val, s16 x, s16 y, u32 digits, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
+extern void Menu_DrawMainBg1TileBlock4x4(s16 x, s16 y, u32 palOffset);
+extern void Menu_DrawPortraitOam(s16 x, s16 y, s32 slot, u32 flip);
+extern void Menu_DrawPackSprite634(u16 spriteId, u16 frame, s16 x, s16 y, u16 flags);
+extern void Menu_DrawPackSprite62C(u16 spriteId, u16 frame, s16 x, s16 y, u16 flags);
 extern s32 Item_CheckEquipElement(const Character *ch, s32 itemId);
 extern void Menu_ComputeEquipStats(const Character *ch, PartyEquipStats *stats, s32 previewItemId,
                                    s32 slotIdx, s32 mode);
@@ -215,7 +215,7 @@ void Menu_DrawMainPartyEquipDiffCards(s32 itemId) {
         }
 
         Char_GetTopThreeStatDiffs(curStats, &previewStats, topStats);
-        func_ov001_0219cc48((s16)(x + 8), (s16)(y + 8), i, 0);
+        Menu_DrawPortraitOam((s16)(x + 8), (s16)(y + 8), i, 0);
         Menu_DrawNumber(ch->level, (u16)(x + 0x40), (u16)(y + 8), 2, 0, 0xC0, 0);
         Menu_DrawLabel16(&data_ov001_021c5790[data_ov001_021c7558[ch->flags.bits.element]],
                          (u16)(x + 0x30), (u16)(y + 0x18));
@@ -264,7 +264,7 @@ void Menu_DrawMainPartyHpMpGrid(void) {
         const u16 *name = NameTable_GetPartyOrNpcName(ch->charId);
 
         MenuText_QueueRangeSub(name, name + 8, (u16)(x + 0xA), (u16)(y + 0x2A), 0xD, 1);
-        func_ov001_0219cc48((s16)(x + 8), (s16)(y + 8), i, 0);
+        Menu_DrawPortraitOam((s16)(x + 8), (s16)(y + 8), i, 0);
         Menu_DrawNumber(ch->level, (u16)(x + 0x40), (u16)(y + 8), 2, 0, 0xC0, 0);
         Menu_DrawLabel16(&data_ov001_021c5790[data_ov001_021c7558[ch->flags.bits.element]],
                          (u16)(x + 0x30), (u16)(y + 0x18));
@@ -383,7 +383,7 @@ void Menu_DrawMainPlanetNotesMarkers(s32 selectedIdx) {
         if (selectedIdx != -1 && (s32)(i + 1) == selectedIdx) {
             spriteId++;
         }
-        func_ov001_0219cf84(spriteId, (u16)data_0218e0c8.unk_14, entry->unk_02, entry->unk_04, prio);
+        Menu_DrawPackSprite62C(spriteId, (u16)data_0218e0c8.unk_14, entry->unk_02, entry->unk_04, prio);
         i++;
         ref++;
     } while (i < data_ov001_021eda58.unk_F2);
@@ -430,18 +430,18 @@ void Menu_DrawPlanetOrMagicMainList(void) {
             charId = slot->unk_00;
         }
 
-        func_ov001_0219cb98((s16)(slot->x + 8), (s16)(slot->y + 8), entry->bits.palOffset);
+        Menu_DrawMainBg1TileBlock4x4((s16)(slot->x + 8), (s16)(slot->y + 8), entry->bits.palOffset);
         name = NameTable_GetPartyOrNpcName(charId);
         width = GlyphStr_MeasureLineWidth(name, name + 8);
         MenuText_QueueRangeSub(name, name + 8, (u16)((slot->x + 0x24) - (width >> 1)),
                                (u16)(slot->y + 0x25), 0xD, 1);
-        func_ov001_0219c408(g_Characters[charId].level, (s16)(slot->x + 0x36), (s16)(slot->y + 0x18),
+        Menu_DrawOamNumber(g_Characters[charId].level, (s16)(slot->x + 0x36), (s16)(slot->y + 0x18),
                             2, 0, 0x2E0, 2, 0, 0, 0);
 
         if (slot->unk_00 == 0) {
-            func_ov001_0219cf84(0x1A, 0, slot->x, slot->y, 0);
+            Menu_DrawPackSprite62C(0x1A, 0, slot->x, slot->y, 0);
         } else if (Party_FindMemberSlot(slot->unk_00) != -1) {
-            func_ov001_0219cf84(0x1A, 0, slot->x, slot->y, 0);
+            Menu_DrawPackSprite62C(0x1A, 0, slot->x, slot->y, 0);
         }
     }
 
@@ -464,8 +464,8 @@ void Menu_DrawMainLockedPlanetSlots(void) {
 
             MenuText_QueueRangeSub(s0, s1, (u16)((slot->x + 0x24) - (width >> 1)),
                                    (u16)(slot->y + 0x25), 0xD, 1);
-            func_ov001_0219c324((s16)(slot->x + 0x35), (s16)(slot->y + 0x18), 0x2EB, 2, 0, 0, 0);
-            func_ov001_0219c324((s16)(slot->x + 0x3B), (s16)(slot->y + 0x18), 0x2EB, 2, 0, 0, 0);
+            Menu_DrawOamTile((s16)(slot->x + 0x35), (s16)(slot->y + 0x18), 0x2EB, 2, 0, 0, 0);
+            Menu_DrawOamTile((s16)(slot->x + 0x3B), (s16)(slot->y + 0x18), 0x2EB, 2, 0, 0, 0);
         }
         i++;
         slot++;
@@ -484,8 +484,8 @@ void Menu_DrawMainLockedMagicSlots(void) {
 
             MenuText_QueueRangeSub(s0, s1, (u16)((slot->x + 0x24) - (width >> 1)),
                                    (u16)(slot->y + 0x25), 0xD, 1);
-            func_ov001_0219c324((s16)(slot->x + 0x35), (s16)(slot->y + 0x18), 0x2EB, 2, 0, 0, 0);
-            func_ov001_0219c324((s16)(slot->x + 0x3B), (s16)(slot->y + 0x18), 0x2EB, 2, 0, 0, 0);
+            Menu_DrawOamTile((s16)(slot->x + 0x35), (s16)(slot->y + 0x18), 0x2EB, 2, 0, 0, 0);
+            Menu_DrawOamTile((s16)(slot->x + 0x3B), (s16)(slot->y + 0x18), 0x2EB, 2, 0, 0, 0);
         }
         i++;
         slot++;
@@ -507,7 +507,7 @@ void Menu_DrawMainCharStatsHeader(s32 slotIdx) {
     name = NameTable_GetPartyOrNpcName(ch->charId);
 
     MenuText_QueueRangeSub(name, name + 8, 0x70, 0xA, 0xD, 1);
-    func_ov001_0219cc48(8, 8, charIdx, 0);
+    Menu_DrawPortraitOam(8, 8, charIdx, 0);
     Menu_DrawNumber(ch->level, 0x58, 8, 2, 0, 0xC0, 0);
     Menu_DrawNumber(ch->hpQ4 >> 4, 0x48, 0x18, 4, 1, 0xC0, 0);
     Menu_DrawNumber(ch->mpQ4 >> 4, 0x50, 0x28, 3, 1, 0xC0, 0);
@@ -556,9 +556,9 @@ void Menu_DrawSaveSlotCard(const MenuSaveSlotHeader *slot, s32 unused, s16 x, s1
     }
 
     if (slot->flags8.bit1 != 0) {
-        func_ov001_0219ce94((u16)(isSelected != 0 ? 2 : 3), 0, (s16)(x + 0x10), (s16)(y + 0x20), 1);
+        Menu_DrawPackSprite634((u16)(isSelected != 0 ? 2 : 3), 0, (s16)(x + 0x10), (s16)(y + 0x20), 1);
     } else {
-        func_ov001_0219ce94((u16)(isSelected != 0 ? 0 : 1), 0, (s16)(x + 0xE), (s16)(y + 0x24), 1);
+        Menu_DrawPackSprite634((u16)(isSelected != 0 ? 0 : 1), 0, (s16)(x + 0xE), (s16)(y + 0x24), 1);
     }
 
     name = slot->name;
