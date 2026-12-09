@@ -3,7 +3,7 @@
 extern MenuState data_ov001_021eda58;
 extern MenuLaunchCtx data_0218e0c8;
 
-extern void func_ov001_021b07f4(s32 mode);
+extern void Menu_ClearMainBg2UnusedPartySlots(s32 mode);
 extern void Menu_ClearMainBg2Layout(void);
 extern void Menu_LoadMainBg3LangLayoutOnce(s32 layoutId);
 extern void Menu_LoadMainBg2LangLayoutCached(s32 layoutId);
@@ -21,7 +21,7 @@ void Menu_SetupBgState0B(void) {
         Menu_LoadMainBg2LangLayoutCached(0x16);
     } else {
         Menu_LoadMainBg2LangLayoutCached(4);
-        func_ov001_021b07f4(4);
+        Menu_ClearMainBg2UnusedPartySlots(4);
     }
     data_ov001_021eda58.unk_CC = 0xB;
 }
@@ -47,7 +47,7 @@ void Menu_SetupBgState10(void) {
         return;
     }
     Menu_LoadMainBg2LangLayoutCached(4);
-    func_ov001_021b07f4(4);
+    Menu_ClearMainBg2UnusedPartySlots(4);
     data_ov001_021eda58.unk_CC = 0x10;
 }
 
@@ -73,7 +73,7 @@ void Menu_SetupBgState11(void) {
         return;
     }
     Menu_LoadMainBg2LangLayoutCached(0xB);
-    func_ov001_021b07f4(0xB);
+    Menu_ClearMainBg2UnusedPartySlots(0xB);
     Menu_LoadMainBg3LangLayoutOnce(2);
     data_ov001_021eda58.unk_CC = 0x11;
 }
@@ -83,6 +83,6 @@ void Menu_SetupBgState12(void) {
         return;
     }
     Menu_LoadMainBg2LangLayoutCached(4);
-    func_ov001_021b07f4(4);
+    Menu_ClearMainBg2UnusedPartySlots(4);
     data_ov001_021eda58.unk_CC = 0x12;
 }

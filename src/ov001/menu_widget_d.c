@@ -49,11 +49,11 @@ extern ShopListHeader data_ov001_021edb58;
 extern void Gx2d_ClearBgRect(void *gx, const void *rect, s32 bg, s32 markDirty);
 extern const u16 *NameTable_GetStringPtr(s32 tableId, u16 index);
 extern u16 Menu_ClampAddU16(u16 a, u16 b, u16 limit);
-extern void func_ov001_021abd2c(s32 a, s32 b);
-extern void func_ov001_021ac6f8(const u16 *start, const u16 *end, u16 x, u16 y, u16 color);
-extern void func_ov001_021acfc0(const u16 *start, const u16 *end, u16 x, u16 y, u16 color);
-extern const u16 *func_ov001_021c1754(u16 index);
-extern const u16 *func_ov001_021c1798(u16 index);
+extern void MenuText_SetLastOamEntryFlagsSub(s32 a, s32 b);
+extern void MenuText_QueueFormattedRangeOamSub(const u16 *start, const u16 *end, u16 x, u16 y, u16 color);
+extern void MenuText_QueueRangeAltSub(const u16 *start, const u16 *end, u16 x, u16 y, u16 color);
+extern const u16 *EncyclopediaMsg_GetSpellSkillDescPtr(u16 index);
+extern const u16 *EncyclopediaMsg_GetOrbItemDescPtr(u16 index);
 
 void Encyclopedia_QueueOrbsOrItemsBgText(MenuStateDesc *desc);
 void Encyclopedia_QueueSpellsOrSkillsBgText(MenuStateDesc *desc);
@@ -75,16 +75,16 @@ void Encyclopedia_QueueOrbsOrItemsBgText(MenuStateDesc *desc) {
         BestiaryEntry *entry = &data_ov001_021e9930[desc->scrollOffset];
 
         for (i = 0; i < visCount; i++) {
-            const u16 *s0 = func_ov001_021c1798((u16)entry->enemyId);
-            const u16 *s1 = func_ov001_021c1798((u16)(entry->enemyId + 1));
+            const u16 *s0 = EncyclopediaMsg_GetOrbItemDescPtr((u16)entry->enemyId);
+            const u16 *s1 = EncyclopediaMsg_GetOrbItemDescPtr((u16)(entry->enemyId + 1));
 
-            func_ov001_021ac6f8(s0, s1, 4, (u16)(i + 2), 0xD);
-            func_ov001_021abd2c(1, 0);
+            MenuText_QueueFormattedRangeOamSub(s0, s1, 4, (u16)(i + 2), 0xD);
+            MenuText_SetLastOamEntryFlagsSub(1, 0);
             entry++;
         }
     } else {
-        func_ov001_021acfc0(data_ov001_021ed4e0, data_ov001_021edb20, 2, 2, 0xD);
-        func_ov001_021abd2c(1, 0);
+        MenuText_QueueRangeAltSub(data_ov001_021ed4e0, data_ov001_021edb20, 2, 2, 0xD);
+        MenuText_SetLastOamEntryFlagsSub(1, 0);
     }
 }
 
@@ -95,16 +95,16 @@ void Encyclopedia_QueueSpellsOrSkillsBgText(MenuStateDesc *desc) {
         BestiaryEntry *entry = &data_ov001_021e99f8[desc->scrollOffset];
 
         for (i = 0; i < visCount; i++) {
-            const u16 *s0 = func_ov001_021c1754((u16)entry->enemyId);
-            const u16 *s1 = func_ov001_021c1754((u16)(entry->enemyId + 1));
+            const u16 *s0 = EncyclopediaMsg_GetSpellSkillDescPtr((u16)entry->enemyId);
+            const u16 *s1 = EncyclopediaMsg_GetSpellSkillDescPtr((u16)(entry->enemyId + 1));
 
-            func_ov001_021ac6f8(s0, s1, 4, (u16)(i + 2), 0xD);
-            func_ov001_021abd2c(1, 0);
+            MenuText_QueueFormattedRangeOamSub(s0, s1, 4, (u16)(i + 2), 0xD);
+            MenuText_SetLastOamEntryFlagsSub(1, 0);
             entry++;
         }
     } else {
-        func_ov001_021acfc0(data_ov001_021ed4e0, data_ov001_021edb20, 2, 2, 0xD);
-        func_ov001_021abd2c(1, 0);
+        MenuText_QueueRangeAltSub(data_ov001_021ed4e0, data_ov001_021edb20, 2, 2, 0xD);
+        MenuText_SetLastOamEntryFlagsSub(1, 0);
     }
 }
 
@@ -121,8 +121,8 @@ void Encyclopedia_QueueCharsBgText(MenuStateDesc *desc) {
     for (i = 0; i < visCount; i++) {
         const u16 *name = data_ov001_021ea62c[entry->enemyId].name;
 
-        func_ov001_021acfc0(name, name + 8, 4, (u16)(i + 2), 0xD);
-        func_ov001_021abd2c(1, 0);
+        MenuText_QueueRangeAltSub(name, name + 8, 4, (u16)(i + 2), 0xD);
+        MenuText_SetLastOamEntryFlagsSub(1, 0);
         entry++;
     }
 }
@@ -162,9 +162,9 @@ void Shop_QueueItemListBgText(MenuStateDesc *desc) {
         const u16 *s1 = NameTable_GetStringPtr(8, (u16)(entry->itemId + 1));
 
         if (entry->canAfford != 0) {
-            func_ov001_021acfc0(s0, s1, 2, (u16)(i + 3), 0xD);
+            MenuText_QueueRangeAltSub(s0, s1, 2, (u16)(i + 3), 0xD);
         } else {
-            func_ov001_021acfc0(s0, s1, 2, (u16)(i + 3), 0xE);
+            MenuText_QueueRangeAltSub(s0, s1, 2, (u16)(i + 3), 0xE);
         }
         entry++;
     }

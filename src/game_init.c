@@ -26,7 +26,7 @@ extern void func_02004970(void);
 extern void NameTable_LoadLocalized(void);
 extern void RNG_Seed(u32 seed);
 extern void Overlay_LoadMainSlot(s32 id);
-extern void func_ov001_02197e4c(void);
+extern void Menu_Main(void);
 extern void func_ov001_021bf690(s32 arg);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
@@ -46,13 +46,13 @@ void Scene_InitFirst(void) {
     func_ov001_021bf690(1);
     if (data_0207326c.flags.bits.bit2 != 0) {
         data_02072f00 = 9;
-        func_ov001_02197e4c();
+        Menu_Main();
         Irq_DisableVBlankAndDisp();
         func_ov001_021bf690(0);
         return;
     }
     if (data_0207326c.unk_08 == 1 || data_0207326c.unk_08 == 4) {
         data_02072f00 = 11;
-        func_ov001_02197e4c();
+        Menu_Main();
     }
 }

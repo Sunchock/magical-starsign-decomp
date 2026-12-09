@@ -53,8 +53,8 @@ extern u8 data_ov001_021dc220[];
 
 extern void *Gx2d_GetBgTilePtr(void *gx, s32 bg, u32 tx, u32 ty);
 extern u16 Menu_ClampAddU16(s32 cur, s32 max, u16 delta);
-extern void func_ov001_021afeac(s32 a, s32 b, s32 c, s32 d, u16 e);
-extern void func_ov001_021b0fe0(s32 mode);
+extern void Menu_DrawSubBg2RowSlots(s32 a, s32 b, s32 c, s32 d, u16 e);
+extern void Menu_ClearSubBg2UnusedPartySlots(s32 mode);
 extern void Menu_ClearSubBg2Layout(void);
 extern void Menu_LoadSubBg3LangLayoutOnce(s32 entryIdx);
 extern void AreaMap_LoadBg1Tilemap(u16 entryIdx);
@@ -82,7 +82,7 @@ void Menu_SetupSubBg_State00(void) {
         return;
     }
     Menu_LoadLangBg2Tilemap(4);
-    func_ov001_021b0fe0(4);
+    Menu_ClearSubBg2UnusedPartySlots(4);
     Menu_LoadSubBg3LangLayoutOnce(3);
     data_ov001_021eda58.subState = 0;
 }
@@ -102,7 +102,7 @@ void Menu_SetupSubBg_State02(void) {
     }
     if (data_ov001_021ed358.flags92.bit0 != 0) {
         Menu_LoadLangBg2Tilemap(8);
-        func_ov001_021afeac(
+        Menu_DrawSubBg2RowSlots(
             0x80, 8, 0xC, 6,
             Menu_ClampAddU16(data_ov001_021e5c5c.unk_08, data_ov001_021e5c5c.unk_02, 6));
     } else {
@@ -125,13 +125,13 @@ void Menu_SetupSubBg_InvTabs(void) {
     }
     if (data_ov001_021ed358.flags92.bit0 != 0) {
         Menu_LoadLangBg2Tilemap(0xB);
-        func_ov001_021b0fe0(0xB);
+        Menu_ClearSubBg2UnusedPartySlots(0xB);
     } else {
         MenuStateDesc *desc;
 
         Menu_LoadLangBg2Tilemap(0xA);
         desc = &data_ov001_021e59fc[data_ov001_021eda58.state];
-        func_ov001_021afeac(0x78, 8, 0xC, 6, Menu_ClampAddU16(desc->unk_08, desc->unk_02, 6));
+        Menu_DrawSubBg2RowSlots(0x78, 8, 0xC, 6, Menu_ClampAddU16(desc->unk_08, desc->unk_02, 6));
     }
     data_ov001_021eda58.subState = 4;
 }

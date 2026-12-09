@@ -4,20 +4,50 @@
     .data       start:0x021c7540 end:0x021d3140 kind:data align:32
     .bss        start:0x021d3140 end:0x02265420 kind:bss align:32
 
+src/ov001/menu_fade.c:
+    .text       start:0x021964c0 end:0x02197c54
+
 src/ov001/menu_session.c:
     .text       start:0x02197c54 end:0x02197cac
+    complete
+
+src/ov001/menu_session_stubs.c:
+    .text       start:0x02197cac end:0x02197e4c
     complete
 
 src/ov001/menu_main.c:
     .text       start:0x02197e4c end:0x02197f5c
     complete
 
+src/ov001/menu_gfx_a.c:
+    .text       start:0x02197f5c end:0x02198958
+
+src/ov001/menu_gfx_b.c:
+    .text       start:0x02198958 end:0x02199548
+
+src/ov001/menu_gfx_c.c:
+    .text       start:0x02199548 end:0x02199e04
+
+src/ov001/menu_gfx_d.c:
+    .text       start:0x02199e04 end:0x0219a8c8
+
+src/ov001/menu_gfx_e.c:
+    .text       start:0x0219a8c8 end:0x0219af70
+
 src/ov001/menu_party_sync.c:
     .text       start:0x0219af70 end:0x0219b018
     complete
 
+src/ov001/menu_party_misc.c:
+    .text       start:0x0219b018 end:0x0219b830
+    complete
+
 src/ov001/menu_party_stats.c:
     .text       start:0x0219b830 end:0x0219bad4
+    complete
+
+src/ov001/menu_party_stub.c:
+    .text       start:0x0219bad4 end:0x0219bae0
     complete
 
 src/ov001/menu_party_refresh.c:
@@ -29,11 +59,18 @@ src/ov001/menu_draw_misc.c:
 src/ov001/menu_draw_num.c:
     .text       start:0x0219c1cc end:0x0219c324
 
+src/ov001/menu_oam_core.c:
+    .text       start:0x0219c324 end:0x0219c7ac
+
 src/ov001/menu_tile_rect.c:
     .text       start:0x0219c7ac end:0x0219c88c
 
 src/ov001/menu_draw_label.c:
     .text       start:0x0219c88c end:0x0219c8c0
+    complete
+
+src/ov001/menu_oam_draw.c:
+    .text       start:0x0219c8c0 end:0x0219cffc
     complete
 
 src/ov001/menu_sprite.c:
@@ -44,8 +81,26 @@ src/ov001/item_icon.c:
     .text       start:0x0219d074 end:0x0219d280
     complete
 
+src/ov001/menu_main_draw_a.c:
+    .text       start:0x0219d280 end:0x0219ece4
+
+src/ov001/menu_main_draw_b.c:
+    .text       start:0x0219ece4 end:0x021a07d8
+
+src/ov001/menu_main_draw_c.c:
+    .text       start:0x021a07d8 end:0x021a1ff0
+
+src/ov001/menu_main_draw_d.c:
+    .text       start:0x021a1ff0 end:0x021a3fa8
+
 src/ov001/bestiary_draw.c:
     .text       start:0x021a3fa8 end:0x021a487c
+
+src/ov001/menu_sub_draw_a.c:
+    .text       start:0x021a487c end:0x021a5aec
+
+src/ov001/menu_sub_draw_b.c:
+    .text       start:0x021a5aec end:0x021a6824
 
 src/ov001/menu_subsprite.c:
     .text       start:0x021a6824 end:0x021a689c
@@ -54,6 +109,12 @@ src/ov001/menu_subsprite.c:
 src/ov001/item_subicon.c:
     .text       start:0x021a689c end:0x021a69ac
     complete
+
+src/ov001/menu_sub_draw_c.c:
+    .text       start:0x021a69ac end:0x021a7be4
+
+src/ov001/menu_sub_draw_d.c:
+    .text       start:0x021a7be4 end:0x021a8f64
 
 src/ov001/menu_equip_dispatch.c:
     .text       start:0x021a8f64 end:0x021a9008
@@ -96,8 +157,15 @@ src/ov001/glyph_ctrl.c:
     .text       start:0x021abb2c end:0x021abbbc
     complete
 
+src/ov001/menu_sub_misc.c:
+    .text       start:0x021abbbc end:0x021aca18
+
 src/ov001/bestiary_desc.c:
     .text       start:0x021aca18 end:0x021acae4
+
+src/ov001/menu_fmt_stub.c:
+    .text       start:0x021acae4 end:0x021acbdc
+    complete
 
 src/ov001/menu_text_queue_fmt_wip.c:
     .text       start:0x021acbdc end:0x021accd4
@@ -105,6 +173,24 @@ src/ov001/menu_text_queue_fmt_wip.c:
 src/ov001/menu_text_queue.c:
     .text       start:0x021accd4 end:0x021acfc0
     complete
+
+src/ov001/menu_text_a.c:
+    .text       start:0x021acfc0 end:0x021ad494
+
+src/ov001/menu_text_b.c:
+    .text       start:0x021ad494 end:0x021ae52c
+
+src/ov001/menu_text_c.c:
+    .text       start:0x021ae52c end:0x021af684
+
+src/ov001/menu_text_d.c:
+    .text       start:0x021af684 end:0x021afac4
+
+src/ov001/menu_text_e.c:
+    .text       start:0x021afac4 end:0x021b0078
+
+src/ov001/menu_bg_border.c:
+    .text       start:0x021b0078 end:0x021b1050
 
 src/ov001/menu_bg_layout_a.c:
     .text       start:0x021b1050 end:0x021b1594
@@ -155,8 +241,44 @@ src/ov001/bestiary_sprite.c:
     .text       start:0x021b3f64 end:0x021b40f4
     complete
 
+src/ov001/menu_list_scroll.c:
+    .text       start:0x021b40f4 end:0x021b4a7c
+
+src/ov001/menu_list_handlers_a.c:
+    .text       start:0x021b4a7c end:0x021b5648
+
+src/ov001/menu_list_handlers_b.c:
+    .text       start:0x021b5648 end:0x021b6434
+
+src/ov001/menu_list_handlers_c.c:
+    .text       start:0x021b6434 end:0x021b70f0
+
 src/ov001/encyclopedia_ctrl.c:
     .text       start:0x021b70f0 end:0x021b7b10
+
+src/ov001/menu_touch_handlers_a.c:
+    .text       start:0x021b7b10 end:0x021b8980
+
+src/ov001/menu_touch_handlers_b.c:
+    .text       start:0x021b8980 end:0x021b93a0
+
+src/ov001/menu_touch_handlers_c.c:
+    .text       start:0x021b93a0 end:0x021ba1ec
+
+src/ov001/menu_touch_handlers_d.c:
+    .text       start:0x021ba1ec end:0x021bb730
+
+src/ov001/menu_touch_handlers_e.c:
+    .text       start:0x021bb730 end:0x021bc300
+
+src/ov001/menu_touch_handlers_f.c:
+    .text       start:0x021bc300 end:0x021bce34
+
+src/ov001/menu_anim_a.c:
+    .text       start:0x021bce34 end:0x021bd7f8
+
+src/ov001/menu_anim_b.c:
+    .text       start:0x021bd7f8 end:0x021bdf34
 
 src/ov001/save_card.c:
     .text       start:0x021bdf34 end:0x021be4ac
@@ -164,6 +286,10 @@ src/ov001/save_card.c:
 
 src/ov001/save_header.c:
     .text       start:0x021be4ac end:0x021be568
+    complete
+
+src/ov001/save_slot_helpers_a.c:
+    .text       start:0x021be568 end:0x021be580
     complete
 
 src/ov001/save_pack.c:
@@ -188,6 +314,10 @@ src/ov001/save_summary_write.c:
 
 src/ov001/save_verify.c:
     .text       start:0x021beb0c end:0x021beba0
+    complete
+
+src/ov001/save_slot_helpers_b.c:
+    .text       start:0x021beba0 end:0x021bebac
     complete
 
 src/ov001/save_load.c:
@@ -218,12 +348,23 @@ src/ov001/save_shared_init.c:
     .text       start:0x021bf2d4 end:0x021bf3c8
     complete
 
+src/ov001/save_ui_a.c:
+    .text       start:0x021bf3c8 end:0x021bffd4
+
+src/ov001/party_reorder_ui.c:
+    .text       start:0x021bffd4 end:0x021c17dc
+    complete
+
 src/ov001/bestiary_msg.c:
     .text       start:0x021c17dc end:0x021c181c
     complete
 
 src/ov001/menu_archive.c:
     .text       start:0x021c181c end:0x021c1b70
+    complete
+
+src/ov001/menu_archive_load.c:
+    .text       start:0x021c1b70 end:0x021c1d34
     complete
 
 src/ov001/shop_cart_canadd_wip.c:
@@ -274,6 +415,9 @@ src/ov001/menu_amigo_compact.c:
     .text       start:0x021c3268 end:0x021c3320
     complete
 
+src/ov001/amigo_validate.c:
+    .text       start:0x021c3320 end:0x021c398c
+
 src/ov001/shop_afford_wip.c:
     .text       start:0x021c398c end:0x021c3a54
 
@@ -281,9 +425,16 @@ src/ov001/shop_build_list.c:
     .text       start:0x021c3a54 end:0x021c3b88
     complete
 
+src/ov001/encyclopedia_list.c:
+    .text       start:0x021c3b88 end:0x021c3dfc
+    complete
+
 src/ov001/bestiary_list.c:
     .text       start:0x021c3dfc end:0x021c3f58
     complete
+
+src/ov001/menu_magic_planet_list.c:
+    .text       start:0x021c3f58 end:0x021c41c4
 
 src/ov001/item_sort.c:
     .text       start:0x021c41c4 end:0x021c4654

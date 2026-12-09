@@ -42,8 +42,8 @@ extern u8 data_ov001_021e0d3c[];
 
 extern void Gx2d_ClearBgRect(u8 *gx, const Rect16 *rect, s32 bg, s32 markDirty);
 extern u16 Menu_ClampAddU16(s32 cur, s32 max, u16 delta);
-extern void func_ov001_021afd9c(s32 x, s32 y, s32 cols, s32 rows, u16 visRows);
-extern void func_ov001_021b07f4(s32 mode);
+extern void Menu_DrawMainBg2RowSlots(s32 x, s32 y, s32 cols, s32 rows, u16 visRows);
+extern void Menu_ClearMainBg2UnusedPartySlots(s32 mode);
 extern void Menu_ClearMainBg2Layout(void);
 extern void Menu_LoadMainBg3LangLayoutOnce(s32 layoutId);
 extern void Menu_LoadMainBg1CommonLayoutCached(s32 entryIdx);
@@ -112,7 +112,7 @@ void Menu_SetupMainBg_State02(void) {
         Menu_LoadMainBg2LangLayoutCached(0x16);
     } else {
         Menu_LoadMainBg2LangLayoutCached(4);
-        func_ov001_021b07f4(4);
+        Menu_ClearMainBg2UnusedPartySlots(4);
     }
     data_ov001_021eda58.unk_CC = 2;
 }
@@ -125,7 +125,7 @@ void Menu_SetupMainBg_State03(void) {
         Menu_LoadMainBg2LangLayoutCached(0x16);
     } else {
         Menu_LoadMainBg2LangLayoutCached(4);
-        func_ov001_021b07f4(4);
+        Menu_ClearMainBg2UnusedPartySlots(4);
     }
     data_ov001_021eda58.unk_CC = 3;
 }
@@ -139,12 +139,12 @@ void Menu_SetupMainBg_State04(void) {
 
         Menu_LoadMainBg2LangLayoutCached(0xA);
         desc = &data_ov001_021e59fc[data_ov001_021e5c58.tabIndex];
-        func_ov001_021afd9c(0x78, 8, 0xC, 6, Menu_ClampAddU16(desc->unk_08, desc->unk_02, 6));
+        Menu_DrawMainBg2RowSlots(0x78, 8, 0xC, 6, Menu_ClampAddU16(desc->unk_08, desc->unk_02, 6));
     } else if (data_0218e0c8.flags4.bit0 != 0) {
         Menu_LoadMainBg2LangLayoutCached(0x16);
     } else {
         Menu_LoadMainBg2LangLayoutCached(4);
-        func_ov001_021b07f4(4);
+        Menu_ClearMainBg2UnusedPartySlots(4);
     }
     data_ov001_021eda58.unk_CC = 4;
 }
@@ -154,7 +154,7 @@ void Menu_SetupMainBg_State05(void) {
         return;
     }
     Menu_LoadMainBg2LangLayoutCached(4);
-    func_ov001_021b07f4(4);
+    Menu_ClearMainBg2UnusedPartySlots(4);
     data_ov001_021eda58.unk_CC = 5;
 }
 
@@ -189,7 +189,7 @@ void Menu_SetupMainBg_State08(void) {
         Menu_LoadMainBg2LangLayoutCached(6);
     } else {
         Menu_LoadMainBg2LangLayoutCached(4);
-        func_ov001_021b07f4(4);
+        Menu_ClearMainBg2UnusedPartySlots(4);
     }
     data_ov001_021eda58.unk_CC = 8;
 }

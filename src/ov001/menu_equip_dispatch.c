@@ -7,39 +7,39 @@ typedef struct MenuSelectedItemState {
 
 extern MenuSelectedItemState data_ov001_021ed358;
 
-extern void func_ov001_021a7a78(void);
-extern void func_ov001_021a7be4(void);
-extern void func_ov001_021a7ff0(void);
-extern void func_ov001_021a835c(void);
+extern void Menu_DrawPartyStatusGrid(void);
+extern void Menu_DrawPartyEquipDiffCards(void);
+extern void Menu_DrawPartyStatBoostPreviewCards(void);
+extern void Menu_DrawPartyHpMpTargetCards(void);
 
 void Menu_DispatchEquipDetailView(void) {
     u32 itemId = data_ov001_021ed358.itemId;
 
     if (itemId == 0) {
-        func_ov001_021a835c();
+        Menu_DrawPartyHpMpTargetCards();
         return;
     }
 
     switch (data_0204a300[itemId].type) {
     case 1:
     case 2:
-        func_ov001_021a835c();
+        Menu_DrawPartyHpMpTargetCards();
         break;
     case 4:
     case 5:
-        func_ov001_021a7ff0();
+        Menu_DrawPartyStatBoostPreviewCards();
         break;
     case 6:
     case 7:
     case 8:
     case 9:
     case 10:
-        func_ov001_021a7be4();
+        Menu_DrawPartyEquipDiffCards();
         break;
     case 0:
     case 3:
     default:
-        func_ov001_021a7a78();
+        Menu_DrawPartyStatusGrid();
         break;
     }
 }

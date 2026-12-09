@@ -48,7 +48,7 @@ extern void func_020065e0(void);
 extern void func_02017e8c(s32 arg);
 
 extern void Field_Main(void);
-extern void func_ov001_02197e4c(void);
+extern void Menu_Main(void);
 extern void SaveHeader_SyncActiveSlotFlag(u32 bit);
 extern void Battle_Main(void);
 extern void func_ov003_021965e0(void);
@@ -227,7 +227,7 @@ void Scene_RunMenu(void) {
 
     Overlay_LoadMainSlot(1);
     Overlay_LoadMainSlot(10);
-    func_ov001_02197e4c();
+    Menu_Main();
 
     switch (data_02072f00) {
     case 4:

@@ -1,6 +1,6 @@
 #include "save.h"
 
-void func_ov001_021beb9c(u32 unused) {
+void Save_UnpackDualBuffersStub(u32 unused) {
 }
 
 s32 Save_VerifyBuffer(const SaveHeaderBlock *hdr, u32 byteSize) {

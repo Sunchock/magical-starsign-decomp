@@ -5,26 +5,26 @@ extern u16 data_02072f00;
 extern void Heap_Init(void);
 extern void func_0200340c(void);
 extern void func_02003364(void);
-extern void func_ov001_021980b8(void);
-extern void func_ov001_021c1b70(void);
-extern void func_ov001_021bdbcc(void);
+extern void MenuGfx_InitIrqs(void);
+extern void Menu_OpenArchives(void);
+extern void MenuObj_OpenArchives(void);
 extern void MenuMsg_LoadArchive(void);
 extern s32 Save_InitOrLoadSharedBlock(void);
 extern void Menu_InitAllSubsystems(void);
-extern void func_ov001_02197e24(void);
-extern void func_ov001_02197dfc(void);
-extern void func_ov001_02197dd4(void);
-extern void func_ov001_02197cac(void);
+extern void Menu_StartMainMenuSession(void);
+extern void Menu_StartAmigoSession(void);
+extern void Menu_StartShopSession(void);
+extern void Menu_StartSaveMenuSession(void);
 extern void Menu_SyncBattleFormation(void);
 extern void Party_ApplyComputedMaxHpMp(void);
 
-void func_ov001_02197e4c(void) {
+void Menu_Main(void) {
     Heap_Init();
     func_0200340c();
     func_02003364();
-    func_ov001_021980b8();
-    func_ov001_021c1b70();
-    func_ov001_021bdbcc();
+    MenuGfx_InitIrqs();
+    Menu_OpenArchives();
+    MenuObj_OpenArchives();
     MenuMsg_LoadArchive();
 
     if (data_02072f00 == 1) {
@@ -39,13 +39,13 @@ void func_ov001_02197e4c(void) {
 
     switch (data_02072f00) {
     case 0:
-        func_ov001_02197e24();
+        Menu_StartMainMenuSession();
         break;
     case 1:
-        func_ov001_02197dfc();
+        Menu_StartAmigoSession();
         break;
     case 2:
-        func_ov001_02197dd4();
+        Menu_StartShopSession();
         break;
     case 3:
     case 4:
@@ -55,7 +55,7 @@ void func_ov001_02197e4c(void) {
     case 9:
     case 10:
     case 11:
-        func_ov001_02197cac();
+        Menu_StartSaveMenuSession();
         break;
     }
 

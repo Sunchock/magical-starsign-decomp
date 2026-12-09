@@ -24,7 +24,7 @@ void Save_InitBufferHeader(SaveHeaderBlock *hdr) {
     *(u16 *)((u8 *)hdr + 6) = 0;
 }
 
-u16 func_ov001_021be4dc(u32 arg0) {
+u16 Save_GetHeaderSector(u32 arg0) {
     return (u16)arg0;
 }
 

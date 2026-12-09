@@ -50,9 +50,9 @@ extern void Gx2d_ClearBgRect(ScreenBuf *screen, const void *rect, s32 bg, s32 ma
 extern const u16 *NameTable_GetStringPtr(s32 tableId, u16 index);
 extern const u16 *MenuMsg_GetStringPtr(s32 index);
 extern u16 Menu_ClampAddU16(u16 cur, u16 max, u16 delta);
-extern void func_ov001_021a651c(void);
-extern void func_ov001_021abd2c(s32 a, s32 b);
-extern void func_ov001_021acfc0(const u16 *start, const u16 *end, u16 x, u16 y, u16 color);
+extern void Menu_DrawSubAmigoBadge(void);
+extern void MenuText_SetLastOamEntryFlagsSub(s32 a, s32 b);
+extern void MenuText_QueueRangeAltSub(const u16 *start, const u16 *end, u16 x, u16 y, u16 color);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -84,7 +84,7 @@ void Menu_QueueItemTabListNames(MenuStateDesc *desc) {
         const u16 *s0 = NameTable_GetStringPtr(8, (u16)entry->itemId);
         const u16 *s1 = NameTable_GetStringPtr(8, (u16)(entry->itemId + 1));
 
-        func_ov001_021acfc0(s0, s1, 2, (u16)(i + 6), 0xD);
+        MenuText_QueueRangeAltSub(s0, s1, 2, (u16)(i + 6), 0xD);
         i++;
         entry++;
     } while (i < visCount);
@@ -139,8 +139,8 @@ void Menu_QueueEquipPopupItemNames(MenuStateDesc *desc) {
             s0 = NameTable_GetStringPtr(8, (u16)entry->itemId);
             s1 = NameTable_GetStringPtr(8, (u16)(entry->itemId + 1));
         }
-        func_ov001_021acfc0(s0, s1, 0xB, i, 0xD);
-        func_ov001_021abd2c(1, 0);
+        MenuText_QueueRangeAltSub(s0, s1, 0xB, i, 0xD);
+        MenuText_SetLastOamEntryFlagsSub(1, 0);
         i++;
         entry++;
     } while (i < visCount);
@@ -168,7 +168,7 @@ void Menu_UpdateMainBg0Text(void) {
     }
 
     if (data_0218e0c8.flags4.bit0 != 0) {
-        func_ov001_021a651c();
+        Menu_DrawSubAmigoBadge();
     }
 }
 

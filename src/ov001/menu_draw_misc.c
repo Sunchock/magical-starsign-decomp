@@ -137,16 +137,16 @@ extern void Gx2d_ResetState(Gx2dState *gx);
 extern void *Gx2d_GetBgTilePtr(void *gx, s32 bg, u32 tx, u32 ty);
 extern void *Gx2d_AllocOam(void *gx, u16 count);
 
-extern void func_ov001_0219896c(void *flags);
-extern void func_ov001_02198a9c(void *flags);
-extern void func_ov001_0219b68c(void);
+extern void Menu_ProcessSubGfxDirtyReqs(void *flags);
+extern void Menu_ProcessMainGfxDirtyReqs(void *flags);
+extern void PartyOrder_InitFormationSprites(void);
 extern void Party_RefreshAllEquipStats(void);
 extern void Menu_InitPartyList(MenuPartyCtx *list);
 extern void GlyphVars_Reset(void *p);
-extern void func_ov001_021ad310(void *p);
-extern void func_ov001_021af810(void *p);
+extern void MenuText_InitEngine(void *p);
+extern void MenuLayout_ResetFlags(void *p);
 extern void Menu_InitWorkspace(void *p);
-extern void func_ov001_021bd7f8(void);
+extern void MenuAnim_BindResourceTable(void);
 
 void Menu_InitMainDisplay(Gx2dState *gx);
 void Menu_InitSubDisplay(Gx2dState *gx);
@@ -230,10 +230,10 @@ void Menu_InitAllSubsystems(void) {
     Menu_SyncPartyState(&data_ov001_021e58c0);
     Menu_InitWorkspace(data_ov001_021e59fc);
     GlyphVars_Reset(data_ov001_021edb80);
-    func_ov001_021ad310(data_ov001_021edb98);
-    func_ov001_021ad310(data_ov001_02209804);
-    func_ov001_021bd7f8();
-    func_ov001_021af810(data_ov001_02232a30);
+    MenuText_InitEngine(data_ov001_021edb98);
+    MenuText_InitEngine(data_ov001_02209804);
+    MenuAnim_BindResourceTable();
+    MenuLayout_ResetFlags(data_ov001_02232a30);
     Menu_SetupInitialDirtyFlags();
 }
 
@@ -317,8 +317,8 @@ void Menu_SetupInitialDirtyFlags(void) {
         break;
     }
 
-    func_ov001_02198a9c(data_ov001_02233280);
-    func_ov001_0219896c(data_ov001_02233294);
+    Menu_ProcessMainGfxDirtyReqs(data_ov001_02233280);
+    Menu_ProcessSubGfxDirtyReqs(data_ov001_02233294);
 }
 
 void Menu_SyncPartyState(MenuPartyCtx *list) {
@@ -326,5 +326,5 @@ void Menu_SyncPartyState(MenuPartyCtx *list) {
     list->money = g_GameState.money;
     list->mapId = g_GameState.currentMapId;
     Party_RefreshAllEquipStats();
-    func_ov001_0219b68c();
+    PartyOrder_InitFormationSprites();
 }

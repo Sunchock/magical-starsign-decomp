@@ -52,16 +52,16 @@ extern const MenuPoint16 data_ov001_021c5598[];
 extern const MenuSlotCoord data_ov001_021c5604[];
 extern const MenuSlotCoord data_ov001_021c564c[];
 
-extern void func_ov001_021a67ac(u16 spriteId, u16 frame, s16 x, s16 y, u16 flags);
+extern void Menu_DrawSubPackSprite62C(u16 spriteId, u16 frame, s16 x, s16 y, u16 flags);
 extern void Menu_DrawSubSprite(s32 spriteId, s32 frame, s32 x, s32 y, u16 flags);
-extern void func_ov001_021a6bf4(void);
-extern void func_ov001_021a7028(void);
-extern void func_ov001_021a7364(s32 selectedIdx);
-extern void func_ov001_021a7440(s32 arg0, s32 arg1);
-extern void func_ov001_021a8688(void);
+extern void Menu_DrawSubMoneyAndPlayTime(void);
+extern void Menu_DrawPlanetOrMagicSubList(void);
+extern void Menu_DrawPlanetNotesMarkers(s32 selectedIdx);
+extern void Menu_DrawSubPromptAndHeader(s32 arg0, s32 arg1);
+extern void Menu_DrawPartySummarySubCards(void);
 extern u16 GlyphStr_CountChars(const u16 *start, const u16 *end);
 extern void MenuText_QueueRangeMain(const u16 *start, const u16 *end, u16 x, u16 y, u16 color, u16 align);
-extern void func_ov001_021bd674(void);
+extern void MenuAnim_UpdateSubGfxSprites(void);
 extern const u16 *MenuMsg_GetStringPtr(s32 index);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
@@ -86,16 +86,16 @@ void Menu_DrawRootPartyWidgets(void) {
                                (s16)(data_ov001_021c5598[idx].y - 8), 0);
         }
     }
-    func_ov001_021a6bf4();
-    func_ov001_021a8688();
+    Menu_DrawSubMoneyAndPlayTime();
+    Menu_DrawPartySummarySubCards();
 }
 
 void Menu_DrawSubPrompt0(void) {
-    func_ov001_021a7440(0, 0x2E);
+    Menu_DrawSubPromptAndHeader(0, 0x2E);
 }
 
 void Menu_DrawSubPrompt1(void) {
-    func_ov001_021a7440(1, 0x2F);
+    Menu_DrawSubPromptAndHeader(1, 0x2F);
 }
 
 void Menu_DrawPlanetMapWidgets(void) {
@@ -126,7 +126,7 @@ void Menu_DrawPlanetMapWidgets(void) {
     do {
         if (StoryFlag_Get((u16)(i + 0x44D)) != 0) {
             if (currentPlanet == i) {
-                func_ov001_021a67ac(0x1A, 0, (s16)(pt->x + 10), (s16)(pt->y + 0x26), 1);
+                Menu_DrawSubPackSprite62C(0x1A, 0, (s16)(pt->x + 10), (s16)(pt->y + 0x26), 1);
             }
             if (data_ov001_02233258.flags24.bit0 == 0 && data_ov001_02233258.flags24.bit1 == 0) {
                 const u16 *strStart = MenuMsg_GetStringPtr((u16)(i + 0x10));
@@ -142,21 +142,21 @@ void Menu_DrawPlanetMapWidgets(void) {
             if (i == 1) {
                 if (data_ov001_021e5a9c.unk_04 == 1) {
                     if (StoryFlag_Get(0x44A) != 0) {
-                        func_ov001_021a67ac(0x13, 0, pt->x, pt->y, 1);
+                        Menu_DrawSubPackSprite62C(0x13, 0, pt->x, pt->y, 1);
                     } else {
-                        func_ov001_021a67ac(0x0D, 0, pt->x, pt->y, 1);
+                        Menu_DrawSubPackSprite62C(0x0D, 0, pt->x, pt->y, 1);
                     }
                 } else {
                     if (StoryFlag_Get(0x44A) != 0) {
-                        func_ov001_021a67ac(7, 0, pt->x, pt->y, 1);
+                        Menu_DrawSubPackSprite62C(7, 0, pt->x, pt->y, 1);
                     } else {
-                        func_ov001_021a67ac(1, 0, pt->x, pt->y, 1);
+                        Menu_DrawSubPackSprite62C(1, 0, pt->x, pt->y, 1);
                     }
                 }
             } else if (data_ov001_021e5a9c.unk_04 == i) {
-                func_ov001_021a67ac((u16)(i + 0xC), 0, pt->x, pt->y, 1);
+                Menu_DrawSubPackSprite62C((u16)(i + 0xC), 0, pt->x, pt->y, 1);
             } else {
-                func_ov001_021a67ac(i, 0, pt->x, pt->y, 1);
+                Menu_DrawSubPackSprite62C(i, 0, pt->x, pt->y, 1);
             }
         }
         i++;
@@ -177,11 +177,11 @@ void Menu_DrawItemScreenWidgets(void) {
         }
         Menu_DrawSubSprite(0, 0, 0xE8, 0xA8, 0);
     }
-    func_ov001_021a7364(data_ov001_021e5aac.unk_04);
+    Menu_DrawPlanetNotesMarkers(data_ov001_021e5aac.unk_04);
 }
 
 void Menu_DrawSubPrompt2(void) {
-    func_ov001_021a7440(2, 0x30);
+    Menu_DrawSubPromptAndHeader(2, 0x30);
 }
 
 void Menu_DrawFormationWidgets(void) {
@@ -192,10 +192,10 @@ void Menu_DrawFormationWidgets(void) {
             const MenuPoint16 *pt = &data_ov001_021c5300[idx];
             switch (idx) {
             case 0:
-                func_ov001_021a67ac(0x18, 0, pt->x, pt->y, 0);
+                Menu_DrawSubPackSprite62C(0x18, 0, pt->x, pt->y, 0);
                 break;
             case 1:
-                func_ov001_021a67ac(0x19, 0, pt->x, pt->y, 0);
+                Menu_DrawSubPackSprite62C(0x19, 0, pt->x, pt->y, 0);
                 break;
             case 2:
                 Menu_DrawSubSprite(1, 0, pt->x, pt->y, 0);
@@ -208,17 +208,17 @@ void Menu_DrawFormationWidgets(void) {
             } else {
                 entry = &data_ov001_021c5604[idx - 3];
             }
-            func_ov001_021a67ac(0x1B, 0, (s16)(entry->x - 4), (s16)(entry->y - 6), 2);
+            Menu_DrawSubPackSprite62C(0x1B, 0, (s16)(entry->x - 4), (s16)(entry->y - 6), 2);
         }
     }
 
-    func_ov001_021a7028();
+    Menu_DrawPlanetOrMagicSubList();
 
     if (data_ov001_021ed158.flagsA24.bit15 != 0) {
-        func_ov001_021a67ac(0x19, 0, data_ov001_021c5300[1].x, data_ov001_021c5300[1].y, 0);
-        func_ov001_021bd674();
+        Menu_DrawSubPackSprite62C(0x19, 0, data_ov001_021c5300[1].x, data_ov001_021c5300[1].y, 0);
+        MenuAnim_UpdateSubGfxSprites();
     } else {
-        func_ov001_021a67ac(0x18, 0, data_ov001_021c5300[0].x, data_ov001_021c5300[0].y, 0);
+        Menu_DrawSubPackSprite62C(0x18, 0, data_ov001_021c5300[0].x, data_ov001_021c5300[0].y, 0);
     }
 
     Menu_DrawSubSprite(0, 0, 0xE8, 0xA8, 0);
