@@ -43,9 +43,9 @@ extern MenuNameInputState data_ov001_021e9c58;
 extern MenuSubBgField3C data_ov001_021e9d58;
 extern MenuNameFmtArgs data_ov001_021edb58;
 
-extern void func_ov001_021a6734(s32 spriteId, u16 frame, s16 x, s16 y, u16 prio);
-extern void func_ov001_021a6cc4(void);
-extern void func_ov001_021a7440(s32 slot, s32 spriteId);
+extern void Menu_DrawSubPackSprite630(s32 spriteId, u16 frame, s16 x, s16 y, u16 prio);
+extern void Menu_DrawSubCategoryIcons(void);
+extern void Menu_DrawSubPromptAndHeader(s32 slot, s32 spriteId);
 extern void GlyphStr_MeasureEndPos(const u16 *start, const u16 *end, const MenuTextPos *startPos,
                                 MenuTextPos *endPos);
 extern s16 GlyphStr_MeasureLineWidth(const u16 *start, const u16 *end);
@@ -60,27 +60,27 @@ extern const u16 *MenuMsg_GetStringPtr(s32 index);
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
 void Menu_DrawState0F_Prompt(void) {
-    func_ov001_021a7440(2, 0x30);
+    Menu_DrawSubPromptAndHeader(2, 0x30);
 }
 
 void Menu_DrawState10_Prompt(void) {
-    func_ov001_021a7440(3, 0x31);
+    Menu_DrawSubPromptAndHeader(3, 0x31);
 }
 
 void Menu_DrawState11_SubSprites(void) {
-    func_ov001_021a6cc4();
+    Menu_DrawSubCategoryIcons();
 }
 
 void Menu_DrawState12_SubSprites(void) {
-    func_ov001_021a6cc4();
+    Menu_DrawSubCategoryIcons();
 }
 
 void Menu_DrawState13_SubSprites(void) {
-    func_ov001_021a6cc4();
+    Menu_DrawSubCategoryIcons();
 }
 
 void Menu_DrawState14_SubSprites(void) {
-    func_ov001_021a6cc4();
+    Menu_DrawSubCategoryIcons();
 }
 
 void Menu_DrawNameInput(void) {
@@ -129,7 +129,7 @@ void Menu_DrawNameInput(void) {
     startPos.x = 0x38;
     startPos.y = 0x52;
     if (data_ov001_021e9c58.unk_34[0] == 0xFFFF) {
-        func_ov001_021a6734(0x12, (u16)data_0218e0c8.unk_14, (s16)(startPos.x + 2),
+        Menu_DrawSubPackSprite630(0x12, (u16)data_0218e0c8.unk_14, (s16)(startPos.x + 2),
                             (s16)(startPos.y + 2), 1);
     } else {
         const u16 *buf = data_ov001_021e9c58.unk_34;
@@ -138,7 +138,7 @@ void Menu_DrawNameInput(void) {
         MenuText_QueueRangeMain(buf, bufEnd, startPos.x, startPos.y, 0xD, 1);
         func_ov001_021abbbc(0, 1);
         GlyphStr_MeasureEndPos(buf, bufEnd, &startPos, &endPos);
-        func_ov001_021a6734(0x12, (u16)data_0218e0c8.unk_14, (s16)(endPos.x + 2),
+        Menu_DrawSubPackSprite630(0x12, (u16)data_0218e0c8.unk_14, (s16)(endPos.x + 2),
                             (s16)(endPos.y + 2), 1);
     }
 
@@ -183,7 +183,7 @@ void Menu_DrawNameInput(void) {
 }
 
 void Menu_DrawState16_Prompt(void) {
-    func_ov001_021a7440(4, 0x32);
+    Menu_DrawSubPromptAndHeader(4, 0x32);
 }
 
 void Menu_DrawState17_Noop(void) {

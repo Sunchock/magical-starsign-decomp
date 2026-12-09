@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_ov001_021a5998(void);
+extern void Menu_UpdateSubBg0Text(void);
 extern void Menu_UpdateMainBg0Text(void);
 extern void Menu_DispatchSubScreenState(void);
 extern void Menu_DispatchMainScreenState(void);
@@ -20,7 +20,7 @@ extern void func_020029fc(void);
 extern void func_020029d4(void);
 
 void Menu_RunSession(void) {
-    func_ov001_021a5998();
+    Menu_UpdateSubBg0Text();
     Menu_UpdateMainBg0Text();
     Menu_DispatchSubScreenState();
     Menu_DispatchMainScreenState();

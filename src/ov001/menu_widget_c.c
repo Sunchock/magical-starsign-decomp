@@ -50,7 +50,7 @@ extern void Gx2d_ClearBgRect(ScreenBuf *screen, const void *rect, s32 bg, s32 ma
 extern const u16 *NameTable_GetStringPtr(s32 tableId, u16 index);
 extern const u16 *MenuMsg_GetStringPtr(s32 index);
 extern u16 Menu_ClampAddU16(u16 cur, u16 max, u16 delta);
-extern void func_ov001_021a651c(void);
+extern void Menu_DrawSubAmigoBadge(void);
 extern void func_ov001_021abd2c(s32 a, s32 b);
 extern void MenuText_QueueRangeAltSub(const u16 *start, const u16 *end, u16 x, u16 y, u16 color);
 
@@ -168,7 +168,7 @@ void Menu_UpdateMainBg0Text(void) {
     }
 
     if (data_0218e0c8.flags4.bit0 != 0) {
-        func_ov001_021a651c();
+        Menu_DrawSubAmigoBadge();
     }
 }
 

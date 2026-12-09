@@ -62,6 +62,12 @@ src/ov001/item_icon.c:
 src/ov001/bestiary_draw.c:
     .text       start:0x021a3fa8 end:0x021a487c
 
+src/ov001/menu_sub_draw_a.c:
+    .text       start:0x021a487c end:0x021a5aec
+
+src/ov001/menu_sub_draw_b.c:
+    .text       start:0x021a5aec end:0x021a6824
+
 src/ov001/menu_subsprite.c:
     .text       start:0x021a6824 end:0x021a689c
     complete
@@ -69,6 +75,12 @@ src/ov001/menu_subsprite.c:
 src/ov001/item_subicon.c:
     .text       start:0x021a689c end:0x021a69ac
     complete
+
+src/ov001/menu_sub_draw_c.c:
+    .text       start:0x021a69ac end:0x021a7be4
+
+src/ov001/menu_sub_draw_d.c:
+    .text       start:0x021a7be4 end:0x021a8f64
 
 src/ov001/menu_equip_dispatch.c:
     .text       start:0x021a8f64 end:0x021a9008
