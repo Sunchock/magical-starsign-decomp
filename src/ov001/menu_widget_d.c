@@ -52,8 +52,8 @@ extern u16 Menu_ClampAddU16(u16 a, u16 b, u16 limit);
 extern void func_ov001_021abd2c(s32 a, s32 b);
 extern void func_ov001_021ac6f8(const u16 *start, const u16 *end, u16 x, u16 y, u16 color);
 extern void MenuText_QueueRangeAltSub(const u16 *start, const u16 *end, u16 x, u16 y, u16 color);
-extern const u16 *func_ov001_021c1754(u16 index);
-extern const u16 *func_ov001_021c1798(u16 index);
+extern const u16 *EncyclopediaMsg_GetSpellSkillDescPtr(u16 index);
+extern const u16 *EncyclopediaMsg_GetOrbItemDescPtr(u16 index);
 
 void Encyclopedia_QueueOrbsOrItemsBgText(MenuStateDesc *desc);
 void Encyclopedia_QueueSpellsOrSkillsBgText(MenuStateDesc *desc);
@@ -75,8 +75,8 @@ void Encyclopedia_QueueOrbsOrItemsBgText(MenuStateDesc *desc) {
         BestiaryEntry *entry = &data_ov001_021e9930[desc->scrollOffset];
 
         for (i = 0; i < visCount; i++) {
-            const u16 *s0 = func_ov001_021c1798((u16)entry->enemyId);
-            const u16 *s1 = func_ov001_021c1798((u16)(entry->enemyId + 1));
+            const u16 *s0 = EncyclopediaMsg_GetOrbItemDescPtr((u16)entry->enemyId);
+            const u16 *s1 = EncyclopediaMsg_GetOrbItemDescPtr((u16)(entry->enemyId + 1));
 
             func_ov001_021ac6f8(s0, s1, 4, (u16)(i + 2), 0xD);
             func_ov001_021abd2c(1, 0);
@@ -95,8 +95,8 @@ void Encyclopedia_QueueSpellsOrSkillsBgText(MenuStateDesc *desc) {
         BestiaryEntry *entry = &data_ov001_021e99f8[desc->scrollOffset];
 
         for (i = 0; i < visCount; i++) {
-            const u16 *s0 = func_ov001_021c1754((u16)entry->enemyId);
-            const u16 *s1 = func_ov001_021c1754((u16)(entry->enemyId + 1));
+            const u16 *s0 = EncyclopediaMsg_GetSpellSkillDescPtr((u16)entry->enemyId);
+            const u16 *s1 = EncyclopediaMsg_GetSpellSkillDescPtr((u16)(entry->enemyId + 1));
 
             func_ov001_021ac6f8(s0, s1, 4, (u16)(i + 2), 0xD);
             func_ov001_021abd2c(1, 0);

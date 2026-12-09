@@ -238,10 +238,10 @@ extern void Menu_EnterState0B(void);
 extern void Menu_EnterState0A(void);
 extern void Menu_EnterState_InvTab(u16 state);
 extern void Menu_EnterRootState(void);
-extern u16 func_ov001_021c1444(s32 entryId);
-extern void func_ov001_021c3f58(void);
-extern void func_ov001_021c4004(void);
-extern void func_ov001_021c40e0(void);
+extern u16 PlanetMap_ResolveEntryMapId(s32 entryId);
+extern void Menu_BuildOwnedMagicList(void);
+extern void Menu_BuildUnlockedPlanetsList(void);
+extern void Menu_BuildPlanetNotesList(void);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -405,7 +405,7 @@ void Menu_HandlePlanetSelect(MenuStateDesc *param) {
         if (data_ov001_02233258.unk_32 == 1 && StoryFlag_Get(0x44A) != 0) {
             data_ov001_02233258.unk_32 = 7;
         }
-        func_ov001_021c40e0();
+        Menu_BuildPlanetNotesList();
         func_ov001_02197464(0xB);
         Menu_EnterState0B();
         Menu_UpdateMainAltText();
@@ -438,7 +438,7 @@ void Menu_HandlePlanetEntrySelect(MenuStateDesc *param) {
     entry = &data_ov001_021c6bd0[slotRef->bits.entryId];
 
     if (entry->type == 0) {
-        u16 mapId = func_ov001_021c1444(slotRef->bits.entryId);
+        u16 mapId = PlanetMap_ResolveEntryMapId(slotRef->bits.entryId);
 
         if (mapId == g_GameState.currentMapId) {
             param->unk_04 = -1;
@@ -487,7 +487,7 @@ void Menu_HandleMagicTabOrSlot(MenuStateDesc *param) {
     case 0:
         func_020060fc(4, 0x65);
         data_ov001_021ed158.flagsA24.bit15 = 0;
-        func_ov001_021c4004();
+        Menu_BuildUnlockedPlanetsList();
         data_ov001_021eda58.subState = 0x15;
         data_ov001_02233158.flags_128.bit9 = 1;
         Gx2d_ClearBgRect(&data_ov001_021dc220, NULL, 1, 1);
@@ -496,7 +496,7 @@ void Menu_HandleMagicTabOrSlot(MenuStateDesc *param) {
     case 1:
         func_020060fc(4, 0x65);
         data_ov001_021ed158.flagsA24.bit15 = 1;
-        func_ov001_021c3f58();
+        Menu_BuildOwnedMagicList();
         data_ov001_021eda58.subState = 0x15;
         data_ov001_02233158.flags_128.bit10 = 1;
         data_ov001_02233158.flags_128.bit15 = 1;

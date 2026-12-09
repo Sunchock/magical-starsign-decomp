@@ -132,13 +132,13 @@ extern void func_ov001_02196c90(u32 frames);
 extern void Menu_OpenSubWindow(void *param, s32 mode);
 extern s32 Save_WriteQuickSlot(s32 slot);
 extern void Menu_RebuildItemCategories(void);
-extern void func_ov001_021c3768(void);
+extern void Amigo_InitAndBuildList(void);
 extern void Menu_InitPartyDisplayOrder(void);
-extern void func_ov001_021c4004(void);
+extern void Menu_BuildUnlockedPlanetsList(void);
 extern void Bestiary_BuildEntryList(void);
-extern void func_ov001_021c3d28(void);
-extern void func_ov001_021c3c44(void);
-extern void func_ov001_021c3b88(void);
+extern void Encyclopedia_BuildOrbsOrItemsList(void);
+extern void Encyclopedia_BuildSpellsOrSkillsList(void);
+extern void Encyclopedia_BuildCharsList(void);
 extern void Shop_BuildItemList(s32 shopId);
 extern void ShopCart_Clear(void);
 
@@ -261,20 +261,20 @@ void Menu_InitWorkspace(MenuWorkspaceSetupD *ws) {
     case 0:
         ws->unk_8174 = 0;
         ws->unk_8176 = 1;
-        func_ov001_021c3768();
+        Amigo_InitAndBuildList();
         Menu_InitPartyDisplayOrder();
-        func_ov001_021c4004();
+        Menu_BuildUnlockedPlanetsList();
         Bestiary_BuildEntryList();
-        func_ov001_021c3d28();
-        func_ov001_021c3c44();
-        func_ov001_021c3b88();
+        Encyclopedia_BuildOrbsOrItemsList();
+        Encyclopedia_BuildSpellsOrSkillsList();
+        Encyclopedia_BuildCharsList();
         break;
     case 1:
         ws->unk_8174 = 0;
         ws->unk_8176 = 1;
-        func_ov001_021c3768();
+        Amigo_InitAndBuildList();
         Menu_InitPartyDisplayOrder();
-        func_ov001_021c3b88();
+        Encyclopedia_BuildCharsList();
         break;
     case 2:
         Shop_BuildItemList(data_02072f00[1]);

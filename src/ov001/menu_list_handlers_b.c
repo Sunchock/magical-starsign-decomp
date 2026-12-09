@@ -123,9 +123,9 @@ extern void Menu_EnterState1A(void);
 extern void Menu_EnterState1B(void);
 extern void Menu_RequestExit(s32 exitCode);
 extern s32 Save_WriteFullSlot(u16 slot);
-extern void func_ov001_021bf914(void);
-extern BOOL func_ov001_021bfa58(void);
-extern void func_ov001_021bfb74(void);
+extern void AmigoMsg_BackspaceChar(void);
+extern BOOL AmigoMsg_InsertNewline(void);
+extern void AmigoMsg_LoadKeyboardPage(void);
 extern s32 ShopCart_CanAddToCart(s32 itemId, s32 qty, s32 isBuy);
 extern void ShopCart_RemoveItem(u32 itemId, u32 qty);
 extern void ShopCart_AddItem(u32 itemId, u16 qty);
@@ -152,7 +152,7 @@ void Menu_HandleAmigoCommentAction(MenuStateDesc *desc) {
         func_020060fc(4, 0x65);
         data_ov001_021e9d58.flags3C.unk_06 = (u16)desc->unk_04;
         data_ov001_021e9d58.unk_3A = -1;
-        func_ov001_021bfb74();
+        AmigoMsg_LoadKeyboardPage();
         data_ov001_021eda58.subState = 0x15;
         return;
     case 3:
@@ -162,7 +162,7 @@ void Menu_HandleAmigoCommentAction(MenuStateDesc *desc) {
         func_020060fc(4, 0x66);
         data_ov001_021e9d94.unk_00--;
         if (data_ov001_021e9c8c[data_ov001_021e9d58.flags3C.unk_00] == 0xFF01) {
-            func_ov001_021bf914();
+            AmigoMsg_BackspaceChar();
         } else {
             data_ov001_021e9c8c[data_ov001_021e9d58.flags3C.unk_00] = 0xFFFF;
         }
@@ -220,7 +220,7 @@ void Menu_HandleAmigoCommentKeyInput(MenuStateDesc *desc) {
         return;
     }
     if (key == 0x59) {
-        if (func_ov001_021bfa58() == 0) {
+        if (AmigoMsg_InsertNewline() == 0) {
             desc->unk_04 = -1;
         }
         data_ov001_021e9d58.unk_3A = -1;

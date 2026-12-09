@@ -116,11 +116,11 @@ extern void Menu_InitScrollbar(u32 totalCount, u32 visibleCount);
 extern void Menu_RequestExit(s32 exitCode);
 extern s32 Save_ClearSlotSummary(s32 slot);
 extern s32 Save_WriteFullSlot(s32 slot);
-extern s32 func_ov001_021bf3c8(s32 slot);
-extern void func_ov001_021c147c(s32 arg);
+extern s32 Save_LoadFullSlot(s32 slot);
+extern void PlanetMap_ApplyWarpDestination(s32 arg);
 extern void Amigo_DeleteAndCompactRecords(s32 listIdx);
-extern void func_ov001_021c3768(void);
-extern void func_ov001_021c3b88(void);
+extern void Amigo_InitAndBuildList(void);
+extern void Encyclopedia_BuildCharsList(void);
 
 void Menu_Scrollbar_UpdateThumbPos(MenuStateDesc *desc, MenuScrollbar *scrollbar);
 void Menu_Scrollbar_UpdateDragState(MenuTouchInput *touch, MenuScrollbar *scrollbar);
@@ -152,7 +152,7 @@ void Menu_Popup_LoadSaveSlot(void) {
         data_ov001_021ed358.unk_9E = 0x34;
         Menu_OpenSubWindow(NULL, 6);
         func_ov001_02196c90(1);
-        if (func_ov001_021bf3c8(data_ov001_021ed358.unk_A0) != 0) {
+        if (Save_LoadFullSlot(data_ov001_021ed358.unk_A0) != 0) {
             if (data_0207326c.flags.bits.sharedDirty != 0) {
                 func_020060fc(4, 0x67);
                 data_ov001_021ed358.unk_9E = 0x4F;
@@ -252,7 +252,7 @@ void Menu_Popup_ConfirmExitAction(void) {
         func_020060fc(4, 0x65);
         data_ov001_021ed158.flags_2A4.bit0 = 0;
         StoryFlag_Set(0x66, 1);
-        func_ov001_021c147c(data_ov001_021ed358.unk_A0);
+        PlanetMap_ApplyWarpDestination(data_ov001_021ed358.unk_A0);
         Menu_RequestExit(1);
         Gx2d_ClearBgRect(&data_ov001_021dc220, NULL, 2, 1);
         break;
@@ -275,8 +275,8 @@ void Menu_Popup_DeleteAmigoRecord(void) {
         data_ov001_021ed158.flags_2A4.bit0 = 0;
         Amigo_DeleteAndCompactRecords(data_ov001_021ed358.unk_A0);
         data_0207326c.flags.bits.needsSharedFlush = 1;
-        func_ov001_021c3768();
-        func_ov001_021c3b88();
+        Amigo_InitAndBuildList();
+        Encyclopedia_BuildCharsList();
         if (data_0218e0c8.unk_00 == 1) {
             data_ov001_021e5b58.unk_16 = data_ov001_021eda58.unk_FC;
             Menu_InitScrollbar(data_ov001_021e5b58.unk_16, 8);

@@ -140,7 +140,7 @@ extern void Menu_Popup_LoadSaveSlot(void);
 extern void MenuPartySprites_SetAnimSeqAll(s32 a);
 extern s32 Save_BackupSharedBlock(void);
 extern Character *Party_GetCharacter(s32 index);
-extern void func_ov001_021c4004(void);
+extern void Menu_BuildUnlockedPlanetsList(void);
 extern void ItemCat_BuildEquipListForSlot(const Character *ch, s32 slot, s32 includeEmpty);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
@@ -369,7 +369,7 @@ void Menu_HandleRootFullAction(MenuStateDesc *param) {
         return;
     case 2:
         data_ov001_021ed158.flagsA24.bit15 = 0;
-        func_ov001_021c4004();
+        Menu_BuildUnlockedPlanetsList();
         data_ov001_02233158.flags_128.bit9 = 1;
         func_ov001_02197464(0xD);
         Menu_EnterState0D();

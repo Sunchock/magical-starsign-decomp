@@ -144,7 +144,7 @@ extern void Encyclopedia_HandleSelect(MenuStateDesc *desc);
 extern void Encyclopedia_HandleAction(MenuStateDesc *desc);
 extern MenuPartySprite *MenuPartySprite_GetPtr(u16 idx);
 extern void MenuPartySprites_SetAnimSeqAll(u32 arg);
-extern void func_ov001_021c12a4(MenuPartySprite *sprite);
+extern void PartyOrder_UpdateDragPreview(MenuPartySprite *sprite);
 extern s32 ShopCart_GetTotalQty(void);
 extern u16 Menu_ClampAddU16(u16 cur, u16 max, u16 delta);
 
@@ -470,7 +470,7 @@ void PartyOrder_UpdateDragTouch(PadState *pad, MenuTouchState *touch) {
             sprite->unk_06 = sprite->unk_02;
         }
 
-        func_ov001_021c12a4(sprite);
+        PartyOrder_UpdateDragPreview(sprite);
         sprite->unk_30 = 0;
         data_ov001_021eda58.unk_DE++;
         if (data_ov001_021eda58.unk_DE == 8) {

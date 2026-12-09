@@ -54,7 +54,7 @@ extern void func_ov001_021abbbc(u16 a, u32 b);
 extern void func_ov001_021acae4(const u16 *start, const u16 *end, u16 x, u16 y, u16 color, u16 align);
 extern void MenuText_QueueRangeMain(const u16 *start, const u16 *end, u16 x, u16 y, u16 color,
                                     u16 align);
-extern BOOL func_ov001_021bfa04(void);
+extern BOOL AmigoMsg_CanInsertNewline(void);
 extern const u16 *MenuMsg_GetStringPtr(s32 index);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
@@ -151,7 +151,7 @@ void Menu_DrawNameInput(void) {
     } else {
         u16 len = GlyphStr_CountChars(data_ov001_021e9c58.unk_34, data_ov001_021e9c58.unk_34 + 0x29);
 
-        if (func_ov001_021bfa04() != 0) {
+        if (AmigoMsg_CanInsertNewline() != 0) {
             rem = (u16)(0x28 - len);
         } else if (len < 0x29) {
             rem = (u16)(0x28 - len);

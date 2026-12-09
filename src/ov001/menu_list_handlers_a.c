@@ -96,7 +96,7 @@ extern void Menu_EnterRootState(void);
 extern void Menu_RequestExit(s32 exitCode);
 extern s32 Save_EraseCardAndResetHeader(void);
 extern s32 Save_BackupSharedBlock(void);
-extern void func_ov001_021c14f8(s32 itemId);
+extern void Menu_PlayConsumableUseSe(s32 itemId);
 extern void *Item_GetDataPtr(s32 partySlot);
 extern Character *Party_GetCharacter(s32 index);
 extern s32 Character_CanEquipElementalOrb(const Character *ch, s32 itemId);
@@ -104,7 +104,7 @@ extern void Character_SetElementFromOrb(Character *ch, void *unused, s32 itemId)
 extern s32 Menu_UseConsumableItem(Character *ch, EquipTargetStats *stats, s32 itemId);
 extern s32 Item_CheckEquipElement(const Character *ch, s32 itemId);
 extern void Menu_SwapEquipmentSlot(Character *ch, EquipTargetStats *stats, s32 slot, u32 newItemId);
-extern void func_ov001_021c3804(void);
+extern void Menu_SyncItemUseSubCursor(void);
 extern void Menu_SortItemList(u32 sortType, s32 appendCancel);
 extern void ItemCat_BuildEquipListForSlot(const Character *ch, s32 slot, s32 includeEmpty);
 extern void Menu_RefreshInvTabCursor(void);
@@ -251,7 +251,7 @@ void Menu_HandlePartyTargetSelect(MenuStateDesc *param, s32 confirm) {
     case 4:
     case 5:
         if (Menu_UseConsumableItem(ch, stats, data_ov001_021ed358.itemId) != 0) {
-            func_ov001_021c14f8(data_ov001_021ed358.itemId);
+            Menu_PlayConsumableUseSe(data_ov001_021ed358.itemId);
         } else {
             func_020060fc(4, 0x66);
         }
@@ -289,7 +289,7 @@ void Menu_HandlePartyTargetSelect(MenuStateDesc *param, s32 confirm) {
         qty = 99;
     }
     if ((u16)qty > 0) {
-        func_ov001_021c3804();
+        Menu_SyncItemUseSubCursor();
         Menu_UpdateMainAltText();
         Menu_UpdateMainBg1AltText();
         return;

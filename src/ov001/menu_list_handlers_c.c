@@ -141,10 +141,10 @@ extern void Menu_Scrollbar_UpdateThumbPos(MenuStateDesc *param, void *p);
 extern MenuPartySprite *MenuPartySprite_GetPtr(s32 idx);
 extern void MenuSprite_SetAnimSeq(MenuPartySprite *sprite, u32 a);
 extern s32 Save_BackupSharedBlock(void);
-extern void func_ov001_021bf914(void);
-extern s32 func_ov001_021bfa58(void);
-extern void func_ov001_021bfb74(void);
-extern void func_ov001_021c13f8(void);
+extern void AmigoMsg_BackspaceChar(void);
+extern s32 AmigoMsg_InsertNewline(void);
+extern void AmigoMsg_LoadKeyboardPage(void);
+extern void PartyOrder_SyncSpriteSlots(void);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -159,7 +159,7 @@ void AmigoMsgInput_HandleAction(MenuStateDesc *param) {
         func_020060fc(4, 0x65);
         data_ov001_021e9d58.flags3C.unk_06 = (u16)param->unk_04;
         data_ov001_021e9d58.unk_3A = -1;
-        func_ov001_021bfb74();
+        AmigoMsg_LoadKeyboardPage();
         data_ov001_021eda58.subState = 0x15;
         return;
     case 3:
@@ -169,7 +169,7 @@ void AmigoMsgInput_HandleAction(MenuStateDesc *param) {
         func_020060fc(4, 0x66);
         data_ov001_021e9d94.len--;
         if (data_ov001_021e9c8c[data_ov001_021e9d58.flags3C.unk_00] == 0xFF01) {
-            func_ov001_021bf914();
+            AmigoMsg_BackspaceChar();
         } else {
             data_ov001_021e9c8c[data_ov001_021e9d58.flags3C.unk_00] = 0xFFFF;
         }
@@ -227,7 +227,7 @@ void AmigoMsgInput_HandleKeyPress(MenuStateDesc *param) {
         return;
     }
     if (keyIdx == 0x59) {
-        if (func_ov001_021bfa58() == 0) {
+        if (AmigoMsg_InsertNewline() == 0) {
             param->unk_04 = -1;
         }
         data_ov001_021e9d58.unk_3A = -1;
@@ -283,7 +283,7 @@ void PartyOrder_BeginDragSlot(MenuDragInput *drag, MenuStateDesc *param) {
     MenuSprite_SetAnimSeq(sprite, 1);
     sprite->unk_08 = (s16)((sprite->unk_00 >> 4) - drag->x);
     sprite->unk_0A = (s16)((sprite->unk_02 >> 4) - drag->y);
-    func_ov001_021c13f8();
+    PartyOrder_SyncSpriteSlots();
     data_ov001_02233158.flags_128 |= 0x2000;
     data_ov001_02233258.unk_36 = (s16)(sprite->unk_20 - 0x11E);
 }

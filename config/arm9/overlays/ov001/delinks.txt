@@ -235,6 +235,10 @@ src/ov001/save_header.c:
     .text       start:0x021be4ac end:0x021be568
     complete
 
+src/ov001/save_slot_helpers_a.c:
+    .text       start:0x021be568 end:0x021be580
+    complete
+
 src/ov001/save_pack.c:
     .text       start:0x021be580 end:0x021be6ec
     complete
@@ -257,6 +261,10 @@ src/ov001/save_summary_write.c:
 
 src/ov001/save_verify.c:
     .text       start:0x021beb0c end:0x021beba0
+    complete
+
+src/ov001/save_slot_helpers_b.c:
+    .text       start:0x021beba0 end:0x021bebac
     complete
 
 src/ov001/save_load.c:
@@ -287,12 +295,23 @@ src/ov001/save_shared_init.c:
     .text       start:0x021bf2d4 end:0x021bf3c8
     complete
 
+src/ov001/save_ui_a.c:
+    .text       start:0x021bf3c8 end:0x021bffd4
+
+src/ov001/party_reorder_ui.c:
+    .text       start:0x021bffd4 end:0x021c17dc
+    complete
+
 src/ov001/bestiary_msg.c:
     .text       start:0x021c17dc end:0x021c181c
     complete
 
 src/ov001/menu_archive.c:
     .text       start:0x021c181c end:0x021c1b70
+    complete
+
+src/ov001/menu_archive_load.c:
+    .text       start:0x021c1b70 end:0x021c1d34
     complete
 
 src/ov001/shop_cart_canadd_wip.c:
@@ -343,6 +362,9 @@ src/ov001/menu_amigo_compact.c:
     .text       start:0x021c3268 end:0x021c3320
     complete
 
+src/ov001/amigo_validate.c:
+    .text       start:0x021c3320 end:0x021c398c
+
 src/ov001/shop_afford_wip.c:
     .text       start:0x021c398c end:0x021c3a54
 
@@ -350,9 +372,16 @@ src/ov001/shop_build_list.c:
     .text       start:0x021c3a54 end:0x021c3b88
     complete
 
+src/ov001/encyclopedia_list.c:
+    .text       start:0x021c3b88 end:0x021c3dfc
+    complete
+
 src/ov001/bestiary_list.c:
     .text       start:0x021c3dfc end:0x021c3f58
     complete
+
+src/ov001/menu_magic_planet_list.c:
+    .text       start:0x021c3f58 end:0x021c41c4
 
 src/ov001/item_sort.c:
     .text       start:0x021c41c4 end:0x021c4654

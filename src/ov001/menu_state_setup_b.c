@@ -52,8 +52,8 @@ extern u16 data_ov001_021ea63c[];
 extern void GlyphStr_CopyRange(u16 *dst, const u16 *start, const u16 *end);
 extern s16 GlyphStr_CountChars(const u16 *start, const u16 *end);
 extern void Menu_InitScrollbar(u32 totalRows, u32 visibleRows);
-extern BOOL func_ov001_021bfa04(void);
-extern void func_ov001_021bfb74(void);
+extern BOOL AmigoMsg_CanInsertNewline(void);
+extern void AmigoMsg_LoadKeyboardPage(void);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -83,7 +83,7 @@ void Menu_EnterState15_NameInput(void) {
     data_ov001_021e9d58.flags3C.unk_00 = GlyphStr_CountChars(data_ov001_021ea63c, data_ov001_021ea63c + 0x29);
     if (data_ov001_021e9d58.flags3C.unk_00 != 0 &&
         data_ov001_021e9d58.flags3C.unk_00 < 0x29 &&
-        func_ov001_021bfa04() == 0) {
+        AmigoMsg_CanInsertNewline() == 0) {
         if (data_ov001_021e9c8c[data_ov001_021e9d58.flags3C.unk_00 - 1] == 0xFF01) {
             if (data_ov001_021e9c8c[data_ov001_021e9d58.flags3C.unk_00] != 0xFFFF) {
                 data_ov001_021e9d58.flags3C.unk_00++;
@@ -92,7 +92,7 @@ void Menu_EnterState15_NameInput(void) {
             data_ov001_021e9d58.flags3C.unk_00++;
         }
     }
-    func_ov001_021bfb74();
+    AmigoMsg_LoadKeyboardPage();
 }
 
 void Menu_EnterState16(void) {
@@ -133,7 +133,7 @@ void Menu_EnterState18_NameInput(void) {
     data_ov001_021e9d58.flags3C.unk_00 = GlyphStr_CountChars(data_ov001_021ea63c, data_ov001_021ea63c + 0x29);
     if (data_ov001_021e9d58.flags3C.unk_00 != 0 &&
         data_ov001_021e9d58.flags3C.unk_00 < 0x29 &&
-        func_ov001_021bfa04() == 0) {
+        AmigoMsg_CanInsertNewline() == 0) {
         if (data_ov001_021e9c8c[data_ov001_021e9d58.flags3C.unk_00 - 1] == 0xFF01) {
             if (data_ov001_021e9c8c[data_ov001_021e9d58.flags3C.unk_00] != 0xFFFF) {
                 data_ov001_021e9d58.flags3C.unk_00++;
@@ -142,7 +142,7 @@ void Menu_EnterState18_NameInput(void) {
             data_ov001_021e9d58.flags3C.unk_00++;
         }
     }
-    func_ov001_021bfb74();
+    AmigoMsg_LoadKeyboardPage();
 }
 
 void Menu_EnterState19(void) {

@@ -6,7 +6,7 @@ extern void Heap_Init(void);
 extern void func_0200340c(void);
 extern void func_02003364(void);
 extern void MenuGfx_InitIrqs(void);
-extern void func_ov001_021c1b70(void);
+extern void Menu_OpenArchives(void);
 extern void MenuObj_OpenArchives(void);
 extern void MenuMsg_LoadArchive(void);
 extern s32 Save_InitOrLoadSharedBlock(void);
@@ -23,7 +23,7 @@ void func_ov001_02197e4c(void) {
     func_0200340c();
     func_02003364();
     MenuGfx_InitIrqs();
-    func_ov001_021c1b70();
+    Menu_OpenArchives();
     MenuObj_OpenArchives();
     MenuMsg_LoadArchive();
 
