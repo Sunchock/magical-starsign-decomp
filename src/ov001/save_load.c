@@ -6,7 +6,7 @@ extern void Mem_Zero(void *dst, u32 size);
 extern s32 SaveCard_ReadSectors(s16 sector, void *dst, s16 count);
 extern s32 Save_VerifyBuffer(const void *buf, u32 byteSize);
 extern void Save_UnpackSnapshotThunk(u32 src);
-extern void func_ov001_021beb9c(u32 src);
+extern void Save_UnpackDualBuffersStub(u32 src);
 
 extern Character g_Characters[MAX_CHARACTERS];
 extern u8 data_0218a0c8[];
@@ -31,7 +31,7 @@ s32 Save_LoadSlotFromCard(s16 sector) {
                          *(u32 *)((u8 *)&g_SaveSlotHeaders + 0x1F8));
     Save_UnpackCharacters(*(u32 *)((u8 *)&g_SaveSlotHeaders + 0x1F4));
     Save_UnpackSnapshotThunk(*(u32 *)((u8 *)&g_SaveSlotHeaders + 0x1FC));
-    func_ov001_021beb9c(*(u32 *)((u8 *)&g_SaveSlotHeaders + 0x200));
+    Save_UnpackDualBuffersStub(*(u32 *)((u8 *)&g_SaveSlotHeaders + 0x200));
     g_GameState.flags.bits.language = lang;
     return 1;
 }

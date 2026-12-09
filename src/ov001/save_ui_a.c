@@ -91,7 +91,7 @@ extern void PartyOrder_GetSlotScreenPos(u16 slot, Vec2s *outPos);
 extern SavePartySprite *MenuPartySprite_GetPtr(s32 idx);
 extern s16 GlyphStr_FindNewlineIndex(const u16 *start, const u16 *end);
 extern const u16 *MenuMsg_GetStringPtr(s32 index);
-extern u16 func_ov001_021be4dc(u32 arg0);
+extern u16 Save_GetHeaderSector(u32 arg0);
 extern u16 Save_GetSharedSector(u16 copy);
 extern u16 Save_GetSlotSector(s32 slot, s32 copy);
 extern s32 SaveCard_CheckAndProbe(void);
@@ -415,8 +415,8 @@ s32 Save_ProbeAndInitCard(s32 doProbe) {
         Save_DetectAgbCart();
     }
 
-    if (SaveHeader_LoadFromCard(func_ov001_021be4dc(0)) == 0 &&
-        SaveHeader_LoadFromCard(func_ov001_021be4dc(1)) == 0 &&
+    if (SaveHeader_LoadFromCard(Save_GetHeaderSector(0)) == 0 &&
+        SaveHeader_LoadFromCard(Save_GetHeaderSector(1)) == 0 &&
         data_0207326c.lastError == 0 &&
         !data_0207326c.flags.bits.headerCorrupt) {
         data_0207326c.flags.raw |= 4;
@@ -446,8 +446,8 @@ s32 Save_LoadFullSlot(s32 slot) {
         return 0;
     }
 
-    if (SaveHeader_LoadFromCard(func_ov001_021be4dc(0)) == 0 &&
-        SaveHeader_LoadFromCard(func_ov001_021be4dc(1)) == 0) {
+    if (SaveHeader_LoadFromCard(Save_GetHeaderSector(0)) == 0 &&
+        SaveHeader_LoadFromCard(Save_GetHeaderSector(1)) == 0) {
         return 0;
     }
 
@@ -487,8 +487,8 @@ s32 Save_LoadFullSlot(s32 slot) {
         func_0200dd8c(0x107, 1);
     }
 
-    s0 = func_ov001_021be4dc(0);
-    s1 = func_ov001_021be4dc(1);
+    s0 = Save_GetHeaderSector(0);
+    s1 = Save_GetHeaderSector(1);
     SaveHeader_WriteBothSectors(s0, s1, slot, 1, 0);
     return 1;
 }

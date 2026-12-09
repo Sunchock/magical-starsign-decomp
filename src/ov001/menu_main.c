@@ -18,7 +18,7 @@ extern void Menu_StartSaveMenuSession(void);
 extern void Menu_SyncBattleFormation(void);
 extern void Party_ApplyComputedMaxHpMp(void);
 
-void func_ov001_02197e4c(void) {
+void Menu_Main(void) {
     Heap_Init();
     func_0200340c();
     func_02003364();
