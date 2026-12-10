@@ -28,6 +28,18 @@ src/ov000/script_syscalls_b.c:
 src/ov000/script_syscalls_c.c:
     .text       start:0x021bd5b8 end:0x021bdd34
 
+src/ov000/script_syscalls_d.c:
+    .text       start:0x021bdd34 end:0x021bea50
+
+src/ov000/script_syscalls_e.c:
+    .text       start:0x021bea50 end:0x021bfb90
+
+src/ov000/script_syscalls_f.c:
+    .text       start:0x021bfb90 end:0x021c056c
+
+src/ov000/script_syscalls_g.c:
+    .text       start:0x021c056c end:0x021c0c18
+
 src/ov000/script_vm_end.c:
     .text       start:0x021c6788 end:0x021c686c
 

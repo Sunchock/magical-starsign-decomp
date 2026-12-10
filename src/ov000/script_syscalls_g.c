@@ -1,0 +1,326 @@
+/* Reverse emission order for mwccarm 1.2/sp4 */
+#include "types.h"
+#include "field.h"
+#include "script.h"
+#include "game_state.h"
+
+typedef struct Ov000GfxState {
+    /* 0x00 */ union {
+        u32 raw;
+        struct {
+            u32 mode : 4;
+            u32 unk_4 : 20;
+            u32 bits24_25 : 2;
+            u32 bits26_27 : 2;
+            u32 rest : 4;
+        } bits;
+    } flags_00;
+} Ov000GfxState;
+
+typedef struct Ov000Unk217F660 {
+    /* 0x000 */ u8 unk_00[0x12C];
+    /* 0x12C */ struct {
+        u32 bit0 : 1;
+        u32 rest : 31;
+    } flags_12C;
+} Ov000Unk217F660;
+
+typedef struct Ov000FieldFlagsCB0 {
+    u32 bits0_4 : 5;
+    u32 bit5 : 1;
+    u32 rest : 26;
+} Ov000FieldFlagsCB0;
+
+typedef struct Ov000FieldWarpFlags98 {
+    /* 0x00 */ u8 unk_00[0x98];
+    /* 0x98 */ struct {
+        u16 bit0 : 1;
+        u16 bits1_4 : 4;
+        u16 bit5 : 1;
+        u16 rest : 10;
+    } flags_98;
+} Ov000FieldWarpFlags98;
+
+typedef struct ScriptVMContextBits {
+    /* 0x00 */ u8 unk_00[0x9A];
+    /* 0x9A */ u16 state : 3;
+    u16 b3 : 1;
+    u16 b4 : 1;
+    u16 b5 : 1;
+    u16 b6_8 : 3;
+    u16 b9 : 1;
+    u16 rest : 6;
+} ScriptVMContextBits;
+
+typedef struct Ov000Actor {
+    /* 0x00 */ u8 unk_00[0x5C];
+    /* 0x5C */ s8 unk_5C[5];
+    /* 0x61 */ u8 unk_61[0x03];
+    /* 0x64 */ u16 unk_64;
+    /* 0x66 */ u8 unk_66[0x08];
+    /* 0x6E */ u16 unk_6E;
+    /* 0x70 */ u8 unk_70[0x38];
+    /* 0xA8 */ struct {
+        u32 bits0_4 : 5;
+        u32 bit5 : 1;
+        u32 bits6_9 : 4;
+        u32 bit10 : 1;
+        u32 rest : 21;
+    } flags_A8;
+    /* 0xAC */ struct {
+        u32 bits0_3 : 4;
+        u32 bit4 : 1;
+        u32 rest : 27;
+    } flags_AC;
+} Ov000Actor;
+
+extern Ov000GfxState data_02153660;
+extern Ov000Unk217F660 data_0217f660;
+
+extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
+extern void func_ov000_021bbe98(s32 val);
+extern void func_ov000_021dd9f4(Ov000Actor *actor, u16 val);
+extern Ov000Actor *func_ov000_021e7fe8(s32 index);
+extern Ov000Actor *func_ov000_021e80b4(s32 index);
+extern void func_ov000_021e8294(Ov000Actor *actor, s16 val);
+
+s32 func_ov000_021c0b18(s32 *args);
+s32 func_ov000_021c0a24(s32 *args);
+s32 func_ov000_021c09b0(s32 *args);
+s32 func_ov000_021c0958(s32 *args);
+s32 func_ov000_021c08e8(s32 *args);
+s32 func_ov000_021c07c8(s32 *args);
+s32 func_ov000_021c06a8(s32 *args);
+s32 func_ov000_021c067c(void);
+s32 func_ov000_021c0644(void);
+s32 func_ov000_021c060c(void);
+s32 func_ov000_021c05b4(s32 *args);
+s32 func_ov000_021c056c(s32 *args);
+
+s32 func_ov000_021c0b18(s32 *args) {
+    s32 arg2 = func_ov000_021bbe8c(args, 2);
+    u16 arg1 = func_ov000_021bbe8c(args, 1);
+    u16 arg0 = func_ov000_021bbe8c(args, 0);
+    Ov000Actor *actor2 = NULL;
+    Ov000Actor *actor1;
+
+    if (((ScriptVMContextBits *)&data_02183260)->b9) {
+        actor1 = func_ov000_021e7fe8(arg2);
+        if (actor1 == NULL) {
+            return 0;
+        }
+    } else {
+        actor1 = func_ov000_021e80b4(arg2);
+        if (actor1 == NULL) {
+            return 0;
+        }
+        if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
+            actor2 = func_ov000_021e7fe8(arg2);
+            if (actor2 == NULL) {
+                return 0;
+            }
+        }
+    }
+    if (arg1 < 5 && arg0 < 5) {
+        actor1->unk_5C[arg1] = arg0;
+        if (actor2 != NULL) {
+            actor2->unk_5C[arg1] = actor1->unk_5C[arg1];
+        }
+    }
+    return 0;
+}
+
+s32 func_ov000_021c0a24(s32 *args) {
+    s32 arg1 = func_ov000_021bbe8c(args, 1);
+    u16 arg0 = func_ov000_021bbe8c(args, 0);
+    Ov000Actor *actor2 = NULL;
+    Ov000Actor *actor1;
+
+    if (((ScriptVMContextBits *)&data_02183260)->b9) {
+        actor1 = func_ov000_021e7fe8(arg1);
+        if (actor1 == NULL) {
+            return 0;
+        }
+    } else {
+        actor1 = func_ov000_021e80b4(arg1);
+        if (actor1 == NULL) {
+            return 0;
+        }
+        if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
+            actor2 = func_ov000_021e7fe8(arg1);
+            if (actor2 == NULL) {
+                return 0;
+            }
+        }
+    }
+    func_ov000_021dd9f4(actor1, arg0);
+    if (actor2 != NULL) {
+        func_ov000_021dd9f4(actor2, arg0);
+    }
+    return 0;
+}
+
+s32 func_ov000_021c09b0(s32 *args) {
+    s32 arg0 = func_ov000_021bbe8c(args, 0);
+    Ov000Actor *actor;
+
+    if (((ScriptVMContextBits *)&data_02183260)->b9) {
+        actor = func_ov000_021e7fe8(arg0);
+        if (actor == NULL) {
+            return 0;
+        }
+    } else {
+        actor = func_ov000_021e80b4(arg0);
+        if (actor == NULL) {
+            func_ov000_021bbe98(-1);
+            return 0;
+        }
+    }
+    func_ov000_021bbe98(actor->unk_6E);
+    return 0;
+}
+
+s32 func_ov000_021c0958(s32 *args) {
+    s32 arg1 = func_ov000_021bbe8c(args, 1);
+    s32 arg0 = func_ov000_021bbe8c(args, 0);
+    Ov000Actor *actor = func_ov000_021e80b4(arg1);
+
+    if (actor == NULL) {
+        return 0;
+    }
+    func_ov000_021e8294(actor, (s16)arg0);
+    return 0;
+}
+
+s32 func_ov000_021c08e8(s32 *args) {
+    s32 arg1 = func_ov000_021bbe8c(args, 1);
+    s32 arg0 = func_ov000_021bbe8c(args, 0);
+    Ov000Actor *actor = func_ov000_021e80b4(arg1);
+
+    if (actor == NULL) {
+        return 0;
+    }
+    if (arg0 == 1) {
+        actor->flags_AC.bit4 = 1;
+    } else if (arg0 == 0) {
+        actor->flags_AC.bit4 = 0;
+    }
+    return 0;
+}
+
+s32 func_ov000_021c07c8(s32 *args) {
+    s32 arg1 = func_ov000_021bbe8c(args, 1);
+    u16 arg0 = func_ov000_021bbe8c(args, 0);
+    Ov000Actor *actor2 = NULL;
+    Ov000Actor *actor1;
+
+    if (((ScriptVMContextBits *)&data_02183260)->b9) {
+        actor1 = func_ov000_021e7fe8(arg1);
+        if (actor1 == NULL) {
+            return 0;
+        }
+    } else {
+        actor1 = func_ov000_021e80b4(arg1);
+        if (actor1 == NULL) {
+            return 0;
+        }
+        if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
+            actor2 = func_ov000_021e7fe8(arg1);
+            if (actor2 == NULL) {
+                return 0;
+            }
+        }
+    }
+    if (arg0 == 1) {
+        actor1->flags_A8.bit5 = 1;
+    } else if (arg0 == 0) {
+        actor1->flags_A8.bit5 = 0;
+    }
+    if (actor2 != NULL) {
+        actor2->flags_A8.bit5 = actor1->flags_A8.bit5;
+    }
+    return 0;
+}
+
+s32 func_ov000_021c06a8(s32 *args) {
+    s32 arg1 = func_ov000_021bbe8c(args, 1);
+    u16 arg0 = func_ov000_021bbe8c(args, 0);
+    Ov000Actor *actor2 = NULL;
+    Ov000Actor *actor1;
+
+    if (((ScriptVMContextBits *)&data_02183260)->b9) {
+        actor1 = func_ov000_021e7fe8(arg1);
+        if (actor1 == NULL) {
+            return 0;
+        }
+    } else {
+        actor1 = func_ov000_021e80b4(arg1);
+        if (actor1 == NULL) {
+            return 0;
+        }
+        if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
+            actor2 = func_ov000_021e7fe8(arg1);
+            if (actor2 == NULL) {
+                return 0;
+            }
+        }
+    }
+    if (arg0 == 1) {
+        actor1->flags_A8.bit10 = 1;
+    } else if (arg0 == 0) {
+        actor1->flags_A8.bit10 = 0;
+    }
+    if (actor2 != NULL) {
+        actor2->flags_A8.bit10 = actor1->flags_A8.bit10;
+    }
+    return 0;
+}
+
+s32 func_ov000_021c067c(void) {
+    func_ov000_021bbe98(((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bit5);
+    return 0;
+}
+
+s32 func_ov000_021c0644(void) {
+    Ov000Actor *actor = func_ov000_021e80b4(-1);
+
+    if (actor == NULL) {
+        func_ov000_021bbe98(-1);
+    } else {
+        func_ov000_021bbe98(actor->unk_64);
+    }
+    return 0;
+}
+
+s32 func_ov000_021c060c(void) {
+    Ov000Actor *actor = func_ov000_021e80b4(-1);
+
+    if (actor == NULL) {
+        func_ov000_021bbe98(-1);
+    } else {
+        func_ov000_021bbe98(actor->unk_6E);
+    }
+    return 0;
+}
+
+s32 func_ov000_021c05b4(s32 *args) {
+    u16 arg0 = func_ov000_021bbe8c(args, 0);
+
+    if (arg0 == 1) {
+        ((Ov000FieldWarpFlags98 *)&data_02182060)->flags_98.bit0 = 0;
+    } else if (arg0 == 0) {
+        ((Ov000FieldWarpFlags98 *)&data_02182060)->flags_98.bit0 = 1;
+    }
+    return 0;
+}
+
+s32 func_ov000_021c056c(s32 *args) {
+    u16 arg0 = func_ov000_021bbe8c(args, 0);
+
+    if (arg0 != 0) {
+        ((Ov000FieldWarpFlags98 *)&data_02182060)->flags_98.bit5 = 1;
+    } else {
+        ((Ov000FieldWarpFlags98 *)&data_02182060)->flags_98.bit5 = 0;
+    }
+    return 0;
+}
