@@ -26,8 +26,8 @@ Tous ces binaires sont placés localement dans le dossier `tools/` (ignoré par 
 * *(Note : si tu relances `dsd init` sur cette ROM avant l'intégration du correctif amont `fix/arm9-ctor-in-text`, il faut compiler `dsd` depuis la branche patchée avec **Rust / Cargo**.)*
 
 ### Metrowerks CodeWarrior ARM (`tools/mwccarm/`)
-* **Rôle :** Compilateur C/C++ (`mwccarm.exe`) et linker (`mwldarm.exe`) officiels de la Nintendo DS utilisés à l'époque pour compiler le jeu (version **`2.0/sp1p5`**). Indispensable pour obtenir un code machine ARM identique octet par octet à l'original (un compilateur moderne comme GCC génère des instructions différentes).
-* **Installation :** Extraire l'archive `mwccarm` dans `tools/mwccarm/` de sorte que `tools/mwccarm/mwccarm/2.0/sp1p5/mwldarm.exe` et `mwccarm.exe` soient accessibles.
+* **Rôle :** Compilateur C/C++ (`mwccarm.exe`) et linker (`mwldarm.exe`) officiels de la Nintendo DS utilisés à l'époque pour compiler le jeu (version **`1.2/sp4`**). Indispensable pour obtenir un code machine ARM identique octet par octet à l'original (un compilateur moderne comme GCC ou une autre version de `mwccarm` génère des instructions différentes).
+* **Installation :** Extraire l'archive `mwccarm` dans `tools/mwccarm/` de sorte que `tools/mwccarm/mwccarm/1.2/sp4/mwldarm.exe` et `mwccarm.exe` soient accessibles.
 
 ### `objdiff` (`tools/objdiff-cli.exe` / `objdiff.exe`)
 * **Rôle :** Outil visuel et CLI (`encounter/objdiff`) qui compare côte à côte l'assembleur d'une fonction recompilée depuis notre code C avec l'assembleur original de la ROM, afin de confirmer un matching à 100 %.

@@ -29,7 +29,7 @@ Le binaire principal `arm9` (`0x02000000` – `0x0202CE58`) est relativement com
 - **8 fonctions** : démarrage `crt0` (`0x02000800`–`0x02000B48`).
 - **512 fonctions** : **code propre au jeu** écrit par Brownie Brown (`0x02000B9C`–`0x0200E398`, 100 % décompilé en C/C++).
 - **199 fonctions** : **middleware & bibliothèques** (`0x0200E398`–`~0x02013B20` : pile sans-fil/WXC/WH/DWC, audio `NNS_Snd` et décodage vidéo Actimagine VX).
-- **669 fonctions** : **NitroSDK `3.0.30002`** + lecteur vidéo **Actimagine VX** (`~0x02013B24`–`0x0202AE73`).
+- **669 fonctions** : **NitroSDK `3.0.30002`** (`~0x02013B24`–`0x0202AE73`).
 - **67 fonctions** : bibliothèque standard **MSL** (`0x0202AE74`–`0x0202CE58`).
 
 ---

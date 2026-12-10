@@ -25,15 +25,22 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
 * [x] **Phase 1 — Socle technique & Outillage** : extraction/rebuild SHA-256 validé, configuration `ds-decomp` générée (`arm9`, `itcm`, `dtcm`, 13 overlays), relink matching **16/16 modules OK** via `mwldarm` + `scripts/build.py`.
 * [x] **Phase 2 — Cartographie du binaire** : memory map NDS (ITCM/DTCM, I/O, VRAM, OAM), frontières NitroSDK `3.0.30002` / code jeu / MSL identifiées, **13 overlays** et boucle principale (`Scene_MainLoop`) cartographiés, 70 symboles ARM9 synchronisés.
 * [x] **Phase 3 — Analyse dynamique & structures clés** : structures RAM majeures (`g_GameState`, `g_Characters`, `g_Inventory`, `g_StoryFlags`, `g_EventVars`, RNG MT19937), sauvegarde FLASH 128 Ko (`ov001`), moteur d'exploration / VM de scripts / dialogues (`ov000`), moteur de combat C++ (`ov002`), headers C dans `include/` vérifiés par `mwccarm`.
-* [x] **Phase 4 — Décompilation incrémentale en C/C++ (`arm9`)** : code jeu `arm9` (`0x02000B9C`–`0x0200E398`, 512 fonctions) **100 % décompilé en C/C++** (**66 unités `complete`** + 31 unités WIP, **453 / 512 fonctions à 100,00 % matching**, **38 876 / 55 292 o**, 16/16 modules OK via `python scripts/build.py --report` ; zone middleware `0x0200E398`–`~0x02013B20` laissée de côté).
-* [ ] **Phase 5 — Décompilation des overlays, Formats de données & Modding** *(jalon **`v1.1.0`** validé sur `ov001`)* : **33 unités `complete` 100 % matching** sur `ov001` (**95 / 780 fonctions = 12,2 %, 14 560 octets** + 6 WIP — dont **100 % du sous-système de sauvegarde FLASH**, chargeurs d'archives menu, panier boutique, utilitaires inventaire/équipement & stats d'équipement, tri/catégories d'objets et fondu palette ; **548 / 8 285 fonctions / 53 436 o** au global, build **16/16 modules OK**), puis poursuite sur `ov001` (catalogue objets `v1.2.0`, bestiaire `v1.3.0`) et les 12 autres overlays, documentation des formats propriétaires et création d'un fork dédié au modding.
+* [x] **Phase 4 — Socle C matching & Catalogues (`arm9`, `ov010`, catalogues)** : code jeu `arm9` (`0x02000B9C`–`0x0200E398`, 512/512 fonctions, 55 292 o) **100 % décompilé en C/C++** (**66 unités `complete`** + 32 WIP, **453/512 à 100 %**, match pondéré `95,57 %` ; tag `v1.0.0`), sauvegarde FLASH 100 % (`v1.1.0`), catalogue complet des **512 objets** ([docs/items.md](docs/items.md)), bestiaire complet des **305 ennemis** ([docs/bestiary.md](docs/bestiary.md)) et `ov010` **13/13 fonctions en C** (9 428 o, 5 `complete` + 4 WIP, `85,71 %`).
+* [ ] **Phase 5 — Décompilation massive à ~95 % (Overlays)** :
+  * [x] **5.1 — `ov001` (Menus, Magie, Sauvegarde, Carte, Statut, Encyclopédie)** : **780 / 780 fonctions (`100,0 %`)** / **192 032 o** en C (**65 unités `complete`** [220 fns] + 70 WIP [560 fns], **527** exactes à 100 %, match pondéré **`96,01 %`**).
+  * [ ] **5.2 — `ov000` (Moteur d'exploration, cartes, scripts & dialogues)** : *en cours* sur `feature/ov000-field`.
+  * [ ] **5.3–5.4 — `ov002` (combat C++) & `ov003`–`ov009`, `ov011`–`ov012`**.
+* [ ] **Phase 6 — Polissage 100 % matching** : hisser les unités WIP (`arm9`, `ov010`, `ov001`, etc.) à `100,00 %` (`complete`).
+* [ ] **Phase 7 — Finalisation, Assets & Modding (Fork)** : réassemblage complet des sprites/tilesets, extraction `aikyo/Archive.sar.dat`, conversion audio/vidéo et création d'un fork dédié au modding.
+
+*(Avancement détaillé sur `main` : **1 305 fonctions** / **256 752 o** en C sur `arm9` `main:game` + `ov001` + `ov010`, dont **989 fonctions** exactes à 100 % et **136 unités `complete`** ; suivi automatique via `python scripts/progress.py summary`.)*
 
 ---
 
 ## Structure du dépôt & Documentation
 
 * `config/` — Configuration `ds-decomp` (sections, symboles, relocations, delinks pour ARM9, ITCM, DTCM et les 13 overlays).
-* `scripts/` — Scripts d'automatisation (voir [docs/scripts.md](docs/scripts.md)) : build & vérification ([scripts/build.py](scripts/build.py)), synchronisation des symboles ([scripts/sync_symbols.py](scripts/sync_symbols.py)), extraction des graphismes PNG ([scripts/extract_graphics.py](scripts/extract_graphics.py)) et de l'audio SDAT/WAV ([scripts/extract_sound.py](scripts/extract_sound.py)).
+* `scripts/` — Scripts d'automatisation (voir [docs/scripts.md](docs/scripts.md)) : build & vérification ([scripts/build.py](scripts/build.py)), suivi d'avancement ([scripts/progress.py](scripts/progress.py)), synchronisation des symboles ([scripts/sync_symbols.py](scripts/sync_symbols.py)), catalogues objets/bestiaire ([scripts/dump_items.py](scripts/dump_items.py), [scripts/dump_bestiary.py](scripts/dump_bestiary.py)), extraction des graphismes PNG ([scripts/extract_graphics.py](scripts/extract_graphics.py)) et de l'audio SDAT/WAV ([scripts/extract_sound.py](scripts/extract_sound.py)).
 * `docs/` — Documentation du projet :
   * [docs/install.md](docs/install.md) — Guide d'installation de l'environnement et extraction de la ROM.
   * [docs/scripts.md](docs/scripts.md) — Guide d'utilisation détaillé des scripts Python (`build.py`, `sync_symbols.py`, extracteurs).
@@ -43,9 +50,11 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
   * [docs/field_scripts.md](docs/field_scripts.md) — Moteur d'exploration (`ov000`), archives `.dat`, dialogues localisés et VM de scripts (15 opcodes).
   * [docs/battle.md](docs/battle.md) — Architecture C++ du moteur de combat (`ov002`), boucle `BattleScene` et structure `BattleUnit`.
   * [docs/assets.md](docs/assets.md) — Guide d'extraction et de conversion des sprites, tilesets, portraits, musiques et vidéos.
+  * [docs/items.md](docs/items.md) — Catalogue complet des 512 objets (généré par `scripts/dump_items.py`).
+  * [docs/bestiary.md](docs/bestiary.md) — Bestiaire complet des 305 ennemis et tables de rencontre (généré par `scripts/dump_bestiary.py`).
   * [docs/glossary.md](docs/glossary.md) — Glossaire des termes matériels NDS, concepts logiciels et outils de décompilation.
-* `include/` — En-têtes C des structures clés (`types.h`, `character.h`, `game_state.h`, `save.h`, `map_info.h`, `file.h`, `gfx.h`, `nns_res.h`, `wireless.h`, `shop_cart.h`, `menu_item_collect.h`, `equip_stats.h`), vérifiés avec `mwccarm`.
-* `src/` — Code source C/C++ décompilé (**98 unités `arm9`** [66 `complete`, 32 WIP] + **39 unités `ov001`** [33 `complete`, 6 WIP] : cœur logique, scènes, initialisation, fichiers, mémoire, DMA/2D/pad, flags, planètes, sauvegarde FLASH, menus/inventaire/boutique/équipement, textes/polices, animations, RNG/maths/heap, overlays/LZ, son, Amigo/wireless `WH`/`WXC`, stats/objets/rencontres, lecteurs de ressources C++).
+* `include/` — En-têtes C des structures clés (`types.h`, `character.h`, `game_state.h`, `save.h`, `map_info.h`, `file.h`, `gfx.h`, `nns_res.h`, `wireless.h`, `item.h`, `enemy.h`, `menu.h`, `ov010_snapshot.h`, `shop_cart.h`, `menu_item_collect.h`, `equip_stats.h`), vérifiés avec `mwccarm`.
+* `src/` — Code source C/C++ décompilé (**98 unités `arm9`** [66 `complete`, 32 WIP] + **135 unités `ov001`** [65 `complete`, 70 WIP] + **9 unités `ov010`** [5 `complete`, 4 WIP] : cœur logique, scènes, initialisation, fichiers, mémoire, DMA/2D/pad, flags, planètes, sauvegarde FLASH, menus/inventaire/boutique/équipement/encyclopédie, textes/polices, animations, RNG/maths/heap, overlays/LZ, son, Amigo/wireless `WH`/`WXC`, stats/objets/rencontres, lecteurs de ressources C++).
 
 ---
 

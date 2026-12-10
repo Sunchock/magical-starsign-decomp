@@ -2,6 +2,9 @@
 
 Le module de combat `ov002` (`0x021964C0`–`0x0226F8C0`, **875 Ko**, le plus volumineux du jeu) est écrit en **C++ orienté objet** (31 constructeurs statiques dans `.ctor`, allocation dynamique via `MSL_OperatorNew` `0x0202C768` et tables virtuelles dans `.data`).
 
+> [!NOTE]
+> Seuls `Battle_Main`, `BattleHeap_*`, `BattleSystem_*`, `BattleScene_{Acquire,Release,Factory}` et les singletons `.bss` sont actuellement nommés dans `config/arm9/overlays/ov002/symbols.txt` ; les autres symboles ci-dessous (`BattleScene_*`, `BattleUnit_*`) proviennent de l'analyse Ghidra (Phase 3.6) et seront synchronisés à l'ouverture de la Phase 5.3.
+
 ---
 
 ## 1. Point d'entrée & Tas mémoire dédié (`Battle_Main`, `0x021B3E84`)
