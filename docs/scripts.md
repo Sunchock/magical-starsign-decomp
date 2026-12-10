@@ -128,3 +128,38 @@ python scripts/dump_bestiary.py --check-only
 # Surcharge explicite vers docs/bestiary.md
 python scripts/dump_bestiary.py --md docs/bestiary.md
 ```
+
+
+---
+
+## 7. `scripts/progress.py` — Suivi d'avancement automatique
+
+Calcule l'avancement par module à partir de `config/**/delinks.txt`, `config/**/symbols.txt` et du rapport `objdiff-cli` (régénéré dans `build/report.json` à chaque appel ; lancer `python scripts/build.py` au préalable). Évite tout calcul manuel des totaux.
+
+```powershell
+# Tableau par module : fns/octets en C, exactes, >= seuil, match pondéré, unités complete/WIP, reste, lots estimés
+python scripts/progress.py summary
+python scripts/progress.py summary ov000 ov002
+
+# Plages .text pas encore couvertes par une unité src/ (tri par adresse ou par taille, -v pour lister les fns)
+python scripts/progress.py gaps ov000 --limit 10 --sort size
+
+# Fonctions en C sous le seuil Phase 5 (95 %, ou 90 % pour les fns > 1 Ko), ou sous un seuil explicite
+python scripts/progress.py wip ov001
+python scripts/progress.py wip ov001 --below 100
+
+# Bloc Markdown prêt à coller dans PLAN.md / JOURNAL.md
+python scripts/progress.py status ov000
+
+# Réutiliser le dernier rapport sans le régénérer
+python scripts/progress.py --cached summary
+```
+
+| Sous-commande | Rôle |
+| :--- | :--- |
+| `summary [MODULE...]` | Tableau d'avancement (modules : `itcm`, `dtcm`, `ov000`–`ov012`, `main:game`, `main:middleware`, `main:sdk`, `main`). |
+| `gaps MODULE` | Plages contiguës de fonctions sans unité `src/` (point de départ pour choisir le prochain lot). |
+| `wip MODULE [--below PCT]` | Fonctions écrites en C sous le seuil de matching, groupées par unité (cibles de la Phase 6). |
+| `status [MODULE...]` | Tableau Markdown des chiffres d'avancement (par défaut : tous les modules cibles, hors `main:sdk`). |
+
+*Les « lots estimés » supposent ~50 fonctions par lot (rythme observé en Phase 5.1).*
