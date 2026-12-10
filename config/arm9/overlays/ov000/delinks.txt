@@ -4,6 +4,9 @@
     .data       start:0x021f83c0 end:0x021ff2e0 kind:data align:32
     .bss        start:0x021ff2e0 end:0x023878c0 kind:bss align:32
 
+src/ov000/field_loop.c:
+    .text       start:0x021964c0 end:0x02196f2c
+
 src/ov000/field_main.c:
     .text       start:0x02196f2c end:0x02197628
 
@@ -19,8 +22,17 @@ src/ov000/script_vm.c:
 src/ov000/script_syscalls_a.c:
     .text       start:0x021bc9a8 end:0x021bd0b8
 
+src/ov000/script_syscalls_b.c:
+    .text       start:0x021bd0b8 end:0x021bd5b8
+
+src/ov000/script_syscalls_c.c:
+    .text       start:0x021bd5b8 end:0x021bdd34
+
 src/ov000/script_vm_end.c:
     .text       start:0x021c6788 end:0x021c686c
+
+src/ov000/script_events.c:
+    .text       start:0x021caf38 end:0x021cba70
 
 src/ov000/field_map_load.c:
     .text       start:0x021cba70 end:0x021cbec8

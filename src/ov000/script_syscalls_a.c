@@ -107,7 +107,7 @@ extern void func_02002928(void *screen);
 extern u16 Anim_RandU16(void);
 extern s32 HW_DivMod(s32 num, s32 den);
 
-extern void func_ov000_02196b88(s32 arg0);
+extern void Field_WarpTransition(s32 arg0);
 extern void func_ov000_021b3fa0(void);
 extern void func_ov000_021b41d4(void);
 extern Ov000MapEntry *func_ov000_021b5bbc(u16 mapId);
@@ -289,7 +289,7 @@ s32 ScriptSys_WarpToCoords(s32 *args) {
         flagA = TRUE;
     }
 
-    func_ov000_02196b88(0);
+    Field_WarpTransition(0);
     func_ov000_021ccd20();
     if (!flagA) {
         func_ov000_021ccca0();
@@ -323,7 +323,7 @@ s32 ScriptSys_WarpById(s32 *args) {
     data_0217d860.unk_10 = warpId;
     data_02181660.flags_CB0 |= 2;
     func_ov000_021b7fc4();
-    func_ov000_02196b88(0);
+    Field_WarpTransition(0);
     func_ov000_021ccd20();
     func_ov000_021ccca0();
     return 1;

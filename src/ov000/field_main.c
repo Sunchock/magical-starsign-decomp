@@ -81,7 +81,7 @@ extern u32 func_020161b4(u32 mask);
 extern void func_020162b8(u32 mask, void (*handler)(void));
 extern u32 func_02018ae0(void);
 
-extern void func_ov000_0219676c(void);
+extern void Field_UpdateFrame(void);
 extern void func_ov000_02199abc(void);
 extern void func_ov000_02199b4c(u16 mapId);
 extern void func_ov000_0219bfa4(void);
@@ -321,7 +321,7 @@ void func_ov000_02196f2c(void) {
     data_02187660.flags_A64.bits.bit1 = 1;
     func_02002d00(data_ov000_02209a70);
     while (!data_02187660.flags_A64.bits.bit0) {
-        func_ov000_0219676c();
+        Field_UpdateFrame();
         func_020029c8();
         func_ov000_02199abc();
     }
