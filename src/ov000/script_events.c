@@ -361,7 +361,7 @@ extern void Mem_Copy(const void *src, void *dst, u32 size);
 extern void Field_RequestExit(s32 arg0);
 extern void func_ov000_0219dd40(void *arg0, u16 arg1);
 extern void func_ov000_021bc770(u32 slot);
-extern u16 *func_ov000_021c6e60(u16 *textPtr);
+extern u16 *DialogStr_FindNextLine(u16 *textPtr);
 extern void func_ov000_021cc01c(u8 *dst);
 extern void func_ov000_021cc14c(u8 *dst);
 extern void func_ov000_021cddd4(void);
@@ -689,7 +689,7 @@ void Dialogue_LayoutLines(u16 *textPtr) {
         line->vramAddr = vramAddr;
         line->textPtr = textPtr;
         data_ov000_0220b960.unk_5C++;
-        textPtr = func_ov000_021c6e60(textPtr);
+        textPtr = DialogStr_FindNextLine(textPtr);
         if (textPtr == NULL) {
             break;
         }

@@ -196,9 +196,9 @@ extern void func_ov000_021ac5d0(void);
 extern void func_ov000_021ac710(void);
 extern void func_ov000_021b3fa0(void);
 extern void func_ov000_021b41d4(void);
-extern void func_ov000_021c763c(void);
-extern void func_ov000_021c9fc0(void);
-extern void func_ov000_021cac54(void);
+extern void DialogBubble_UpdateActive(void);
+extern void Dialog_UpdateLines(void);
+extern void Field_UpdateDialogueFrame(void);
 extern void func_ov000_021ccca0(void);
 extern void func_ov000_021ccd20(void);
 extern void func_ov000_021ce198(void);
@@ -430,16 +430,16 @@ void Field_UpdateFrame(void) {
     func_ov000_021f3b94();
     if (data_02153660.flags_00.bits.mode == 2) {
         data_02153660.flags_08 |= 0x100;
-        func_ov000_021c9fc0();
+        Dialog_UpdateLines();
         func_ov000_0219e6bc();
     }
     func_ov000_02196764(&data_ov000_02209a60);
     if (data_02153660.flags_00.bits.bit4 && !data_02153660.flags_00.bits.bit6) {
         return;
     }
-    func_ov000_021cac54();
+    Field_UpdateDialogueFrame();
     func_ov000_021f5220();
-    func_ov000_021c763c();
+    DialogBubble_UpdateActive();
     if (data_02153660.flags_00.bits.bit29 && data_02187660.flags_A64.bits.bit0) {
         Field_UpdateSubsystems();
         return;

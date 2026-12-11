@@ -77,6 +77,21 @@ src/ov000/script_syscalls_q.c:
 src/ov000/script_vm_end.c:
     .text       start:0x021c6788 end:0x021c686c
 
+src/ov000/dialog_text_util.c:
+    .text       start:0x021c686c end:0x021c7330
+
+src/ov000/dialog_render.c:
+    .text       start:0x021c7330 end:0x021c8248
+
+src/ov000/dialog_expand.c:
+    .text       start:0x021c8248 end:0x021c984c
+
+src/ov000/dialog_window.c:
+    .text       start:0x021c984c end:0x021ca314
+
+src/ov000/dialog_choices.c:
+    .text       start:0x021ca314 end:0x021caf38
+
 src/ov000/script_events.c:
     .text       start:0x021caf38 end:0x021cba70
 

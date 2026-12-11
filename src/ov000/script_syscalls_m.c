@@ -109,7 +109,7 @@ extern void Gx2d_ClearBgRect(u8 *gx, const void *rect, s32 bg, s32 markDirty);
 extern void Field_FadeOutToWhiteAndClear(void);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
-extern void func_ov000_021c9c90(const void *msg);
+extern void Dialog_Open(const void *msg);
 extern void Dialogue_LayoutLines(const void *textPtr);
 extern void func_ov000_021cdd58(u16 arg0);
 extern s16 func_ov000_021da858(u16 itemId);
@@ -190,7 +190,7 @@ msg_lookup:
                 data_ov000_022e1460.unk_EC = arg1;
             }
         }
-        func_ov000_021c9c90(msg);
+        Dialog_Open(msg);
         data_ov000_022e1360.flags_1E4.bit10 = 1;
         data_ov000_022e1360.flags_1E4.bit5 = 1;
         if (data_ov000_0220ae60.unk_8A == -1) {
@@ -258,7 +258,7 @@ msg_lookup:
                 data_ov000_022e1460.unk_EC = arg1;
             }
         }
-        func_ov000_021c9c90(msg);
+        Dialog_Open(msg);
         data_ov000_022e1360.flags_1E4.bit10 = 1;
         data_ov000_022e1360.flags_1E4.bit5 = 1;
         if (data_ov000_0220ae60.unk_8A == -1) {
