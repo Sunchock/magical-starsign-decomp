@@ -217,9 +217,9 @@ extern const u16 *NameTable_GetPartyOrNpcName(u16 id);
 extern void func_020060fc(s32 ch, s16 seId);
 
 extern void func_ov000_0219d3ac(s16 x, s16 y, u16 unk);
-extern void func_ov000_021bb1d8(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
-extern void func_ov000_021bb378(u16 arg0, u16 arg1, u16 arg2);
-extern void func_ov000_021bb3d8(u16 arg0, u16 arg1, u16 arg2);
+extern void MapLayer_UpdateBlendPingPong(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
+extern void MapLayerBankB_SetAllShakeOffsets(u16 arg0, u16 arg1, u16 arg2);
+extern void MapLayerBankA_SetAllShakeOffsets(u16 arg0, u16 arg1, u16 arg2);
 extern void func_ov000_021bc770(u32 slot);
 extern s32 DialogStr_MeasureLineWidth(const u16 *start, const u16 *end);
 extern void DialogBox_Update(void);
@@ -250,7 +250,7 @@ void Dialogue_DrawSpeakerName(void);
 void Field_UpdateDialogueFrame(void) {
     if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit14) {
         if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bits16_17 != 3) {
-            func_ov000_021bb3d8(
+            MapLayerBankA_SetAllShakeOffsets(
                 ((Ov000Unk2182260 *)data_02182260)->unk_70,
                 ((Ov000Unk2182260 *)data_02182260)->unk_68,
                 ((Ov000Unk2182260 *)data_02182260)->unk_6A);
@@ -264,7 +264,7 @@ void Field_UpdateDialogueFrame(void) {
     }
     if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit15) {
         if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bits18_19 != 3) {
-            func_ov000_021bb378(
+            MapLayerBankB_SetAllShakeOffsets(
                 ((Ov000Unk2182260 *)data_02182260)->unk_72,
                 ((Ov000Unk2182260 *)data_02182260)->unk_6C,
                 ((Ov000Unk2182260 *)data_02182260)->unk_6E);
@@ -277,7 +277,7 @@ void Field_UpdateDialogueFrame(void) {
         }
     }
     if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit20) {
-        func_ov000_021bb1d8(
+        MapLayer_UpdateBlendPingPong(
             ((Ov000Unk2182260 *)data_02182260)->unk_78,
             ((Ov000Unk2182260 *)data_02182260)->unk_7A,
             ((Ov000Unk2182260 *)data_02182260)->unk_7C,
@@ -285,7 +285,7 @@ void Field_UpdateDialogueFrame(void) {
         ((Ov000Unk2182260 *)data_02182260)->unk_7A++;
     }
     if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit21) {
-        func_ov000_021bb1d8(
+        MapLayer_UpdateBlendPingPong(
             ((Ov000Unk2182260 *)data_02182260)->unk_80,
             ((Ov000Unk2182260 *)data_02182260)->unk_82,
             ((Ov000Unk2182260 *)data_02182260)->unk_84,

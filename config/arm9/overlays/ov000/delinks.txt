@@ -34,6 +34,26 @@ src/ov000/map_slot_accessors.c:
     .text       start:0x021b8538 end:0x021b8814
     complete
 
+src/ov000/map_layer_state.c:
+    .text       start:0x021b8814 end:0x021b8e40
+    complete
+
+src/ov000/map_layer_scroll.c:
+    .text       start:0x021b8e40 end:0x021b9540
+
+src/ov000/map_hdma_window.c:
+    .text       start:0x021b9540 end:0x021b9e28
+
+src/ov000/map_hdma_wave.c:
+    .text       start:0x021b9e28 end:0x021bac38
+
+src/ov000/map_layer_anim.c:
+    .text       start:0x021bac38 end:0x021bb438
+    complete
+
+src/ov000/map_scroll_update.c:
+    .text       start:0x021bb438 end:0x021bbe8c
+
 src/ov000/script_vm.c:
     .text       start:0x021bbe8c end:0x021bc9a8
 

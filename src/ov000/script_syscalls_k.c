@@ -124,24 +124,24 @@ extern void func_ov000_021afadc(u16 arg0, u16 arg1, u32 arg2, u16 arg3, u16 arg4
 extern void func_ov000_021afcd8(u16 arg0, u16 arg1, u32 arg2, u16 arg3, u16 arg4);
 extern void func_ov000_021b5da0(u16 warpId, Ov000WarpEntry *dst);
 extern void Field_ApplyLightDarkTransition(void);
-extern void func_ov000_021b89c8(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
-extern void func_ov000_021b8a30(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
-extern void func_ov000_021b8ac0(u16 arg0, u16 arg1, u16 arg2, s16 arg3);
-extern void func_ov000_021b8b34(u16 arg0, u16 arg1, u16 arg2, s16 arg3);
-extern void func_ov000_021b8ba8(u16 arg0, u16 arg1, s16 arg2);
-extern void func_ov000_021b8bf0(u16 arg0, u16 arg1, s16 arg2);
-extern void func_ov000_021b8eb0(u16 arg0, Ov000PosPair *pos);
-extern void func_ov000_021b8f34(u16 arg0, Ov000PosPair *pos);
-extern void func_ov000_021b8ffc(Ov000PosPair *pos);
-extern void func_ov000_021b9034(Ov000PosPair *pos);
-extern void func_ov000_021b906c(Ov000PosPair *pos);
-extern void func_ov000_021b9084(Ov000PosPair *pos);
-extern void func_ov000_021bac38(u16 arg0, u16 arg1, Ov000PosPair *pos);
-extern void func_ov000_021bad38(u16 arg0, u16 arg1, Ov000PosPair *pos);
-extern void func_ov000_021bae38(u16 arg0, u16 arg1, Ov000PosPair *pos);
-extern void func_ov000_021baf90(u16 arg0, u16 arg1, Ov000PosPair *pos);
-extern void func_ov000_021bb0e8(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
-extern void func_ov000_021bb160(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
+extern void Field_PrepareSubWarp(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
+extern void Field_PrepareMainWarp(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
+extern void MapSlotBankB_SetLayerScrollParams(u16 arg0, u16 arg1, u16 arg2, s16 arg3);
+extern void MapSlotBankA_SetLayerScrollParams(u16 arg0, u16 arg1, u16 arg2, s16 arg3);
+extern void MapSlotBankB_SetAllLayerScrollParams(u16 arg0, u16 arg1, s16 arg2);
+extern void MapSlotBankA_SetAllLayerScrollParams(u16 arg0, u16 arg1, s16 arg2);
+extern void MapLayerBankB_SetScrollClamped(u16 arg0, Ov000PosPair *pos);
+extern void MapLayerBankA_SetScrollClamped(u16 arg0, Ov000PosPair *pos);
+extern void MapLayerBankB_SetScrollAll(Ov000PosPair *pos);
+extern void MapLayerBankA_SetScrollAll(Ov000PosPair *pos);
+extern void MapLayerBankB_SetScrollAllThunk(Ov000PosPair *pos);
+extern void MapLayer_SetScrollBoth(Ov000PosPair *pos);
+extern void MapLayerBankB_StartScrollInterpRel(u16 arg0, u16 arg1, Ov000PosPair *pos);
+extern void MapLayerBankA_StartScrollInterpRel(u16 arg0, u16 arg1, Ov000PosPair *pos);
+extern void MapLayerBankB_StartScrollInterpAbs(u16 arg0, u16 arg1, Ov000PosPair *pos);
+extern void MapLayerBankA_StartScrollInterpAbs(u16 arg0, u16 arg1, Ov000PosPair *pos);
+extern void MapLayerBankB_StartDirectionalScroll(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
+extern void MapLayerBankA_StartDirectionalScroll(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021ccca0(void);
 extern void func_ov000_021ccd20(void);
@@ -186,7 +186,7 @@ s32 func_ov000_021c3d10(s32 *args) {
         if (arg5 != 2) {
             arg5 = entry.bits.arg5;
         }
-        func_ov000_021b89c8(entry.mapId, entry.bits.arg1, posX, posY, entry.bits.dir, arg5, entry.bits.arg6);
+        Field_PrepareSubWarp(entry.mapId, entry.bits.arg1, posX, posY, entry.bits.dir, arg5, entry.bits.arg6);
         data_02181660.flags_CB0 |= 2;
         Field_OpenOverlaySubMenu();
         data_02181660.flags_CB0 &= ~2;
@@ -198,7 +198,7 @@ s32 func_ov000_021c3d10(s32 *args) {
     if (arg5 != 2) {
         arg5 = entry.bits.arg5;
     }
-    func_ov000_021b8a30(entry.mapId, entry.bits.arg1, posX, posY, entry.bits.dir, arg5, entry.bits.arg6);
+    Field_PrepareMainWarp(entry.mapId, entry.bits.arg1, posX, posY, entry.bits.dir, arg5, entry.bits.arg6);
     data_0217d860.unk_10 = warpId;
     data_02181660.flags_CB0 |= 2;
     Field_ApplyLightDarkTransition();
@@ -218,11 +218,11 @@ s32 func_ov000_021c3bf8(s32 *args) {
         do {
             if (i != 0 || data_02153660.flags_08.bits.bit26) {
                 if (((ScriptVMContextBits *)&data_02183260)->b9) {
-                    func_ov000_021bb0e8(i, arg2, arg1, arg0);
+                    MapLayerBankB_StartDirectionalScroll(i, arg2, arg1, arg0);
                 } else {
-                    func_ov000_021bb160(i, arg2, arg1, arg0);
+                    MapLayerBankA_StartDirectionalScroll(i, arg2, arg1, arg0);
                     if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
-                        func_ov000_021bb0e8(i, arg2, arg1, arg0);
+                        MapLayerBankB_StartDirectionalScroll(i, arg2, arg1, arg0);
                     }
                 }
             }
@@ -245,21 +245,21 @@ s32 func_ov000_021c3a4c(s32 *args) {
         do {
             if (i != 0 || data_02153660.flags_08.bits.bit26) {
                 if (((ScriptVMContextBits *)&data_02183260)->b9) {
-                    func_ov000_021bac38(i, (u16)arg0, &pos);
+                    MapLayerBankB_StartScrollInterpRel(i, (u16)arg0, &pos);
                 } else {
-                    func_ov000_021bad38(i, (u16)arg0, &pos);
+                    MapLayerBankA_StartScrollInterpRel(i, (u16)arg0, &pos);
                     if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
-                        func_ov000_021bac38(i, (u16)arg0, &pos);
+                        MapLayerBankB_StartScrollInterpRel(i, (u16)arg0, &pos);
                     }
                 }
             }
         } while (++i < 3);
     } else if (((ScriptVMContextBits *)&data_02183260)->b9) {
-        func_ov000_021bac38((u16)arg3, (u16)arg0, &pos);
+        MapLayerBankB_StartScrollInterpRel((u16)arg3, (u16)arg0, &pos);
     } else {
-        func_ov000_021bad38((u16)arg3, (u16)arg0, &pos);
+        MapLayerBankA_StartScrollInterpRel((u16)arg3, (u16)arg0, &pos);
         if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
-            func_ov000_021bac38((u16)arg3, (u16)arg0, &pos);
+            MapLayerBankB_StartScrollInterpRel((u16)arg3, (u16)arg0, &pos);
         }
     }
     return 0;
@@ -278,18 +278,18 @@ s32 func_ov000_021c3800(s32 *args) {
         switch (((ScriptVMContextBits *)&data_02183260)->state) {
         case 2:
         case 3:
-            func_ov000_021b906c(&pos);
+            MapLayerBankB_SetScrollAllThunk(&pos);
             func_ov000_021ab56c();
             break;
         case 4:
             if (arg0 == -1) {
-                func_ov000_021b906c(&pos);
+                MapLayerBankB_SetScrollAllThunk(&pos);
                 func_ov000_021ab56c();
             } else {
                 u16 i = 0;
                 do {
                     if (i != 0 || data_02153660.flags_08.bits.bit26) {
-                        func_ov000_021bae38(i, arg0, &pos);
+                        MapLayerBankB_StartScrollInterpAbs(i, arg0, &pos);
                     }
                 } while (++i < 3);
             }
@@ -300,12 +300,12 @@ s32 func_ov000_021c3800(s32 *args) {
         switch (((ScriptVMContextBits *)&data_02183260)->state) {
         case 2:
         case 3:
-            func_ov000_021b9084(&pos);
+            MapLayer_SetScrollBoth(&pos);
             func_ov000_021ab7b0();
             break;
         case 4:
             if (arg0 == -1) {
-                func_ov000_021b9084(&pos);
+                MapLayer_SetScrollBoth(&pos);
                 func_ov000_021ab7b0();
             } else {
                 u16 i;
@@ -314,9 +314,9 @@ s32 func_ov000_021c3800(s32 *args) {
                 i = 0;
                 do {
                     if (i != 0 || data_02153660.flags_08.bits.bit26) {
-                        func_ov000_021baf90(i, arg0, &pos);
+                        MapLayerBankA_StartScrollInterpAbs(i, arg0, &pos);
                         if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
-                            func_ov000_021bae38(i, arg0, &pos2);
+                            MapLayerBankB_StartScrollInterpAbs(i, arg0, &pos2);
                         }
                     }
                 } while (++i < 3);
@@ -346,18 +346,18 @@ s32 func_ov000_021c3590(s32 *args) {
         switch (((ScriptVMContextBits *)&data_02183260)->state) {
         case 2:
         case 3:
-            func_ov000_021b906c(&pos);
+            MapLayerBankB_SetScrollAllThunk(&pos);
             func_ov000_021ab56c();
             break;
         case 4:
             if (arg0 == -1) {
-                func_ov000_021b906c(&pos);
+                MapLayerBankB_SetScrollAllThunk(&pos);
                 func_ov000_021ab56c();
             } else {
                 u16 i = 0;
                 do {
                     if (i != 0 || data_02153660.flags_08.bits.bit26) {
-                        func_ov000_021bae38(i, (u16)arg0, &pos);
+                        MapLayerBankB_StartScrollInterpAbs(i, (u16)arg0, &pos);
                     }
                 } while (++i < 3);
             }
@@ -374,12 +374,12 @@ s32 func_ov000_021c3590(s32 *args) {
         switch (((ScriptVMContextBits *)&data_02183260)->state) {
         case 2:
         case 3:
-            func_ov000_021b9084(&pos);
+            MapLayer_SetScrollBoth(&pos);
             func_ov000_021ab7b0();
             break;
         case 4:
             if (arg0 == -1) {
-                func_ov000_021b9084(&pos);
+                MapLayer_SetScrollBoth(&pos);
                 func_ov000_021ab7b0();
             } else {
                 u16 i;
@@ -388,9 +388,9 @@ s32 func_ov000_021c3590(s32 *args) {
                 i = 0;
                 do {
                     if (i != 0 || data_02153660.flags_08.bits.bit26) {
-                        func_ov000_021baf90(i, (u16)arg0, &pos);
+                        MapLayerBankA_StartScrollInterpAbs(i, (u16)arg0, &pos);
                         if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
-                            func_ov000_021bae38(i, (u16)arg0, &pos2);
+                            MapLayerBankB_StartScrollInterpAbs(i, (u16)arg0, &pos2);
                         }
                     }
                 } while (++i < 3);
@@ -416,28 +416,28 @@ s32 func_ov000_021c339c(s32 *args) {
             } else {
                 func_ov000_021a70ec(&pos, data_02153660.flags_08.bits.bits24_25);
             }
-            func_ov000_021b8ffc(&pos);
+            MapLayerBankB_SetScrollAll(&pos);
         } else {
             func_ov000_021a70ec(&pos, (s16)arg2);
-            func_ov000_021b8eb0((u16)arg2, &pos);
+            MapLayerBankB_SetScrollClamped((u16)arg2, &pos);
         }
         func_ov000_021ab56c();
     } else {
         if (arg2 == -1) {
             func_ov000_021a7178(&pos, data_02153660.flags_08.bits.bits24_25);
-            func_ov000_021b9034(&pos);
+            MapLayerBankA_SetScrollAll(&pos);
             if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
                 pos2.x = pos.x;
                 pos2.y = pos.y - 0xD0;
-                func_ov000_021b8ffc(&pos2);
+                MapLayerBankB_SetScrollAll(&pos2);
             }
         } else {
             func_ov000_021a7178(&pos, (s16)arg2);
-            func_ov000_021b8f34((u16)arg2, &pos);
+            MapLayerBankA_SetScrollClamped((u16)arg2, &pos);
             if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
                 pos2.x = pos.x;
                 pos2.y = pos.y - 0xD0;
-                func_ov000_021b8eb0((u16)arg2, &pos2);
+                MapLayerBankB_SetScrollClamped((u16)arg2, &pos2);
             }
         }
         func_ov000_021ab7b0();
@@ -453,19 +453,19 @@ s32 func_ov000_021c3214(s32 *args) {
 
     if (((ScriptVMContextBits *)&data_02183260)->b9) {
         if (arg3 == -1) {
-            func_ov000_021b8ba8(arg2, arg1, arg0);
+            MapSlotBankB_SetAllLayerScrollParams(arg2, arg1, arg0);
         } else {
-            func_ov000_021b8ac0((u16)arg3, arg2, arg1, arg0);
+            MapSlotBankB_SetLayerScrollParams((u16)arg3, arg2, arg1, arg0);
         }
     } else if (arg3 == -1) {
-        func_ov000_021b8bf0(arg2, arg1, arg0);
+        MapSlotBankA_SetAllLayerScrollParams(arg2, arg1, arg0);
         if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
-            func_ov000_021b8ba8(arg2, arg1, arg0);
+            MapSlotBankB_SetAllLayerScrollParams(arg2, arg1, arg0);
         }
     } else {
-        func_ov000_021b8b34((u16)arg3, arg2, arg1, arg0);
+        MapSlotBankA_SetLayerScrollParams((u16)arg3, arg2, arg1, arg0);
         if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
-            func_ov000_021b8ac0((u16)arg3, arg2, arg1, arg0);
+            MapSlotBankB_SetLayerScrollParams((u16)arg3, arg2, arg1, arg0);
         }
     }
     return 0;

@@ -143,14 +143,14 @@ extern Ov000MapEntry *func_ov000_021b5bbc(u16 mapId);
 extern u16 Map_GetEffectiveLightDarkPhase(void);
 extern void Field_ApplyLightDarkTransition(void);
 extern u16 func_ov000_021b8588(u16 index);
-extern void func_ov000_021b899c(Ov000PosPair *outPos);
-extern void func_ov000_021b89c8(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
-extern void func_ov000_021b8a30(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
-extern void func_ov000_021b8c38(u16 index, s32 arg1);
-extern void func_ov000_021b8d3c(u16 index, s32 arg1);
-extern void func_ov000_021b8e40(s32 arg0);
-extern void func_ov000_021b8e78(s32 arg0);
-extern void func_ov000_021b8ffc(Ov000PosPair *pos);
+extern void MapLayerBankA_GetActiveScrollPos(Ov000PosPair *outPos);
+extern void Field_PrepareSubWarp(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
+extern void Field_PrepareMainWarp(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
+extern void MapLayerBankB_SetEnabled(u16 index, s32 arg1);
+extern void MapLayerBankA_SetEnabled(u16 index, s32 arg1);
+extern void MapLayerBankB_SetEnabledAll(s32 arg0);
+extern void MapLayerBankA_SetEnabledAll(s32 arg0);
+extern void MapLayerBankB_SetScrollAll(Ov000PosPair *pos);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
 extern s32 ScriptSys_WarpToCoords(s32 *args);
@@ -340,13 +340,13 @@ s32 func_ov000_021c4498(s32 *args) {
         func_02024e68(data_0215367c, func_ov000_021b5bbc(data_0217f760.unk_0A), 0x14);
         if (((ScriptVMContextBits *)&data_02183260)->state == 4) {
             data_0217d860.unk_08 = data_0217f760.unk_0A;
-            func_ov000_021b899c(&pos1);
+            MapLayerBankA_GetActiveScrollPos(&pos1);
             pos2.y = pos1.y - 0xD0;
             if (pos1.y < 0) {
                 pos1.y = 0;
             }
             pos2.x = pos1.x;
-            func_ov000_021b8ffc(&pos2);
+            MapLayerBankB_SetScrollAll(&pos2);
             data_02181660.flags_CB0 |= 2;
             Field_OpenOverlaySubMenu();
             data_02181660.flags_CB0 &= ~2;
@@ -369,7 +369,7 @@ s32 func_ov000_021c4498(s32 *args) {
             data_0217d860.unk_08 = data_0217f760.unk_0A;
             pos2.x = 0;
             pos2.y = 0;
-            func_ov000_021b8ffc(&pos2);
+            MapLayerBankB_SetScrollAll(&pos2);
             data_02181660.flags_CB0 |= 2;
             Field_OpenOverlaySubMenu();
             data_02181660.flags_CB0 &= ~2;
@@ -391,9 +391,9 @@ s32 func_ov000_021c4184(s32 *args) {
 
     if (arg1 == -1) {
         if (((ScriptVMContextBits *)&data_02183260)->b9) {
-            func_ov000_021b8e40(arg0);
+            MapLayerBankB_SetEnabledAll(arg0);
         } else {
-            func_ov000_021b8e78(arg0);
+            MapLayerBankA_SetEnabledAll(arg0);
             if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
                 i = 0;
                 do {
@@ -405,9 +405,9 @@ s32 func_ov000_021c4184(s32 *args) {
         }
     } else {
         if (((ScriptVMContextBits *)&data_02183260)->b9) {
-            func_ov000_021b8c38((u16)arg1, arg0);
+            MapLayerBankB_SetEnabled((u16)arg1, arg0);
         } else {
-            func_ov000_021b8d3c((u16)arg1, arg0);
+            MapLayerBankA_SetEnabled((u16)arg1, arg0);
             if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
                 data_0217d7da[arg1].bit0 = data_0217d732[arg1].bit0;
                 data_0217d7da[arg1].bit1 = data_0217d732[arg1].bit1;
@@ -485,7 +485,7 @@ s32 func_ov000_021c3f38(s32 *args) {
         if (arg5 != 2) {
             arg5 = 0;
         }
-        func_ov000_021b89c8(mapId, arg1, (s16)(posX + 8), posY, dir, arg5, 0);
+        Field_PrepareSubWarp(mapId, arg1, (s16)(posX + 8), posY, dir, arg5, 0);
         data_02181660.flags_CB0 |= 2;
         Field_OpenOverlaySubMenu();
         data_02181660.flags_CB0 &= ~2;
@@ -496,7 +496,7 @@ s32 func_ov000_021c3f38(s32 *args) {
         if (arg5 != 2) {
             arg5 = 0;
         }
-        func_ov000_021b8a30(mapId, arg1, (s16)(posX + 8), posY, dir, arg5, 0);
+        Field_PrepareMainWarp(mapId, arg1, (s16)(posX + 8), posY, dir, arg5, 0);
         data_02181660.flags_CB0 |= 2;
         Field_ApplyLightDarkTransition();
         Field_EnterMenu();

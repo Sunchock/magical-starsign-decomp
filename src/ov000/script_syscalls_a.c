@@ -114,7 +114,7 @@ extern Ov000MapEntry *func_ov000_021b5bbc(u16 mapId);
 extern void func_ov000_021b5da0(u16 warpId, Ov000WarpEntry *dst);
 extern void Field_ApplyLightDarkTransition(void);
 extern u16 func_ov000_021b8588(u16 index);
-extern void func_ov000_021b8a30(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
+extern void Field_PrepareMainWarp(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
 extern void func_ov000_021bbec0(s32 *args, s32 index, s32 val);
@@ -280,7 +280,7 @@ s32 ScriptSys_WarpToCoords(s32 *args) {
         arg5 = 0;
     }
 
-    func_ov000_021b8a30(mapId, arg1, (s16)(posX + 8), posY, dir, arg5, 0);
+    Field_PrepareMainWarp(mapId, arg1, (s16)(posX + 8), posY, dir, arg5, 0);
     storyFlag = StoryFlag_Get(0x46C);
     data_02181660.flags_CB0 |= 2;
     Field_ApplyLightDarkTransition();
@@ -319,7 +319,7 @@ s32 ScriptSys_WarpById(s32 *args) {
         arg5 = entry.bits.arg5;
     }
 
-    func_ov000_021b8a30(entry.mapId, entry.bits.arg1, posX, posY, entry.bits.dir, arg5, entry.bits.arg6);
+    Field_PrepareMainWarp(entry.mapId, entry.bits.arg1, posX, posY, entry.bits.dir, arg5, entry.bits.arg6);
     data_0217d860.unk_10 = warpId;
     data_02181660.flags_CB0 |= 2;
     Field_ApplyLightDarkTransition();

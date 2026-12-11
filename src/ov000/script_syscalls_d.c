@@ -112,12 +112,12 @@ extern Ov000FieldFadeState data_0217d860;
 extern Ov000Unk217F660 data_0217f660;
 extern vu16 data_ov000_02200360[];
 
-extern void func_ov000_021b8970(Ov000CamPos *outPos);
-extern void func_ov000_021b899c(Ov000CamPos *outPos);
-extern void func_ov000_021b9210(void);
-extern void func_ov000_021b92a8(void);
-extern void func_ov000_021b9340(s16 arg0, u16 arg1, u16 arg2, u16 arg3);
-extern void func_ov000_021b9440(s16 arg0, u16 arg1, u16 arg2, u16 arg3);
+extern void MapLayerBankB_GetActiveScrollPos(Ov000CamPos *outPos);
+extern void MapLayerBankA_GetActiveScrollPos(Ov000CamPos *outPos);
+extern void MapLayerBankB_DisableAutoScroll(void);
+extern void MapLayerBankA_DisableAutoScroll(void);
+extern void MapLayerBankB_EnableAutoScroll(s16 arg0, u16 arg1, u16 arg2, u16 arg3);
+extern void MapLayerBankA_EnableAutoScroll(s16 arg0, u16 arg1, u16 arg2, u16 arg3);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021ccac0(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
 extern void func_ov000_021ccb08(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
@@ -180,13 +180,13 @@ s32 func_ov000_021be824(s32 *args) {
 
     if (((ScriptVMContextBits *)&data_02183260)->b9) {
         if (arg2 < 3) {
-            func_ov000_021b9340((s16)arg3, arg2, arg1, arg0);
+            MapLayerBankB_EnableAutoScroll((s16)arg3, arg2, arg1, arg0);
         }
     } else {
         if (arg2 < 3) {
-            func_ov000_021b9440((s16)arg3, arg2, arg1, arg0);
+            MapLayerBankA_EnableAutoScroll((s16)arg3, arg2, arg1, arg0);
             if (data_0217f660.flags_12C.bits.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
-                func_ov000_021b9340((s16)arg3, arg2, arg1, arg0);
+                MapLayerBankB_EnableAutoScroll((s16)arg3, arg2, arg1, arg0);
             }
         }
     }
@@ -195,11 +195,11 @@ s32 func_ov000_021be824(s32 *args) {
 
 s32 func_ov000_021be7b4(void) {
     if (((ScriptVMContextBits *)&data_02183260)->b9) {
-        func_ov000_021b9210();
+        MapLayerBankB_DisableAutoScroll();
     } else {
-        func_ov000_021b92a8();
+        MapLayerBankA_DisableAutoScroll();
         if (data_0217f660.flags_12C.bits.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
-            func_ov000_021b9210();
+            MapLayerBankB_DisableAutoScroll();
         }
     }
     return 0;
@@ -211,11 +211,11 @@ s32 ScriptSys_SetCameraOffset(s32 *args) {
     s16 arg0 = func_ov000_021bbe8c(args, 0);
 
     if (((ScriptVMContextBits *)&data_02183260)->b9) {
-        func_ov000_021b8970(&pos);
+        MapLayerBankB_GetActiveScrollPos(&pos);
     } else if (data_0217f660.flags_12C.bits.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
-        func_ov000_021b8970(&pos);
+        MapLayerBankB_GetActiveScrollPos(&pos);
     } else {
-        func_ov000_021b899c(&pos);
+        MapLayerBankA_GetActiveScrollPos(&pos);
     }
     data_0217d760.unk_FC = arg1 - pos.x;
     data_0217d760.unk_FE = arg0 - pos.y;
@@ -457,7 +457,7 @@ s32 func_ov000_021bddc4(s32 *args) {
     u16 arg3;
     u16 arg0;
 
-    func_ov000_021b899c(&camPos);
+    MapLayerBankA_GetActiveScrollPos(&camPos);
     arg3 = func_ov000_021bbe8c(args, 3);
     pos.x = func_ov000_021bbe8c(args, 2);
     pos.y = func_ov000_021bbe8c(args, 1);

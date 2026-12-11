@@ -90,7 +90,7 @@ extern Ov000Unk2183660 data_02183660;
 
 extern s32 HW_Div(s32 num, s32 den);
 
-extern void func_ov000_021b899c(Ov000PosPair *outPos);
+extern void MapLayerBankA_GetActiveScrollPos(Ov000PosPair *outPos);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
 extern void func_ov000_021e77ec(Ov000Actor *actor, s32 arg1, Ov000PosPair *pos, u16 arg3, u16 arg4);
@@ -300,7 +300,7 @@ s32 func_ov000_021c1ed0(s32 *args) {
     Ov000Actor *actor1;
     Ov000Actor *actor2;
 
-    func_ov000_021b899c(&camPos);
+    MapLayerBankA_GetActiveScrollPos(&camPos);
     arg4 = func_ov000_021bbe8c(args, 4);
     pos.x = func_ov000_021bbe8c(args, 3);
     pos.y = func_ov000_021bbe8c(args, 2);
@@ -475,7 +475,7 @@ s32 func_ov000_021c195c(s32 *args) {
     Ov000Actor *actor1;
     Ov000Actor *actor2;
 
-    func_ov000_021b899c(&camPos);
+    MapLayerBankA_GetActiveScrollPos(&camPos);
     arg4 = func_ov000_021bbe8c(args, 4);
     arg3 = func_ov000_021bbe8c(args, 3);
     pos.x = func_ov000_021bbe8c(args, 2);
