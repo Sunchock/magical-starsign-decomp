@@ -140,8 +140,8 @@ extern void Field_EnterMenu(void);
 extern void func_ov000_0219736c(s32 arg0);
 extern void func_ov000_021988dc(s32 *arg0);
 extern Ov000MapEntry *func_ov000_021b5bbc(u16 mapId);
-extern u16 func_ov000_021b7e98(void);
-extern void func_ov000_021b7fc4(void);
+extern u16 Map_GetEffectiveLightDarkPhase(void);
+extern void Field_ApplyLightDarkTransition(void);
 extern u16 func_ov000_021b8588(u16 index);
 extern void func_ov000_021b899c(Ov000PosPair *outPos);
 extern void func_ov000_021b89c8(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
@@ -323,7 +323,7 @@ s32 func_ov000_021c4498(s32 *args) {
     case 5:
         data_02153660.flags_00.bits.bits24_25 = 0;
         data_0217f660.flags_12C.bit0 = 0;
-        data_0217f760.unk_0E = func_ov000_021b7e98();
+        data_0217f760.unk_0E = Map_GetEffectiveLightDarkPhase();
         func_ov000_021f3768(arg1 - 3, 0, 0);
         if (((ScriptVMContextBits *)&data_02183260)->state == 4) {
             func_ov000_021988dc(data_ov000_022e1554);
@@ -336,7 +336,7 @@ s32 func_ov000_021c4498(s32 *args) {
         data_02153660.flags_00.bits.bits26_27 = 3;
         data_0217f660.flags_12C.bit0 = 1;
         data_0217f760.unk_0A = data_0217f760.mapId;
-        data_0217f760.unk_0E = func_ov000_021b7e98();
+        data_0217f760.unk_0E = Map_GetEffectiveLightDarkPhase();
         func_02024e68(data_0215367c, func_ov000_021b5bbc(data_0217f760.unk_0A), 0x14);
         if (((ScriptVMContextBits *)&data_02183260)->state == 4) {
             data_0217d860.unk_08 = data_0217f760.unk_0A;
@@ -363,7 +363,7 @@ s32 func_ov000_021c4498(s32 *args) {
         data_02153660.flags_00.bits.bits26_27 = 3;
         data_0217f660.flags_12C.bit0 = 1;
         data_0217f760.unk_0A = arg0;
-        data_0217f760.unk_0E = func_ov000_021b7e98();
+        data_0217f760.unk_0E = Map_GetEffectiveLightDarkPhase();
         func_02024e68(data_0215367c, func_ov000_021b5bbc(data_0217f760.unk_0A), 0x14);
         if (((ScriptVMContextBits *)&data_02183260)->state == 4) {
             data_0217d860.unk_08 = data_0217f760.unk_0A;
@@ -498,7 +498,7 @@ s32 func_ov000_021c3f38(s32 *args) {
         }
         func_ov000_021b8a30(mapId, arg1, (s16)(posX + 8), posY, dir, arg5, 0);
         data_02181660.flags_CB0 |= 2;
-        func_ov000_021b7fc4();
+        Field_ApplyLightDarkTransition();
         Field_EnterMenu();
         func_ov000_021ccd20();
         return 1;

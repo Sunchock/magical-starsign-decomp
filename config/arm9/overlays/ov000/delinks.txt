@@ -16,6 +16,24 @@ src/ov000/map_event_load.c:
 src/ov000/map_archives.c:
     .text       start:0x021b6088 end:0x021b6774
 
+src/ov000/map_triggers.c:
+    .text       start:0x021b6774 end:0x021b6f44
+
+src/ov000/field_interact.c:
+    .text       start:0x021b6f44 end:0x021b7710
+
+src/ov000/map_collision.c:
+    .text       start:0x021b7710 end:0x021b7f08
+    complete
+
+src/ov000/map_tile_state.c:
+    .text       start:0x021b7f08 end:0x021b8538
+    complete
+
+src/ov000/map_slot_accessors.c:
+    .text       start:0x021b8538 end:0x021b8814
+    complete
+
 src/ov000/script_vm.c:
     .text       start:0x021bbe8c end:0x021bc9a8
 

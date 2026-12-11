@@ -123,7 +123,7 @@ extern void func_ov000_021af9e4(s16 arg0, s16 arg1);
 extern void func_ov000_021afadc(u16 arg0, u16 arg1, u32 arg2, u16 arg3, u16 arg4);
 extern void func_ov000_021afcd8(u16 arg0, u16 arg1, u32 arg2, u16 arg3, u16 arg4);
 extern void func_ov000_021b5da0(u16 warpId, Ov000WarpEntry *dst);
-extern void func_ov000_021b7fc4(void);
+extern void Field_ApplyLightDarkTransition(void);
 extern void func_ov000_021b89c8(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
 extern void func_ov000_021b8a30(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
 extern void func_ov000_021b8ac0(u16 arg0, u16 arg1, u16 arg2, s16 arg3);
@@ -201,7 +201,7 @@ s32 func_ov000_021c3d10(s32 *args) {
     func_ov000_021b8a30(entry.mapId, entry.bits.arg1, posX, posY, entry.bits.dir, arg5, entry.bits.arg6);
     data_0217d860.unk_10 = warpId;
     data_02181660.flags_CB0 |= 2;
-    func_ov000_021b7fc4();
+    Field_ApplyLightDarkTransition();
     Field_EnterMenu();
     func_ov000_021ccd20();
     return 1;

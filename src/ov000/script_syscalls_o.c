@@ -103,9 +103,9 @@ extern void func_02002f34(void *dst, const void *src, s32 offset, s32 size);
 extern void *func_ov000_021b5b94(u16 mapId);
 extern void func_ov000_021b6258(const void *info, void *dst);
 extern void func_ov000_021b62a8(const void *info, void *dst);
-extern u16 func_ov000_021b7e98(void);
-extern u16 func_ov000_021b7f08(void);
-extern void func_ov000_021b7f28(u16 phase, u16 arg1);
+extern u16 Map_GetEffectiveLightDarkPhase(void);
+extern u16 Field_GetLightDarkPhase(void);
+extern void Field_SetLightDarkPhase(u16 phase, u16 arg1);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
 extern void func_ov000_021bbec0(s32 *args, s32 index, s32 val);
@@ -278,8 +278,8 @@ s32 ScriptSys_SetLightDarkPhase(s32 *args) {
         if (prevPhase != phase && apply != 0) {
             data_ov000_02385360.flags_910.bit0 = 1;
             g_GameState.flags.bits.lightDarkPhase = !g_GameState.flags.bits.lightDarkPhase;
-            data_0217f760.unk_0C = func_ov000_021b7f08();
-            data_0217f760.unk_0E = func_ov000_021b7e98();
+            data_0217f760.unk_0C = Field_GetLightDarkPhase();
+            data_0217f760.unk_0E = Map_GetEffectiveLightDarkPhase();
             func_ov000_021f2ed8();
             data_ov000_02385360.flags_910.bit0 = 0;
             func_ov000_021b62a8(func_ov000_021b5b94(data_0217f760.mapId), data_ov000_02311564);
@@ -300,10 +300,10 @@ s32 ScriptSys_SetLightDarkPhase(s32 *args) {
             data_0217d860.flags_1A.bit3) {
             data_0217d860.flags_1A.bit3 = 0;
         }
-        func_ov000_021b7f28(phase, apply);
+        Field_SetLightDarkPhase(phase, apply);
         if (apply != 0) {
-            data_0217f760.unk_0C = func_ov000_021b7f08();
-            data_0217f760.unk_0E = func_ov000_021b7e98();
+            data_0217f760.unk_0C = Field_GetLightDarkPhase();
+            data_0217f760.unk_0E = Map_GetEffectiveLightDarkPhase();
         }
     }
     data_ov000_02385360.flags_910.bit2 = 0;
@@ -311,7 +311,7 @@ s32 ScriptSys_SetLightDarkPhase(s32 *args) {
 }
 
 s32 ScriptSys_GetLightDarkPhase(void) {
-    func_ov000_021bbe98(func_ov000_021b7f08());
+    func_ov000_021bbe98(Field_GetLightDarkPhase());
     return 0;
 }
 

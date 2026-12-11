@@ -93,8 +93,8 @@ extern void Mem_Copy(const void *src, void *dst, s32 size);
 
 extern void func_ov000_021b3fa0(void);
 extern void func_ov000_021b41d4(void);
-extern s32 func_ov000_021b6774(u16 arg0);
-extern void func_ov000_021b67e8(u16 arg0, u16 arg1);
+extern s32 MapSwitch_CountFlag5ByType(u16 arg0);
+extern void MapSwitch_SetEnabledByType(u16 arg0, u16 arg1);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
 extern s32 func_ov000_021bcd78(s32 *args);
@@ -208,7 +208,7 @@ s32 func_ov000_021c0228(s32 *args) {
     u16 arg1 = func_ov000_021bbe8c(args, 1);
     u16 arg0 = func_ov000_021bbe8c(args, 0);
 
-    func_ov000_021b67e8(arg1, arg0);
+    MapSwitch_SetEnabledByType(arg1, arg0);
     return 0;
 }
 
@@ -234,7 +234,7 @@ s32 func_ov000_021c01c0(s32 *args) {
 s32 func_ov000_021c0194(s32 *args) {
     u16 arg0 = func_ov000_021bbe8c(args, 0);
 
-    func_ov000_021bbe98(func_ov000_021b6774(arg0));
+    func_ov000_021bbe98(MapSwitch_CountFlag5ByType(arg0));
     return 0;
 }
 

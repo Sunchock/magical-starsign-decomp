@@ -46,7 +46,7 @@ extern u16 func_02005f98(s32 ch);
 extern void func_02006004(s32 ch);
 
 extern void Field_RequestExit(s32 arg0);
-extern Ov000MapTileAttr *func_ov000_021b79f0(s32 tileX, s32 tileY);
+extern Ov000MapTileAttr *Map_GetTriggerTilePtr(s32 tileX, s32 tileY);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
 extern void func_ov000_021cc490(void);
@@ -172,7 +172,7 @@ s32 ScriptSys_StartBattle(s32 *args) {
     } else if (encId == -1) {
         func_ov000_021e7fcc(func_ov000_021e8194(0), pos);
         pos[1]--;
-        g_Encounter.areaIdx = func_ov000_021b79f0(pos[0] >> 4, pos[1] >> 4)->areaIdx;
+        g_Encounter.areaIdx = Map_GetTriggerTilePtr(pos[0] >> 4, pos[1] >> 4)->areaIdx;
     }
     func_ov000_021cdf90(encId, arg0);
     Field_RequestExit(1);
