@@ -8,7 +8,7 @@ Ce document décrit l'ensemble des scripts d'automatisation du dépôt : build *
 
 Orchestre toute la chaîne de compilation, d'édition de liens et de contrôle binaire pour les **16 modules** (`arm9`, `itcm`, `dtcm` et `ov000` à `ov012`).
 
-### Étapes exécutées
+### Étapes exécutées (build complet)
 1. **`dsd delink`** : découpe les binaires extraits en fichiers objets relogeables (`build/delinks/**/*.o`) selon `config/arm9/config.yaml` et `delinks.txt`.
 2. **`dsd lcf`** : génère `build/arm9.lcf` et `build/objects.txt`. Pour chaque unité déclarée `complete` dans `delinks.txt`, `dsd` substitue automatiquement l'objet compilé (`build/src/**/*.o`) à l'objet délinké.
 3. **Compilation C/C++ (`mwccarm 1.2/sp4`)** : compile de manière incrémentale tous les fichiers `src/**/*.{c,cpp}` vers `build/src/**/*.o` (recompilation automatique si la source ou un header `include/` est plus récent que le `.o`).
@@ -16,6 +16,11 @@ Orchestre toute la chaîne de compilation, d'édition de liens et de contrôle b
 4. **Édition de liens (`mwldarm 1.2/sp4`)** : assemble tous les objets dans `build/arm9.nef` et génère les 16 binaires dans `build/build/`.
 5. **Vérification octet par octet (`dsd check modules --fail`)** : compare l'empreinte de chacun des 16 modules à l'original et échoue au moindre octet différent.
 6. **Configuration `objdiff` (`dsd objdiff`)** : met à jour `build/objdiff.json`.
+
+### Sortie, verrou et mode rapide
+- **Sortie silencieuse** : les commandes et les logs `[INFO]` des outils ne sont affichés qu'en cas d'échec ou avec `-v`. Les avertissements du compilateur sont toujours affichés. La vérification se résume à une ligne `Module check: 16/16 OK`.
+- **Verrou** : `build/.build.lock` sérialise les builds concurrents (sous-agents en parallèle). Un build qui trouve le verrou pris attend tout seul (`Waiting for build lock...`), sans relance manuelle.
+- **Mode rapide** (`--no-check` avec `--diff` ou `-s`) : seule l'unité étudiée est compilée, sans édition de liens. `delink`/`lcf`/`objdiff` ne sont relancés que si un fichier de `config/` a changé depuis le dernier passage (`build/.config.stamp`). Une itération prend ~0,3 s au lieu de ~6–9 s, et une erreur de compilation dans le `.c` d'un autre sous-agent ne bloque plus le diff.
 
 ### Options CLI
 ```powershell
@@ -28,16 +33,22 @@ python scripts/build.py --rebuild
 # Afficher le tableau d'avancement matching (unités et fonctions) via objdiff-cli
 python scripts/build.py --report
 
-# Comparer côte à côte les instructions d'une fonction précise (cible vs compilé)
+# Comparer une fonction précise (% de match + lignes d'écart, cible vs compilé)
 python scripts/build.py --no-check --diff src/planet Planet_UpdateLightDarkCycle
+
+# Taille et % de match de chaque fonction d'une unité
+python scripts/build.py --no-check -s src/ov000/map_hdma_wave
 ```
 
 | Option | Description |
 | :--- | :--- |
 | `-r`, `--rebuild` | Force la recompilation de tous les fichiers `.c`/`.cpp` sous `src/`. |
 | `--report` | Affiche un résumé par unité et par fonction via `objdiff-cli report generate`. |
-| `-d UNIT SYMBOL`, `--diff UNIT SYMBOL` | Affiche un diff instruction par instruction entre l'objet délinké (cible) et l'objet compilé (base). |
-| `--no-check` | Ignore `dsd check modules --fail` (utile pendant l'itération sur une unité en cours de matching). |
+| `-d UNIT SYMBOL`, `--diff UNIT SYMBOL` | Affiche le % de match puis les instructions en écart (type d'écart objdiff : `arg_mismatch`, `replace`, `insert`, `delete`…) entre l'objet délinké (cible `T`) et l'objet compilé (base `B`). |
+| `--max-lines N` | Nombre maximal de lignes d'écart affichées par `--diff` (défaut : 40). |
+| `-s UNIT`, `--unit-summary UNIT` | Une ligne `symbole taille %` par fonction de l'unité (remplace `--report` pendant l'itération). |
+| `--no-check` | Ignore l'édition de liens et `dsd check modules --fail` ; avec `--diff`/`-s`, active le mode rapide. |
+| `-v`, `--verbose` | Affiche chaque commande et la sortie complète des outils. |
 
 ---
 
@@ -53,6 +64,10 @@ python scripts/sync_symbols.py stats
 # Vérifier l'absence de doublons dans les 16 fichiers symbols.txt
 python scripts/sync_symbols.py check
 
+# Chercher un symbole par adresse (même au milieu d'une fonction) ou par regex de nom
+python scripts/sync_symbols.py find 0x021ba1b0 -m ov000
+python scripts/sync_symbols.py find "^MapHdma_" --limit 10
+
 # Renommer un symbole dans un module par son adresse
 python scripts/sync_symbols.py rename main 0x02003b64 Planet_GetOrbitAngle
 
@@ -67,6 +82,7 @@ python scripts/sync_symbols.py export-ghidra build/named_symbols.json
 | :--- | :--- |
 | `stats` | Affiche le nombre et le pourcentage de symboles/fonctions nommés pour chaque module. |
 | `check` | Contrôle qu'aucun nom de symbole n'est dupliqué dans un même module (code retour non nul en cas d'erreur). |
+| `find` | Recherche compacte (`module adresse taille type nom`) par adresse hexadécimale ou regex de nom (`-m MODULE`, `--limit N`). |
 | `rename` | Renomme proprement un symbole à une adresse donnée en vérifiant l'absence de collision (`--dry-run` disponible). |
 | `apply-json` | Applique des renommages en lot sur plusieurs modules depuis un JSON (`--dry-run` disponible). |
 | `export-ghidra` | Exporte les symboles nommés annotés de leur espace d'adressage Ghidra (`ARM9_Main_Memory`, `ITCM`, `DTCM`, `overlay_00`..`overlay_12`). |

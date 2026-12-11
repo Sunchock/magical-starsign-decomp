@@ -3,8 +3,11 @@
 
 import argparse
 import json
+import msvcrt
+import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,11 +17,14 @@ MW_DIR = ROOT / "tools" / "mwccarm" / "mwccarm" / "1.2" / "sp4"
 MWCC = MW_DIR / "mwccarm.exe"
 MWLD = MW_DIR / "mwldarm.exe"
 
-CONFIG_YAML = ROOT / "config" / "arm9" / "config.yaml"
+CONFIG_DIR = ROOT / "config"
+CONFIG_YAML = CONFIG_DIR / "arm9" / "config.yaml"
 SRC_DIR = ROOT / "src"
 INCLUDE_DIR = ROOT / "include"
 BUILD_DIR = ROOT / "build"
 BUILD_OUT = BUILD_DIR / "build"
+LOCK_FILE = BUILD_DIR / ".build.lock"
+CONFIG_STAMP = BUILD_DIR / ".config.stamp"
 
 MWCC_FLAGS = [
     "-proc", "arm946e",
@@ -41,42 +47,108 @@ MWLD_FLAGS = [
     "-m", "Entry",
 ]
 
-
-def run(cmd: list[str], cwd: Path = ROOT) -> None:
-    print(">", " ".join(str(c) for c in cmd))
-    subprocess.run(cmd, cwd=cwd, check=True)
+VERBOSE = False
 
 
-def get_newest_header_mtime() -> float:
-    if not INCLUDE_DIR.exists():
+class BuildError(Exception):
+    pass
+
+
+def _short(c) -> str:
+    s = str(c)
+    try:
+        return str(Path(s).relative_to(ROOT)) if os.path.isabs(s) else s
+    except ValueError:
+        return s
+
+
+def run(cmd: list, show_output: bool = False) -> str:
+    """Run a command. Output is captured and only printed on failure,
+    when show_output is set, or in --verbose mode."""
+    if VERBOSE:
+        print(">", " ".join(_short(c) for c in cmd), flush=True)
+    proc = subprocess.run(
+        [str(c) for c in cmd], cwd=ROOT,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, errors="replace",
+    )
+    out = proc.stdout or ""
+    if proc.returncode != 0:
+        if not VERBOSE:
+            print(">", " ".join(_short(c) for c in cmd))
+        print(out.rstrip())
+        raise BuildError(f"{Path(str(cmd[0])).name} failed (exit {proc.returncode})")
+    if (VERBOSE or show_output) and out.strip():
+        print(out.rstrip(), flush=True)
+    return out
+
+
+# --------------------------------------------------------------------------- lock
+
+class BuildLock:
+    """Exclusive lock on build/ so that parallel agents never collide.
+    Blocks (no retry needed on the caller side)."""
+
+    def __init__(self, timeout: float = 600.0):
+        self.timeout = timeout
+        self.fh = None
+
+    def __enter__(self):
+        BUILD_DIR.mkdir(parents=True, exist_ok=True)
+        self.fh = open(LOCK_FILE, "a+")
+        start = time.monotonic()
+        warned = False
+        while True:
+            try:
+                self.fh.seek(0)
+                msvcrt.locking(self.fh.fileno(), msvcrt.LK_NBLCK, 1)
+                return self
+            except OSError:
+                if not warned:
+                    print("Waiting for build lock (another build is running)...", flush=True)
+                    warned = True
+                if time.monotonic() - start > self.timeout:
+                    raise BuildError("timed out waiting for build lock")
+                time.sleep(0.5)
+
+    def __exit__(self, *exc):
+        try:
+            self.fh.seek(0)
+            msvcrt.locking(self.fh.fileno(), msvcrt.LK_UNLCK, 1)
+        finally:
+            self.fh.close()
+
+
+# --------------------------------------------------------------------- compiling
+
+def get_newest_mtime(root: Path, suffixes: set) -> float:
+    if not root.exists():
         return 0.0
-    mtimes = [
-        p.stat().st_mtime
-        for p in INCLUDE_DIR.rglob("*")
-        if p.is_file() and p.suffix in {".h", ".hpp"}
-    ]
-    return max(mtimes, default=0.0)
+    return max(
+        (p.stat().st_mtime for p in root.rglob("*") if p.is_file() and p.suffix in suffixes),
+        default=0.0,
+    )
 
 
-def compile_sources(rebuild: bool = False) -> int:
+def compile_sources(rebuild: bool = False, only: list | None = None) -> int:
     if not SRC_DIR.exists():
         return 0
-
-    sources = sorted(
-        p for p in SRC_DIR.rglob("*")
-        if p.is_file() and p.suffix in {".c", ".cpp"}
-    )
+    if only is not None:
+        sources = only
+    else:
+        sources = sorted(
+            p for p in SRC_DIR.rglob("*")
+            if p.is_file() and p.suffix in {".c", ".cpp"}
+        )
     if not sources:
         return 0
 
-    newest_header = get_newest_header_mtime()
+    newest_header = get_newest_mtime(INCLUDE_DIR, {".h", ".hpp"})
     compiled = 0
-
     for src_file in sources:
         rel = src_file.relative_to(ROOT)
         obj_file = BUILD_DIR / rel.with_suffix(".o")
         obj_file.parent.mkdir(parents=True, exist_ok=True)
-
         needs_build = (
             rebuild
             or not obj_file.exists()
@@ -85,110 +157,181 @@ def compile_sources(rebuild: bool = False) -> int:
         )
         if not needs_build:
             continue
-
-        run([
-            str(MWCC),
-            *MWCC_FLAGS,
-            "-c", str(src_file),
-            "-o", str(obj_file),
-        ])
+        # Compiler warnings are always shown; errors abort the build.
+        run([MWCC, *MWCC_FLAGS, "-c", src_file, "-o", obj_file], show_output=True)
         compiled += 1
 
-    print(f"Compiled {compiled}/{len(sources)} source file(s).")
+    if only is None:
+        print(f"Compiled {compiled}/{len(sources)} source file(s).")
     return compiled
 
+
+def resolve_unit_source(unit: str) -> Path:
+    base = ROOT / unit
+    for suffix in (".c", ".cpp"):
+        p = base.with_suffix(suffix)
+        if p.exists():
+            return p
+    raise BuildError(f"no source file found for unit '{unit}' (expected {unit}.c or .cpp)")
+
+
+def config_is_stale() -> bool:
+    """True when delink/objdiff outputs must be regenerated (config/ changed)."""
+    if not CONFIG_STAMP.exists() or not (BUILD_DIR / "objdiff.json").exists():
+        return True
+    newest = get_newest_mtime(CONFIG_DIR, {".txt", ".yaml", ".yml"})
+    return newest > CONFIG_STAMP.stat().st_mtime
+
+
+def regenerate_config() -> None:
+    run([DSD, "delink", "--config-path", CONFIG_YAML])
+    run([DSD, "lcf", "--config-path", CONFIG_YAML])
+    run([DSD, "objdiff", "--config-path", CONFIG_YAML, "--output-path", BUILD_DIR])
+    CONFIG_STAMP.touch()
+
+
+# ------------------------------------------------------------------------ objdiff
+
+def objdiff_unit(unit: str, sym: str | None = None) -> dict:
+    cmd = [OBJDIFF_CLI, "-C", BUILD_DIR, "diff", "-u", unit, "-o", "-"]
+    if sym:
+        cmd.append(sym)
+    return json.loads(run(cmd))
+
+
+def _functions(side: dict) -> list:
+    return [s for s in side.get("symbols", []) if s.get("kind") == "SYMBOL_FUNCTION"]
+
+
+def print_unit_summary(unit: str) -> None:
+    data = objdiff_unit(unit)
+    fns = _functions(data["left"])
+    fns.sort(key=lambda s: int(s.get("address", 0)))
+    total = sum(int(s.get("size", 0)) for s in fns)
+    exact = sum(1 for s in fns if s.get("match_percent", 0.0) >= 100.0)
+    text = next((s for s in data["left"].get("sections", []) if s.get("name") == ".text"), {})
+    print(f"=== Unit {unit}: {exact}/{len(fns)} exact, .text {text.get('match_percent', 0.0):.2f} % ({total} B) ===")
+    for s in fns:
+        pct = s.get("match_percent")
+        pct_s = f"{pct:6.2f} %" if pct is not None else "   n/a  "
+        print(f"  {s['name']:<40} {int(s.get('size', 0)):>5} B  {pct_s}")
+
+
+def print_symbol_diff(unit: str, sym: str, max_lines: int) -> None:
+    data = objdiff_unit(unit, sym)
+    try:
+        left = next(s for s in data["left"]["symbols"] if s["name"] == sym)
+        right = next(s for s in data["right"]["symbols"] if s["name"] == sym)
+    except StopIteration:
+        raise BuildError(f"symbol '{sym}' not found in unit '{unit}' (renamed? check symbols.txt)")
+    ls, rs = left.get("instructions", []), right.get("instructions", [])
+    pct = left.get("match_percent", 0.0)
+    n_t = sum(1 for i in ls if "instruction" in i)
+    n_b = sum(1 for i in rs if "instruction" in i)
+    print(f"=== Diff {unit}:{sym}  match {pct:.2f} %  (target={n_t}, base={n_b} instr) ===")
+    rows = []
+    for i in range(max(len(ls), len(rs))):
+        li = ls[i] if i < len(ls) else {}
+        ri = rs[i] if i < len(rs) else {}
+        kind = li.get("diff_kind") or ri.get("diff_kind")
+        if not kind:
+            continue
+        lf = li.get("instruction", {}).get("formatted", "")
+        rf = ri.get("instruction", {}).get("formatted", "")
+        tag = kind.replace("DIFF_", "").lower()
+        rows.append(f"  [{i:3d}] {tag:<12} T: {lf:<32} | B: {rf}")
+    if not rows:
+        print("  100% EXACT MATCH!")
+        return
+    for r in rows[:max_lines]:
+        print(r)
+    if len(rows) > max_lines:
+        print(f"  ... {len(rows) - max_lines} more differing rows (use --max-lines N)")
+
+
+def print_report() -> None:
+    out = run([OBJDIFF_CLI, "-C", BUILD_DIR, "report", "generate", "-o", "-"])
+    data = json.loads(out)
+    m = data["measures"]
+    print(f"\n=== Matching Report ({m.get('matched_functions', 0)}/{m.get('total_functions', 0)} fns, "
+          f"{m.get('matched_code', 0)}/{m.get('total_code', 0)} bytes) ===")
+    for u in data["units"]:
+        if u["name"].startswith("src/"):
+            pct = u["measures"].get("matched_code_percent", 0.0)
+            print(f"  {u['name']:<24} {pct:6.2f}%")
+            for fn in u.get("functions", []):
+                fpct = fn.get("fuzzy_match_percent", 0.0)
+                print(f"    - {fn['name']:<24} {fpct:6.2f}% ({fn.get('size', '?')} B)")
+
+
+# --------------------------------------------------------------------------- main
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Build and verify matching binaries for Magical Starsign (EU)."
     )
-    parser.add_argument(
-        "-r", "--rebuild",
-        action="store_true",
-        help="Force recompilation of all C/C++ source files under src/.",
-    )
-    parser.add_argument(
-        "-d", "--diff",
-        nargs=2,
-        metavar=("UNIT", "SYMBOL"),
-        help="Print side-by-side objdiff-cli diff for UNIT SYMBOL after building.",
-    )
-    parser.add_argument(
-        "--report",
-        action="store_true",
-        help="Print an objdiff-cli progress report after building.",
-    )
-    parser.add_argument(
-        "--no-check",
-        action="store_true",
-        help="Skip 'dsd check modules --fail' (useful while iterating on WIP units).",
-    )
+    parser.add_argument("-r", "--rebuild", action="store_true",
+                        help="Force recompilation of all C/C++ source files under src/.")
+    parser.add_argument("-d", "--diff", nargs=2, metavar=("UNIT", "SYMBOL"),
+                        help="Print match %% and differing instructions for UNIT SYMBOL.")
+    parser.add_argument("-s", "--unit-summary", metavar="UNIT",
+                        help="Print size and match %% of every function of UNIT.")
+    parser.add_argument("--max-lines", type=int, default=40,
+                        help="Maximum differing rows printed by --diff (default: 40).")
+    parser.add_argument("--report", action="store_true",
+                        help="Print an objdiff-cli progress report for every src/ unit.")
+    parser.add_argument("--no-check", action="store_true",
+                        help="Skip link + 'dsd check modules' (iteration mode). With --diff/--unit-summary, "
+                             "only the given unit is compiled.")
+    parser.add_argument("-v", "--verbose", action="store_true",
+                        help="Echo every command and tool output.")
     return parser.parse_args()
 
 
-def main() -> int:
-    args = parse_args()
+def build(args: argparse.Namespace) -> None:
     BUILD_OUT.mkdir(parents=True, exist_ok=True)
+    units = [u for u in ([args.diff[0]] if args.diff else []) + ([args.unit_summary] if args.unit_summary else [])]
+    fast = args.no_check and units and not args.report and not args.rebuild
 
-    run([str(DSD), "delink", "--config-path", str(CONFIG_YAML)])
-    run([str(DSD), "lcf", "--config-path", str(CONFIG_YAML)])
+    # Delink/LCF/objdiff config only when config/ changed (or a full build is requested).
+    if not fast or config_is_stale():
+        regenerate_config()
 
-    compile_sources(rebuild=args.rebuild)
+    if fast:
+        # Iteration mode: compile only the unit(s) under study, no link.
+        compile_sources(only=[resolve_unit_source(u) for u in dict.fromkeys(units)])
+    else:
+        compile_sources(rebuild=args.rebuild)
+        if not args.no_check:
+            run([MWLD, *MWLD_FLAGS, f"@{BUILD_DIR / 'objects.txt'}", BUILD_DIR / "arm9.lcf",
+                 "-o", BUILD_DIR / "arm9.nef"])
+            out = run([DSD, "check", "modules", "--config-path", CONFIG_YAML, "--fail"])
+            checks = [l for l in out.splitlines() if "Check " in l]
+            ok = sum(1 for l in checks if l.rstrip().endswith(": OK"))
+            print(f"Module check: {ok}/{len(checks)} OK")
+            if ok != len(checks):
+                print("\n".join(l for l in checks if not l.rstrip().endswith(": OK")))
+                raise BuildError("module check failed")
 
-    run([
-        str(MWLD),
-        *MWLD_FLAGS,
-        f"@{BUILD_DIR / 'objects.txt'}",
-        str(BUILD_DIR / "arm9.lcf"),
-        "-o", str(BUILD_DIR / "arm9.nef"),
-    ])
-
-    if not args.no_check:
-        run([str(DSD), "check", "modules", "--config-path", str(CONFIG_YAML), "--fail"])
-
-    run([
-        str(DSD), "objdiff",
-        "--config-path", str(CONFIG_YAML),
-        "--output-path", str(BUILD_DIR),
-    ])
-
+    if args.unit_summary:
+        print_unit_summary(args.unit_summary)
     if args.diff:
-        unit, sym = args.diff
-        out = subprocess.check_output(
-            [str(OBJDIFF_CLI), "-C", str(BUILD_DIR), "diff", "-u", unit, "-o", "-", sym],
-            text=True,
-        )
-        data = json.loads(out)
-        ls = next(s for s in data["left"]["symbols"] if s["name"] == sym)["instructions"]
-        rs = next(s for s in data["right"]["symbols"] if s["name"] == sym)["instructions"]
-        print(f"\n=== Diff {unit}:{sym} (target={len(ls)}, base={len(rs)}) ===")
-        diffs = 0
-        for i in range(max(len(ls), len(rs))):
-            lf = ls[i].get("instruction", {}).get("formatted", "") if i < len(ls) else ""
-            rf = rs[i].get("instruction", {}).get("formatted", "") if i < len(rs) else ""
-            if lf != rf:
-                print(f"  [{i:2d}] T: {lf:<30} | B: {rf}")
-                diffs += 1
-        if diffs == 0:
-            print("  100% EXACT MATCH!")
-
+        print_symbol_diff(args.diff[0], args.diff[1], args.max_lines)
     if args.report:
-        out = subprocess.check_output(
-            [str(OBJDIFF_CLI), "-C", str(BUILD_DIR), "report", "generate", "-o", "-"],
-            text=True,
-        )
-        data = json.loads(out)
-        m = data["measures"]
-        print(f"\n=== Matching Report ({m.get('matched_functions', 0)}/{m.get('total_functions', 0)} fns, {m.get('matched_code', 0)}/{m.get('total_code', 0)} bytes) ===")
-        for u in data["units"]:
-            if u["name"].startswith("src/"):
-                pct = u["measures"].get("matched_code_percent", 0.0)
-                print(f"  {u['name']:<24} {pct:6.2f}%")
-                for fn in u.get("functions", []):
-                    fpct = fn.get("fuzzy_match_percent", 0.0)
-                    print(f"    - {fn['name']:<24} {fpct:6.2f}% ({fn.get('size', '?')} B)")
+        print_report()
 
-    print("\nBuild & matching checks: ALL OK!")
+
+def main() -> int:
+    global VERBOSE
+    args = parse_args()
+    VERBOSE = args.verbose
+    try:
+        with BuildLock():
+            build(args)
+    except BuildError as e:
+        print(f"\nBUILD FAILED: {e}")
+        return 1
+    print("\nBuild & matching checks: ALL OK!" if not args.no_check else "\nBuild OK (no module check).")
     return 0
 
 

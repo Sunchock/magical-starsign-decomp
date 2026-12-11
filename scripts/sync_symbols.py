@@ -95,6 +95,36 @@ def cmd_check(_args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_find(args: argparse.Namespace) -> int:
+    """Compact symbol lookup by address (0x...) or name substring/regex."""
+    modules = get_module_map()
+    if args.module:
+        modules = {k: v for k, v in modules.items() if k == args.module}
+    q = args.query
+    addr = int(q, 16) if re.fullmatch(r"0x[0-9a-fA-F]+", q) else None
+    rx = None if addr is not None else re.compile(q, re.IGNORECASE)
+    hits = 0
+    for mod, (sym_path, _space) in modules.items():
+        for e in parse_symbols(sym_path):
+            size_m = re.search(r"size=0x([0-9a-fA-F]+)", e["rest"])
+            size = int(size_m.group(1), 16) if size_m else 0
+            if addr is not None:
+                ok = e["addr"] == addr or (size and e["addr"] <= addr < e["addr"] + size)
+            else:
+                ok = bool(rx.search(e["name"]))
+            if not ok:
+                continue
+            hits += 1
+            if hits <= args.limit:
+                kind = e["kind"].split("(")[0]
+                print(f"{mod:<6} 0x{e['addr']:08x} {size:#7x} {kind:<9} {e['name']}")
+    if hits > args.limit:
+        print(f"... {hits - args.limit} more (--limit N)")
+    if hits == 0:
+        print("No symbol found.")
+    return 0 if hits else 1
+
+
 def apply_renames_to_file(sym_path: Path, renames: dict[int, str], dry_run: bool) -> int:
     lines = sym_path.read_text(encoding="utf-8").splitlines()
     existing_names = {e["name"] for e in parse_symbols(sym_path)}
@@ -188,6 +218,11 @@ def main() -> int:
     sub.add_parser("stats", help="Show named symbol counts across all 16 modules.")
     sub.add_parser("check", help="Check all symbol files for duplicates.")
 
+    p_find = sub.add_parser("find", help="Find symbols by address (0x...) or name regex.")
+    p_find.add_argument("query", help="Hex address (inside a symbol is OK) or name regex.")
+    p_find.add_argument("-m", "--module", help="Restrict to one module (main, itcm, dtcm, ov000..ov012).")
+    p_find.add_argument("--limit", type=int, default=20)
+
     p_ren = sub.add_parser("rename", help="Rename a single symbol by module and address.")
     p_ren.add_argument("module", help="Module name (main, itcm, dtcm, ov000..ov012).")
     p_ren.add_argument("addr", help="Hex address (e.g. 0x02003798).")
@@ -205,6 +240,7 @@ def main() -> int:
     handlers = {
         "stats": cmd_stats,
         "check": cmd_check,
+        "find": cmd_find,
         "rename": cmd_rename,
         "apply-json": cmd_apply_json,
         "export-ghidra": cmd_export_ghidra,
