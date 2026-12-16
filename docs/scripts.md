@@ -164,6 +164,9 @@ python scripts/progress.py summary ov000 ov002
 # Plages .text pas encore couvertes par une unité src/ (tri par adresse ou par taille, -v pour lister les fns)
 python scripts/progress.py gaps ov000 --limit 10 --sort size
 
+# Découper automatiquement le prochain lot en grappes contiguës pour les sous-agents (+ bloc delinks.txt)
+python scripts/progress.py plan ov000 --fns 50 --delinks src/ov000/lot9
+
 # Fonctions en C sous le seuil Phase 5 (95 %, ou 90 % pour les fns > 1 Ko), ou sous un seuil explicite
 python scripts/progress.py wip ov001
 python scripts/progress.py wip ov001 --below 100
@@ -179,6 +182,7 @@ python scripts/progress.py --cached summary
 | :--- | :--- |
 | `summary [MODULE...]` | Tableau d'avancement (modules : `itcm`, `dtcm`, `ov000`–`ov012`, `main:game`, `main:middleware`, `main:sdk`, `main`). |
 | `gaps MODULE` | Plages contiguës de fonctions sans unité `src/` (point de départ pour choisir le prochain lot). |
+| `plan MODULE` | Découpe automatiquement un lot en grappes contiguës prêtes pour sous-agents (`--from`, `--fns`, `--max-bytes`, `--delinks`, `--json`). |
 | `wip MODULE [--below PCT]` | Fonctions écrites en C sous le seuil de matching, groupées par unité (cibles de la Phase 6). |
 | `status [MODULE...]` | Tableau Markdown des chiffres d'avancement (par défaut : tous les modules cibles, hors `main:sdk`). |
 

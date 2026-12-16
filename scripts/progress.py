@@ -8,6 +8,7 @@ fonctions/octets en C, unités `complete`, % de matching, plages restantes.
 Sous-commandes :
   summary [MODULE...]        Tableau d'avancement par module (+ estimation des lots restants).
   gaps MODULE [--limit N]    Plages `.text` pas encore couvertes par une unité `src/`.
+  plan MODULE [OPTIONS]      Découpe un lot en grappes contiguës pour les sous-agents.
   wip MODULE [--below PCT]   Fonctions en C sous le seuil de matching (défaut 95 %).
   status [MODULE...]         Bloc Markdown prêt à coller dans PLAN.md / JOURNAL.md.
 
@@ -35,6 +36,9 @@ FNS_PER_LOT = 50  # rythme moyen observé en Phase 5.1 (~40–60 fns par lot)
 DEFAULT_THRESHOLD = 95.0
 BIG_FN_SIZE = 1024
 BIG_FN_THRESHOLD = 90.0
+DEFAULT_CLUSTER_MIN = 5
+DEFAULT_CLUSTER_MAX = 8
+DEFAULT_CLUSTER_BYTES = 2400
 
 # Sous-découpage de `main` (arm9) par plages d'adresses.
 MAIN_SPLITS = {
@@ -157,8 +161,8 @@ def load_report(cached: bool) -> dict[str, dict[str, float]]:
     return out
 
 
-def load_modules(cached: bool = False) -> dict[str, Module]:
-    report = load_report(cached)
+def load_modules(cached: bool = False, need_report: bool = True) -> dict[str, Module]:
+    report = load_report(cached) if need_report else {}
     modules: dict[str, Module] = {}
     for name, d in module_dirs().items():
         delinks, symbols = d / "delinks.txt", d / "symbols.txt"
@@ -245,8 +249,8 @@ def cmd_summary(args) -> None:
           " match = moyenne pondérée par la taille des fns en C ; main:sdk n'est pas une cible Phase 5)")
 
 
-def cmd_gaps(args) -> None:
-    mod = resolve(load_modules(args.cached), [args.module])[0]
+def find_gaps(mod: Module) -> list[list[Function]]:
+    """Regroupe les fonctions non couvertes en plages d'adresses contiguës."""
     gaps: list[list[Function]] = []
     for f in mod.functions:
         if f.unit:
@@ -255,6 +259,12 @@ def cmd_gaps(args) -> None:
             gaps[-1].append(f)
         else:
             gaps.append([f])
+    return gaps
+
+
+def cmd_gaps(args) -> None:
+    mod = resolve(load_modules(need_report=False), [args.module])[0]
+    gaps = find_gaps(mod)
     if args.sort == "size":
         gaps.sort(key=lambda g: -sum(f.size for f in g))
     print(f"{mod.name} : {len(gaps)} plage(s) restante(s), {sum(len(g) for g in gaps)} fns, "
@@ -269,6 +279,157 @@ def cmd_gaps(args) -> None:
                 print(f"      0x{f.addr:08x} {f.size:6d} o  {f.name}")
     if len(gaps) > args.limit:
         print(f"  … {len(gaps) - args.limit} plage(s) de plus (--limit)")
+
+
+def slice_clusters(fns: list[Function], min_c: int, max_c: int, max_bytes: int) -> list[list[Function]]:
+    """Découpe une plage contiguë de fonctions en grappes équilibrées pour sous-agents."""
+    clusters: list[list[Function]] = []
+    cur: list[Function] = []
+    cur_bytes = 0
+    for f in fns:
+        if cur and (
+            len(cur) >= max_c
+            or (
+                cur_bytes + f.size > max_bytes
+                and (len(cur) >= 2 or cur_bytes >= max_bytes // 2 or f.size >= max_bytes)
+            )
+        ):
+            clusters.append(cur)
+            cur = []
+            cur_bytes = 0
+        cur.append(f)
+        cur_bytes += f.size
+    if cur:
+        clusters.append(cur)
+
+    # Évite une dernière grappe orpheline trop petite.
+    if len(clusters) >= 2 and len(clusters[-1]) < min_c:
+        max_soft_bytes = int(max_bytes * 1.25)
+        prev_bytes = sum(f.size for f in clusters[-2])
+        last_bytes = sum(f.size for f in clusters[-1])
+        if len(clusters[-2]) + len(clusters[-1]) <= max_c + 1 and prev_bytes + last_bytes <= max_soft_bytes:
+            clusters[-2].extend(clusters[-1])
+            clusters.pop()
+        else:
+            while len(clusters[-1]) < min_c and len(clusters[-2]) > min_c:
+                cand = clusters[-2][-1]
+                if last_bytes + cand.size > max_soft_bytes:
+                    break
+                clusters[-1].insert(0, clusters[-2].pop())
+                last_bytes += cand.size
+    return clusters
+
+
+def cluster_suffix(index: int, total: int) -> str:
+    """Retourne '' si unique, sinon '_a'..' _z', '_aa'... (base 26)."""
+    if total == 1:
+        return ""
+    out = []
+    n = index
+    while True:
+        out.append(chr(ord("a") + (n % 26)))
+        n = n // 26 - 1
+        if n < 0:
+            break
+    return "_" + "".join(reversed(out))
+
+
+def cmd_plan(args) -> None:
+    mod = resolve(load_modules(need_report=False), [args.module])[0]
+    gaps = find_gaps(mod)
+    if not gaps:
+        if args.json:
+            print(json.dumps({"module": mod.name, "total_fns": 0, "total_bytes": 0, "clusters": []}, indent=2))
+        else:
+            print(f"{mod.name} : aucune fonction restante.")
+        return
+
+    if args.from_addr is not None:
+        try:
+            from_addr = int(args.from_addr, 0)
+        except ValueError:
+            sys.exit(f"Adresse invalide pour --from : {args.from_addr}")
+        filtered: list[list[Function]] = []
+        for g in gaps:
+            sub = [f for f in g if f.addr >= from_addr]
+            if sub:
+                filtered.append(sub)
+        if not filtered:
+            avail = ", ".join(f"0x{g[0].addr:08x}–0x{g[-1].addr + g[-1].size:08x}" for g in gaps[:5])
+            sys.exit(f"Aucune fonction restante >= 0x{from_addr:08x} dans {mod.name} (plages : {avail}).")
+        spans = filtered
+    else:
+        spans = gaps
+
+    selected: list[list[Function]] = []
+    selected_fns = 0
+    target_fns = args.fns
+    soft_min_fns = max(1, int(target_fns * 0.8))
+
+    for g in spans:
+        for cl in slice_clusters(g, args.min_cluster, args.max_cluster, args.max_bytes):
+            if selected_fns >= target_fns:
+                break
+            if selected_fns >= soft_min_fns and (selected_fns + len(cl) - target_fns) > (target_fns - selected_fns):
+                break
+            selected.append(cl)
+            selected_fns += len(cl)
+        if selected_fns >= target_fns:
+            break
+
+    tot_bytes = sum(f.size for cl in selected for f in cl)
+
+    if args.json:
+        payload = {
+            "module": mod.name,
+            "total_fns": selected_fns,
+            "total_bytes": tot_bytes,
+            "clusters": [
+                {
+                    "index": idx,
+                    "start": f"0x{cl[0].addr:08x}",
+                    "end": f"0x{cl[-1].addr + cl[-1].size:08x}",
+                    "fns": len(cl),
+                    "bytes": cl[-1].addr + cl[-1].size - cl[0].addr,
+                    "functions_rev": [
+                        {
+                            "name": f.name,
+                            "addr": f"0x{f.addr:08x}",
+                            "size": f.size,
+                            "named": f.named,
+                        }
+                        for f in reversed(cl)
+                    ],
+                }
+                for idx, cl in enumerate(selected, 1)
+            ],
+        }
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return
+
+    first_start = selected[0][0].addr
+    last_end = selected[-1][-1].addr + selected[-1][-1].size
+    print(f"{mod.name} : lot proposé = {selected_fns} fns, {tot_bytes} o, {len(selected)} grappe(s) "
+          f"(0x{first_start:08x}–0x{last_end:08x})")
+    for idx, cl in enumerate(selected, 1):
+        start, end = cl[0].addr, cl[-1].addr + cl[-1].size
+        big_cnt = sum(1 for f in cl if f.size > BIG_FN_SIZE)
+        big_note = f" [>1K: {big_cnt}]" if big_cnt else ""
+        print(f"Grappe {idx} : 0x{start:08x}–0x{end:08x}  ({len(cl)} fns, {end - start} o){big_note}")
+        rev_items = ", ".join(
+            f"{f.name} ({f.size}{'*' if f.size > BIG_FN_SIZE else ''})"
+            for f in reversed(cl)
+        )
+        print(f"  fns (ordre inverse) : {rev_items}")
+
+    if args.delinks:
+        prefix = args.delinks[:-2] if args.delinks.endswith(".c") else args.delinks
+        print("\n# delinks.txt")
+        for idx, cl in enumerate(selected):
+            start, end = cl[0].addr, cl[-1].addr + cl[-1].size
+            suffix = cluster_suffix(idx, len(selected))
+            print(f"{prefix}{suffix}.c:")
+            print(f"    .text       start:0x{start:08x} end:0x{end:08x}")
 
 
 def cmd_wip(args) -> None:
@@ -326,6 +487,20 @@ def main() -> int:
     g.add_argument("--sort", choices=("addr", "size"), default="addr")
     g.add_argument("-v", "--verbose", action="store_true", help="Lister chaque fonction.")
     g.set_defaults(func=cmd_gaps)
+
+    pl = sub.add_parser("plan", help="Découpe un lot en grappes contiguës prêtes pour sous-agents.")
+    pl.add_argument("module")
+    pl.add_argument("--from", dest="from_addr", default=None, help="Adresse hex de début (ex. 0x021cc210).")
+    pl.add_argument("--fns", type=int, default=FNS_PER_LOT, help=f"Nombre cible de fonctions (défaut : {FNS_PER_LOT}).")
+    pl.add_argument("--min-cluster", type=int, default=DEFAULT_CLUSTER_MIN,
+                    help=f"Taille min d'une grappe (défaut : {DEFAULT_CLUSTER_MIN}).")
+    pl.add_argument("--max-cluster", type=int, default=DEFAULT_CLUSTER_MAX,
+                    help=f"Taille max d'une grappe (défaut : {DEFAULT_CLUSTER_MAX}).")
+    pl.add_argument("--max-bytes", type=int, default=DEFAULT_CLUSTER_BYTES,
+                    help=f"Taille max en octets d'une grappe (défaut : {DEFAULT_CLUSTER_BYTES}).")
+    pl.add_argument("--delinks", default=None, help="Préfixe d'unité pour générer le bloc delinks.txt (ex. src/ov000/lot9).")
+    pl.add_argument("--json", action="store_true", help="Sortie structurée JSON.")
+    pl.set_defaults(func=cmd_plan)
 
     w = sub.add_parser("wip", help="Fonctions en C sous le seuil de matching.")
     w.add_argument("module")
