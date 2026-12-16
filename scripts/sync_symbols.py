@@ -2,6 +2,7 @@
 """Symbol management & Ghidra <-> dsd synchronization helper for Magical Starsign (EU)."""
 
 import argparse
+from collections import defaultdict
 import json
 import re
 import sys
@@ -287,6 +288,151 @@ def cmd_apply_json(args: argparse.Namespace) -> int:
     return 0
 
 
+def get_module_source_files(mod: str) -> list[Path]:
+    """Return .c/.cpp source files belonging to a module."""
+    src_root = ROOT / "src"
+    if not src_root.exists():
+        return []
+    if mod == "main":
+        files = [
+            p
+            for p in src_root.iterdir()
+            if p.is_file() and p.suffix in (".c", ".cpp")
+        ]
+        return sorted(files)
+    mod_dir = src_root / mod
+    if not mod_dir.is_dir():
+        return []
+    return sorted([*mod_dir.rglob("*.c"), *mod_dir.rglob("*.cpp")])
+
+
+def count_decompiled_fn_naming(mod: str, sym_path: Path) -> tuple[int, int]:
+    """Count (unnamed, total) functions inside src/ units declared in delinks.txt."""
+    delinks_path = sym_path.parent / "delinks.txt"
+    if not delinks_path.exists():
+        return 0, 0
+
+    src_ranges: list[tuple[int, int]] = []
+    in_src_unit = False
+    text_rx = re.compile(r"\.text\s+start:0x([0-9a-fA-F]+)\s+end:0x([0-9a-fA-F]+)")
+    for raw in delinks_path.read_text(encoding="utf-8").splitlines():
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if not raw[0].isspace() and stripped.endswith(":"):
+            in_src_unit = stripped.startswith("src/")
+            continue
+        if in_src_unit:
+            m = text_rx.search(stripped)
+            if m:
+                src_ranges.append((int(m.group(1), 16), int(m.group(2), 16)))
+
+    if not src_ranges:
+        return 0, 0
+
+    total = 0
+    unnamed = 0
+    for e in parse_symbols(sym_path):
+        if not e["kind"].startswith("function"):
+            continue
+        addr = e["addr"]
+        if any(start <= addr < end for start, end in src_ranges):
+            total += 1
+            if e["is_auto"]:
+                unnamed += 1
+    return unnamed, total
+
+
+def cmd_audit(args: argparse.Namespace) -> int:
+    """Fast static audit of duplicated local structs, hot anon globals, and fn naming."""
+    modules = get_module_map()
+    if args.module:
+        if args.module not in modules:
+            print(f"Unknown module '{args.module}'. Valid: {', '.join(modules)}", file=sys.stderr)
+            return 1
+        target_mods = [args.module]
+    else:
+        target_mods = [mod for mod in modules if get_module_source_files(mod)]
+
+    struct_rx = re.compile(r"typedef\s+struct\s+(\w+)\s*\{")
+    anon_rx = re.compile(r"\b((?:data|bss|rodata)_(?:ov\d+_)?[0-9a-fA-F]{8})\b")
+    extern_rx = re.compile(
+        r"extern\s+(?:const\s+)?(\w+(?:\s+\*)?)\s+((?:data|bss|rodata)_(?:ov\d+_)?[0-9a-fA-F]{8})\b"
+    )
+    c_prim_types = {"u8", "s8", "u16", "s16", "u32", "s32", "vu8", "vu16", "vu32", "void", "void *"}
+
+    strict_fail = False
+    for mod in target_mods:
+        files = get_module_source_files(mod)
+        if not files:
+            print(f"[{mod}] No source files under src/.")
+            continue
+
+        struct_files: dict[str, set[str]] = defaultdict(set)
+        anon_files: dict[str, set[str]] = defaultdict(set)
+        extern_types: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+
+        for path in files:
+            txt = path.read_text(encoding="utf-8")
+            fname = path.name
+            for m in struct_rx.finditer(txt):
+                struct_files[m.group(1)].add(fname)
+            for m in anon_rx.finditer(txt):
+                anon_files[m.group(1)].add(fname)
+            for m in extern_rx.finditer(txt):
+                tname = " ".join(m.group(1).split())
+                gname = m.group(2)
+                extern_types[gname][tname].add(fname)
+
+        dup_structs = sorted(
+            ((name, fset) for name, fset in struct_files.items() if len(fset) >= args.min_struct_files),
+            key=lambda kv: (-len(kv[1]), kv[0]),
+        )
+
+        hot_globals = []
+        for gname, fset in anon_files.items():
+            tmap = extern_types.get(gname, {})
+            local_struct_types = [t for t in tmap if t not in c_prim_types]
+            if len(fset) >= args.min_global_files or len(local_struct_types) >= 2:
+                hot_globals.append((gname, fset, tmap))
+        hot_globals.sort(key=lambda item: (-len(item[1]), -len(item[2]), item[0]))
+
+        sym_path, _ = modules[mod]
+        unnamed_fns, total_fns = count_decompiled_fn_naming(mod, sym_path)
+        named_pct = ((total_fns - unnamed_fns) / total_fns * 100.0) if total_fns else 100.0
+
+        print(f"[{mod}] ({len(files)} source file(s))")
+        if dup_structs:
+            print(f"  Duplicated local structs (>= {args.min_struct_files} files):")
+            for name, fset in dup_structs[:15]:
+                print(f"    {len(fset):2d}  {name}")
+            if len(dup_structs) > 15:
+                print(f"    ... {len(dup_structs) - 15} more")
+        if hot_globals:
+            print(f"  Hot anonymous globals (>= {args.min_global_files} files or >= 2 local types):")
+            for gname, fset, tmap in hot_globals[:15]:
+                type_summary = ", ".join(
+                    f"{t}:{len(fs)}" for t, fs in sorted(tmap.items(), key=lambda kv: -len(kv[1]))[:4]
+                )
+                extra = f" (+{len(tmap) - 4} types)" if len(tmap) > 4 else ""
+                tinfo = f" [{type_summary}{extra}]" if type_summary else ""
+                print(f"    {len(fset):2d}  {gname}{tinfo}")
+            if len(hot_globals) > 15:
+                print(f"    ... {len(hot_globals) - 15} more")
+
+        print(
+            f"  Summary [{mod}]: {len(dup_structs)} duplicated struct(s), "
+            f"{len(hot_globals)} hot anon global(s), "
+            f"{unnamed_fns}/{total_fns} decompiled fn(s) unnamed ({named_pct:.1f}% named)"
+        )
+        if len(dup_structs) >= 5 or len(hot_globals) >= 5:
+            print("  -> Consolidation recommended (>= 5 duplicated structs or hot globals).")
+            if args.strict:
+                strict_fail = True
+
+    return 1 if strict_fail else 0
+
+
 def cmd_export_ghidra(args: argparse.Namespace) -> int:
     modules = get_module_map()
     export: dict[str, list[dict]] = {}
@@ -349,6 +495,19 @@ def main() -> int:
     p_exp = sub.add_parser("export-ghidra", help="Export all named symbols to JSON for Ghidra.")
     p_exp.add_argument("output", help="Output JSON file path.")
 
+    p_aud = sub.add_parser(
+        "audit",
+        help="Audit duplicated local structs, hot anonymous globals, and decompiled fn naming.",
+    )
+    p_aud.add_argument("module", nargs="?", help="Optional module name (default: all modules with src/).")
+    p_aud.add_argument("--min-struct-files", type=int, default=2)
+    p_aud.add_argument("--min-global-files", type=int, default=3)
+    p_aud.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit non-zero if any module has >= 5 duplicated structs or hot anon globals.",
+    )
+
     args = parser.parse_args()
     handlers = {
         "stats": cmd_stats,
@@ -357,6 +516,7 @@ def main() -> int:
         "rename": cmd_rename,
         "apply-json": cmd_apply_json,
         "export-ghidra": cmd_export_ghidra,
+        "audit": cmd_audit,
     }
     return handlers[args.command](args)
 

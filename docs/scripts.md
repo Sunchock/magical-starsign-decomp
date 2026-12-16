@@ -76,6 +76,9 @@ python scripts/sync_symbols.py apply-json renames.json [--update-sources] [--dry
 
 # Exporter tous les symboles nommés vers un JSON (avec espace mémoire Ghidra)
 python scripts/sync_symbols.py export-ghidra build/named_symbols.json
+
+# Auditer les structs locales dupliquées, globales anonymes chaudes et fonctions non nommées
+python scripts/sync_symbols.py audit [ov000] [--strict]
 ```
 
 | Sous-commande | Rôle |
@@ -86,6 +89,7 @@ python scripts/sync_symbols.py export-ghidra build/named_symbols.json
 | `rename` | Renomme proprement un symbole à une adresse donnée en vérifiant l'absence de collision (`--update-sources` propage le nouveau nom en mot entier dans `src/` et `include/`, `--dry-run` disponible). |
 | `apply-json` | Applique des renommages en lot sur plusieurs modules depuis un JSON (`--update-sources` et `--dry-run` disponibles). |
 | `export-ghidra` | Exporte les symboles nommés annotés de leur espace d'adressage Ghidra (`ARM9_Main_Memory`, `ITCM`, `DTCM`, `overlay_00`..`overlay_12`). |
+| `audit` | Audit statique rapide par module : structs locales dupliquées, globales `data_`/`bss_` chaudes et ratio de fonctions décompilées encore anonymes (`--min-struct-files`, `--min-global-files`, `--strict`). |
 
 ---
 
