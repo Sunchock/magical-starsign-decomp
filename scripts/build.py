@@ -23,6 +23,7 @@ SRC_DIR = ROOT / "src"
 INCLUDE_DIR = ROOT / "include"
 BUILD_DIR = ROOT / "build"
 BUILD_OUT = BUILD_DIR / "build"
+REPORT_JSON = BUILD_DIR / "report.json"
 LOCK_FILE = BUILD_DIR / ".build.lock"
 CONFIG_STAMP = BUILD_DIR / ".config.stamp"
 
@@ -249,22 +250,48 @@ def print_symbol_diff(unit: str, sym: str, max_lines: int) -> None:
         print(f"  ... {len(rows) - max_lines} more differing rows (use --max-lines N)")
 
 
-def print_report() -> None:
+def _normalize_report_filters(unit_filters: list[str]) -> list[str]:
+    norm = []
+    for raw in unit_filters:
+        p = raw.replace("\\", "/").strip()
+        for suffix in (".c", ".cpp"):
+            if p.endswith(suffix):
+                p = p[: -len(suffix)]
+                break
+        if p.startswith("ov") and "/" not in p and p[2:].isdigit():
+            p = f"src/{p}/"
+        norm.append(p)
+    return norm
+
+
+def print_report(unit_filters: list[str] | None = None, quiet: bool = False) -> None:
     out = run([OBJDIFF_CLI, "-C", BUILD_DIR, "report", "generate", "-o", "-"])
     start = out.find("{")
     if start < 0:
         raise BuildError("objdiff-cli report returned no JSON payload")
-    data = json.loads(out[start:])
+    payload_text = out[start:]
+    REPORT_JSON.write_text(payload_text, encoding="utf-8")
+    data = json.loads(payload_text)
     m = data["measures"]
     print(f"\n=== Matching Report ({m.get('matched_functions', 0)}/{m.get('total_functions', 0)} fns, "
           f"{m.get('matched_code', 0)}/{m.get('total_code', 0)} bytes) ===")
+    norm_filters = _normalize_report_filters(unit_filters) if unit_filters else None
+    matched = 0
     for u in data["units"]:
-        if u["name"].startswith("src/"):
-            pct = u["measures"].get("matched_code_percent", 0.0)
-            print(f"  {u['name']:<24} {pct:6.2f}%")
+        name = u["name"]
+        if not name.startswith("src/"):
+            continue
+        if norm_filters is not None and not any(name == f or name.startswith(f) for f in norm_filters):
+            continue
+        matched += 1
+        pct = u["measures"].get("matched_code_percent", 0.0)
+        print(f"  {name:<28} {pct:6.2f}%")
+        if not quiet:
             for fn in u.get("functions", []):
                 fpct = fn.get("fuzzy_match_percent", 0.0)
                 print(f"    - {fn['name']:<24} {fpct:6.2f}% ({fn.get('size', '?')} B)")
+    if norm_filters is not None and matched == 0:
+        print(f"  (no src/ unit matched: {', '.join(norm_filters)})")
 
 
 # --------------------------------------------------------------------------- main
@@ -283,6 +310,12 @@ def parse_args() -> argparse.Namespace:
                         help="Maximum differing rows printed by --diff (default: 40).")
     parser.add_argument("--report", action="store_true",
                         help="Print an objdiff-cli progress report for every src/ unit.")
+    parser.add_argument("--report-unit", action="append", metavar="PREFIX",
+                        help="Print objdiff-cli report only for src/ units matching PREFIX "
+                             "(repeatable, e.g. src/ov000/ or src/ov000/field_pal_copy).")
+    parser.add_argument("--report-quiet", action="store_true",
+                        help="Print only the global summary and 1 line per unit (no per-function list). "
+                             "Combines with --report-unit.")
     parser.add_argument("--no-check", action="store_true",
                         help="Skip link + 'dsd check modules' (iteration mode). With --diff/--unit-summary, "
                              "only the given unit is compiled.")
@@ -294,7 +327,8 @@ def parse_args() -> argparse.Namespace:
 def build(args: argparse.Namespace) -> None:
     BUILD_OUT.mkdir(parents=True, exist_ok=True)
     units = [u for u in ([args.diff[0]] if args.diff else []) + ([args.unit_summary] if args.unit_summary else [])]
-    fast = args.no_check and units and not args.report and not args.rebuild
+    want_report = args.report or bool(args.report_unit) or args.report_quiet
+    fast = args.no_check and units and not want_report and not args.rebuild
 
     # Delink/LCF/objdiff config only when config/ changed (or a full build is requested).
     if not fast or config_is_stale():
@@ -320,8 +354,8 @@ def build(args: argparse.Namespace) -> None:
         print_unit_summary(args.unit_summary)
     if args.diff:
         print_symbol_diff(args.diff[0], args.diff[1], args.max_lines)
-    if args.report:
-        print_report()
+    if want_report:
+        print_report(unit_filters=args.report_unit, quiet=args.report_quiet)
 
 
 def main() -> int:

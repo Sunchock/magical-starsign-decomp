@@ -32,6 +32,7 @@ python scripts/build.py --rebuild
 
 # Afficher le tableau d'avancement matching (unités et fonctions) via objdiff-cli
 python scripts/build.py --report
+python scripts/build.py --report-unit src/ov000/ --report-quiet
 
 # Comparer une fonction précise (% de match + lignes d'écart, cible vs compilé)
 python scripts/build.py --no-check --diff src/planet Planet_UpdateLightDarkCycle
@@ -43,7 +44,9 @@ python scripts/build.py --no-check -s src/ov000/map_hdma_wave
 | Option | Description |
 | :--- | :--- |
 | `-r`, `--rebuild` | Force la recompilation de tous les fichiers `.c`/`.cpp` sous `src/`. |
-| `--report` | Affiche un résumé par unité et par fonction via `objdiff-cli report generate`. |
+| `--report` | Affiche un résumé par unité et par fonction via `objdiff-cli report generate` (et met à jour `build/report.json`). |
+| `--report-unit PREFIX` | Filtre `--report` sur les unités `src/` correspondant à `PREFIX` (répétable, ex. `src/ov000/` ou `ov000`). |
+| `--report-quiet` | Affiche uniquement l'en-tête global et 1 ligne par unité (sans le détail par fonction ; combinable avec `--report-unit`). |
 | `-d UNIT SYMBOL`, `--diff UNIT SYMBOL` | Affiche le % de match puis les instructions en écart (type d'écart objdiff : `arg_mismatch`, `replace`, `insert`, `delete`…) entre l'objet délinké (cible `T`) et l'objet compilé (base `B`). |
 | `--max-lines N` | Nombre maximal de lignes d'écart affichées par `--diff` (défaut : 40). |
 | `-s UNIT`, `--unit-summary UNIT` | Une ligne `symbole taille %` par fonction de l'unité (remplace `--report` pendant l'itération). |
@@ -71,8 +74,11 @@ python scripts/sync_symbols.py find "^MapHdma_" --limit 10
 # Renommer un symbole dans un module par son adresse (+ références dans src/ et include/)
 python scripts/sync_symbols.py rename main 0x02003b64 Planet_GetOrbitAngle [--update-sources] [--dry-run]
 
-# Appliquer un lot de renommages depuis un fichier JSON {module: {0xaddr: name}} (+ références dans src/ et include/)
-python scripts/sync_symbols.py apply-json renames.json [--update-sources] [--dry-run]
+# Appliquer un lot de renommages depuis un fichier JSON {module: {0xaddr: name}} (+ sources + payload batch Ghidra)
+python scripts/sync_symbols.py apply-json renames.json [--update-sources] [--ghidra-out build/ghidra_batch.json] [--dry-run]
+
+# Générer uniquement le payload JSON batch pour Ghidra MCP (apply_documentation + rename_symbol)
+python scripts/sync_symbols.py ghidra-batch renames.json [-o build/ghidra_batch.json]
 
 # Exporter tous les symboles nommés vers un JSON (avec espace mémoire Ghidra)
 python scripts/sync_symbols.py export-ghidra build/named_symbols.json
@@ -87,8 +93,9 @@ python scripts/sync_symbols.py audit [ov000] [--strict]
 | `check` | Contrôle qu'aucun nom de symbole n'est dupliqué dans un même module (code retour non nul en cas d'erreur). |
 | `find` | Recherche compacte (`module adresse taille type nom`) par adresse hexadécimale ou regex de nom (`-m MODULE`, `--limit N`). |
 | `rename` | Renomme proprement un symbole à une adresse donnée en vérifiant l'absence de collision (`--update-sources` propage le nouveau nom en mot entier dans `src/` et `include/`, `--dry-run` disponible). |
-| `apply-json` | Applique des renommages en lot sur plusieurs modules depuis un JSON (`--update-sources` et `--dry-run` disponibles). |
-| `export-ghidra` | Exporte les symboles nommés annotés de leur espace d'adressage Ghidra (`ARM9_Main_Memory`, `ITCM`, `DTCM`, `overlay_00`..`overlay_12`). |
+| `apply-json` | Applique des renommages en lot sur plusieurs modules depuis un JSON (`--update-sources`, `--ghidra-out FILE` et `--dry-run` disponibles). |
+| `ghidra-batch` | Génère depuis un JSON `{module: {0xaddr: name}}` le payload batch Ghidra MCP (`apply_documentation` pour les fonctions, `rename_symbol` pour les données). |
+| `export-ghidra` | Exporte les symboles nommés annotés de leur espace d'adressage Ghidra (`ram`, `overlay_00`..`overlay_12`) et de `ghidra_addr`. |
 | `audit` | Audit statique rapide par module : structs locales dupliquées, globales `data_`/`bss_` chaudes et ratio de fonctions décompilées encore anonymes (`--min-struct-files`, `--min-global-files`, `--strict`). |
 
 ---
