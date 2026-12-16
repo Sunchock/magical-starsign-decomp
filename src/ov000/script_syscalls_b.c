@@ -20,9 +20,9 @@ extern void Field_RequestExit(s32 arg0);
 extern FieldMapTileAttr *Map_GetTriggerTilePtr(s32 tileX, s32 tileY);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
-extern void func_ov000_021cc490(void);
-extern void func_ov000_021cc870(u32 ch, s32 arg1, s32 pan, u32 frames);
-extern void func_ov000_021cdf90(s32 encId, s16 arg1);
+extern void Field_SyncAllPalettes(void);
+extern void Field_StartSndPanFade(u32 ch, s32 arg1, s32 pan, u32 frames);
+extern void Field_StartBattle(s32 encId, s16 arg1);
 extern void func_ov000_021e7fcc(void *actor, s16 *outPos);
 extern FieldActor *func_ov000_021e80b4(s32 index);
 extern void *func_ov000_021e8194(s32 index);
@@ -87,7 +87,7 @@ s32 ScriptSys_SetSndPan(s32 *args) {
     s16 arg1 = func_ov000_021bbe8c(args, 2);
     s16 pan = func_ov000_021bbe8c(args, 1);
     u16 frames = func_ov000_021bbe8c(args, 0);
-    func_ov000_021cc870(ch, arg1, pan, frames);
+    Field_StartSndPanFade(ch, arg1, pan, frames);
     return 0;
 }
 
@@ -145,7 +145,7 @@ s32 ScriptSys_StartBattle(s32 *args) {
         pos[1]--;
         g_Encounter.areaIdx = Map_GetTriggerTilePtr(pos[0] >> 4, pos[1] >> 4)->areaIdx;
     }
-    func_ov000_021cdf90(encId, arg0);
+    Field_StartBattle(encId, arg0);
     Field_RequestExit(1);
     g_FieldState.flags_CB0.raw |= 2;
     return 1;
@@ -170,7 +170,7 @@ s32 ScriptSys_OpenShop(s32 *args) {
     s16 npcId;
     FieldActor *actor;
 
-    func_ov000_021cc490();
+    Field_SyncAllPalettes();
     npcId = func_ov000_021bbe8c(args, 0);
     if (npcId == -1) {
         actor = func_ov000_021e80b4(-1);
@@ -190,7 +190,7 @@ s32 ScriptSys_OpenShop(s32 *args) {
 }
 
 s32 ScriptSys_StartSubScene(s32 *args) {
-    func_ov000_021cc490();
+    Field_SyncAllPalettes();
     data_02072ef0[0] = 0;
     data_02072ef0[1] = func_ov000_021bbe8c(args, 0);
     g_FieldGfxState.flags_00.bits.mode = 10;

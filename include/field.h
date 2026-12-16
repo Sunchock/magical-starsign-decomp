@@ -76,7 +76,8 @@ typedef struct FieldWarpState {
         u16 bit0 : 1;
         u16 bits1_4 : 4;
         u16 bit5 : 1;
-        u16 rest : 10;
+        u16 bit6 : 1;
+        u16 rest : 9;
     } flags_98;
     /* 0x09A */ u8 unk_9A[0x52];
     /* 0x0EC */ s16 unk_EC;
@@ -270,6 +271,19 @@ typedef struct FieldCtrlState {
 
 STATIC_ASSERT(sizeof(FieldCtrlState) == 0x130, FieldCtrlState_size);
 
+typedef struct FieldEventPalFade {
+    /* 0x00 */ u16 unk_00;
+    /* 0x02 */ u16 unk_02;
+    /* 0x04 */ u16 unk_04;
+    /* 0x06 */ u16 unk_06;
+    /* 0x08 */ u16 unk_08;
+    /* 0x0A */ u16 unk_0A;
+    /* 0x0C */ struct {
+        u16 bit0 : 1;
+        u16 rest : 15;
+    } flags_0C;
+} FieldEventPalFade;
+
 typedef struct FieldEventState {
     /* 0x00 */ u8 unk_00[0x0C];
     /* 0x0C */ s16 unk_0C;
@@ -279,7 +293,10 @@ typedef struct FieldEventState {
     /* 0x3C */ s16 unk_3C;
     /* 0x3E */ s16 unk_3E;
     /* 0x40 */ s16 unk_40;
-    /* 0x42 */ u8 unk_42[0x26];
+    /* 0x42 */ u8 unk_42[0x06];
+    /* 0x48 */ FieldEventPalFade mainPalFade;
+    /* 0x56 */ FieldEventPalFade subPalFade;
+    /* 0x64 */ u8 unk_64[0x04];
     /* 0x68 */ u16 unk_68;
     /* 0x6A */ u16 unk_6A;
     /* 0x6C */ u16 unk_6C;
@@ -623,6 +640,13 @@ typedef struct FieldOverlayFlagB {
         u16 bit0 : 1;
         u16 rest : 15;
     } flags_32;
+    /* 0x34 */ u16 unk_34;
+    /* 0x36 */ u16 unk_36;
+    /* 0x38 */ u16 unk_38;
+    /* 0x3A */ struct {
+        u16 bit0 : 1;
+        u16 rest : 15;
+    } flags_3A;
 } FieldOverlayFlagB;
 
 typedef struct FieldMapSubState {
@@ -813,6 +837,10 @@ extern FieldOverlayFlagA g_FieldOverlayFlagA;
 extern FieldOverlayFlagB g_FieldOverlayFlagB;
 extern FieldMapSubState g_FieldMapSubState;
 extern FieldActiveObjState data_02183660;
+extern u8 g_FieldMainPalWork[];
+extern u8 g_FieldSubPalWork[];
+extern u8 g_FieldMainPalBackup[];
+extern u8 g_FieldSubPalBackup[];
 
 void Field_Main(void);
 void Field_RunSession(void);

@@ -40,7 +40,7 @@ extern void func_ov000_0219ca30(void);
 extern void func_ov000_021b3fa0(void);
 extern void func_ov000_021b41d4(void);
 extern void func_ov000_021b642c(void);
-extern void func_ov000_021cdec4(void);
+extern void Field_SaveMapEventFlags(void);
 extern void func_ov000_021ce808(void);
 extern void func_ov000_021d7208(void);
 extern void func_ov000_021e7dac(void);
@@ -191,7 +191,7 @@ void Field_Main(void) {
 void func_ov000_021971a0(void) {
     func_ov000_02196f9c();
     func_ov000_02197100();
-    func_ov000_021cdec4();
+    Field_SaveMapEventFlags();
     func_ov000_021f5504();
     StoryFlag_Set(100, 0);
 }

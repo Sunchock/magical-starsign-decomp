@@ -64,7 +64,7 @@ extern void MapLayerBankB_GetScrollPos(u16 layer, Vec2s *outPos);
 extern void MapLayerBankA_GetScrollPos(u16 layer, Vec2s *outPos);
 extern void MapLayerBankB_SetScrollClamped(u16 layer, Vec2s *pos);
 extern void MapLayerBankA_SetScrollClamped(u16 layer, Vec2s *pos);
-extern void func_ov000_021cdb90(u16 angle, s16 *outX, s16 *outY);
+extern void Field_DirGetDelta(u16 angle, s16 *outX, s16 *outY);
 
 void MapLayerBankA_SetShakeOffset(u16 layer, u16 period, u16 ampX, u16 ampY);
 void MapLayerBankB_SetShakeOffset(u16 layer, u16 period, u16 ampX, u16 ampY);
@@ -155,7 +155,7 @@ void MapLayerBankA_StartDirectionalScroll(u16 layer, u16 angle, u16 speedIdx, u1
         s16 dy;
 
         anim->scrollTimer = dur * mult;
-        func_ov000_021cdb90(angle, &dx, &dy);
+        Field_DirGetDelta(angle, &dx, &dy);
         anim->velX = dx * step;
         anim->velY = dy * step;
     }
@@ -172,7 +172,7 @@ void MapLayerBankB_StartDirectionalScroll(u16 layer, u16 angle, u16 speedIdx, u1
         s16 dy;
 
         anim->scrollTimer = dur * mult;
-        func_ov000_021cdb90(angle, &dx, &dy);
+        Field_DirGetDelta(angle, &dx, &dy);
         anim->velX = dx * step;
         anim->velY = dy * step;
     }

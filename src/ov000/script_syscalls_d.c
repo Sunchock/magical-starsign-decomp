@@ -23,8 +23,8 @@ extern void MapLayerBankA_DisableAutoScroll(void);
 extern void MapLayerBankB_EnableAutoScroll(s16 arg0, u16 arg1, u16 arg2, u16 arg3);
 extern void MapLayerBankA_EnableAutoScroll(s16 arg0, u16 arg1, u16 arg2, u16 arg3);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
-extern void func_ov000_021ccac0(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
-extern void func_ov000_021ccb08(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
+extern void Field_EventSetSubPalFade(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
+extern void Field_EventSetMainPalFade(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
 extern void func_ov000_021d2e68(u16 arg0, u16 arg1, Ov000CamPos *pos);
 extern void func_ov000_021d7900(u16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern void func_ov000_021d7ca4(u16 arg0);
@@ -199,15 +199,15 @@ s32 ScriptSys_FadeBlendAlpha(s32 *args) {
     }
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        func_ov000_021ccac0(arg4, (u16)val3, (u16)val2, (u16)val1, (u16)val0);
+        Field_EventSetSubPalFade(arg4, (u16)val3, (u16)val2, (u16)val1, (u16)val0);
     } else {
         u16 a3 = val3;
         u16 a2 = val2;
         u16 a1 = val1;
         u16 a0 = val0;
-        func_ov000_021ccb08(arg4, a3, a2, a1, a0);
+        Field_EventSetMainPalFade(arg4, a3, a2, a1, a0);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            func_ov000_021ccac0(arg4, a3, a2, a1, a0);
+            Field_EventSetSubPalFade(arg4, a3, a2, a1, a0);
         }
     }
     return 0;

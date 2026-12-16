@@ -26,12 +26,12 @@ extern void func_ov000_021988dc(s32 *arg0);
 extern void func_ov000_02199b4c(u16 mapId);
 extern void func_ov000_0219be3c(void *arg0, s32 arg1);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
-extern void func_ov000_021cc490(void);
-extern void func_ov000_021cc674(void);
+extern void Field_SyncAllPalettes(void);
+extern void Field_StartBlendOut(void);
 extern void func_ov000_021cc69c(u16 arg0);
-extern void func_ov000_021cc8dc(s32 ch, u16 curVol, u16 targetVol, u16 frames);
-extern void func_ov000_021ccb50(s32 actor);
-extern void func_ov000_021ccbb0(s32 actor);
+extern void Field_StartSndVolFade(s32 ch, u16 curVol, u16 targetVol, u16 frames);
+extern void Field_PalLoadSubActor(s32 actor);
+extern void Field_PalLoadMainActor(s32 actor);
 extern void func_ov000_021d2dd4(u16 arg0);
 extern void func_ov000_021d77ec(u16 arg0);
 extern s32 func_ov000_021e7fe8(s32 arg0);
@@ -102,7 +102,7 @@ s32 func_ov000_021bdacc(s32 *args) {
         func_ov000_021cc69c((u16)arg1);
         func_ov000_0219be3c(data_ov000_022003c4, 5);
     } else if (arg0 == 0) {
-        func_ov000_021cc674();
+        Field_StartBlendOut();
     }
     return 0;
 }
@@ -141,7 +141,7 @@ s32 func_ov000_021bd96c(s32 *args) {
 }
 
 s32 ScriptSys_StartDemo(s32 *args) {
-    func_ov000_021cc490();
+    Field_SyncAllPalettes();
     g_DemoRequest[0] = func_ov000_021bbe8c(args, 0);
     g_DemoRequest[1] = 0;
     g_FieldGfxState.flags_00.bits.mode = SCENE_TITLE;
@@ -158,19 +158,19 @@ s32 ScriptSys_RefreshActorPalette(s32 *args) {
         if (actor == 0) {
             return 0;
         }
-        func_ov000_021ccbb0(actor);
+        Field_PalLoadMainActor(actor);
     } else {
         actor = func_ov000_021e80b4(arg0);
         if (actor == 0) {
             return 0;
         }
-        func_ov000_021ccbb0(actor);
+        Field_PalLoadMainActor(actor);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
             actor = func_ov000_021e7fe8(arg0);
             if (actor == 0) {
                 return 0;
             }
-            func_ov000_021ccb50(actor);
+            Field_PalLoadSubActor(actor);
         }
     }
     return 0;
@@ -239,14 +239,14 @@ s32 ScriptSys_FadeSoundVolume(s32 *args) {
     }
     switch (arg2) {
     case -1:
-        func_ov000_021cc8dc(0, func_02005f98(0), (u16)arg1, arg0);
+        Field_StartSndVolFade(0, func_02005f98(0), (u16)arg1, arg0);
         break;
     case -2:
-        func_ov000_021cc8dc(4, func_02005f98(4), (u16)arg1, arg0);
+        Field_StartSndVolFade(4, func_02005f98(4), (u16)arg1, arg0);
         break;
     default: {
         u16 ch = (u16)arg2;
-        func_ov000_021cc8dc(ch, func_02005f98(ch), (u16)arg1, arg0);
+        Field_StartSndVolFade(ch, func_02005f98(ch), (u16)arg1, arg0);
         break;
     }
     }

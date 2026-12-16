@@ -209,7 +209,7 @@ extern void DialogLabel_AddListC(void *slot, const u16 *textPtr, s32 arg2, u16 t
 extern void DialogChoice_ExpandSlot(Ov000DialogLine *line);
 extern u16 *Dialog_ExpandTag(u16 tag, const u16 *src, u16 *dst);
 extern void Dialog_ExpandText(Ov000SubWindow *win, const u16 *msg);
-extern void func_ov000_021ce678(s32 arg0);
+extern void Field_ExitEventMode(s32 arg0);
 extern FieldActor *func_ov000_021e8194(u16 index);
 extern void func_ov000_021e8344(FieldActor *actor, u16 arg1);
 extern void func_ov000_021eb1c8(void);
@@ -250,7 +250,7 @@ void Dialog_ResetState(void) {
 
 void func_ov000_021ca220(void) {
     Dialog_ResetSpeakerActor();
-    func_ov000_021ce678(0);
+    Field_ExitEventMode(0);
 }
 
 void Dialog_ResetSpeakerActor(void) {

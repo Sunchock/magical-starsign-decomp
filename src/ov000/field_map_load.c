@@ -29,7 +29,7 @@ extern void func_ov000_021cb1e0(void *arg0);
 extern void func_ov000_021cb2e8(void *arg0);
 extern void func_ov000_021cb440(void *arg0, s32 arg1);
 extern void func_ov000_021cb528(void *arg0);
-extern void func_ov000_021cddd4(void);
+extern void Field_RestoreMapEventFlags(void);
 extern void func_ov000_021d3f7c(void);
 extern void func_ov000_021d409c(void);
 
@@ -115,7 +115,7 @@ void Field_LoadMapScriptsAndDialogues(void) {
     if (g_SceneSubState == 6) {
         func_ov000_021cb1e0(data_0218387c);
     }
-    func_ov000_021cddd4();
+    Field_RestoreMapEventFlags();
 
     g_FieldState.flags_CB0.raw &= ~0x80000000U;
     if (g_FieldState.flags_CB0.bits.bit0) {
@@ -160,6 +160,6 @@ void Field_LoadMapScriptsAndDialogues(void) {
 
     if (g_FieldGfxState.flags_00.bits.bits8_11 != prevUnk8) {
         Map_LoadEventData(g_FieldMapState.mapId, 7, g_MapEventDataA);
-        func_ov000_021cddd4();
+        Field_RestoreMapEventFlags();
     }
 }

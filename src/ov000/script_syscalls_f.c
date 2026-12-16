@@ -27,10 +27,10 @@ extern void MapSwitch_SetEnabledByType(u16 arg0, u16 arg1);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
 extern s32 func_ov000_021bcd78(s32 *args);
-extern void func_ov000_021ccff8(s32 arg0, u16 arg1);
-extern void func_ov000_021cd2f8(s32 arg0, u16 arg1);
-extern void func_ov000_021cd600(s16 arg0, s32 arg1, u16 arg2, u16 arg3);
-extern void func_ov000_021cd844(s16 arg0, s32 arg1, u16 arg2, u16 arg3);
+extern void Field_ApplySubPalBlend(s32 arg0, u16 arg1);
+extern void Field_ApplyMainPalBlend(s32 arg0, u16 arg1);
+extern void Field_StartSubPalFade(s16 arg0, s32 arg1, u16 arg2, u16 arg3);
+extern void Field_StartMainPalFade(s16 arg0, s32 arg1, u16 arg2, u16 arg3);
 extern void func_ov000_021db7a0(void *arg0);
 extern void func_ov000_021db970(void *arg0);
 extern void func_ov000_021dd9f4(Ov000FieldActor *actor, u16 arg1);
@@ -300,11 +300,11 @@ s32 func_ov000_021bfc20(s32 *args) {
         val = 5;
     }
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        func_ov000_021cd600(arg2, val, arg1, arg0);
+        Field_StartSubPalFade(arg2, val, arg1, arg0);
     } else {
-        func_ov000_021cd844(arg2, val, arg1, arg0);
+        Field_StartMainPalFade(arg2, val, arg1, arg0);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            func_ov000_021cd600(arg2, val, arg1, arg0);
+            Field_StartSubPalFade(arg2, val, arg1, arg0);
         }
     }
     return 0;
@@ -314,11 +314,11 @@ s32 func_ov000_021bfb90(s32 *args) {
     u16 arg0 = func_ov000_021bbe8c(args, 0);
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        func_ov000_021ccff8(4, arg0);
+        Field_ApplySubPalBlend(4, arg0);
     } else {
-        func_ov000_021cd2f8(4, arg0);
+        Field_ApplyMainPalBlend(4, arg0);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            func_ov000_021ccff8(4, arg0);
+            Field_ApplySubPalBlend(4, arg0);
         }
     }
     return 0;

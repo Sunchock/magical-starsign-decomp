@@ -49,11 +49,11 @@ extern void func_ov000_021b41d4(void);
 extern void DialogBubble_UpdateActive(void);
 extern void Dialog_UpdateLines(void);
 extern void Field_UpdateDialogueFrame(void);
-extern void func_ov000_021ccca0(void);
-extern void func_ov000_021ccd20(void);
-extern void func_ov000_021ce198(void);
-extern void func_ov000_021ce1fc(void);
-extern void func_ov000_021ce37c(void);
+extern void Field_PalResetSub(void);
+extern void Field_PalResetMain(void);
+extern void Field_ClearWarpExitFlags(void);
+extern void Field_SetupPartyWarpExit(void);
+extern void Field_StartWarpWalkOut(void);
 extern void func_ov000_021d3f04(void);
 extern s32 func_ov000_021da7e4(s32 arg0);
 extern void func_ov000_021e4710(void);
@@ -116,7 +116,7 @@ void Field_WarpTransition(s32 arg0) {
     flagD8 = 0;
     flag910 = g_FieldWorkState.flags_910.bits.bit0;
     if (arg0 != 0) {
-        func_ov000_021ce37c();
+        Field_StartWarpWalkOut();
         func_ov000_021f08cc(g_FieldFadeState.unk_06);
         flagD8 = g_FieldFadeState.flags_1A.bits.bit5;
         g_FieldGfxState.flags_00.bits.mode = 4;
@@ -149,10 +149,10 @@ void Field_WarpTransition(s32 arg0) {
     }
 
     if (g_FieldState.flags_CB0.bits.bit0 && savedMode != 1) {
-        func_ov000_021ccd20();
+        Field_PalResetMain();
         g_FieldCtrlState.flags_12C.bits.bit2 = 1;
         if (g_FieldCtrlState.flags_12C.bits.bit0) {
-            func_ov000_021ccca0();
+            Field_PalResetSub();
             g_FieldCtrlState.flags_12C.bits.bit4 = 1;
         }
         if (StoryFlag_Get(1135) != 0) {
@@ -170,7 +170,7 @@ void Field_WarpTransition(s32 arg0) {
                 case 0x1F8:
                 case 0x202:
                     g_FieldCtrlState.flags_12C.bits.bit13 = 1;
-                    func_ov000_021ccca0();
+                    Field_PalResetSub();
                     g_FieldCtrlState.flags_12C.bits.bit4 = 1;
                     break;
                 }
@@ -180,16 +180,16 @@ void Field_WarpTransition(s32 arg0) {
             g_GameState.lightDarkCounter = 0;
         }
         if (g_FieldGfxState.flags_00.bits.bits26_27 == 1 && flagD8 != 0) {
-            func_ov000_021ccca0();
+            Field_PalResetSub();
             g_FieldCtrlState.flags_12C.bits.bit4 = 1;
         }
     } else if (!g_FieldState.flags_CB0.bits.bit0 && arg0 != 0) {
-        func_ov000_021ce1fc();
+        Field_SetupPartyWarpExit();
         g_FieldGfxState.flags_00.bits.mode = 3;
         func_ov000_021b41d4();
     }
 
-    func_ov000_021ce198();
+    Field_ClearWarpExitFlags();
     if (g_FieldState.flags_CB0.bits.bit0) {
         g_FieldGfxState.flags_00.bits.mode = 1;
     } else {

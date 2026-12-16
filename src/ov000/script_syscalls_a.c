@@ -29,8 +29,8 @@ extern void Field_PrepareMainWarp(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 d
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
 extern void func_ov000_021bbec0(s32 *args, s32 index, s32 val);
-extern void func_ov000_021ccca0(void);
-extern void func_ov000_021ccd20(void);
+extern void Field_PalResetSub(void);
+extern void Field_PalResetMain(void);
 extern u16 func_ov000_021e7f78(void *actor);
 extern void *func_ov000_021e8194(s32 index);
 
@@ -201,9 +201,9 @@ s32 ScriptSys_WarpToCoords(s32 *args) {
     }
 
     Field_WarpTransition(0);
-    func_ov000_021ccd20();
+    Field_PalResetMain();
     if (!flagA) {
-        func_ov000_021ccca0();
+        Field_PalResetSub();
     }
     if (flagB) {
         func_02002928(data_ov000_02200428);
@@ -235,7 +235,7 @@ s32 ScriptSys_WarpById(s32 *args) {
     g_FieldState.flags_CB0.raw |= 2;
     Field_ApplyLightDarkTransition();
     Field_WarpTransition(0);
-    func_ov000_021ccd20();
-    func_ov000_021ccca0();
+    Field_PalResetMain();
+    Field_PalResetSub();
     return 1;
 }

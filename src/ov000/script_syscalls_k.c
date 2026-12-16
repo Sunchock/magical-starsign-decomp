@@ -39,8 +39,8 @@ extern void MapLayerBankA_StartScrollInterpAbs(u16 arg0, u16 arg1, Vec2s *pos);
 extern void MapLayerBankB_StartDirectionalScroll(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
 extern void MapLayerBankA_StartDirectionalScroll(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
-extern void func_ov000_021ccca0(void);
-extern void func_ov000_021ccd20(void);
+extern void Field_PalResetSub(void);
+extern void Field_PalResetMain(void);
 extern void func_ov000_021e7fcc(void *actor, s16 *outPos);
 extern void *func_ov000_021e7fe8(s32 index);
 extern void *func_ov000_021e80b4(s32 index);
@@ -86,7 +86,7 @@ s32 func_ov000_021c3d10(s32 *args) {
         g_FieldState.flags_CB0.raw |= 2;
         Field_OpenOverlaySubMenu();
         g_FieldState.flags_CB0.raw &= ~2;
-        func_ov000_021ccca0();
+        Field_PalResetSub();
         return 0;
     }
 
@@ -99,7 +99,7 @@ s32 func_ov000_021c3d10(s32 *args) {
     g_FieldState.flags_CB0.raw |= 2;
     Field_ApplyLightDarkTransition();
     Field_EnterMenu();
-    func_ov000_021ccd20();
+    Field_PalResetMain();
     return 1;
 }
 

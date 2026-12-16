@@ -206,7 +206,7 @@ extern void func_ov000_021bc770(u32 slot);
 extern u16 *DialogStr_FindNextLine(u16 *textPtr);
 extern void func_ov000_021cc01c(u8 *dst);
 extern void func_ov000_021cc14c(u8 *dst);
-extern void func_ov000_021cddd4(void);
+extern void Field_RestoreMapEventFlags(void);
 extern void func_ov000_021d3f7c(void);
 extern void func_ov000_021d409c(void);
 
@@ -310,7 +310,7 @@ void Field_ReloadMapScriptsPreserveMode(void) {
 void Field_ResetAllMapBuffers(void) {
     Map_LoadEventData(g_FieldMapState.mapId, 7, g_MapEventDataA);
     Map_LoadEventData(g_FieldMapState.mapId, 4, g_MapEventDataB);
-    func_ov000_021cddd4();
+    Field_RestoreMapEventFlags();
     func_ov000_021cc14c(g_CommonScriptBuf);
     Script_LoadMapBytecode(g_FieldMapState.mapId, g_MapScriptBuf);
     func_ov000_021cc01c(data_ov000_0236a44c);

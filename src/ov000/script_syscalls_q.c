@@ -18,7 +18,7 @@ extern void func_ov000_021b41d4(void);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
 extern void func_ov000_021bc770(u32 slot);
-extern void func_ov000_021ce678(u32 arg0);
+extern void Field_ExitEventMode(u32 arg0);
 extern void func_ov000_021cef60(void *actor, u32 arg1, u16 arg2);
 extern FieldActor *func_ov000_021e7fe8(s32 index);
 extern FieldActor *func_ov000_021e80b4(s32 index);
@@ -64,7 +64,7 @@ s32 ScriptSys_ReloadMapScripts(void) {
                 g_FieldGfxState.flags_00.bits.mode = 3;
                 func_ov000_021b41d4();
             }
-            func_ov000_021ce678(0);
+            Field_ExitEventMode(0);
         } else {
             g_FieldCtrlState.flags_12C.bits.bit2 = 1;
         }

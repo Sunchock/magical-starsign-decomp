@@ -54,8 +54,8 @@ extern void MapLayerBankB_SetScrollAll(Vec2s *pos);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
 extern s32 ScriptSys_WarpToCoords(s32 *args);
-extern void func_ov000_021ccca0(void);
-extern void func_ov000_021ccd20(void);
+extern void Field_PalResetSub(void);
+extern void Field_PalResetMain(void);
 extern u16 func_ov000_021e7f78(void *actor);
 extern FieldActor *func_ov000_021e80b4(s32 index);
 extern void *func_ov000_021e8194(s32 index);
@@ -250,7 +250,7 @@ s32 func_ov000_021c4498(s32 *args) {
             g_FieldState.flags_CB0.raw |= 2;
             Field_OpenOverlaySubMenu();
             g_FieldState.flags_CB0.raw &= ~2;
-            func_ov000_021ccca0();
+            Field_PalResetSub();
         } else if (((ScriptVMContextBits *)&g_ScriptVM)->state == 1) {
             if (savedBits26_27 != 3) {
                 Mem_Zero(g_FieldSubPalWork, 0x400);
@@ -273,7 +273,7 @@ s32 func_ov000_021c4498(s32 *args) {
             g_FieldState.flags_CB0.raw |= 2;
             Field_OpenOverlaySubMenu();
             g_FieldState.flags_CB0.raw &= ~2;
-            func_ov000_021ccca0();
+            Field_PalResetSub();
         }
         break;
     }
@@ -389,7 +389,7 @@ s32 func_ov000_021c3f38(s32 *args) {
         g_FieldState.flags_CB0.raw |= 2;
         Field_OpenOverlaySubMenu();
         g_FieldState.flags_CB0.raw &= ~2;
-        func_ov000_021ccca0();
+        Field_PalResetSub();
         return 0;
     } else {
         arg5 = g_FieldTransitionState.unk_F0;
@@ -400,7 +400,7 @@ s32 func_ov000_021c3f38(s32 *args) {
         g_FieldState.flags_CB0.raw |= 2;
         Field_ApplyLightDarkTransition();
         Field_EnterMenu();
-        func_ov000_021ccd20();
+        Field_PalResetMain();
         return 1;
     }
 }

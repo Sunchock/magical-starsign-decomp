@@ -17,12 +17,12 @@ extern void func_ov000_021ab328(void);
 extern void func_ov000_021ab474(void);
 extern void func_ov000_021b62f8(s32 index, void *dst);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
-extern void func_ov000_021ccc10(void);
-extern void func_ov000_021ccc58(void);
-extern void func_ov000_021ccff8(s32 kind, u16 arg1);
-extern void func_ov000_021cd2f8(s32 kind, u16 arg1);
-extern void func_ov000_021cd600(s32 mode, s32 kind, u16 arg2, u16 arg3);
-extern void func_ov000_021cd844(s32 mode, s32 kind, u16 arg2, u16 arg3);
+extern void Field_PalLoadSubBg(void);
+extern void Field_PalLoadMainBg(void);
+extern void Field_ApplySubPalBlend(s32 kind, u16 arg1);
+extern void Field_ApplyMainPalBlend(s32 kind, u16 arg1);
+extern void Field_StartSubPalFade(s32 mode, s32 kind, u16 arg2, u16 arg3);
+extern void Field_StartMainPalFade(s32 mode, s32 kind, u16 arg2, u16 arg3);
 extern FieldActor *func_ov000_021e7fe8(s32 index);
 extern FieldActor *func_ov000_021e80b4(s32 index);
 extern void func_ov000_021eb070(FieldActor *actor);
@@ -57,17 +57,17 @@ s32 func_ov000_021bfa08(s32 *args) {
         g_FieldEventState.unk_3C = func_ov000_021bbe8c(args, 2);
         g_FieldEventState.unk_3E = func_ov000_021bbe8c(args, 1);
         g_FieldEventState.unk_40 = func_ov000_021bbe8c(args, 0);
-        func_ov000_021cd600(arg5, kind, arg4, arg3);
+        Field_StartSubPalFade(arg5, kind, arg4, arg3);
     } else {
         g_FieldEventState.unk_0C = func_ov000_021bbe8c(args, 2);
         g_FieldEventState.unk_0E = func_ov000_021bbe8c(args, 1);
         g_FieldEventState.unk_10 = func_ov000_021bbe8c(args, 0);
-        func_ov000_021cd844(arg5, kind, arg4, arg3);
+        Field_StartMainPalFade(arg5, kind, arg4, arg3);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
             g_FieldEventState.unk_3C = g_FieldEventState.unk_0C;
             g_FieldEventState.unk_3E = g_FieldEventState.unk_0E;
             g_FieldEventState.unk_40 = g_FieldEventState.unk_10;
-            func_ov000_021cd600(arg5, kind, arg4, arg3);
+            Field_StartSubPalFade(arg5, kind, arg4, arg3);
         }
     }
     return 0;
@@ -80,17 +80,17 @@ s32 func_ov000_021bf8d4(s32 *args) {
         g_FieldEventState.unk_3C = func_ov000_021bbe8c(args, 2);
         g_FieldEventState.unk_3E = func_ov000_021bbe8c(args, 1);
         g_FieldEventState.unk_40 = func_ov000_021bbe8c(args, 0);
-        func_ov000_021ccff8(6, arg3);
+        Field_ApplySubPalBlend(6, arg3);
     } else {
         g_FieldEventState.unk_0C = func_ov000_021bbe8c(args, 2);
         g_FieldEventState.unk_0E = func_ov000_021bbe8c(args, 1);
         g_FieldEventState.unk_10 = func_ov000_021bbe8c(args, 0);
-        func_ov000_021cd2f8(6, arg3);
+        Field_ApplyMainPalBlend(6, arg3);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
             g_FieldEventState.unk_3C = g_FieldEventState.unk_0C;
             g_FieldEventState.unk_3E = g_FieldEventState.unk_0E;
             g_FieldEventState.unk_40 = g_FieldEventState.unk_10;
-            func_ov000_021ccff8(6, arg3);
+            Field_ApplySubPalBlend(6, arg3);
         }
     }
     return 0;
@@ -111,17 +111,17 @@ s32 func_ov000_021bf74c(s32 *args) {
         g_FieldEventState.unk_3C = func_ov000_021bbe8c(args, 2);
         g_FieldEventState.unk_3E = func_ov000_021bbe8c(args, 1);
         g_FieldEventState.unk_40 = func_ov000_021bbe8c(args, 0);
-        func_ov000_021cd600(arg5, kind, arg4, arg3);
+        Field_StartSubPalFade(arg5, kind, arg4, arg3);
     } else {
         g_FieldEventState.unk_0C = func_ov000_021bbe8c(args, 2);
         g_FieldEventState.unk_0E = func_ov000_021bbe8c(args, 1);
         g_FieldEventState.unk_10 = func_ov000_021bbe8c(args, 0);
-        func_ov000_021cd844(arg5, kind, arg4, arg3);
+        Field_StartMainPalFade(arg5, kind, arg4, arg3);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
             g_FieldEventState.unk_3C = g_FieldEventState.unk_0C;
             g_FieldEventState.unk_3E = g_FieldEventState.unk_0E;
             g_FieldEventState.unk_40 = g_FieldEventState.unk_10;
-            func_ov000_021cd600(arg5, kind, arg4, arg3);
+            Field_StartSubPalFade(arg5, kind, arg4, arg3);
         }
     }
     return 0;
@@ -134,17 +134,17 @@ s32 func_ov000_021bf618(s32 *args) {
         g_FieldEventState.unk_3C = func_ov000_021bbe8c(args, 2);
         g_FieldEventState.unk_3E = func_ov000_021bbe8c(args, 1);
         g_FieldEventState.unk_40 = func_ov000_021bbe8c(args, 0);
-        func_ov000_021ccff8(10, arg3);
+        Field_ApplySubPalBlend(10, arg3);
     } else {
         g_FieldEventState.unk_0C = func_ov000_021bbe8c(args, 2);
         g_FieldEventState.unk_0E = func_ov000_021bbe8c(args, 1);
         g_FieldEventState.unk_10 = func_ov000_021bbe8c(args, 0);
-        func_ov000_021cd2f8(10, arg3);
+        Field_ApplyMainPalBlend(10, arg3);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
             g_FieldEventState.unk_3C = g_FieldEventState.unk_0C;
             g_FieldEventState.unk_3E = g_FieldEventState.unk_0E;
             g_FieldEventState.unk_40 = g_FieldEventState.unk_10;
-            func_ov000_021ccff8(10, arg3);
+            Field_ApplySubPalBlend(10, arg3);
         }
     }
     return 0;
@@ -167,15 +167,15 @@ s32 func_ov000_021bf4d4(s32 *args) {
         buf = data_ov000_0231e164;
         func_ov000_021b62f8(arg0, buf);
         g_FieldState.unk_C38 = buf;
-        func_ov000_021cd600(arg3, kind, arg2, arg1);
+        Field_StartSubPalFade(arg3, kind, arg2, arg1);
     } else {
         buf = data_ov000_0231dd64;
         func_ov000_021b62f8(arg0, buf);
         g_FieldState.unk_C08 = buf;
-        func_ov000_021cd844(arg3, kind, arg2, arg1);
+        Field_StartMainPalFade(arg3, kind, arg2, arg1);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
             g_FieldState.unk_C38 = g_FieldState.unk_C08;
-            func_ov000_021cd600(arg3, kind, arg2, arg1);
+            Field_StartSubPalFade(arg3, kind, arg2, arg1);
         }
     }
     return 0;
@@ -190,15 +190,15 @@ s32 func_ov000_021bf3e4(s32 *args) {
         buf = data_ov000_0231e164;
         func_ov000_021b62f8(arg0, buf);
         g_FieldState.unk_C38 = buf;
-        func_ov000_021ccff8(8, arg1);
+        Field_ApplySubPalBlend(8, arg1);
     } else {
         buf = data_ov000_0231dd64;
         func_ov000_021b62f8(arg0, buf);
         g_FieldState.unk_C08 = buf;
-        func_ov000_021cd2f8(8, arg1);
+        Field_ApplyMainPalBlend(8, arg1);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
             g_FieldState.unk_C38 = g_FieldState.unk_C08;
-            func_ov000_021ccff8(8, arg1);
+            Field_ApplySubPalBlend(8, arg1);
         }
     }
     return 0;
@@ -212,16 +212,16 @@ s32 func_ov000_021bf1dc(s32 *args) {
             func_ov000_021b62f8((u16)arg0, data_ov000_02311964);
         }
         g_FieldGfxState.unk_34 = data_ov000_02311964;
-        func_ov000_021ccc10();
+        Field_PalLoadSubBg();
     } else {
         if (arg0 != -1) {
             func_ov000_021b62f8((u16)arg0, data_ov000_02311564);
         }
         g_FieldGfxState.unk_30 = data_ov000_02311564;
-        func_ov000_021ccc58();
+        Field_PalLoadMainBg();
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
             g_FieldGfxState.unk_34 = g_FieldGfxState.unk_30;
-            func_ov000_021ccc10();
+            Field_PalLoadSubBg();
         }
     }
     if (((ScriptVMContextBits *)&g_ScriptVM)->b6) {

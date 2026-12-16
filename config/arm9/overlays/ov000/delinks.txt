@@ -138,3 +138,30 @@ src/ov000/field_map_load.c:
 
 src/ov000/script_archive.c:
     .text       start:0x021cbec8 end:0x021cc210
+
+src/ov000/field_pal_copy.c:
+    .text       start:0x021cc210 end:0x021cc69c
+
+src/ov000/field_snd_fade.c:
+    .text       start:0x021cc69c end:0x021ccac0
+    complete
+
+src/ov000/field_pal_load.c:
+    .text       start:0x021ccac0 end:0x021ccda0
+
+src/ov000/field_pal_fade.c:
+    .text       start:0x021ccda0 end:0x021cd600
+
+src/ov000/field_pal_start.c:
+    .text       start:0x021cd600 end:0x021cda90
+
+src/ov000/field_dir_util.c:
+    .text       start:0x021cda90 end:0x021cdc48
+    complete
+
+src/ov000/field_battle_entry.c:
+    .text       start:0x021cdc48 end:0x021ce198
+    complete
+
+src/ov000/field_warp_util.c:
+    .text       start:0x021ce198 end:0x021ce77c
