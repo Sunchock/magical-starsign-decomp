@@ -33,14 +33,6 @@ typedef struct BgScrollLayer {
     } flags_36;
 } BgScrollLayer;
 
-typedef struct Ov000Unk2209A60 {
-    /* 0x00 */ u8 unk_00[0xC6];
-    /* 0xC6 */ struct {
-        u16 bit0 : 1;
-        u16 rest : 15;
-    } flags_C6;
-} Ov000Unk2209A60;
-
 typedef struct Ov000Unk2209B60 {
     /* 0x00 */ u8 unk_00[0x4C];
     /* 0x4C */ struct {
@@ -49,10 +41,10 @@ typedef struct Ov000Unk2209B60 {
     } flags_4C;
 } Ov000Unk2209B60;
 
-extern BgScrollLayer data_0217d6fc[];
-extern BgScrollLayer data_0217d7a4[];
+extern BgScrollLayer g_BgLayerBankA[];
+extern BgScrollLayer g_BgLayerBankB[];
 extern s32 data_ov000_021ff33c;
-extern Ov000Unk2209A60 data_ov000_02209a60;
+extern FieldPadExtState g_FieldPadState;
 extern Ov000Unk2209B60 data_ov000_02209b60;
 
 extern void Math_LerpVec2(const Vec2s *a, const Vec2s *b, Vec2s *out, s32 t, s32 tMax);
@@ -77,8 +69,8 @@ s32 MapScroll_CalcMode3Delta(s32 speed, s32 axis, s32 offset, s32 step);
 void MapScroll_UpdateAllLayers(void) {
     MapSlotInfo *slotA = g_MapSlotBankA;
     MapSlotInfo *slotB = g_MapSlotBankB;
-    BgScrollLayer *layerA = data_0217d6fc;
-    BgScrollLayer *layerB = data_0217d7a4;
+    BgScrollLayer *layerA = g_BgLayerBankA;
+    BgScrollLayer *layerB = g_BgLayerBankB;
     u16 i = 0;
 
     do {
@@ -122,7 +114,7 @@ void MapScroll_UpdateLayerPosition(MapSlotInfo *slot, BgScrollLayer *layer, u16 
     s16 deltaY;
     Vec2s tmp;
 
-    if (data_ov000_02209a60.flags_C6.bit0) {
+    if (g_FieldPadState.flags_C6.bit0) {
         return;
     }
     if (data_ov000_02209b60.flags_4C.bit0) {

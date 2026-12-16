@@ -45,21 +45,10 @@ typedef struct BgLayerRect {
     /* 0x06 */ u16 h;
 } BgLayerRect;
 
-typedef struct Ov000FieldTransition217D760 {
-    /* 0x00 */ u8 unk_00[0xEC];
-    /* 0xEC */ u16 unk_EC;
-    /* 0xEE */ u16 unk_EE;
-    /* 0xF0 */ u16 unk_F0;
-    /* 0xF2 */ u16 unk_F2;
-    /* 0xF4 */ u8 unk_F4[0x04];
-    /* 0xF8 */ u16 unk_F8;
-} Ov000FieldTransition217D760;
-
-extern BgLayerState data_0217d6fc[];
-extern BgLayerFlagsEntry data_0217d732[];
-extern BgLayerState data_0217d7a4[];
-extern BgLayerFlagsEntry data_0217d7da[];
-extern Ov000FieldTransition217D760 data_0217d760;
+extern BgLayerState g_BgLayerBankA[];
+extern BgLayerFlagsEntry g_BgLayerBankAFlags[];
+extern BgLayerState g_BgLayerBankB[];
+extern BgLayerFlagsEntry g_BgLayerBankBFlags[];
 extern Vec2s data_0217d872;
 extern Vec2s data_0217d876;
 
@@ -77,21 +66,21 @@ void MapLayerBankA_SetEnabled(s32 layer, s32 enable) {
     if (enable != 0) {
         if (layer == 0) {
             if (g_FieldGfxState.flags_08.bits.bit26) {
-                data_0217d732[layer].flags.bits.bit0 = 1;
+                g_BgLayerBankAFlags[layer].flags.bits.bit0 = 1;
             }
         } else {
-            data_0217d732[layer].flags.bits.bit0 = 1;
+            g_BgLayerBankAFlags[layer].flags.bits.bit0 = 1;
         }
     } else {
-        data_0217d732[layer].flags.bits.bit0 = 0;
+        g_BgLayerBankAFlags[layer].flags.bits.bit0 = 0;
     }
 
-    if (data_0217d732[layer].flags.bits.bit0) {
-        data_0217d732[layer].flags.bits.bit1 = g_MapSlotBankA[layer].dims.bits.bit13;
-        data_0217d732[layer].flags.bits.bit2 = g_MapSlotBankA[layer].dims.bits.bit12;
+    if (g_BgLayerBankAFlags[layer].flags.bits.bit0) {
+        g_BgLayerBankAFlags[layer].flags.bits.bit1 = g_MapSlotBankA[layer].dims.bits.bit13;
+        g_BgLayerBankAFlags[layer].flags.bits.bit2 = g_MapSlotBankA[layer].dims.bits.bit12;
     } else {
-        data_0217d732[layer].flags.bits.bit1 = 0;
-        data_0217d732[layer].flags.bits.bit2 = 0;
+        g_BgLayerBankAFlags[layer].flags.bits.bit1 = 0;
+        g_BgLayerBankAFlags[layer].flags.bits.bit2 = 0;
     }
 }
 
@@ -100,21 +89,21 @@ void MapLayerBankB_SetEnabled(s32 layer, s32 enable) {
     if (enable != 0) {
         if (layer == 0) {
             if (g_FieldGfxState.flags_1C.bits.bit26) {
-                data_0217d7da[layer].flags.bits.bit0 = 1;
+                g_BgLayerBankBFlags[layer].flags.bits.bit0 = 1;
             }
         } else {
-            data_0217d7da[layer].flags.bits.bit0 = 1;
+            g_BgLayerBankBFlags[layer].flags.bits.bit0 = 1;
         }
     } else {
-        data_0217d7da[layer].flags.bits.bit0 = 0;
+        g_BgLayerBankBFlags[layer].flags.bits.bit0 = 0;
     }
 
-    if (data_0217d7da[layer].flags.bits.bit0) {
-        data_0217d7da[layer].flags.bits.bit1 = g_MapSlotBankB[layer].dims.bits.bit13;
-        data_0217d7da[layer].flags.bits.bit2 = g_MapSlotBankB[layer].dims.bits.bit12;
+    if (g_BgLayerBankBFlags[layer].flags.bits.bit0) {
+        g_BgLayerBankBFlags[layer].flags.bits.bit1 = g_MapSlotBankB[layer].dims.bits.bit13;
+        g_BgLayerBankBFlags[layer].flags.bits.bit2 = g_MapSlotBankB[layer].dims.bits.bit12;
     } else {
-        data_0217d7da[layer].flags.bits.bit1 = 0;
-        data_0217d7da[layer].flags.bits.bit2 = 0;
+        g_BgLayerBankBFlags[layer].flags.bits.bit1 = 0;
+        g_BgLayerBankBFlags[layer].flags.bits.bit2 = 0;
     }
 }
 
@@ -173,11 +162,11 @@ void Field_PrepareMainWarp(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16
 
     g_FieldFadeState.unk_06 = mapId;
     prevMapId = g_FieldMapState.mapId;
-    data_0217d760.unk_EC = arg1;
-    data_0217d760.unk_EE = dir;
-    data_0217d760.unk_F0 = arg5;
-    data_0217d760.unk_F2 = arg6;
-    data_0217d760.unk_F8 = 10;
+    g_FieldTransitionState.unk_EC = arg1;
+    g_FieldTransitionState.unk_EE = dir;
+    g_FieldTransitionState.unk_F0 = arg5;
+    g_FieldTransitionState.unk_F2 = arg6;
+    g_FieldTransitionState.unk_F8 = 10;
     g_FieldFadeState.unk_0A = posX;
     g_FieldFadeState.unk_0C = posY;
     g_FieldFadeState.unk_0E = prevMapId;
@@ -190,11 +179,11 @@ void Field_PrepareMainWarp(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16
 void Field_PrepareSubWarp(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6) {
     func_ov000_021e8194(0);
     g_FieldFadeState.unk_08 = mapId;
-    data_0217d760.unk_EC = arg1;
-    data_0217d760.unk_EE = dir;
-    data_0217d760.unk_F0 = arg5;
-    data_0217d760.unk_F2 = arg6;
-    data_0217d760.unk_F8 = 10;
+    g_FieldTransitionState.unk_EC = arg1;
+    g_FieldTransitionState.unk_EE = dir;
+    g_FieldTransitionState.unk_F0 = arg5;
+    g_FieldTransitionState.unk_F2 = arg6;
+    g_FieldTransitionState.unk_F8 = 10;
     g_FieldFadeState.unk_0A = posX;
     g_FieldFadeState.unk_0C = posY;
 }
@@ -211,32 +200,32 @@ void MapLayerBankB_GetActiveScrollPos(Vec2s *outPos) {
 
 /* 0x021b893c */
 void MapLayerBankA_GetScrollPos(u16 layer, Vec2s *outPos) {
-    outPos->x = data_0217d6fc[layer].unk_04 >> 4;
-    outPos->y = data_0217d6fc[layer].unk_06 >> 4;
+    outPos->x = g_BgLayerBankA[layer].unk_04 >> 4;
+    outPos->y = g_BgLayerBankA[layer].unk_06 >> 4;
 }
 
 /* 0x021b8908 */
 void MapLayerBankB_GetScrollPos(u16 layer, Vec2s *outPos) {
-    outPos->x = data_0217d7a4[layer].unk_04 >> 4;
-    outPos->y = data_0217d7a4[layer].unk_06 >> 4;
+    outPos->x = g_BgLayerBankB[layer].unk_04 >> 4;
+    outPos->y = g_BgLayerBankB[layer].unk_06 >> 4;
 }
 
 /* 0x021b88dc */
 void MapLayerBankA_GetOffset(u16 layer, Vec2s *outPos) {
-    outPos->x = data_0217d6fc[layer].unk_00;
-    outPos->y = data_0217d6fc[layer].unk_02;
+    outPos->x = g_BgLayerBankA[layer].unk_00;
+    outPos->y = g_BgLayerBankA[layer].unk_02;
 }
 
 /* 0x021b88b0 */
 void MapLayerBankB_GetOffset(u16 layer, Vec2s *outPos) {
-    outPos->x = data_0217d7a4[layer].unk_00;
-    outPos->y = data_0217d7a4[layer].unk_02;
+    outPos->x = g_BgLayerBankB[layer].unk_00;
+    outPos->y = g_BgLayerBankB[layer].unk_02;
 }
 
 /* 0x021b8814 */
 void MapLayerBankA_GetActiveBounds(BgLayerRect *out) {
-    out->x = data_0217d6fc[g_FieldGfxState.flags_08.bits.activeSlot].unk_10;
-    out->y = data_0217d6fc[g_FieldGfxState.flags_08.bits.activeSlot].unk_12;
-    out->w = data_0217d6fc[g_FieldGfxState.flags_08.bits.activeSlot].unk_14;
-    out->h = data_0217d6fc[g_FieldGfxState.flags_08.bits.activeSlot].unk_16;
+    out->x = g_BgLayerBankA[g_FieldGfxState.flags_08.bits.activeSlot].unk_10;
+    out->y = g_BgLayerBankA[g_FieldGfxState.flags_08.bits.activeSlot].unk_12;
+    out->w = g_BgLayerBankA[g_FieldGfxState.flags_08.bits.activeSlot].unk_14;
+    out->h = g_BgLayerBankA[g_FieldGfxState.flags_08.bits.activeSlot].unk_16;
 }

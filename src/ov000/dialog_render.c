@@ -44,171 +44,19 @@ typedef struct DialogChoiceSlot {
     /* 0x14 */ u16 *bufEnd;
 } DialogChoiceSlot;
 
-typedef struct Unk2209BB0Sub {
-    /* 0x00 */ u8 unk_00[0x44];
-    /* 0x44 */ u16 unk_44;
-    /* 0x46 */ u16 unk_46;
-    /* 0x48 */ struct {
-        u16 bit0 : 1;
-        u16 bit1 : 1;
-        u16 rest : 14;
-    } flags_48;
-} Unk2209BB0Sub;
-
-typedef struct Unk2209BB0 {
-    /* 0x0000 */ u8 unk_0000[0x08];
-    /* 0x0008 */ const u16 *textPtr;
-    /* 0x000C */ u8 unk_000C[0x1290];
-    /* 0x129C */ s16 startX;
-    /* 0x129E */ s16 startY;
-    /* 0x12A0 */ u16 curX;
-    /* 0x12A2 */ s16 curY;
-    /* 0x12A4 */ u16 unk_12A4[8];
-    /* 0x12B4 */ u16 unk_12B4;
-    /* 0x12B6 */ s16 voiceSeId;
-    /* 0x12B8 */ u16 voiceInterval;
-    /* 0x12BA */ u16 pad_12BA;
-    /* 0x12BC */ u32 charTick;
-    /* 0x12C0 */ u16 textColor;
-    /* 0x12C2 */ u16 charsPerStep;
-    /* 0x12C4 */ u16 unk_12C4;
-    /* 0x12C6 */ u16 lineWrapCount;
-    /* 0x12C8 */ u16 unk_12C8;
-    /* 0x12CA */ u16 unk_12CA;
-    /* 0x12CC */ u16 unk_12CC;
-    /* 0x12CE */ u16 unk_12CE;
-    /* 0x12D0 */ u8 unk_12D0[0x10];
-    /* 0x12E0 */ struct {
-        u16 bit0 : 1;
-        u16 bit1 : 1;
-        u16 bit2 : 1;
-        u16 bit3 : 1;
-        u16 bit4 : 1;
-        u16 bit5 : 1;
-        u16 bit6 : 1;
-        u16 bit7 : 1;
-        u16 bits_8_9 : 2;
-        u16 bit10 : 1;
-        u16 bit11 : 1;
-        u16 bits_12_14 : 3;
-        u16 bit15 : 1;
-    } flags_12E0;
-} Unk2209BB0;
-
-typedef struct Ov000DialogueState {
-    /* 0x00 */ u8 unk_00[0x04];
-    /* 0x04 */ u16 waitTimer;
-    /* 0x06 */ u8 unk_06[0x0E];
-    /* 0x14 */ u16 unk_14;
-    /* 0x16 */ u8 unk_16[0x1A];
-    /* 0x30 */ struct {
-        u16 bits0_1 : 2;
-        u16 bit2 : 1;
-        u16 bits3_14 : 12;
-        u16 bit15 : 1;
-    } flags_30;
-} Ov000DialogueState;
-
 typedef struct Ov000Unk220A360 {
     /* 0x000 */ u8 unk_000[0xB0C];
     /* 0xB0C */ u32 unk_B0C;
 } Ov000Unk220A360;
 
-typedef struct Ov000Unk2217660 {
-    /* 0x00 */ u8 unk_00[0x78];
-    /* 0x78 */ u16 unk_78;
-    /* 0x7A */ u8 unk_7A[0x06];
-    /* 0x80 */ u16 unk_80;
-    /* 0x82 */ struct {
-        u16 bits0_6 : 7;
-        u16 bit7 : 1;
-        u16 rest : 8;
-    } flags_82;
-} Ov000Unk2217660;
-
-typedef struct Unk218387CSubOwner {
-    /* 0x00 */ u8 unk_00[0x04];
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ u8 unk_08[0x04];
-    /* 0x0C */ struct {
-        u16 bit0 : 1;
-        u16 rest : 15;
-    } flags_0C;
-} Unk218387CSubOwner;
-
-typedef struct Unk218387CSubA {
-    /* 0x00 */ Unk218387CSubOwner *unk_00;
-    /* 0x04 */ u8 unk_04[0x0C];
-    /* 0x10 */ const u16 *textPtr;
-    /* 0x14 */ u16 textBuf[0x3C];
-    /* 0x8C */ s16 startX;
-    /* 0x8E */ s16 startY;
-    /* 0x90 */ u16 curX;
-    /* 0x92 */ s16 curY;
-    /* 0x94 */ u16 textColor;
-    /* 0x96 */ u16 charsPerStep;
-    /* 0x98 */ u8 unk_98[0x08];
-    /* 0xA0 */ struct {
-        u16 bit0 : 1;
-        u16 rest : 15;
-    } flags_A0;
-    /* 0xA2 */ u16 unk_A2;
-} Unk218387CSubA;
-
-typedef struct Unk218387C {
-    /* 0x000 */ Unk218387CSubA subA[18];
-    /* 0xB88 */ Unk218387CSubA *unk_B88;
-    /* 0xB8C */ u8 unk_B8C[0x120];
-    /* 0xCAC */ s16 unk_CAC;
-    /* 0xCAE */ s16 unk_CAE;
-    /* 0xCB0 */ s16 unk_CB0;
-    /* 0xCB2 */ s16 unk_CB2;
-    /* 0xCB4 */ u16 unk_CB4[8];
-    /* 0xCC4 */ u16 unk_CC4;
-    /* 0xCC6 */ u16 unk_CC6[3];
-    /* 0xCCC */ struct {
-        u16 bit0 : 1;
-        u16 bit1 : 1;
-        u16 rest : 14;
-    } flags_CCC;
-} Unk218387C;
-
-typedef struct Ov000Unk2183660 {
-    /* 0x000 */ u8 unk_000[0xDA4];
-    /* 0xDA4 */ Unk218387CSubA *unk_DA4;
-} Ov000Unk2183660;
-
-typedef struct Ov000Unk2187660 {
-    /* 0x000 */ u8 unk_000[0xA64];
-    /* 0xA64 */ struct {
-        u32 bit0 : 1;
-        u32 rest : 31;
-    } flags_A64;
-} Ov000Unk2187660;
-
-typedef struct Ov000Unk2225A60 {
-    /* 0x00 */ u8 unk_00[0x78];
-    /* 0x78 */ struct {
-        u16 bits0_4 : 5;
-        u16 bit5 : 1;
-        u16 rest : 10;
-    } flags_78;
-} Ov000Unk2225A60;
-
-extern Ov000Unk2183660 data_02183660;
-extern Unk218387C data_0218387c;
-extern Unk218387CSubA data_02184360;
-extern Ov000Unk2187660 data_02187660;
-extern Unk2209BB0 data_ov000_02209bb0;
+extern FieldBubbleState data_0218387c;
+extern FieldBubbleSubA data_02184360;
+extern FieldDialogBuf data_ov000_02209bb0;
 extern Ov000Unk220A360 data_ov000_0220a360;
-extern Unk2209BB0Sub data_ov000_0220abf4[8];
-extern Ov000DialogueState data_ov000_0220ae60;
+extern FieldDialogBufSub data_ov000_0220abf4[8];
 extern Ov000Unk2216360 data_ov000_02216360;
-extern Ov000Unk2217660 data_ov000_02217660;
 extern u16 data_ov000_022176e4;
 extern Ov000Unk2224360 data_ov000_02224360;
-extern Ov000Unk2225A60 data_ov000_02225a60;
 
 extern void Mem_Copy(const void *src, void *dst, u32 size);
 extern s32 HW_DivMod(s32 num, s32 den);
@@ -222,18 +70,18 @@ extern u16 DialogStr_LenUntilDelim(const u16 *start, const u16 *end);
 extern s32 DialogCtrl_GetArgCount(u16 code);
 extern s32 DialogStr_ReadCharOrNameSlot(const u16 *args, s32 index);
 extern void func_ov000_021c7120(void);
-extern void DialogCharObj_HandleControlTag(Unk218387CSubA *sub, u32 code, const u16 *args);
+extern void DialogCharObj_HandleControlTag(FieldBubbleSubA *sub, u32 code, const u16 *args);
 extern u16 *Dialog_ExpandTag(u32 code, const u16 *args, u16 *dst);
-extern void DialogBuf_ApplyTextSpeed(Unk2209BB0 *arg0);
-extern void func_ov000_021edd98(Unk2209BB0Sub *arg0);
+extern void DialogBuf_ApplyTextSpeed(FieldDialogBuf *arg0);
+extern void func_ov000_021edd98(FieldDialogBufSub *arg0);
 
 void DialogBox_UpdateInlineIcons(void);
-void DialogBox_StepText(Unk2209BB0 *arg0);
-void DialogBox_DispatchCode(Unk2209BB0 *arg0, u32 code, const u16 *args);
-void DialogBox_HandleCtrlCode(Unk2209BB0 *arg0, u32 code, const u16 *args);
-void DialogBox_HandleIconCode(Unk2209BB0 *arg0, u32 code);
-void DialogBubble_StepText(Unk218387C *arg0, Unk218387CSubA *sub);
-void DialogBubble_HandleCtrlCode(Unk218387CSubA *sub, u32 code, const u16 *args);
+void DialogBox_StepText(FieldDialogBuf *arg0);
+void DialogBox_DispatchCode(FieldDialogBuf *arg0, u32 code, const u16 *args);
+void DialogBox_HandleCtrlCode(FieldDialogBuf *arg0, u32 code, const u16 *args);
+void DialogBox_HandleIconCode(FieldDialogBuf *arg0, u32 code);
+void DialogBubble_StepText(FieldBubbleState *arg0, FieldBubbleSubA *sub);
+void DialogBubble_HandleCtrlCode(FieldBubbleSubA *sub, u32 code, const u16 *args);
 
 void DialogChoice_ExpandSlot(DialogChoiceSlot *slot, u16 *dst) {
     u16 i;
@@ -337,19 +185,19 @@ void DialogLabel_AddListB(const u16 *start, const u16 *end, s16 x, s16 y, u16 co
 
 void DialogBox_Update(void) {
     DialogBox_UpdateInlineIcons();
-    if (data_ov000_0220ae60.flags_30.bit2) {
+    if (g_FieldDialogueState.flags_30.bits.bit2) {
         data_ov000_0220a360.unk_B0C = 0;
         return;
     }
-    if (data_ov000_0220ae60.waitTimer != 0) {
-        data_ov000_0220ae60.waitTimer--;
+    if (g_FieldDialogueState.waitTimer != 0) {
+        g_FieldDialogueState.waitTimer--;
         data_ov000_0220a360.unk_B0C = 0;
         return;
     }
 
-    if (data_ov000_0220ae60.flags_30.bit15) {
-        if (data_ov000_0220ae60.unk_14 != 0 &&
-            HW_DivMod(data_ov000_0220a360.unk_B0C, data_ov000_0220ae60.unk_14) != 0) {
+    if (g_FieldDialogueState.flags_30.bits.bit15) {
+        if (g_FieldDialogueState.unk_14 != 0 &&
+            HW_DivMod(data_ov000_0220a360.unk_B0C, g_FieldDialogueState.unk_14) != 0) {
             goto inc_tick;
         }
     } else if (g_FieldGfxState.flags_04.bits.bits6_7 == 0) {
@@ -364,7 +212,7 @@ inc_tick:
 }
 
 void DialogBox_UpdateInlineIcons(void) {
-    Unk2209BB0Sub *entry = data_ov000_0220abf4;
+    FieldDialogBufSub *entry = data_ov000_0220abf4;
     u16 i = 0;
 
     do {
@@ -384,7 +232,7 @@ void DialogBox_UpdateInlineIcons(void) {
     } while (i < 8);
 }
 
-void DialogBox_StepText(Unk2209BB0 *arg0) {
+void DialogBox_StepText(FieldDialogBuf *arg0) {
     u16 i;
     u16 curX = arg0->curX;
     u16 curY = arg0->curY;
@@ -393,7 +241,7 @@ void DialogBox_StepText(Unk2209BB0 *arg0) {
     for (i = 0; i < arg0->charsPerStep; i++) {
         u16 ch;
 
-        if (data_ov000_02217660.flags_82.bit7) {
+        if (g_FieldDialogRenderState.flags_82.bits.bit7) {
             break;
         }
 
@@ -426,7 +274,7 @@ void DialogBox_StepText(Unk2209BB0 *arg0) {
 
             curX++;
             textPtr++;
-            if (curX >= data_ov000_02217660.unk_78) {
+            if (curX >= g_FieldDialogRenderState.unk_78) {
                 curX = arg0->startX;
                 arg0->lineWrapCount++;
                 if (arg0->lineWrapCount >= 3) {
@@ -440,7 +288,7 @@ void DialogBox_StepText(Unk2209BB0 *arg0) {
                     if (arg0->flags_12E0.bit2) {
                         arg0->flags_12E0.bit6 = 1;
                     } else {
-                        data_ov000_02217660.flags_82.bit7 = 1;
+                        g_FieldDialogRenderState.flags_82.bits.bit7 = 1;
                     }
                     curY = arg0->startY + 2;
                 }
@@ -453,7 +301,7 @@ void DialogBox_StepText(Unk2209BB0 *arg0) {
     arg0->textPtr = textPtr;
 }
 
-void DialogBox_DispatchCode(Unk2209BB0 *arg0, u32 code, const u16 *args) {
+void DialogBox_DispatchCode(FieldDialogBuf *arg0, u32 code, const u16 *args) {
     if (code >= 0xFF00 && code <= 0xFF1F) {
         DialogBox_HandleCtrlCode(arg0, code, args);
         return;
@@ -463,7 +311,7 @@ void DialogBox_DispatchCode(Unk2209BB0 *arg0, u32 code, const u16 *args) {
     }
 }
 
-void DialogBox_HandleCtrlCode(Unk2209BB0 *arg0, u32 code, const u16 *args) {
+void DialogBox_HandleCtrlCode(FieldDialogBuf *arg0, u32 code, const u16 *args) {
     s32 val;
 
     switch (code) {
@@ -475,11 +323,11 @@ void DialogBox_HandleCtrlCode(Unk2209BB0 *arg0, u32 code, const u16 *args) {
             if (arg0->flags_12E0.bit2) {
                 arg0->flags_12E0.bit6 = 1;
             } else {
-                data_ov000_02217660.flags_82.bit7 = 1;
+                g_FieldDialogRenderState.flags_82.bits.bit7 = 1;
             }
             arg0->curY = arg0->startY + 2;
         }
-        data_ov000_02217660.unk_80 = 0;
+        g_FieldDialogRenderState.unk_80 = 0;
         break;
 
     case 0xFF01:
@@ -516,11 +364,11 @@ void DialogBox_HandleCtrlCode(Unk2209BB0 *arg0, u32 code, const u16 *args) {
             if (arg0->flags_12E0.bit2) {
                 arg0->flags_12E0.bit6 = 1;
             } else {
-                data_ov000_02217660.flags_82.bit7 = 1;
+                g_FieldDialogRenderState.flags_82.bits.bit7 = 1;
             }
             arg0->curY = arg0->startY + 2;
         }
-        data_ov000_02217660.unk_80 = 0;
+        g_FieldDialogRenderState.unk_80 = 0;
         break;
 
     case 0xFF02:
@@ -623,7 +471,7 @@ void DialogBox_HandleCtrlCode(Unk2209BB0 *arg0, u32 code, const u16 *args) {
     }
 }
 
-void DialogBox_HandleIconCode(Unk2209BB0 *arg0, u32 code) {
+void DialogBox_HandleIconCode(FieldDialogBuf *arg0, u32 code) {
     switch (code) {
     case 0xFFA5:
     case 0xFFA6:
@@ -641,7 +489,7 @@ void DialogBubble_UpdateActive(void) {
     }
 }
 
-void DialogBubble_StepText(Unk218387C *arg0, Unk218387CSubA *sub) {
+void DialogBubble_StepText(FieldBubbleState *arg0, FieldBubbleSubA *sub) {
     u16 i;
     u16 curX;
     u16 curY;
@@ -656,11 +504,11 @@ void DialogBubble_StepText(Unk218387C *arg0, Unk218387CSubA *sub) {
         return;
     }
     if (arg0->flags_CCC.bit1) {
-        data_ov000_02225a60.flags_78.bit5 = 1;
+        g_FieldDialogMiscState.flags_78.bits.bit5 = 1;
         arg0->flags_CCC.bit1 = 0;
         return;
     }
-    if (data_02187660.flags_A64.bit0 && g_FieldExitReason == 1) {
+    if (g_FieldSubState.flags_A64.bits.bit0 && g_FieldExitReason == 1) {
         return;
     }
     if (sub->textBuf == sub->textPtr && sub->unk_00 != NULL) {
@@ -675,7 +523,7 @@ void DialogBubble_StepText(Unk218387C *arg0, Unk218387CSubA *sub) {
     i = 0;
 
     for (i = 0; i < sub->charsPerStep; i++) {
-        if (data_ov000_02225a60.flags_78.bit5) {
+        if (g_FieldDialogMiscState.flags_78.bits.bit5) {
             break;
         }
 
@@ -685,8 +533,8 @@ void DialogBubble_StepText(Unk218387C *arg0, Unk218387CSubA *sub) {
             sub->curY = curY;
             DialogBubble_HandleCtrlCode(sub, 0xFF01, textPtr + 1);
             arg0->unk_CB2 = sub->curY;
-            if (data_ov000_02225a60.flags_78.bit5) {
-                data_ov000_02225a60.flags_78.bit5 = 0;
+            if (g_FieldDialogMiscState.flags_78.bits.bit5) {
+                g_FieldDialogMiscState.flags_78.bits.bit5 = 0;
                 arg0->flags_CCC.bit1 = 1;
             }
             func_ov000_021c7120();
@@ -713,7 +561,7 @@ void DialogBubble_StepText(Unk218387C *arg0, Unk218387CSubA *sub) {
                 }
                 curY++;
                 if ((s32)curY - arg0->unk_CAE >= 5) {
-                    data_ov000_02225a60.flags_78.bit5 = 1;
+                    g_FieldDialogMiscState.flags_78.bits.bit5 = 1;
                     curY = arg0->unk_CAE + 4;
                 }
             }
@@ -725,7 +573,7 @@ void DialogBubble_StepText(Unk218387C *arg0, Unk218387CSubA *sub) {
     sub->textPtr = textPtr;
 }
 
-void DialogBubble_HandleCtrlCode(Unk218387CSubA *sub, u32 code, const u16 *args) {
+void DialogBubble_HandleCtrlCode(FieldBubbleSubA *sub, u32 code, const u16 *args) {
     if (code >= 0xFF00 && code <= 0xFF1F) {
         DialogCharObj_HandleControlTag(sub, code, args);
     }

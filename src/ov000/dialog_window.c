@@ -5,48 +5,6 @@
 #include "game_state.h"
 #include "gfx.h"
 
-typedef union Ov000DialogStateFlags30 {
-    u16 raw;
-    struct {
-        u16 bit0 : 1;
-        u16 bit1 : 1;
-        u16 bit2 : 1;
-        u16 bit3 : 1;
-        u16 bit4 : 1;
-        u16 bit5 : 1;
-        u16 bit6 : 1;
-        u16 bit7 : 1;
-        u16 bits8_9 : 2;
-        u16 bit10 : 1;
-        u16 bit11 : 1;
-        u16 bit12 : 1;
-        u16 bits13_14 : 2;
-        u16 bit15 : 1;
-    } bits;
-} Ov000DialogStateFlags30;
-
-typedef struct Ov000DialogState {
-    /* 0x00 */ u8 unk_00[0x04];
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ u8 unk_0A[0x06];
-    /* 0x10 */ u16 unk_10;
-    /* 0x12 */ u16 unk_12;
-    /* 0x14 */ u16 unk_14;
-    /* 0x16 */ u16 unk_16;
-    /* 0x18 */ u16 unk_18;
-    /* 0x1A */ u16 unk_1A;
-    /* 0x1C */ u16 unk_1C;
-    /* 0x1E */ u16 unk_1E;
-    /* 0x20 */ u8 unk_20[0x08];
-    /* 0x28 */ u16 unk_28;
-    /* 0x2A */ u16 unk_2A;
-    /* 0x2C */ u16 unk_2C;
-    /* 0x2E */ u16 unk_2E;
-    /* 0x30 */ Ov000DialogStateFlags30 flags_30;
-} Ov000DialogState;
-
 typedef struct Ov000DialogCtrl {
     /* 0x00 */ u8 unk_00[0xE4];
     /* 0xE4 */ u16 unk_E4;
@@ -76,7 +34,7 @@ typedef struct Ov000DialogBuf {
     /* 0x12C2 */ u16 unk_12C2;
     /* 0x12C4 */ u16 unk_12C4;
     /* 0x12C6 */ u8 unk_12C6[0x1A];
-    /* 0x12E0 */ Ov000DialogStateFlags30 flags_12E0;
+    /* 0x12E0 */ FieldDialogFlags30 flags_12E0;
 } Ov000DialogBuf;
 
 typedef struct Ov000DialogLine {
@@ -119,57 +77,6 @@ typedef struct Ov000DialogVramCtrl {
     /* 0x66C */ u16 *unk_66C;
 } Ov000DialogVramCtrl;
 
-typedef struct Ov000Dialog2217660 {
-    /* 0x00 */ u8 unk_00[0x7A];
-    /* 0x7A */ u16 unk_7A;
-    /* 0x7C */ u8 unk_7C[0x04];
-    /* 0x80 */ u16 unk_80;
-    /* 0x82 */ u16 flags_82;
-} Ov000Dialog2217660;
-
-typedef struct Ov000Dialog222DE60 {
-    /* 0x00 */ u8 unk_00[0x8C];
-    /* 0x8C */ struct {
-        u16 bit0 : 1;
-        u16 rest : 15;
-    } flags_8C;
-} Ov000Dialog222DE60;
-
-typedef struct Ov000Dialog22E1360 {
-    /* 0x000 */ u8 unk_00[0x1E4];
-    /* 0x1E4 */ struct {
-        u32 bits0_8 : 9;
-        u32 bit9 : 1;
-        u32 rest : 22;
-    } flags_1E4;
-} Ov000Dialog22E1360;
-
-typedef struct Ov000DialogFieldFlagsCB0 {
-    u32 bits0_5 : 6;
-    u32 bit6 : 1;
-    u32 bits7_9 : 3;
-    u32 bits10_13 : 4;
-    u32 rest : 18;
-} Ov000DialogFieldFlagsCB0;
-
-typedef struct Ov000Dialog2182260 {
-    /* 0x00 */ u8 unk_00[0x88];
-    /* 0x88 */ s16 speakerActorIdx;
-} Ov000Dialog2182260;
-
-typedef struct Ov000DialogActor {
-    /* 0x00 */ u8 unk_00[0xA8];
-    /* 0xA8 */ struct {
-        u32 bits0_4 : 5;
-        u32 bit5 : 1;
-        u32 bits6_9 : 4;
-        u32 bit10 : 1;
-        u32 bits11_23 : 13;
-        u32 bit24 : 1;
-        u32 rest : 7;
-    } flags_A8;
-} Ov000DialogActor;
-
 typedef struct Ov000Dialog2184660 {
     /* 0x000 */ u8 unk_000[0xEFC];
     /* 0xEFC */ u32 frameCounter;
@@ -189,11 +96,6 @@ typedef struct Ov000Dialog2184460 {
         u16 rest : 14;
     } flags_E8;
 } Ov000Dialog2184460;
-
-typedef struct Ov000Dialog2183660 {
-    /* 0x000 */ u8 unk_000[0xDA4];
-    /* 0xDA4 */ void *unk_DA4;
-} Ov000Dialog2183660;
 
 typedef struct Ov000Dialog21531AC {
     /* 0x00 */ u8 unk_00[0x18];
@@ -274,7 +176,6 @@ typedef struct Ov000Dialog220A360 {
 } Ov000Dialog220A360;
 
 extern Ov000Dialog21531AC data_021531ac;
-extern Ov000Dialog2183660 data_02183660;
 extern Ov000SubWindow data_0218387c[18];
 extern Ov000SubTimer data_02184408[18];
 extern Ov000Dialog2184460 data_02184460;
@@ -282,7 +183,7 @@ extern Ov000Dialog2184660 data_02184660;
 extern const u16 *data_ov000_02200300;
 extern u32 data_ov000_02200304;
 extern u16 *data_ov000_02200308;
-extern Ov000Dialog2200360 data_ov000_02200360;
+extern Ov000Dialog2200360 g_FieldHdmaWork;
 extern Ov000Dialog2209360 data_ov000_02209360;
 extern Ov000DialogBuf data_ov000_02209bb0;
 extern Ov000Dialog220A360 data_ov000_0220a360;
@@ -290,15 +191,11 @@ extern Ov000Dialog220AB60 data_ov000_0220ab60;
 extern u8 data_ov000_0220abec[];
 extern Ov000Dialog220AC3C data_ov000_0220ac3c[8];
 extern Ov000DialogCtrl data_ov000_0220ad60;
-extern Ov000DialogState data_ov000_0220ae60;
 extern Ov000DialogLine data_ov000_0220ae94[80];
 extern Ov000DialogVramCtrl data_ov000_0220b360;
 extern Ov000DialogSlot data_ov000_0220b614[13];
 extern Ov000DialogQueue data_ov000_0220b960;
 extern u8 data_ov000_0220ba4c[];
-extern Ov000Dialog2217660 data_ov000_02217660;
-extern Ov000Dialog222DE60 data_ov000_0222de60;
-extern Ov000Dialog22E1360 g_FieldMapRenderState;
 
 extern u16 func_02004048(u16 ch);
 extern u16 func_02004064(u16 ch);
@@ -313,8 +210,8 @@ extern void DialogChoice_ExpandSlot(Ov000DialogLine *line);
 extern u16 *Dialog_ExpandTag(u16 tag, const u16 *src, u16 *dst);
 extern void Dialog_ExpandText(Ov000SubWindow *win, const u16 *msg);
 extern void func_ov000_021ce678(s32 arg0);
-extern Ov000DialogActor *func_ov000_021e8194(u16 index);
-extern void func_ov000_021e8344(Ov000DialogActor *actor, u16 arg1);
+extern FieldActor *func_ov000_021e8194(u16 index);
+extern void func_ov000_021e8344(FieldActor *actor, u16 arg1);
 extern void func_ov000_021eb1c8(void);
 extern void func_ov000_021ed688(void *arg0);
 
@@ -332,23 +229,23 @@ void func_ov000_021ca220(void);
 void Dialog_ResetState(void);
 
 void Dialog_ResetState(void) {
-    if (data_ov000_0220ae60.flags_30.bits.bit11) {
-        data_ov000_02217660.flags_82 |= 0x40;
+    if (g_FieldDialogueState.flags_30.bits.bit11) {
+        g_FieldDialogRenderState.flags_82.raw |= 0x40;
     } else {
         func_ov000_021a10f8();
     }
-    data_ov000_0220ae60.flags_30.bits.bit0 = 0;
-    data_ov000_0220ae60.unk_28 = 0x48;
-    data_ov000_0220ae60.unk_2A = 0x7E;
-    data_ov000_0220ae60.unk_2C = 0;
-    data_ov000_0220ae60.unk_2E = 0x10;
-    data_ov000_02217660.unk_7A = 0;
-    if (data_ov000_0220ae60.flags_30.bits.bit3 &&
-        data_ov000_0220ae60.flags_30.bits.bits8_9 == 1 &&
-        data_ov000_0220ae60.flags_30.bits.bit11) {
-        data_ov000_0220ae60.flags_30.raw |= 0x1000;
+    g_FieldDialogueState.flags_30.bits.bit0 = 0;
+    g_FieldDialogueState.unk_28 = 0x48;
+    g_FieldDialogueState.unk_2A = 0x7E;
+    g_FieldDialogueState.unk_2C = 0;
+    g_FieldDialogueState.unk_2E = 0x10;
+    g_FieldDialogRenderState.unk_7A = 0;
+    if (g_FieldDialogueState.flags_30.bits.bit3 &&
+        g_FieldDialogueState.flags_30.bits.bits8_9 == 1 &&
+        g_FieldDialogueState.flags_30.bits.bit11) {
+        g_FieldDialogueState.flags_30.raw |= 0x1000;
     }
-    g_FieldMapRenderState.flags_1E4.bit9 = data_ov000_0222de60.flags_8C.bit0;
+    g_FieldMapRenderState.flags_1E4.bits.bit9 = g_FieldOverlayFlagA.flags_8C.bit0;
 }
 
 void func_ov000_021ca220(void) {
@@ -357,14 +254,14 @@ void func_ov000_021ca220(void) {
 }
 
 void Dialog_ResetSpeakerActor(void) {
-    Ov000DialogActor *actor;
+    FieldActor *actor;
 
-    if (((Ov000Dialog2182260 *)data_02182260)->speakerActorIdx < 0) {
+    if (g_FieldEventState.speakerActorIdx < 0) {
         return;
     }
-    actor = func_ov000_021e8194((u16)((Ov000Dialog2182260 *)data_02182260)->speakerActorIdx);
+    actor = func_ov000_021e8194((u16)g_FieldEventState.speakerActorIdx);
     actor->flags_A8.bit24 = 0;
-    if (!((Ov000DialogFieldFlagsCB0 *)&g_FieldState.flags_CB0)->bit6) {
+    if (!g_FieldState.flags_CB0.bits.bit6) {
         return;
     }
     if (!actor->flags_A8.bit10) {
@@ -373,7 +270,7 @@ void Dialog_ResetSpeakerActor(void) {
     if (actor->flags_A8.bit5) {
         return;
     }
-    func_ov000_021e8344(actor, ((Ov000DialogFieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits10_13);
+    func_ov000_021e8344(actor, g_FieldState.flags_CB0.bits.bits10_13);
 }
 
 void Dialog_UpdateLines(void) {
@@ -424,7 +321,7 @@ void Dialog_UpdateLines(void) {
     if (HW_DivMod(data_02184660.frameCounter, data_ov000_0220b960.unk_62) == 0) {
         data_ov000_0220b960.unk_66++;
     }
-    data_ov000_02200360.unk_24 = data_ov000_0220b960.unk_66;
+    g_FieldHdmaWork.unk_24 = data_ov000_0220b960.unk_66;
 }
 
 Ov000DialogSlot *DialogSlot_Alloc(void) {
@@ -464,7 +361,7 @@ void Dialog_Open(const u16 *msg) {
     data_ov000_0220ad60.flags_EA.bit0 = 0;
     data_ov000_0220ad60.flags_EA.bit1 = 0;
     data_ov000_0220ad60.flags_EA.bit2 = 0;
-    data_ov000_0220ae60.flags_30.bits.bit0 = 1;
+    g_FieldDialogueState.flags_30.bits.bit0 = 1;
     data_ov000_0220ad60.flags_EA.bit3 = 0;
     data_ov000_0220ab60.unk_5C = 0xFFFF;
     data_ov000_02200304 = 0;
@@ -476,26 +373,26 @@ void Dialog_Open(const u16 *msg) {
     data_ov000_0220ad60.flags_EA.bit4 = 0;
     func_ov000_0219d988(data_ov000_0220ba4c);
 
-    data_ov000_02217660.flags_82 &= ~0x10;
-    data_ov000_02217660.unk_80 = 0;
-    switch (data_ov000_0220ae60.flags_30.bits.bits13_14) {
+    g_FieldDialogRenderState.flags_82.raw &= ~0x10;
+    g_FieldDialogRenderState.unk_80 = 0;
+    switch (g_FieldDialogueState.flags_30.bits.bits13_14) {
         case 0:
         case 1:
-            data_ov000_0220ae60.unk_28 = 0x18;
-            data_ov000_0220ae60.unk_2A = 0x7E;
+            g_FieldDialogueState.unk_28 = 0x18;
+            g_FieldDialogueState.unk_2A = 0x7E;
             var_r5 = 1;
             var_r4 = 0;
             break;
         case 2:
         case 3:
-            data_ov000_0220ae60.unk_28 = 0x18;
-            data_ov000_0220ae60.unk_2A = 0x7E;
+            g_FieldDialogueState.unk_28 = 0x18;
+            g_FieldDialogueState.unk_2A = 0x7E;
             var_r5 = 2;
             var_r4 = 1;
             break;
     }
 
-    if (data_ov000_0220ae60.flags_30.bits.bit12) {
+    if (g_FieldDialogueState.flags_30.bits.bit12) {
         data_ov000_0220ad60.unk_F0 = var_r5;
         data_ov000_0220ad60.unk_EC = data_ov000_0220ad60.unk_F0;
     } else {
@@ -505,32 +402,32 @@ void Dialog_Open(const u16 *msg) {
         data_ov000_0220ad60.unk_F2 = data_ov000_0220ad60.unk_EE;
     }
 
-    data_ov000_0220ae60.flags_30.bits.bit1 = 0;
-    data_ov000_0220ae60.flags_30.bits.bit2 = 0;
-    data_ov000_0220ae60.unk_12 = 1;
-    data_ov000_0220ae60.flags_30.bits.bit3 = 0;
-    data_ov000_0220ae60.unk_08 = 5;
-    data_ov000_0220ae60.flags_30.bits.bit4 = 0;
+    g_FieldDialogueState.flags_30.bits.bit1 = 0;
+    g_FieldDialogueState.flags_30.bits.bit2 = 0;
+    g_FieldDialogueState.unk_12 = 1;
+    g_FieldDialogueState.flags_30.bits.bit3 = 0;
+    g_FieldDialogueState.unk_08 = 5;
+    g_FieldDialogueState.flags_30.bits.bit4 = 0;
     data_ov000_0220a360.unk_B0C = 0;
-    data_ov000_0220ae60.unk_10 = 0xD;
-    data_ov000_0220ae60.flags_30.bits.bit5 = 0;
-    data_ov000_0220ae60.unk_04 = 0;
-    data_ov000_0220ae60.unk_16 = 0;
-    data_ov000_0220ae60.flags_30.bits.bit6 = 0;
-    data_ov000_0220ae60.unk_18 = 0;
-    data_ov000_0220ae60.unk_1A = 0;
-    data_ov000_0220ae60.flags_30.bits.bit7 = 0;
-    data_ov000_0220ae60.unk_1C = 0;
-    data_ov000_0220ae60.unk_1E = 0;
-    data_ov000_0220ae60.flags_30.bits.bit11 = 0;
-    data_ov000_0220ae60.unk_06 = -1;
-    data_ov000_0220ae60.flags_30.bits.bit12 = 0;
+    g_FieldDialogueState.unk_10 = 0xD;
+    g_FieldDialogueState.flags_30.bits.bit5 = 0;
+    g_FieldDialogueState.waitTimer = 0;
+    g_FieldDialogueState.unk_16 = 0;
+    g_FieldDialogueState.flags_30.bits.bit6 = 0;
+    g_FieldDialogueState.unk_18 = 0;
+    g_FieldDialogueState.unk_1A = 0;
+    g_FieldDialogueState.flags_30.bits.bit7 = 0;
+    g_FieldDialogueState.unk_1C = 0;
+    g_FieldDialogueState.unk_1E = 0;
+    g_FieldDialogueState.flags_30.bits.bit11 = 0;
+    g_FieldDialogueState.unk_06 = -1;
+    g_FieldDialogueState.flags_30.bits.bit12 = 0;
     DialogBuf_ApplyTextSpeed(&data_ov000_02209bb0);
 
     i = 0;
     do {
         data_ov000_0220ac3c[i].flags_00.bit0 = 0;
-        data_ov000_02200360.unk_A8D6[i].unk_00 = i;
+        g_FieldHdmaWork.unk_A8D6[i].unk_00 = i;
         i++;
     } while (i < 8);
 
@@ -587,7 +484,7 @@ void SubWindow_Open(const u16 *msg, u16 arg1, u32 frames, s32 arg3) {
     win->unk_90 = data_02184460.unk_CC;
     win->unk_92 = data_02184460.unk_CE;
     if (data_02183660.unk_DA4 == NULL) {
-        data_02183660.unk_DA4 = win;
+        data_02183660.unk_DA4 = (FieldBubbleSubA *)win;
     } else {
         win->flags_A0.bit1 = 1;
     }

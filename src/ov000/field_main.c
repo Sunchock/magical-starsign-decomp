@@ -11,39 +11,8 @@ typedef union FieldBitFlags {
     } bits;
 } FieldBitFlags;
 
-typedef struct FieldMapRenderState {
-    u8 unk_00[0x1E4];
-    u32 flags_1E4;
-} FieldMapRenderState;
-
-typedef struct FieldWorkState {
-    u8 unk_00[0x90C];
-    union {
-        u32 raw;
-        struct {
-            u32 unk_0 : 31;
-            u32 bit31 : 1;
-        } bits;
-    } flags_90C;
-} FieldWorkState;
-
-typedef struct FieldSubState {
-    u8 unk_00[0xA64];
-    FieldBitFlags flags_A64;
-} FieldSubState;
-
-typedef struct FieldActor {
-    s16 x;
-    s16 y;
-    u8 unk_04[0x6E];
-    u16 dir;
-} FieldActor;
-
-extern FieldWorkState data_ov000_02385360;
-extern FieldMapRenderState g_FieldMapRenderState;
-extern FieldSubState data_02187660;
-extern u16 data_ov000_02200360[];
-extern u8 data_ov000_02209a70[];
+extern u16 g_FieldHdmaWork[];
+extern u8 g_FieldTouchState[];
 extern u16 data_02072ef0[];
 
 extern void Heap_Init(void);
@@ -157,7 +126,7 @@ void func_ov000_021973c4(void) {
 }
 
 void func_ov000_0219736c(void) {
-    g_FieldMapRenderState.flags_1E4 &= ~0x40000U;
+    g_FieldMapRenderState.flags_1E4.raw &= ~0x40000U;
     Field_DisableIrq();
     func_020161b4(2);
     func_02014390(1);
@@ -172,8 +141,8 @@ void func_ov000_02197328(void) {
 }
 
 void func_ov000_021972c4(void) {
-    if (data_ov000_02385360.flags_90C.bits.bit31) {
-        data_ov000_02385360.flags_90C.bits.bit31 = 0;
+    if (g_FieldWorkState.flags_90C.bits.bit31) {
+        g_FieldWorkState.flags_90C.bits.bit31 = 0;
         Field_DisableIrq();
         func_020162b8(2, func_ov011_01ffeec0);
         Field_EnableIrq();
@@ -212,7 +181,7 @@ void Field_Main(void) {
         func_ov000_0219ca30();
         g_FieldWarpState.unk_8C = 0;
         *(u16 *)&g_FieldScriptArchiveState.mapBytecodeOffset = 0;
-        g_FieldState.flags_CB0 &= ~1U;
+        g_FieldState.flags_CB0.raw &= ~1U;
         Field_LoadMapScriptsAndDialogues();
         Script_StartEvent(0);
         break;
@@ -238,8 +207,8 @@ void func_ov000_02197100(void) {
         actor = func_ov000_021e8194(i);
         g_GameState.partyPosX[i] = actor->x >> 4;
         g_GameState.partyPosY[i] = actor->y >> 4;
-        if ((actor->dir >> 3) < 5) {
-            g_GameState.partyDir[i] = actor->dir & 7;
+        if ((actor->unk_72 >> 3) < 5) {
+            g_GameState.partyDir[i] = actor->unk_72 & 7;
         } else {
             g_GameState.partyDir[i] = 0;
         }
@@ -258,17 +227,17 @@ void func_ov000_02196f9c(void) {
     func_ov000_0219744c();
     func_ov000_02197408();
     func_ov000_02199b4c(g_FieldMapState.mapId);
-    data_ov000_02200360[0x1C] = 0;
-    data_ov000_02200360[0x1E] = 0;
-    data_ov000_02200360[0x1D] = 0;
+    g_FieldHdmaWork[0x1C] = 0;
+    g_FieldHdmaWork[0x1E] = 0;
+    g_FieldHdmaWork[0x1D] = 0;
     warpFlags = (FieldBitFlags *)&g_FieldWarpState.flags_12C;
-    data_ov000_02200360[0] = g_FieldWarpState.unk_EC;
-    data_ov000_02200360[1] = g_FieldWarpState.unk_EE;
-    data_ov000_02200360[2] = g_FieldWarpState.unk_F0;
+    g_FieldHdmaWork[0] = g_FieldWarpState.unk_EC;
+    g_FieldHdmaWork[1] = g_FieldWarpState.unk_EE;
+    g_FieldHdmaWork[2] = g_FieldWarpState.unk_F0;
     if (warpFlags->bits.bit0) {
-        data_ov000_02200360[0x32] = g_FieldWarpState.unk_F2;
-        data_ov000_02200360[0x33] = g_FieldWarpState.unk_F4;
-        data_ov000_02200360[0x34] = g_FieldWarpState.unk_F6;
+        g_FieldHdmaWork[0x32] = g_FieldWarpState.unk_F2;
+        g_FieldHdmaWork[0x33] = g_FieldWarpState.unk_F4;
+        g_FieldHdmaWork[0x34] = g_FieldWarpState.unk_F6;
     }
 
     fieldFlags = (FieldBitFlags *)&g_FieldState.flags_CB0;
@@ -291,7 +260,7 @@ void func_ov000_02196f9c(void) {
     do {
         func_ov000_02196f2c();
         func_ov000_021b3fa0();
-    } while (!data_02187660.flags_A64.bits.bit0);
+    } while (!g_FieldSubState.flags_A64.bits.bit0);
 
     func_ov000_021973c4();
     func_ov000_02197328();
@@ -300,13 +269,13 @@ void func_ov000_02196f9c(void) {
 }
 
 void func_ov000_02196f2c(void) {
-    data_02187660.flags_A64.bits.bit1 = 1;
-    func_02002d00(data_ov000_02209a70);
-    while (!data_02187660.flags_A64.bits.bit0) {
+    g_FieldSubState.flags_A64.bits.bit1 = 1;
+    func_02002d00(g_FieldTouchState);
+    while (!g_FieldSubState.flags_A64.bits.bit0) {
         Field_UpdateFrame();
         func_020029c8();
         func_ov000_02199abc();
     }
-    func_02002cfc(data_ov000_02209a70);
-    data_02187660.flags_A64.bits.bit1 = 0;
+    func_02002cfc(g_FieldTouchState);
+    g_FieldSubState.flags_A64.bits.bit1 = 0;
 }

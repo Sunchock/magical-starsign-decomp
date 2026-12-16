@@ -4,24 +4,6 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Ov000FieldStateCB0 {
-    /* 0x000 */ u8 unk_00[0xCB0];
-    /* 0xCB0 */ struct {
-        u32 unk_0_19 : 20;
-        u32 bit20 : 1;
-        u32 bit21 : 1;
-        u32 rest : 10;
-    } flags_CB0;
-} Ov000FieldStateCB0;
-
-typedef struct Ov000Unk217D760 {
-    /* 0x00 */ u8 unk_00[0xF4];
-    /* 0xF4 */ u16 unk_F4;
-    /* 0xF6 */ u8 unk_F6[0x06];
-    /* 0xFC */ s16 unk_FC;
-    /* 0xFE */ s16 unk_FE;
-} Ov000Unk217D760;
-
 typedef struct Ov000CamPos {
     s16 x;
     s16 y;
@@ -32,8 +14,7 @@ typedef struct Ov000ActorCam {
     /* 0x64 */ u16 unk_64;
 } Ov000ActorCam;
 
-extern Ov000Unk217D760 data_0217d760;
-extern vu16 data_ov000_02200360[];
+extern vu16 g_FieldHdmaWork[];
 
 extern void MapLayerBankB_GetActiveScrollPos(Ov000CamPos *outPos);
 extern void MapLayerBankA_GetActiveScrollPos(Ov000CamPos *outPos);
@@ -66,11 +47,11 @@ s32 func_ov000_021bdd34(s32 *args);
 
 s32 func_ov000_021be9d4(void) {
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        g_FieldState.flags_CB0 &= ~0x200000;
+        g_FieldState.flags_CB0.raw &= ~0x200000;
     } else {
-        g_FieldState.flags_CB0 &= ~0x100000;
+        g_FieldState.flags_CB0.raw &= ~0x100000;
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            g_FieldState.flags_CB0 &= ~0x200000;
+            g_FieldState.flags_CB0.raw &= ~0x200000;
         }
     }
     return 0;
@@ -140,8 +121,8 @@ s32 ScriptSys_SetCameraOffset(s32 *args) {
     } else {
         MapLayerBankA_GetActiveScrollPos(&pos);
     }
-    data_0217d760.unk_FC = arg1 - pos.x;
-    data_0217d760.unk_FE = arg0 - pos.y;
+    g_FieldTransitionState.unk_FC = arg1 - pos.x;
+    g_FieldTransitionState.unk_FE = arg0 - pos.y;
     g_FieldFadeState.flags_1A.bits.bit6 = 1;
     return 0;
 }
@@ -161,7 +142,7 @@ s32 ScriptSys_SetCameraTargetActor(s32 *args) {
             return 0;
         }
     }
-    data_0217d760.unk_F4 = actor->unk_64;
+    g_FieldTransitionState.unk_F4 = actor->unk_64;
     g_FieldFadeState.flags_1A.bits.bit6 = 0;
     return 0;
 }
@@ -281,13 +262,13 @@ s32 ScriptSys_SetBlendControl(s32 *args) {
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         g_FieldCtrlState.unk_F2 = arg1 | (arg2 << 6) | (arg0 << 8);
-        data_ov000_02200360[0x32] = g_FieldCtrlState.unk_F2;
+        g_FieldHdmaWork[0x32] = g_FieldCtrlState.unk_F2;
     } else {
         g_FieldCtrlState.unk_EC = arg1 | (arg2 << 6) | (arg0 << 8);
-        data_ov000_02200360[0] = g_FieldCtrlState.unk_EC;
+        g_FieldHdmaWork[0] = g_FieldCtrlState.unk_EC;
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            g_FieldCtrlState.unk_F2 = data_ov000_02200360[0];
-            data_ov000_02200360[0x32] = g_FieldCtrlState.unk_F2;
+            g_FieldCtrlState.unk_F2 = g_FieldHdmaWork[0];
+            g_FieldHdmaWork[0x32] = g_FieldCtrlState.unk_F2;
         }
     }
     return 0;
@@ -321,13 +302,13 @@ s32 ScriptSys_SetBlendAlpha(s32 *args) {
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         g_FieldCtrlState.unk_F4 = val1 | (val0 << 8);
-        data_ov000_02200360[0x33] = g_FieldCtrlState.unk_F4;
+        g_FieldHdmaWork[0x33] = g_FieldCtrlState.unk_F4;
     } else {
         g_FieldCtrlState.unk_EE = val1 | (val0 << 8);
-        data_ov000_02200360[1] = g_FieldCtrlState.unk_EE;
+        g_FieldHdmaWork[1] = g_FieldCtrlState.unk_EE;
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            g_FieldCtrlState.unk_F4 = data_ov000_02200360[1];
-            data_ov000_02200360[0x33] = g_FieldCtrlState.unk_F4;
+            g_FieldCtrlState.unk_F4 = g_FieldHdmaWork[1];
+            g_FieldHdmaWork[0x33] = g_FieldCtrlState.unk_F4;
         }
     }
     return 0;
@@ -349,17 +330,17 @@ void ScriptSys_SetBlendBrightness(s32 *args) {
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         g_FieldCtrlState.unk_F6 = val;
-        data_ov000_02200360[0x34] = g_FieldCtrlState.unk_F6;
+        g_FieldHdmaWork[0x34] = g_FieldCtrlState.unk_F6;
         return;
     }
     g_FieldCtrlState.unk_F0 = val;
-    data_ov000_02200360[2] = g_FieldCtrlState.unk_F0;
+    g_FieldHdmaWork[2] = g_FieldCtrlState.unk_F0;
     if (!g_FieldCtrlState.flags_12C.bits.bit0) {
         return;
     }
     if (g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-        g_FieldCtrlState.unk_F6 = data_ov000_02200360[2];
-        data_ov000_02200360[0x34] = g_FieldCtrlState.unk_F6;
+        g_FieldCtrlState.unk_F6 = g_FieldHdmaWork[2];
+        g_FieldHdmaWork[0x34] = g_FieldCtrlState.unk_F6;
     }
 }
 

@@ -50,7 +50,7 @@ typedef s32 (*ScriptSyscallFunc)(s32 *args);
 
 extern ScriptVMPcHolder g_ScriptVMPcHolder;
 extern ScriptVMContext g_ScriptVM;
-extern s32 data_02182340[];
+extern s32 g_ScriptVMVars[];
 extern u16 data_021832e0[];
 extern ScriptArchiveState data_ov000_02342360;
 extern DialogueArchiveState data_ov000_02360360;

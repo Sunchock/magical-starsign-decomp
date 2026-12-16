@@ -43,10 +43,10 @@ typedef struct Ov000FrameCounterState {
     /* 0xEFC */ u32 frameCounter;
 } Ov000FrameCounterState;
 
-extern BgLayerAnim data_0217d6fc[3];
-extern BgLayerAnim data_0217d7a4[3];
+extern BgLayerAnim g_BgLayerBankA[3];
+extern BgLayerAnim g_BgLayerBankB[3];
 extern Ov000FrameCounterState data_02184660;
-extern vu16 data_ov000_02200360[];
+extern vu16 g_FieldHdmaWork[];
 extern u8 data_ov000_021f84a0[];
 extern u8 data_ov000_021f84a8[];
 extern u8 data_ov000_021f84b0[];
@@ -103,8 +103,8 @@ void MapLayerBankA_SetShakeOffset(u16 layer, u16 period, u16 ampX, u16 ampY) {
         x = ampX;
         y = ampY;
     }
-    data_0217d6fc[layer].shakeX = x;
-    data_0217d6fc[layer].shakeY = y;
+    g_BgLayerBankA[layer].shakeX = x;
+    g_BgLayerBankA[layer].shakeY = y;
 }
 
 /* 0x021bb290 */
@@ -119,8 +119,8 @@ void MapLayerBankB_SetShakeOffset(u16 layer, u16 period, u16 ampX, u16 ampY) {
         x = ampX;
         y = ampY;
     }
-    data_0217d7a4[layer].shakeX = x;
-    data_0217d7a4[layer].shakeY = y;
+    g_BgLayerBankB[layer].shakeX = x;
+    g_BgLayerBankB[layer].shakeY = y;
 }
 
 /* 0x021bb1d8 */
@@ -129,8 +129,8 @@ void MapLayer_UpdateBlendPingPong(u16 duration, u16 counter, u16 startVal, u16 e
     u16 val;
 
     if (startVal == endVal) {
-        data_ov000_02200360[0x20] = startVal;
-        data_ov000_02200360[0x1F] = data_ov000_02200360[0x20];
+        g_FieldHdmaWork[0x20] = startVal;
+        g_FieldHdmaWork[0x1F] = g_FieldHdmaWork[0x20];
         return;
     }
 
@@ -140,13 +140,13 @@ void MapLayer_UpdateBlendPingPong(u16 duration, u16 counter, u16 startVal, u16 e
     } else {
         val = Math_LerpAlt(endVal, startVal, t, duration);
     }
-    data_ov000_02200360[0x20] = val;
-    data_ov000_02200360[0x1F] = data_ov000_02200360[0x20];
+    g_FieldHdmaWork[0x20] = val;
+    g_FieldHdmaWork[0x1F] = g_FieldHdmaWork[0x20];
 }
 
 /* 0x021bb160 */
 void MapLayerBankA_StartDirectionalScroll(u16 layer, u16 angle, u16 speedIdx, u16 mult) {
-    BgLayerAnim *anim = &data_0217d6fc[layer];
+    BgLayerAnim *anim = &g_BgLayerBankA[layer];
 
     if (anim->scrollTimer == 0) {
         u8 dur = data_ov000_021f84b0[speedIdx];
@@ -163,7 +163,7 @@ void MapLayerBankA_StartDirectionalScroll(u16 layer, u16 angle, u16 speedIdx, u1
 
 /* 0x021bb0e8 */
 void MapLayerBankB_StartDirectionalScroll(u16 layer, u16 angle, u16 speedIdx, u16 mult) {
-    BgLayerAnim *anim = &data_0217d7a4[layer];
+    BgLayerAnim *anim = &g_BgLayerBankB[layer];
 
     if (anim->scrollTimer == 0) {
         u8 dur = data_ov000_021f84a0[speedIdx];
@@ -181,7 +181,7 @@ void MapLayerBankB_StartDirectionalScroll(u16 layer, u16 angle, u16 speedIdx, u1
 /* 0x021baf90 */
 void MapLayerBankA_StartScrollInterpAbs(u16 layer, u16 duration, Vec2s *targetPos) {
     MapSlotInfo *slot = &g_MapSlotBankA[layer];
-    BgLayerAnim *anim = &data_0217d6fc[layer];
+    BgLayerAnim *anim = &g_BgLayerBankA[layer];
     Vec2s curPos;
     u16 dim;
     u16 div;
@@ -218,7 +218,7 @@ void MapLayerBankA_StartScrollInterpAbs(u16 layer, u16 duration, Vec2s *targetPo
 /* 0x021bae38 */
 void MapLayerBankB_StartScrollInterpAbs(u16 layer, u16 duration, Vec2s *targetPos) {
     MapSlotInfo *slot = &g_MapSlotBankB[layer];
-    BgLayerAnim *anim = &data_0217d7a4[layer];
+    BgLayerAnim *anim = &g_BgLayerBankB[layer];
     Vec2s curPos;
     u16 dim;
     u16 div;
@@ -254,7 +254,7 @@ void MapLayerBankB_StartScrollInterpAbs(u16 layer, u16 duration, Vec2s *targetPo
 
 /* 0x021bad38 */
 void MapLayerBankA_StartScrollInterpRel(u16 layer, u16 duration, Vec2s *deltaPos) {
-    BgLayerAnim *anim = &data_0217d6fc[layer];
+    BgLayerAnim *anim = &g_BgLayerBankA[layer];
 
     if (duration == 0) {
         Vec2s pos;
@@ -286,7 +286,7 @@ void MapLayerBankA_StartScrollInterpRel(u16 layer, u16 duration, Vec2s *deltaPos
 
 /* 0x021bac38 */
 void MapLayerBankB_StartScrollInterpRel(u16 layer, u16 duration, Vec2s *deltaPos) {
-    BgLayerAnim *anim = &data_0217d7a4[layer];
+    BgLayerAnim *anim = &g_BgLayerBankB[layer];
 
     if (duration == 0) {
         Vec2s pos;

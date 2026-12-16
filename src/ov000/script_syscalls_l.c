@@ -4,11 +4,6 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Ov000Unk217D760 {
-    /* 0x00 */ u8 unk_00[0xF0];
-    /* 0xF0 */ u16 unk_F0;
-} Ov000Unk217D760;
-
 typedef struct Ov000Unk217D732Entry {
     /* 0x00 */ u16 bit0 : 1;
     u16 bit1 : 1;
@@ -16,18 +11,6 @@ typedef struct Ov000Unk217D732Entry {
     u16 rest : 13;
     /* 0x02 */ u8 unk_02[0x36];
 } Ov000Unk217D732Entry;
-
-typedef struct Ov000Unk2182260 {
-    /* 0x00 */ u8 unk_00[0x9E];
-    /* 0x9E */ u16 unk_9E;
-    /* 0xA0 */ u16 unk_A0;
-    /* 0xA2 */ u16 unk_A2;
-} Ov000Unk2182260;
-
-typedef struct Ov000Unk2183660 {
-    /* 0x00 */ u8 unk_00[0xC6];
-    /* 0xC6 */ u16 unk_C6;
-} Ov000Unk2183660;
 
 typedef struct Ov000Unk2183760 {
     /* 0x00 */ u8 unk_00[0x14];
@@ -38,41 +21,14 @@ typedef struct Ov000Unk2183760 {
     } flags_14;
 } Ov000Unk2183760;
 
-typedef struct Ov000Unk22E1360 {
-    /* 0x000 */ u8 unk_00[0x1E4];
-    /* 0x1E4 */ u32 flags_1E4;
-} Ov000Unk22E1360;
-
-typedef struct Ov000MapEntry {
-    /* 0x00 */ u32 unk_0_23 : 24;
-    /* 0x00 */ u32 unk_24_25 : 2;
-    /* 0x00 */ u32 unk_26_31 : 6;
-} Ov000MapEntry;
-
-typedef struct Ov000ActorData {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u8 unk_02[0x04];
-    /* 0x06 */ u16 unk_06;
-    /* 0x08 */ u8 unk_08[0x04];
-    /* 0x0C */ u16 unk_0C;
-} Ov000ActorData;
-
-typedef struct Ov000Actor {
-    /* 0x00 */ u8 unk_00[0x54];
-    /* 0x54 */ Ov000ActorData *unk_54;
-} Ov000Actor;
-
 extern u16 g_Inventory[];
 extern u8 data_0215367c[];
-extern Ov000Unk217D732Entry data_0217d732[];
-extern Ov000Unk217D760 data_0217d760;
-extern Ov000Unk217D732Entry data_0217d7da[];
-extern Ov000Unk2183660 data_02183660;
+extern Ov000Unk217D732Entry g_BgLayerBankAFlags[];
+extern Ov000Unk217D732Entry g_BgLayerBankBFlags[];
 extern Ov000Unk2183760 data_02183760;
-extern u8 data_0218494c[];
+extern u8 g_FieldSubPalBackup[];
 extern u8 data_ov000_02204f44[];
-extern u8 data_ov000_02209644[];
-extern Ov000Unk22E1360 g_FieldMapRenderState;
+extern u8 g_FieldSubPalWork[];
 extern s32 data_ov000_022e1554[];
 
 extern void Mem_Copy(const void *src, void *dst, s32 size);
@@ -83,7 +39,7 @@ extern void Field_OpenOverlaySubMenu(void);
 extern void Field_EnterMenu(void);
 extern void func_ov000_0219736c(s32 arg0);
 extern void func_ov000_021988dc(s32 *arg0);
-extern Ov000MapEntry *func_ov000_021b5bbc(u16 mapId);
+extern FieldMapEntry *func_ov000_021b5bbc(u16 mapId);
 extern u16 Map_GetEffectiveLightDarkPhase(void);
 extern void Field_ApplyLightDarkTransition(void);
 extern u16 func_ov000_021b8588(u16 index);
@@ -101,7 +57,7 @@ extern s32 ScriptSys_WarpToCoords(s32 *args);
 extern void func_ov000_021ccca0(void);
 extern void func_ov000_021ccd20(void);
 extern u16 func_ov000_021e7f78(void *actor);
-extern Ov000Actor *func_ov000_021e80b4(s32 index);
+extern FieldActor *func_ov000_021e80b4(s32 index);
 extern void *func_ov000_021e8194(s32 index);
 extern u16 func_ov000_021f2e18(u16 arg0);
 extern void func_ov000_021f3768(u16 arg0, s32 arg1, s32 arg2);
@@ -145,7 +101,7 @@ s32 func_ov000_021c4a58(void) {
 
 s32 func_ov000_021c49d0(void) {
     s32 result;
-    u16 unk9E = ((Ov000Unk2182260 *)data_02182260)->unk_9E;
+    u16 unk9E = g_FieldEventState.unk_9E;
 
     if (unk9E != 0) {
         u16 count = g_Inventory[unk9E];
@@ -153,7 +109,7 @@ s32 func_ov000_021c49d0(void) {
             count = 99;
         }
         result = ((s32)count >= 99);
-    } else if (((Ov000Unk2182260 *)data_02182260)->unk_A2 != 0) {
+    } else if (g_FieldEventState.unk_A2 != 0) {
         if (g_GameState.money >= 999999) {
             result = 3;
         } else {
@@ -167,8 +123,8 @@ s32 func_ov000_021c49d0(void) {
 }
 
 s32 func_ov000_021c4950(s32 *args) {
-    Ov000Actor *actor = func_ov000_021e80b4(func_ov000_021bbe8c(args, 0));
-    Ov000ActorData *data;
+    FieldActor *actor = func_ov000_021e80b4(func_ov000_021bbe8c(args, 0));
+    FieldActorSub *data;
     s32 res;
 
     if (actor == NULL) {
@@ -205,7 +161,7 @@ s32 func_ov000_021c478c(s32 *args) {
     u16 arg2;
     u16 arg1;
     u16 arg0;
-    Ov000Actor *actor;
+    FieldActor *actor;
 
     if (!g_FieldGfxState.flags_00.bits.bit29) {
         return 0;
@@ -246,7 +202,7 @@ s32 func_ov000_021c478c(s32 *args) {
     }
 
     (*g_ScriptVMPcHolder.pcPtr)--;
-    data_02182340[g_ScriptVM.sp] = data_02182340[g_ScriptVM.sp - 4];
+    g_ScriptVMVars[g_ScriptVM.sp] = g_ScriptVMVars[g_ScriptVM.sp - 4];
     g_ScriptVM.sp += 4;
     return 1;
 }
@@ -271,7 +227,7 @@ s32 func_ov000_021c4498(s32 *args) {
         func_ov000_021f3768(arg1 - 3, 0, 0);
         if (((ScriptVMContextBits *)&g_ScriptVM)->state == 4) {
             func_ov000_021988dc(data_ov000_022e1554);
-            Mem_Copy(data_ov000_02209644, data_0218494c, 0x400);
+            Mem_Copy(g_FieldSubPalWork, g_FieldSubPalBackup, 0x400);
         }
         break;
     case 1:
@@ -291,13 +247,13 @@ s32 func_ov000_021c4498(s32 *args) {
             }
             pos2.x = pos1.x;
             MapLayerBankB_SetScrollAll(&pos2);
-            g_FieldState.flags_CB0 |= 2;
+            g_FieldState.flags_CB0.raw |= 2;
             Field_OpenOverlaySubMenu();
-            g_FieldState.flags_CB0 &= ~2;
+            g_FieldState.flags_CB0.raw &= ~2;
             func_ov000_021ccca0();
         } else if (((ScriptVMContextBits *)&g_ScriptVM)->state == 1) {
             if (savedBits26_27 != 3) {
-                Mem_Zero(data_ov000_02209644, 0x400);
+                Mem_Zero(g_FieldSubPalWork, 0x400);
                 func_020028f0(data_ov000_02204f44);
             }
         }
@@ -314,9 +270,9 @@ s32 func_ov000_021c4498(s32 *args) {
             pos2.x = 0;
             pos2.y = 0;
             MapLayerBankB_SetScrollAll(&pos2);
-            g_FieldState.flags_CB0 |= 2;
+            g_FieldState.flags_CB0.raw |= 2;
             Field_OpenOverlaySubMenu();
-            g_FieldState.flags_CB0 &= ~2;
+            g_FieldState.flags_CB0.raw &= ~2;
             func_ov000_021ccca0();
         }
         break;
@@ -341,9 +297,9 @@ s32 func_ov000_021c4184(s32 *args) {
             if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
                 i = 0;
                 do {
-                    data_0217d7da[i].bit0 = data_0217d732[i].bit0;
-                    data_0217d7da[i].bit1 = data_0217d732[i].bit1;
-                    data_0217d7da[i].bit2 = data_0217d732[i].bit2;
+                    g_BgLayerBankBFlags[i].bit0 = g_BgLayerBankAFlags[i].bit0;
+                    g_BgLayerBankBFlags[i].bit1 = g_BgLayerBankAFlags[i].bit1;
+                    g_BgLayerBankBFlags[i].bit2 = g_BgLayerBankAFlags[i].bit2;
                 } while (++i < 3);
             }
         }
@@ -353,9 +309,9 @@ s32 func_ov000_021c4184(s32 *args) {
         } else {
             MapLayerBankA_SetEnabled((u16)arg1, arg0);
             if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-                data_0217d7da[arg1].bit0 = data_0217d732[arg1].bit0;
-                data_0217d7da[arg1].bit1 = data_0217d732[arg1].bit1;
-                data_0217d7da[arg1].bit2 = data_0217d732[arg1].bit2;
+                g_BgLayerBankBFlags[arg1].bit0 = g_BgLayerBankAFlags[arg1].bit0;
+                g_BgLayerBankBFlags[arg1].bit1 = g_BgLayerBankAFlags[arg1].bit1;
+                g_BgLayerBankBFlags[arg1].bit2 = g_BgLayerBankAFlags[arg1].bit2;
             }
         }
     }
@@ -366,10 +322,10 @@ s32 func_ov000_021c4184(s32 *args) {
     f4 = 0;
     i = 0;
     do {
-        f1 |= data_0217d732[i].bit1;
-        f2 |= data_0217d732[i].bit2;
-        f3 |= data_0217d7da[i].bit1;
-        f4 |= data_0217d7da[i].bit2;
+        f1 |= g_BgLayerBankAFlags[i].bit1;
+        f2 |= g_BgLayerBankAFlags[i].bit2;
+        f3 |= g_BgLayerBankBFlags[i].bit1;
+        f4 |= g_BgLayerBankBFlags[i].bit2;
     } while (++i < 3);
 
     if (f1 != 0 && f2 != 0) {
@@ -389,7 +345,7 @@ s32 func_ov000_021c4184(s32 *args) {
     }
 
     if (f1 == 0 && f2 == 0 && f3 == 0 && f4 == 0) {
-        g_FieldMapRenderState.flags_1E4 |= 0x40000;
+        g_FieldMapRenderState.flags_1E4.raw |= 0x40000;
     }
     return 0;
 }
@@ -425,23 +381,23 @@ s32 func_ov000_021c3f38(s32 *args) {
     }
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        arg5 = data_0217d760.unk_F0;
+        arg5 = g_FieldTransitionState.unk_F0;
         if (arg5 != 2) {
             arg5 = 0;
         }
         Field_PrepareSubWarp(mapId, arg1, (s16)(posX + 8), posY, dir, arg5, 0);
-        g_FieldState.flags_CB0 |= 2;
+        g_FieldState.flags_CB0.raw |= 2;
         Field_OpenOverlaySubMenu();
-        g_FieldState.flags_CB0 &= ~2;
+        g_FieldState.flags_CB0.raw &= ~2;
         func_ov000_021ccca0();
         return 0;
     } else {
-        arg5 = data_0217d760.unk_F0;
+        arg5 = g_FieldTransitionState.unk_F0;
         if (arg5 != 2) {
             arg5 = 0;
         }
         Field_PrepareMainWarp(mapId, arg1, (s16)(posX + 8), posY, dir, arg5, 0);
-        g_FieldState.flags_CB0 |= 2;
+        g_FieldState.flags_CB0.raw |= 2;
         Field_ApplyLightDarkTransition();
         Field_EnterMenu();
         func_ov000_021ccd20();

@@ -5,78 +5,6 @@
 #include "game_state.h"
 #include "gfx.h"
 
-typedef struct Rect16 {
-    s16 x;
-    s16 y;
-    u16 w;
-    u16 h;
-} Rect16;
-
-typedef struct Point16 {
-    s16 x;
-    s16 y;
-} Point16;
-
-typedef struct Ov000SubState {
-    /* 0x000 */ u8 unk_00[0xA64];
-    /* 0xA64 */ union {
-        u32 raw;
-        struct {
-            u32 unk_0_2 : 3;
-            u32 bit3 : 1;
-            u32 rest : 28;
-        } bits;
-    } flags_A64;
-} Ov000SubState;
-
-typedef union Ov000FieldFlagsCB0 {
-    u32 raw;
-    struct {
-        u32 bit0 : 1;
-        u32 bit1 : 1;
-        u32 bit2 : 1;
-        u32 bit3 : 1;
-        u32 bit4 : 1;
-        u32 unk_5_6 : 2;
-        u32 bit7 : 1;
-        u32 bit8 : 1;
-        u32 bit9 : 1;
-        u32 unk_10_13 : 4;
-        u32 bit14 : 1;
-        u32 bit15 : 1;
-        u32 bits16_17 : 2;
-        u32 bits18_19 : 2;
-        u32 bit20 : 1;
-        u32 bit21 : 1;
-        u32 rest : 10;
-    } bits;
-} Ov000FieldFlagsCB0;
-
-typedef struct Ov000Unk2182260 {
-    /* 0x00 */ u8 unk_00[0x68];
-    /* 0x68 */ u16 unk_68;
-    /* 0x6A */ u16 unk_6A;
-    /* 0x6C */ u16 unk_6C;
-    /* 0x6E */ u16 unk_6E;
-    /* 0x70 */ u16 unk_70;
-    /* 0x72 */ u16 unk_72;
-    /* 0x74 */ u16 unk_74;
-    /* 0x76 */ u16 unk_76;
-    /* 0x78 */ u16 unk_78;
-    /* 0x7A */ u16 unk_7A;
-    /* 0x7C */ u16 unk_7C;
-    /* 0x7E */ u16 unk_7E;
-    /* 0x80 */ u16 unk_80;
-    /* 0x82 */ u16 unk_82;
-    /* 0x84 */ u16 unk_84;
-    /* 0x86 */ u16 unk_86;
-    /* 0x88 */ u8 unk_88[0x08];
-    /* 0x90 */ u16 unk_90;
-    /* 0x92 */ u16 unk_92;
-    /* 0x94 */ u8 unk_94[0x04];
-    /* 0x98 */ u16 unk_98;
-} Ov000Unk2182260;
-
 typedef struct Ov000DialogCursor {
     /* 0x00 */ s16 x;
     /* 0x02 */ s16 y;
@@ -110,76 +38,15 @@ typedef struct Ov000DialogChoiceBox {
 
 STATIC_ASSERT(sizeof(Ov000DialogChoiceBox) == 0x4A, Ov000DialogChoiceBox_size);
 
-typedef struct Ov000DialogueState {
-    /* 0x00 */ u8 unk_00[0x18];
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ u16 unk_1A;
-    /* 0x1C */ u16 unk_1C;
-    /* 0x1E */ u16 unk_1E;
-    /* 0x20 */ u16 unk_20;
-    /* 0x22 */ u16 unk_22;
-    /* 0x24 */ u16 unk_24;
-    /* 0x26 */ s16 unk_26;
-    /* 0x28 */ s16 unk_28;
-    /* 0x2A */ s16 unk_2A;
-    /* 0x2C */ s16 unk_2C;
-    /* 0x2E */ s16 unk_2E;
-    /* 0x30 */ struct {
-        u16 bit0 : 1;
-        u16 bit1 : 1;
-        u16 bit2 : 1;
-        u16 bit3 : 1;
-        u16 bit4 : 1;
-        u16 bit5 : 1;
-        u16 bit6 : 1;
-        u16 bit7 : 1;
-        u16 bits8_9 : 2;
-        u16 bit10 : 1;
-        u16 bit11 : 1;
-        u16 bit12 : 1;
-        u16 bits13_14 : 2;
-        u16 bit15 : 1;
-    } flags_30;
-    /* 0x32 */ u8 unk_32[0x58];
-    /* 0x8A */ s16 unk_8A;
-    /* 0x8C */ s16 unk_8C;
-} Ov000DialogueState;
-
-typedef struct Ov000Unk2217660 {
-    /* 0x00 */ u8 unk_00[0x82];
-    /* 0x82 */ struct {
-        u16 unk_0_6 : 7;
-        u16 bit7 : 1;
-        u16 rest : 8;
-    } flags_82;
-} Ov000Unk2217660;
-
-typedef struct Ov000Unk2225A60 {
-    /* 0x00 */ u8 unk_00[0xF8];
-    /* 0xF8 */ struct {
-        u16 bit0 : 1;
-        u16 rest : 15;
-    } flags_F8;
-} Ov000Unk2225A60;
-
-typedef struct Ov000Actor {
-    /* 0x00 */ u8 unk_00[0x6E];
-    /* 0x6E */ u16 unk_6E;
-} Ov000Actor;
-
 extern u8 data_021820fc[];
-extern Ov000SubState data_02187660;
-extern PadState data_ov000_02209a60;
-extern TouchState data_ov000_02209a70;
+extern PadState g_FieldPadState;
+extern TouchState g_FieldTouchState;
 extern Ov000DialogBoxState data_ov000_0220ab60;
 extern u16 data_ov000_0220abbc[];
 extern Ov000DialogCursor data_ov000_0220abec;
 extern Ov000DialogChoiceBox data_ov000_0220abf4[8];
-extern Ov000DialogueState data_ov000_0220ae60;
-extern Ov000Unk2217660 data_ov000_02217660;
-extern Ov000Unk2225A60 data_ov000_02225a60;
 
-extern BOOL Rect16_ContainsPoint(const Rect16 *r, const Point16 *pt);
+extern BOOL Rect16_ContainsPoint(const FieldRect16 *r, const Vec2s *pt);
 extern const u16 *NameTable_GetStringPtr(s32 tableId, u16 index);
 extern const u16 *NameTable_GetPartyOrNpcName(u16 id);
 extern void func_020060fc(s32 ch, s16 seId);
@@ -195,11 +62,11 @@ extern void DialogLabel_AddListA(const u16 *start, const u16 *end, u16 x, u16 y,
 extern void func_ov000_021ca220(void);
 extern void Dialog_ResetState(void);
 extern void func_ov000_021cdc48(void);
-extern void func_ov000_021cf1d4(Ov000Actor *actor, s32 arg1, u16 arg2);
+extern void func_ov000_021cf1d4(FieldActor *actor, s32 arg1, u16 arg2);
 extern void func_ov000_021db170(void *arg0);
 extern void func_ov000_021db2dc(void *arg0);
 extern void func_ov000_021db504(void *arg0);
-extern Ov000Actor *func_ov000_021e8194(u16 index);
+extern FieldActor *func_ov000_021e8194(u16 index);
 extern void func_ov000_021e8480(u16 arg0, u16 arg1, u16 arg2);
 extern void func_ov000_021e84f0(u16 arg0, u16 arg1, u16 arg2);
 extern void func_ov000_021edd20(s32 arg0, u16 arg1, s32 x, s16 y);
@@ -216,49 +83,49 @@ void Dialogue_DrawContinuePrompt(void);
 void Dialogue_DrawSpeakerName(void);
 
 void Field_UpdateDialogueFrame(void) {
-    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit14) {
-        if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bits16_17 != 3) {
+    if (g_FieldState.flags_CB0.bits.bit14) {
+        if (g_FieldState.flags_CB0.bits.bits16_17 != 3) {
             MapLayerBankA_SetAllShakeOffsets(
-                ((Ov000Unk2182260 *)data_02182260)->unk_70,
-                ((Ov000Unk2182260 *)data_02182260)->unk_68,
-                ((Ov000Unk2182260 *)data_02182260)->unk_6A);
+                g_FieldEventState.unk_70,
+                g_FieldEventState.unk_68,
+                g_FieldEventState.unk_6A);
         }
-        if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bits16_17 != 2) {
+        if (g_FieldState.flags_CB0.bits.bits16_17 != 2) {
             func_ov000_021e84f0(
-                ((Ov000Unk2182260 *)data_02182260)->unk_70,
-                ((Ov000Unk2182260 *)data_02182260)->unk_68,
-                ((Ov000Unk2182260 *)data_02182260)->unk_6A);
+                g_FieldEventState.unk_70,
+                g_FieldEventState.unk_68,
+                g_FieldEventState.unk_6A);
         }
     }
-    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit15) {
-        if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bits18_19 != 3) {
+    if (g_FieldState.flags_CB0.bits.bit15) {
+        if (g_FieldState.flags_CB0.bits.bits18_19 != 3) {
             MapLayerBankB_SetAllShakeOffsets(
-                ((Ov000Unk2182260 *)data_02182260)->unk_72,
-                ((Ov000Unk2182260 *)data_02182260)->unk_6C,
-                ((Ov000Unk2182260 *)data_02182260)->unk_6E);
+                g_FieldEventState.unk_72,
+                g_FieldEventState.unk_6C,
+                g_FieldEventState.unk_6E);
         }
-        if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bits18_19 != 2) {
+        if (g_FieldState.flags_CB0.bits.bits18_19 != 2) {
             func_ov000_021e8480(
-                ((Ov000Unk2182260 *)data_02182260)->unk_72,
-                ((Ov000Unk2182260 *)data_02182260)->unk_6C,
-                ((Ov000Unk2182260 *)data_02182260)->unk_6E);
+                g_FieldEventState.unk_72,
+                g_FieldEventState.unk_6C,
+                g_FieldEventState.unk_6E);
         }
     }
-    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit20) {
+    if (g_FieldState.flags_CB0.bits.bit20) {
         MapLayer_UpdateBlendPingPong(
-            ((Ov000Unk2182260 *)data_02182260)->unk_78,
-            ((Ov000Unk2182260 *)data_02182260)->unk_7A,
-            ((Ov000Unk2182260 *)data_02182260)->unk_7C,
-            ((Ov000Unk2182260 *)data_02182260)->unk_7E);
-        ((Ov000Unk2182260 *)data_02182260)->unk_7A++;
+            g_FieldEventState.unk_78,
+            g_FieldEventState.unk_7A,
+            g_FieldEventState.unk_7C,
+            g_FieldEventState.unk_7E);
+        g_FieldEventState.unk_7A++;
     }
-    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit21) {
+    if (g_FieldState.flags_CB0.bits.bit21) {
         MapLayer_UpdateBlendPingPong(
-            ((Ov000Unk2182260 *)data_02182260)->unk_80,
-            ((Ov000Unk2182260 *)data_02182260)->unk_82,
-            ((Ov000Unk2182260 *)data_02182260)->unk_84,
-            ((Ov000Unk2182260 *)data_02182260)->unk_86);
-        ((Ov000Unk2182260 *)data_02182260)->unk_82++;
+            g_FieldEventState.unk_80,
+            g_FieldEventState.unk_82,
+            g_FieldEventState.unk_84,
+            g_FieldEventState.unk_86);
+        g_FieldEventState.unk_82++;
     }
 
     switch (g_FieldGfxState.flags_00.bits.mode) {
@@ -269,12 +136,12 @@ void Field_UpdateDialogueFrame(void) {
     case 2:
         return;
     case 3:
-        if (data_02187660.flags_A64.bits.bit3 && g_FieldGfxState.flags_00.bits.bit29) {
+        if (g_FieldSubState.flags_A64.bits.bit3 && g_FieldGfxState.flags_00.bits.bit29) {
             break;
         }
         /* fallthrough */
     case 4:
-        if (!((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit4) {
+        if (!g_FieldState.flags_CB0.bits.bit4) {
             return;
         }
         break;
@@ -287,7 +154,7 @@ void Field_UpdateDialogueFrame(void) {
         return;
     case 11:
     case 12:
-        if (!data_02187660.flags_A64.bits.bit3 || !g_FieldGfxState.flags_00.bits.bit29) {
+        if (!g_FieldSubState.flags_A64.bits.bit3 || !g_FieldGfxState.flags_00.bits.bit29) {
             return;
         }
         break;
@@ -296,15 +163,15 @@ void Field_UpdateDialogueFrame(void) {
         return;
     }
 
-    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit0) {
-        if (!((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit1) {
+    if (g_FieldState.flags_CB0.bits.bit0) {
+        if (!g_FieldState.flags_CB0.bits.bit1) {
             Field_StepEventState();
-            if (!((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit0 &&
-                ((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit9) {
-                func_ov000_021cf1d4(func_ov000_021e8194(0), 0, ((Ov000Unk2182260 *)data_02182260)->unk_98);
+            if (!g_FieldState.flags_CB0.bits.bit0 &&
+                g_FieldState.flags_CB0.bits.bit9) {
+                func_ov000_021cf1d4(func_ov000_021e8194(0), 0, g_FieldEventState.unk_98);
             }
         }
-        if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit3) {
+        if (g_FieldState.flags_CB0.bits.bit3) {
             func_ov000_021bc770(0);
         }
     } else {
@@ -314,12 +181,12 @@ void Field_UpdateDialogueFrame(void) {
     func_ov000_021db504(data_021820fc);
     func_ov000_021db2dc(data_021820fc);
     func_ov000_021db170(data_021820fc);
-    ((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit7 = 0;
+    g_FieldState.flags_CB0.bits.bit7 = 0;
     g_FieldState.unk_CAC++;
 }
 
 void Field_TickFlaggedMapSlot(void) {
-    if (Script_GetMapSlotFlags(g_FieldMapState.mapId, (u16)(((Ov000Unk2182260 *)data_02182260)->unk_92 + 4), 0x8000) != 0) {
+    if (Script_GetMapSlotFlags(g_FieldMapState.mapId, (u16)(g_FieldEventState.unk_92 + 4), 0x8000) != 0) {
         ((ScriptVMContextBits *)&g_ScriptVM)->b3 = 1;
         Field_StepEventState();
         ((ScriptVMContextBits *)&g_ScriptVM)->b3 = 0;
@@ -327,7 +194,7 @@ void Field_TickFlaggedMapSlot(void) {
 }
 
 void Field_StepEventState(void) {
-    switch (((Ov000Unk2182260 *)data_02182260)->unk_90) {
+    switch (g_FieldEventState.unk_90) {
     case 0:
     case 6:
         Field_UpdateEventAndDialogue();
@@ -351,10 +218,10 @@ void Field_UpdateEventAndDialogue(void) {
 
     if (g_FieldState.unk_CA8 == -1) {
         g_FieldState.unk_CA8 = 0;
-        if (((Ov000Unk2182260 *)data_02182260)->unk_90 == 0) {
-            Script_GetMapSlotBytecode(g_FieldMapState.mapId, (u16)(((Ov000Unk2182260 *)data_02182260)->unk_92 + 4), &code, &eventIndex);
+        if (g_FieldEventState.unk_90 == 0) {
+            Script_GetMapSlotBytecode(g_FieldMapState.mapId, (u16)(g_FieldEventState.unk_92 + 4), &code, &eventIndex);
         } else {
-            Script_GetEventBytecode(((Ov000Unk2182260 *)data_02182260)->unk_92, &code, &eventIndex);
+            Script_GetEventBytecode(g_FieldEventState.unk_92, &code, &eventIndex);
         }
         if (code != NULL) {
             ScriptVM_InitContext(code, eventIndex);
@@ -364,12 +231,12 @@ void Field_UpdateEventAndDialogue(void) {
     }
 
     func_ov000_021cdc48();
-    if (data_ov000_0220ae60.flags_30.bit0) {
-        if (data_ov000_0220ae60.unk_22 == 2) {
+    if (g_FieldDialogueState.flags_30.bits.bit0) {
+        if (g_FieldDialogueState.unk_22 == 2) {
             DialogBox_Update();
-            Dialogue_HandleInput(&data_ov000_02209a60, &data_ov000_02209a70);
+            Dialogue_HandleInput(&g_FieldPadState, &g_FieldTouchState);
         }
-        if (data_ov000_0220ae60.flags_30.bit0) {
+        if (g_FieldDialogueState.flags_30.bits.bit0) {
             g_ScriptVM.waitFrames = 1;
         }
     } else {
@@ -378,13 +245,13 @@ void Field_UpdateEventAndDialogue(void) {
             case 3:
             case 11:
             case 12:
-                if (data_02187660.flags_A64.bits.bit3 && g_FieldGfxState.flags_00.bits.bit29) {
+                if (g_FieldSubState.flags_A64.bits.bit3 && g_FieldGfxState.flags_00.bits.bit29) {
                     ScriptVM_Update();
                     return;
                 }
                 break;
             }
-            if (data_ov000_0220ae60.flags_30.bit0) {
+            if (g_FieldDialogueState.flags_30.bits.bit0) {
                 g_ScriptVM.waitFrames = 1;
             }
         } else {
@@ -395,31 +262,31 @@ void Field_UpdateEventAndDialogue(void) {
 }
 
 void Dialogue_HandleInput(PadState *pad, TouchState *touch) {
-    if (data_ov000_0220ae60.flags_30.bit3 | data_ov000_0220ae60.flags_30.bit7) {
-        if (data_ov000_0220ae60.flags_30.bit3) {
+    if (g_FieldDialogueState.flags_30.bits.bit3 | g_FieldDialogueState.flags_30.bits.bit7) {
+        if (g_FieldDialogueState.flags_30.bits.bit3) {
             Dialogue_HandleChoiceTouch(touch);
         }
-        if (data_ov000_0220ae60.flags_30.bit0 && data_ov000_0220ae60.flags_30.bit3) {
+        if (g_FieldDialogueState.flags_30.bits.bit0 && g_FieldDialogueState.flags_30.bits.bit3) {
             Dialogue_UpdateChoiceCursor();
         }
         return;
     }
 
-    if (data_ov000_0220ae60.flags_30.bit2) {
+    if (g_FieldDialogueState.flags_30.bits.bit2) {
         if ((pad->trig & 0x300) != 0 || touch->flags.bits.bit2) {
-            data_ov000_0220ae60.flags_30.bit2 = 0;
-            data_ov000_02217660.flags_82.bit7 = data_ov000_0220ae60.flags_30.bit6;
+            g_FieldDialogueState.flags_30.bits.bit2 = 0;
+            g_FieldDialogRenderState.flags_82.bits.bit7 = g_FieldDialogueState.flags_30.bits.bit6;
         } else {
             Dialogue_DrawContinuePrompt();
         }
         return;
     }
 
-    if (!data_ov000_0220ae60.flags_30.bit1) {
+    if (!g_FieldDialogueState.flags_30.bits.bit1) {
         return;
     }
 
-    if (data_ov000_0220ae60.flags_30.bit5 || data_ov000_0220ae60.flags_30.bit11) {
+    if (g_FieldDialogueState.flags_30.bits.bit5 || g_FieldDialogueState.flags_30.bits.bit11) {
         Dialog_ResetState();
         touch->flags.bits.bit3 = 1;
         return;
@@ -434,7 +301,7 @@ void Dialogue_HandleInput(PadState *pad, TouchState *touch) {
 }
 
 BOOL Dialogue_HandleChoiceTouch(TouchState *touch) {
-    Rect16 rect;
+    FieldRect16 rect;
     u16 choiceIdx = 0;
     u16 i = 0;
 
@@ -467,12 +334,12 @@ BOOL Dialogue_HandleChoiceTouch(TouchState *touch) {
                 rect.h = 0x10;
                 break;
             }
-            if (Rect16_ContainsPoint(&rect, (const Point16 *)&touch->unk_08)) {
+            if (Rect16_ContainsPoint(&rect, (const Vec2s *)&touch->unk_08)) {
                 if (touch->flags.bits.bit2) {
-                    if (data_ov000_0220ae60.unk_18 == 2) {
-                        if (data_ov000_0220ae60.flags_30.bit10) {
+                    if (g_FieldDialogueState.unk_18 == 2) {
+                        if (g_FieldDialogueState.flags_30.bits.bit10) {
                             func_020060fc(4, 0x65);
-                        } else if (data_ov000_0220ae60.unk_1C == 0) {
+                        } else if (g_FieldDialogueState.unk_1C == 0) {
                             func_020060fc(4, 0x65);
                         } else {
                             func_020060fc(4, 0x66);
@@ -484,7 +351,7 @@ BOOL Dialogue_HandleChoiceTouch(TouchState *touch) {
                     return TRUE;
                 }
                 if (touch->unk_04 != 0) {
-                    data_ov000_0220ae60.unk_1C = choiceIdx;
+                    g_FieldDialogueState.unk_1C = choiceIdx;
                     box->flags.bit1 = 1;
                     return TRUE;
                 }
@@ -498,20 +365,20 @@ BOOL Dialogue_HandleChoiceTouch(TouchState *touch) {
 void Dialogue_UpdateChoiceCursor(void) {
     data_ov000_0220ab60.cursor.flags.bit0 = 1;
     data_ov000_0220ab60.cursor.flags.bits1_3 = 0;
-    data_ov000_0220ab60.cursor.x = data_ov000_0220ae60.unk_28;
-    data_ov000_0220ab60.cursor.y = data_ov000_0220ae60.unk_2A;
-    if (data_ov000_0220ae60.flags_30.bits8_9 == 2) {
-        s32 baseY = data_ov000_0220ae60.unk_1E * 16 + 14;
-        u32 idx = data_ov000_0220ae60.unk_1C;
-        data_ov000_0220ab60.cursor.x += (idx & 1) * data_ov000_0220ae60.unk_2C;
-        data_ov000_0220ab60.cursor.y += (s32)((idx >> 1) * data_ov000_0220ae60.unk_2E + baseY);
+    data_ov000_0220ab60.cursor.x = g_FieldDialogueState.unk_28;
+    data_ov000_0220ab60.cursor.y = g_FieldDialogueState.unk_2A;
+    if (g_FieldDialogueState.flags_30.bits.bits8_9 == 2) {
+        s32 baseY = g_FieldDialogueState.unk_1E * 16 + 14;
+        u32 idx = g_FieldDialogueState.unk_1C;
+        data_ov000_0220ab60.cursor.x += (idx & 1) * g_FieldDialogueState.unk_2C;
+        data_ov000_0220ab60.cursor.y += (s32)((idx >> 1) * g_FieldDialogueState.unk_2E + baseY);
     } else {
-        s32 baseY = data_ov000_0220ae60.unk_1E * 16 + 14;
-        u32 idx = data_ov000_0220ae60.unk_1C;
-        data_ov000_0220ab60.cursor.x += idx * data_ov000_0220ae60.unk_2C;
-        data_ov000_0220ab60.cursor.y += (s32)(idx * data_ov000_0220ae60.unk_2E + baseY);
+        s32 baseY = g_FieldDialogueState.unk_1E * 16 + 14;
+        u32 idx = g_FieldDialogueState.unk_1C;
+        data_ov000_0220ab60.cursor.x += idx * g_FieldDialogueState.unk_2C;
+        data_ov000_0220ab60.cursor.y += (s32)(idx * g_FieldDialogueState.unk_2E + baseY);
     }
-    data_ov000_0220ab60.cursor.y -= data_ov000_0220ae60.unk_26;
+    data_ov000_0220ab60.cursor.y -= g_FieldDialogueState.unk_26;
     func_ov000_021edebc(&data_ov000_0220abec);
 }
 
@@ -519,7 +386,7 @@ void Dialogue_DrawContinuePrompt(void) {
     s32 x;
     s32 y;
 
-    switch (data_ov000_0220ae60.flags_30.bits13_14) {
+    switch (g_FieldDialogueState.flags_30.bits.bits13_14) {
     case 0:
     case 1:
     case 2:
@@ -528,8 +395,8 @@ void Dialogue_DrawContinuePrompt(void) {
         y = 0xB4;
         break;
     }
-    func_ov000_021edd20(0x11, data_ov000_0220ae60.unk_20, x, (s16)(y - data_ov000_0220ae60.unk_26));
-    data_ov000_0220ae60.unk_20++;
+    func_ov000_021edd20(0x11, g_FieldDialogueState.unk_20, x, (s16)(y - g_FieldDialogueState.unk_26));
+    g_FieldDialogueState.unk_20++;
 }
 
 void Dialogue_DrawSpeakerName(void) {
@@ -539,16 +406,16 @@ void Dialogue_DrawSpeakerName(void) {
     s32 width;
     s32 x;
 
-    if (!((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit0) {
+    if (!g_FieldState.flags_CB0.bits.bit0) {
         return;
     }
-    if (!data_ov000_0220ae60.flags_30.bit0 && !data_ov000_0220ae60.flags_30.bit11) {
+    if (!g_FieldDialogueState.flags_30.bits.bit0 && !g_FieldDialogueState.flags_30.bits.bit11) {
         return;
     }
-    if (!data_ov000_02225a60.flags_F8.bit0) {
+    if (!g_FieldDialogMiscState.flags_F8.bits.bit0) {
         return;
     }
-    if (data_ov000_0220ae60.flags_30.bits13_14 >= 2) {
+    if (g_FieldDialogueState.flags_30.bits.bits13_14 >= 2) {
         return;
     }
 
@@ -558,19 +425,19 @@ void Dialogue_DrawSpeakerName(void) {
         start = data_ov000_0220abbc;
         end = (const u16 *)&data_ov000_0220abec;
     } else {
-        if (data_ov000_0220ae60.unk_8A >= 0) {
-            speakerId = func_ov000_021e8194((u16)data_ov000_0220ae60.unk_8A)->unk_6E;
-        } else if (data_ov000_0220ae60.unk_8C >= 0) {
-            speakerId = data_ov000_0220ae60.unk_8C;
+        if (g_FieldDialogueState.unk_8A >= 0) {
+            speakerId = func_ov000_021e8194((u16)g_FieldDialogueState.unk_8A)->unk_6E;
+        } else if (g_FieldDialogueState.unk_8C >= 0) {
+            speakerId = g_FieldDialogueState.unk_8C;
         } else {
             return;
         }
     }
 
     func_ov000_0219d3ac(
-        (data_ov000_0220ae60.flags_30.bits13_14 == 1) ? 0xB9 : 7,
-        (s16)(0x33 - data_ov000_0220ae60.unk_26),
-        (data_ov000_0220ae60.flags_30.bits13_14 == 1) ? 1 : 0);
+        (g_FieldDialogueState.flags_30.bits.bits13_14 == 1) ? 0xB9 : 7,
+        (s16)(0x33 - g_FieldDialogueState.unk_26),
+        (g_FieldDialogueState.flags_30.bits.bits13_14 == 1) ? 1 : 0);
 
     if (start == NULL) {
         if (speakerId >= 1 && speakerId <= 7) {
@@ -583,10 +450,10 @@ void Dialogue_DrawSpeakerName(void) {
     }
 
     width = DialogStr_MeasureLineWidth(start, end);
-    if (data_ov000_0220ae60.flags_30.bits13_14 == 1) {
+    if (g_FieldDialogueState.flags_30.bits.bits13_14 == 1) {
         x = 0xB0 - width;
     } else {
         x = 0x50 - (width >> 1);
     }
-    DialogLabel_AddListA(start, end, (u16)x, (u16)(0x76 - data_ov000_0220ae60.unk_26), 0xF, 0);
+    DialogLabel_AddListA(start, end, (u16)x, (u16)(0x76 - g_FieldDialogueState.unk_26), 0xF, 0);
 }

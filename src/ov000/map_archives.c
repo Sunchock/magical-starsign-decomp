@@ -2,11 +2,6 @@
 #include "file.h"
 #include "game_state.h"
 
-typedef struct MapArchiveWork {
-    u8 unk_00[0x914];
-    const void *unk_914;
-} MapArchiveWork;
-
 typedef struct MapPaletteInfo {
     u16 unk_00[3];
     s16 unk_06[4];
@@ -18,7 +13,6 @@ extern void Heap_Free(void *ptr);
 extern const void *func_ov000_021b5858(void);
 extern void func_ov000_021b5b28(s32 index, void *dst, s32 size);
 
-extern MapArchiveWork data_ov000_02385360;
 
 extern const char data_ov000_021f84c8[];
 extern const char data_ov000_021f84e0[];
@@ -164,7 +158,7 @@ void func_ov000_021b642c(void) {
     File_OpenHandle(path, &data_ov000_0233b73c);
     File_ReadHeader(data_ov000_0233b73c, data_ov000_0233b18c, 0x468);
 
-    data_ov000_02385360.unk_914 = func_ov000_021b5858();
+    g_FieldWorkState.unk_914 = func_ov000_021b5858();
 }
 
 /* 0x021b636c */

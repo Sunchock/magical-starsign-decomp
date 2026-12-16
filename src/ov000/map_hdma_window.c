@@ -9,7 +9,7 @@ typedef struct MapHdmaWork {
     /* 0x12F704 */ u16 win0H_Main[192];
 } MapHdmaWork;
 
-extern MapHdmaWork data_ov000_02200360;
+extern MapHdmaWork g_FieldHdmaWork;
 extern u16 data_ov000_0232f8e4[192];
 extern u16 data_ov000_0232fa64[192];
 
@@ -31,11 +31,11 @@ void MapHdmaWin_FillBlindsA(s32 param_1, s32 param_2) {
         i = 0x60;
         do {
             if (i & 1) {
-                data_ov000_02200360.win0H_Sub[down] = 0xFF;
-                data_ov000_02200360.win0H_Sub[up] = data_ov000_02200360.win0H_Sub[down];
+                g_FieldHdmaWork.win0H_Sub[down] = 0xFF;
+                g_FieldHdmaWork.win0H_Sub[up] = g_FieldHdmaWork.win0H_Sub[down];
             } else {
-                data_ov000_02200360.win0H_Sub[down] = val;
-                data_ov000_02200360.win0H_Sub[up] = data_ov000_02200360.win0H_Sub[down];
+                g_FieldHdmaWork.win0H_Sub[down] = val;
+                g_FieldHdmaWork.win0H_Sub[up] = g_FieldHdmaWork.win0H_Sub[down];
             }
             if (x > 0) {
                 x--;
@@ -55,11 +55,11 @@ void MapHdmaWin_FillBlindsA(s32 param_1, s32 param_2) {
         i = 0x60;
         do {
             if (i & 1) {
-                data_ov000_02200360.win0H_Sub[down] = val;
-                data_ov000_02200360.win0H_Sub[up] = data_ov000_02200360.win0H_Sub[down];
+                g_FieldHdmaWork.win0H_Sub[down] = val;
+                g_FieldHdmaWork.win0H_Sub[up] = g_FieldHdmaWork.win0H_Sub[down];
             } else {
-                data_ov000_02200360.win0H_Sub[down] = 0;
-                data_ov000_02200360.win0H_Sub[up] = data_ov000_02200360.win0H_Sub[down];
+                g_FieldHdmaWork.win0H_Sub[down] = 0;
+                g_FieldHdmaWork.win0H_Sub[up] = g_FieldHdmaWork.win0H_Sub[down];
             }
             if (x > 0) {
                 x--;
@@ -88,11 +88,11 @@ void MapHdmaWin_FillBlindsB(s32 param_1, s32 param_2) {
         i = 0x60;
         do {
             if (i & 1) {
-                data_ov000_02200360.win0H_Main[down] = 0xFF;
-                data_ov000_02200360.win0H_Main[up] = data_ov000_02200360.win0H_Main[down];
+                g_FieldHdmaWork.win0H_Main[down] = 0xFF;
+                g_FieldHdmaWork.win0H_Main[up] = g_FieldHdmaWork.win0H_Main[down];
             } else {
-                data_ov000_02200360.win0H_Main[down] = val;
-                data_ov000_02200360.win0H_Main[up] = data_ov000_02200360.win0H_Main[down];
+                g_FieldHdmaWork.win0H_Main[down] = val;
+                g_FieldHdmaWork.win0H_Main[up] = g_FieldHdmaWork.win0H_Main[down];
             }
             if (x > 0) {
                 x--;
@@ -112,11 +112,11 @@ void MapHdmaWin_FillBlindsB(s32 param_1, s32 param_2) {
         i = 0x60;
         do {
             if (i & 1) {
-                data_ov000_02200360.win0H_Main[down] = val;
-                data_ov000_02200360.win0H_Main[up] = data_ov000_02200360.win0H_Main[down];
+                g_FieldHdmaWork.win0H_Main[down] = val;
+                g_FieldHdmaWork.win0H_Main[up] = g_FieldHdmaWork.win0H_Main[down];
             } else {
-                data_ov000_02200360.win0H_Main[down] = 0;
-                data_ov000_02200360.win0H_Main[up] = data_ov000_02200360.win0H_Main[down];
+                g_FieldHdmaWork.win0H_Main[down] = 0;
+                g_FieldHdmaWork.win0H_Main[up] = g_FieldHdmaWork.win0H_Main[down];
             }
             if (x > 0) {
                 x--;

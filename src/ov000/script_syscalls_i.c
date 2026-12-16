@@ -4,67 +4,32 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Ov000Unk2183660 {
-    /* 0x00 */ u8 unk_00[0xC6];
-    /* 0xC6 */ u16 unk_C6;
-} Ov000Unk2183660;
-
-typedef struct Ov000WarpEntry {
+typedef struct Ov000WarpPosEntry {
     /* 0x00 */ s16 x;
     /* 0x02 */ s16 y;
     /* 0x04 */ u16 bits0_4 : 5;
     u16 rest : 11;
-} Ov000WarpEntry;
+} Ov000WarpPosEntry;
 
-typedef struct Ov000Actor {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u8 unk_04[0x68];
-    /* 0x6C */ u16 unk_6C;
-    /* 0x6E */ u16 unk_6E;
-    /* 0x70 */ u16 unk_70;
-    /* 0x72 */ u16 unk_72;
-    /* 0x74 */ u8 unk_74[0x14];
-    /* 0x88 */ u16 unk_88;
-    /* 0x8A */ u16 unk_8A;
-    /* 0x8C */ u8 unk_8C[0x04];
-    /* 0x90 */ s16 unk_90;
-    /* 0x92 */ u16 unk_92;
-    /* 0x94 */ u16 unk_94;
-    /* 0x96 */ s16 unk_96;
-    /* 0x98 */ s16 unk_98;
-    /* 0x9A */ u16 unk_9A;
-    /* 0x9C */ u8 unk_9C[0x0C];
-    /* 0xA8 */ struct {
-        u32 bits0_1 : 2;
-        u32 bits2_4 : 3;
-        u32 bit5 : 1;
-        u32 bits6_9 : 4;
-        u32 bit10 : 1;
-        u32 rest : 21;
-    } flags_A8;
-} Ov000Actor;
-
-extern Ov000Unk2183660 data_02183660;
 
 extern s32 HW_Div(s32 num, s32 den);
 
 extern void MapLayerBankA_GetActiveScrollPos(Vec2s *outPos);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
-extern void func_ov000_021e77ec(Ov000Actor *actor, s32 arg1, Vec2s *pos, u16 arg3, u16 arg4);
-extern void func_ov000_021e7fcc(Ov000Actor *actor, Vec2s *outPos);
-extern Ov000Actor *func_ov000_021e7fe8(s32 index);
-extern Ov000Actor *func_ov000_021e80b4(s32 index);
-extern void func_ov000_021e8e24(Ov000Actor *actor, u16 arg1, u16 arg2, Vec2s *pos);
-extern void func_ov000_021e8f6c(Ov000Actor *actor, u16 arg1, Vec2s *pos);
-extern void func_ov000_021e90d4(Ov000Actor *actor, u16 arg1, u16 arg2, u16 arg3);
-extern Ov000WarpEntry *func_ov000_021ea0c0(u16 index);
+extern void func_ov000_021e77ec(FieldActor *actor, s32 arg1, Vec2s *pos, u16 arg3, u16 arg4);
+extern void func_ov000_021e7fcc(FieldActor *actor, Vec2s *outPos);
+extern FieldActor *func_ov000_021e7fe8(s32 index);
+extern FieldActor *func_ov000_021e80b4(s32 index);
+extern void func_ov000_021e8e24(FieldActor *actor, u16 arg1, u16 arg2, Vec2s *pos);
+extern void func_ov000_021e8f6c(FieldActor *actor, u16 arg1, Vec2s *pos);
+extern void func_ov000_021e90d4(FieldActor *actor, u16 arg1, u16 arg2, u16 arg3);
+extern Ov000WarpPosEntry *func_ov000_021ea0c0(u16 index);
 extern void func_ov000_021eabd0(u16 arg0, s32 arg1);
 extern void func_ov000_021eac2c(u16 arg0, s16 arg1, s32 arg2);
-extern void func_ov000_021eb1b8(Ov000Actor *actor);
-extern void func_ov000_021eb220(Ov000Actor *actor, u16 arg1);
-extern void func_ov000_021eb278(Ov000Actor *actor, u16 arg1, u16 arg2);
+extern void func_ov000_021eb1b8(FieldActor *actor);
+extern void func_ov000_021eb220(FieldActor *actor, u16 arg1);
+extern void func_ov000_021eb278(FieldActor *actor, u16 arg1, u16 arg2);
 extern s32 func_ov000_021f2e18(u16 arg0);
 
 s32 func_ov000_021c25a4(s32 *args);
@@ -105,8 +70,8 @@ s32 func_ov000_021c2318(s32 *args) {
     s32 arg2 = func_ov000_021bbe8c(args, 2);
     s32 arg1 = func_ov000_021bbe8c(args, 1);
     u16 arg0 = func_ov000_021bbe8c(args, 0);
-    Ov000Actor *actor1;
-    Ov000Actor *actor2 = NULL;
+    FieldActor *actor1;
+    FieldActor *actor2 = NULL;
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         actor1 = func_ov000_021e7fe8(arg3);
@@ -164,8 +129,8 @@ s32 func_ov000_021c21a8(s32 *args) {
     s32 arg2 = func_ov000_021bbe8c(args, 2);
     u16 arg1 = func_ov000_021bbe8c(args, 1);
     u16 arg0 = func_ov000_021bbe8c(args, 0);
-    Ov000Actor *actor1;
-    Ov000Actor *actor2 = NULL;
+    FieldActor *actor1;
+    FieldActor *actor2 = NULL;
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         actor1 = func_ov000_021e7fe8(arg2);
@@ -215,8 +180,8 @@ s32 func_ov000_021c204c(s32 *args) {
     u16 arg2 = func_ov000_021bbe8c(args, 2) + 1;
     u16 arg1 = func_ov000_021bbe8c(args, 1);
     u16 arg0 = func_ov000_021bbe8c(args, 0);
-    Ov000Actor *actor1;
-    Ov000Actor *actor2 = NULL;
+    FieldActor *actor1;
+    FieldActor *actor2 = NULL;
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         actor1 = func_ov000_021e7fe8(arg3);
@@ -256,8 +221,8 @@ s32 func_ov000_021c1ed0(s32 *args) {
     s32 arg4;
     u16 arg1;
     u16 arg0;
-    Ov000Actor *actor1;
-    Ov000Actor *actor2;
+    FieldActor *actor1;
+    FieldActor *actor2;
 
     MapLayerBankA_GetActiveScrollPos(&camPos);
     arg4 = func_ov000_021bbe8c(args, 4);
@@ -304,8 +269,8 @@ s32 func_ov000_021c1d8c(s32 *args) {
     Vec2s pos;
     s32 arg3 = func_ov000_021bbe8c(args, 3);
     u16 arg0;
-    Ov000Actor *actor2;
-    Ov000Actor *actor1;
+    FieldActor *actor2;
+    FieldActor *actor1;
 
     pos.x = func_ov000_021bbe8c(args, 2);
     pos.y = func_ov000_021bbe8c(args, 1);
@@ -349,9 +314,9 @@ s32 func_ov000_021c1b58(s32 *args) {
     s32 arg2 = func_ov000_021bbe8c(args, 2);
     u16 arg1 = func_ov000_021bbe8c(args, 1);
     u16 arg0 = func_ov000_021bbe8c(args, 0);
-    Ov000Actor *actor1;
-    Ov000Actor *target;
-    Ov000Actor *actor2;
+    FieldActor *actor1;
+    FieldActor *target;
+    FieldActor *actor2;
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         actor1 = func_ov000_021e7fe8(arg3);
@@ -386,15 +351,15 @@ s32 func_ov000_021c1b58(s32 *args) {
     }
     func_ov000_021e7fcc(target, &pos);
     if (arg1 == 0) {
-        if (actor1->unk_00 > target->unk_00) {
+        if (actor1->x > target->x) {
             pos.x += actor1->unk_88 + target->unk_88;
-        } else if (actor1->unk_00 < target->unk_00) {
+        } else if (actor1->x < target->x) {
             pos.x -= actor1->unk_88 + target->unk_88;
         }
     } else {
-        if (actor1->unk_02 > target->unk_02) {
+        if (actor1->y > target->y) {
             pos.y += actor1->unk_8A + target->unk_8A;
-        } else if (actor1->unk_02 < target->unk_02) {
+        } else if (actor1->y < target->y) {
             pos.y -= actor1->unk_8A + target->unk_8A;
         }
     }
@@ -411,8 +376,8 @@ s32 func_ov000_021c1aac(s32 *args) {
     Vec2s pos;
     s32 arg1 = func_ov000_021bbe8c(args, 1);
     u16 arg0 = func_ov000_021bbe8c(args, 0);
-    Ov000Actor *actor = func_ov000_021e80b4(arg1);
-    Ov000WarpEntry *entry;
+    FieldActor *actor = func_ov000_021e80b4(arg1);
+    Ov000WarpPosEntry *entry;
 
     if (actor == NULL) {
         return 0;
@@ -431,8 +396,8 @@ s32 func_ov000_021c195c(s32 *args) {
     s32 arg4;
     u16 arg3;
     u16 arg0;
-    Ov000Actor *actor1;
-    Ov000Actor *actor2;
+    FieldActor *actor1;
+    FieldActor *actor2;
 
     MapLayerBankA_GetActiveScrollPos(&camPos);
     arg4 = func_ov000_021bbe8c(args, 4);
@@ -469,8 +434,8 @@ s32 func_ov000_021c195c(s32 *args) {
 
 s32 func_ov000_021c1860(s32 *args) {
     s32 arg2 = func_ov000_021bbe8c(args, 2);
-    Ov000Actor *actor1;
-    Ov000Actor *actor2 = NULL;
+    FieldActor *actor1;
+    FieldActor *actor2 = NULL;
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         actor1 = func_ov000_021e7fe8(arg2);
@@ -502,8 +467,8 @@ s32 func_ov000_021c1860(s32 *args) {
 
 s32 func_ov000_021c173c(s32 *args) {
     s32 arg2 = func_ov000_021bbe8c(args, 2);
-    Ov000Actor *actor1;
-    Ov000Actor *actor2 = NULL;
+    FieldActor *actor1;
+    FieldActor *actor2 = NULL;
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         actor1 = func_ov000_021e7fe8(arg2);

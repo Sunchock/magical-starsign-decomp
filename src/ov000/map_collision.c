@@ -23,15 +23,6 @@ typedef struct Ov000CollisionTile {
     u32 unk_30_31 : 2;
 } Ov000CollisionTile;
 
-typedef struct Ov000Actor {
-    /* 0x00 */ u8 unk_00[0xA8];
-    /* 0xA8 */ struct {
-        u32 unk_0_27 : 28;
-        u32 bits28_29 : 2;
-        u32 unk_30_31 : 2;
-    } flags_A8;
-} Ov000Actor;
-
 extern u16 *data_02153698[];
 extern u16 *data_021536a4[];
 extern Ov000CollisionLayerState data_0215f660;
@@ -61,8 +52,8 @@ BOOL Map_CheckDirectionalMove(u16 unused, const Vec2s *pos, const Vec2s *delta);
 u16 Map_GetTileSlopeDir(u16 unused, const Vec2s *pos);
 u16 func_ov000_021b77fc(u16 unused, const Vec2s *pos);
 u32 func_ov000_021b77a0(u16 unused, const Vec2s *pos);
-BOOL func_ov000_021b777c(Ov000Actor *actor, u32 unused, const Vec2s *pos);
-BOOL Map_CheckActorBlocked(Ov000Actor *actor, u32 unused, const Vec2s *pos);
+BOOL func_ov000_021b777c(FieldActor *actor, u32 unused, const Vec2s *pos);
+BOOL Map_CheckActorBlocked(FieldActor *actor, u32 unused, const Vec2s *pos);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -299,12 +290,12 @@ u32 func_ov000_021b77a0(u16 unused, const Vec2s *pos) {
     return ((Ov000CollisionTile *)Map_GetCollisionTilePtr(pos->x >> 4, pos->y >> 4))->bit29;
 }
 
-BOOL func_ov000_021b777c(Ov000Actor *actor, u32 unused, const Vec2s *pos) {
+BOOL func_ov000_021b777c(FieldActor *actor, u32 unused, const Vec2s *pos) {
     (void)unused;
     return Map_TestCollisionFlags(actor->flags_A8.bits28_29, 9, pos);
 }
 
-BOOL Map_CheckActorBlocked(Ov000Actor *actor, u32 unused, const Vec2s *pos) {
+BOOL Map_CheckActorBlocked(FieldActor *actor, u32 unused, const Vec2s *pos) {
     u16 outIdx;
 
     (void)unused;

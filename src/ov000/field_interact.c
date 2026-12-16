@@ -4,18 +4,6 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Rect16 {
-    s16 x;
-    s16 y;
-    u16 w;
-    u16 h;
-} Rect16;
-
-typedef struct Point16 {
-    s16 x;
-    s16 y;
-} Point16;
-
 typedef struct Ov000FieldWarpState {
     /* 0x000 */ u8 unk_00[0x78];
     /* 0x078 */ s16 targetX;
@@ -45,23 +33,6 @@ typedef struct Ov000TargetState {
     /* 0xAA */ s16 targetActorIdx;
 } Ov000TargetState;
 
-typedef struct Ov000Actor {
-    /* 0x00 */ s16 x;
-    /* 0x02 */ s16 y;
-    /* 0x04 */ u8 unk_04[0x18];
-    /* 0x1C */ u16 width;
-    /* 0x1E */ u16 height;
-    /* 0x20 */ u8 unk_20[0x88];
-    /* 0xA8 */ struct {
-        u32 bit0 : 1;
-        u32 rest : 31;
-    } flags_A8;
-    /* 0xAC */ struct {
-        u32 bit0 : 1;
-        u32 rest : 31;
-    } flags_AC;
-} Ov000Actor;
-
 typedef struct Ov000InteractObj {
     /* 0x00 */ struct {
         u32 bit0 : 1;
@@ -76,15 +47,6 @@ typedef struct Ov000InteractObj {
     /* 0x0B */ u8 tileY;
 } Ov000InteractObj;
 
-typedef struct Ov000MapTileAttr {
-    u16 encounterTier : 2;
-    u16 areaIdx : 2;
-    u16 bits4_9 : 6;
-    u16 bit10 : 1;
-    u16 bit11 : 1;
-    u16 rest : 4;
-} Ov000MapTileAttr;
-
 typedef struct Ov000MapTileData {
     u8 unk_00[8];
 } Ov000MapTileData;
@@ -97,32 +59,32 @@ extern const u8 data_ov000_021f8490[];
 extern const u8 data_ov000_021f8494[];
 extern Ov000MapTileData data_ov000_021ff340;
 extern Ov000TargetState data_ov000_022d6460;
-extern Ov000InteractObj data_ov000_0233b7c4[];
+extern Ov000InteractObj g_MapEventDataA[];
 
-extern BOOL Rect16_ContainsPoint(const Rect16 *rect, const Point16 *pt);
+extern BOOL Rect16_ContainsPoint(const FieldRect16 *rect, const Vec2s *pt);
 extern u16 Anim_RandU16(void);
 extern s32 HW_DivMod(s32 num, s32 den);
 
-extern Ov000MapTileAttr *Map_GetTriggerTilePtr(s32 tileX, s32 tileY);
-extern void func_ov000_021e7fcc(Ov000Actor *actor, Point16 *outPos);
-extern Ov000Actor *func_ov000_021e8194(s32 index);
-extern u32 func_ov000_021e86b4(const Point16 *a, const Point16 *b);
+extern FieldMapTileAttr *Map_GetTriggerTilePtr(s32 tileX, s32 tileY);
+extern void func_ov000_021e7fcc(FieldActor *actor, Vec2s *outPos);
+extern FieldActor *func_ov000_021e8194(s32 index);
+extern u32 func_ov000_021e86b4(const Vec2s *a, const Vec2s *b);
 
-s32 Field_UpdateRandomEncounter(const Point16 *offset);
+s32 Field_UpdateRandomEncounter(const Vec2s *offset);
 Ov000MapTileData *Map_GetTileData(s32 layer, s32 y, s32 x);
-u16 *MapTile_GetRemappedU16Ptr(const Ov000MapTileAttr *tile, u16 *arr, u32 idx);
-u32 MapTile_RemapDir(const Ov000MapTileAttr *tile, u32 idx);
-const u8 *MapTile_GetFlipRemapTable(const Ov000MapTileAttr *tile);
+u16 *MapTile_GetRemappedU16Ptr(const FieldMapTileAttr *tile, u16 *arr, u32 idx);
+u32 MapTile_RemapDir(const FieldMapTileAttr *tile, u32 idx);
+const u8 *MapTile_GetFlipRemapTable(const FieldMapTileAttr *tile);
 void Field_UpdateTargetActorCursor(void);
-Ov000Actor *Field_HitTestPartyActor(const Point16 *pt);
-Ov000Actor *Field_HitTestNpcActor(const Point16 *pt);
-Ov000InteractObj *Field_HitTestInteractObj(const Point16 *pt);
-Ov000InteractObj *Field_HitTestInteractObjNext(Ov000InteractObj *obj, const Point16 *pt);
+FieldActor *Field_HitTestPartyActor(const Vec2s *pt);
+FieldActor *Field_HitTestNpcActor(const Vec2s *pt);
+Ov000InteractObj *Field_HitTestInteractObj(const Vec2s *pt);
+Ov000InteractObj *Field_HitTestInteractObjNext(Ov000InteractObj *obj, const Vec2s *pt);
 Ov000InteractObj *Field_HitTestInteractObjAt(s32 unused, s16 x, s16 y, BOOL shrink);
 
-s32 Field_UpdateRandomEncounter(const Point16 *offset) {
-    Point16 pos;
-    Ov000MapTileAttr *tile;
+s32 Field_UpdateRandomEncounter(const Vec2s *offset) {
+    Vec2s pos;
+    FieldMapTileAttr *tile;
     u16 base;
     u16 range;
 
@@ -192,11 +154,11 @@ Ov000MapTileData *Map_GetTileData(s32 layer, s32 y, s32 x) {
     return &table[x + y * 0x40];
 }
 
-u16 *MapTile_GetRemappedU16Ptr(const Ov000MapTileAttr *tile, u16 *arr, u32 idx) {
+u16 *MapTile_GetRemappedU16Ptr(const FieldMapTileAttr *tile, u16 *arr, u32 idx) {
     return &arr[MapTile_RemapDir(tile, idx)];
 }
 
-u32 MapTile_RemapDir(const Ov000MapTileAttr *tile, u32 idx) {
+u32 MapTile_RemapDir(const FieldMapTileAttr *tile, u32 idx) {
     if (tile->bit10 && tile->bit11) {
         return data_ov000_021f8490[idx];
     }
@@ -209,7 +171,7 @@ u32 MapTile_RemapDir(const Ov000MapTileAttr *tile, u32 idx) {
     return idx;
 }
 
-const u8 *MapTile_GetFlipRemapTable(const Ov000MapTileAttr *tile) {
+const u8 *MapTile_GetFlipRemapTable(const FieldMapTileAttr *tile) {
     if (tile->bit10 && tile->bit11) {
         return data_ov000_021f8490;
     }
@@ -223,8 +185,8 @@ const u8 *MapTile_GetFlipRemapTable(const Ov000MapTileAttr *tile) {
 }
 
 void Field_UpdateTargetActorCursor(void) {
-    Point16 pos;
-    Ov000Actor *actor;
+    Vec2s pos;
+    FieldActor *actor;
 
     actor = func_ov000_021e8194((u16)data_ov000_022d6460.targetActorIdx);
     if (!actor->flags_A8.bit0 || actor->flags_AC.bit0) {
@@ -242,10 +204,10 @@ void Field_UpdateTargetActorCursor(void) {
     }
 }
 
-Ov000Actor *Field_HitTestPartyActor(const Point16 *pt) {
-    Rect16 rect;
+FieldActor *Field_HitTestPartyActor(const Vec2s *pt) {
+    FieldRect16 rect;
     u16 i;
-    Ov000Actor *actor;
+    FieldActor *actor;
 
     i = 0;
     do {
@@ -264,15 +226,15 @@ Ov000Actor *Field_HitTestPartyActor(const Point16 *pt) {
     return NULL;
 }
 
-Ov000Actor *Field_HitTestNpcActor(const Point16 *pt) {
-    Ov000Actor *hitActors[20];
+FieldActor *Field_HitTestNpcActor(const Vec2s *pt) {
+    FieldActor *hitActors[20];
     u32 hitDists[20];
-    Point16 actorPos;
-    Rect16 rect;
+    Vec2s actorPos;
+    FieldRect16 rect;
     u16 i;
     u16 hitCount;
-    Ov000Actor *actor;
-    Ov000Actor *bestActor;
+    FieldActor *actor;
+    FieldActor *bestActor;
     u32 minDist;
 
     hitCount = 0;
@@ -302,7 +264,7 @@ Ov000Actor *Field_HitTestNpcActor(const Point16 *pt) {
     bestActor = NULL;
     minDist = 0xFFFFFFFF;
     for (i = 0; i < hitCount; i++) {
-        Ov000Actor *cand = hitActors[i];
+        FieldActor *cand = hitActors[i];
         u32 dist = hitDists[i];
         if (dist < minDist) {
             minDist = dist;
@@ -312,12 +274,12 @@ Ov000Actor *Field_HitTestNpcActor(const Point16 *pt) {
     return bestActor;
 }
 
-Ov000InteractObj *Field_HitTestInteractObj(const Point16 *pt) {
-    Rect16 rect;
+Ov000InteractObj *Field_HitTestInteractObj(const Vec2s *pt) {
+    FieldRect16 rect;
     Ov000InteractObj *obj;
     u16 i;
 
-    obj = data_ov000_0233b7c4;
+    obj = g_MapEventDataA;
     for (i = 0; i < 25; i++) {
         if (!obj->flags.bit0) {
             break;
@@ -334,8 +296,8 @@ Ov000InteractObj *Field_HitTestInteractObj(const Point16 *pt) {
     return NULL;
 }
 
-Ov000InteractObj *Field_HitTestInteractObjNext(Ov000InteractObj *obj, const Point16 *pt) {
-    Rect16 rect;
+Ov000InteractObj *Field_HitTestInteractObjNext(Ov000InteractObj *obj, const Vec2s *pt) {
+    FieldRect16 rect;
     Ov000InteractObj *next;
     u16 i;
 
@@ -357,14 +319,14 @@ Ov000InteractObj *Field_HitTestInteractObjNext(Ov000InteractObj *obj, const Poin
 }
 
 Ov000InteractObj *Field_HitTestInteractObjAt(s32 unused, s16 x, s16 y, BOOL shrink) {
-    Rect16 rect;
-    Point16 pt;
+    FieldRect16 rect;
+    Vec2s pt;
     Ov000InteractObj *obj;
     u16 i;
 
     pt.x = x;
     pt.y = y;
-    obj = data_ov000_0233b7c4;
+    obj = g_MapEventDataA;
     for (i = 0; i < 25; i++) {
         if (!obj->flags.bit0) {
             break;

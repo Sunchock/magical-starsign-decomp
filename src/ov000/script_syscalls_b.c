@@ -8,24 +8,6 @@ typedef struct Ov000FieldFlagsBit0 {
     u32 rest : 31;
 } Ov000FieldFlagsBit0;
 
-typedef struct Ov000ActorSub {
-    /* 0x00 */ u8 unk_00[0x04];
-    /* 0x04 */ s16 unk_04;
-} Ov000ActorSub;
-
-typedef struct Ov000Actor {
-    /* 0x00 */ u8 unk_00[0x54];
-    /* 0x54 */ Ov000ActorSub *unk_54;
-    /* 0x58 */ u8 unk_58[0x16];
-    /* 0x6E */ u16 unk_6E;
-} Ov000Actor;
-
-typedef struct Ov000MapTileAttr {
-    u16 unk_0 : 2;
-    u16 areaIdx : 2;
-    u16 rest : 12;
-} Ov000MapTileAttr;
-
 extern u16 data_02072ef0[];
 extern u16 data_02072f00[];
 
@@ -35,14 +17,14 @@ extern u16 func_02005f98(s32 ch);
 extern void func_02006004(s32 ch);
 
 extern void Field_RequestExit(s32 arg0);
-extern Ov000MapTileAttr *Map_GetTriggerTilePtr(s32 tileX, s32 tileY);
+extern FieldMapTileAttr *Map_GetTriggerTilePtr(s32 tileX, s32 tileY);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
 extern void func_ov000_021cc490(void);
 extern void func_ov000_021cc870(u32 ch, s32 arg1, s32 pan, u32 frames);
 extern void func_ov000_021cdf90(s32 encId, s16 arg1);
 extern void func_ov000_021e7fcc(void *actor, s16 *outPos);
-extern Ov000Actor *func_ov000_021e80b4(s32 index);
+extern FieldActor *func_ov000_021e80b4(s32 index);
 extern void *func_ov000_021e8194(s32 index);
 
 s32 ScriptSys_GetSndVolume(s32 *args);
@@ -148,7 +130,7 @@ s32 ScriptSys_StartBattle(s32 *args) {
     s16 encId;
     u16 arg0;
     s16 pos[2];
-    Ov000Actor *actor;
+    FieldActor *actor;
 
     encId = func_ov000_021bbe8c(args, 1);
     arg0 = func_ov000_021bbe8c(args, 0);
@@ -165,7 +147,7 @@ s32 ScriptSys_StartBattle(s32 *args) {
     }
     func_ov000_021cdf90(encId, arg0);
     Field_RequestExit(1);
-    g_FieldState.flags_CB0 |= 2;
+    g_FieldState.flags_CB0.raw |= 2;
     return 1;
 }
 
@@ -186,7 +168,7 @@ s32 func_ov000_021bd1c8(s32 *args) {
 
 s32 ScriptSys_OpenShop(s32 *args) {
     s16 npcId;
-    Ov000Actor *actor;
+    FieldActor *actor;
 
     func_ov000_021cc490();
     npcId = func_ov000_021bbe8c(args, 0);

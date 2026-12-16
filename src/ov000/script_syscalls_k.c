@@ -4,39 +4,6 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Ov000Unk217D760 {
-    /* 0x00 */ u8 unk_00[0xF0];
-    /* 0xF0 */ u16 unk_F0;
-} Ov000Unk217D760;
-
-typedef struct Ov000Unk2183660 {
-    /* 0x00 */ u8 unk_00[0xC6];
-    /* 0xC6 */ u16 unk_C6;
-} Ov000Unk2183660;
-
-typedef struct Ov000WarpEntry {
-    /* 0x00 */ struct {
-        u32 xOff : 5;
-        u32 yOff : 5;
-        u32 dir : 4;
-        u32 arg1 : 2;
-        u32 arg5 : 5;
-        u32 arg6 : 5;
-        u32 rest : 6;
-    } bits;
-    /* 0x04 */ u32 unk_04;
-    /* 0x08 */ u16 mapId;
-    /* 0x0A */ u8 x;
-    /* 0x0B */ u8 y;
-} Ov000WarpEntry;
-
-typedef struct Ov000Actor {
-    /* 0x00 */ u8 unk_00[0x64];
-    /* 0x64 */ u16 unk_64;
-} Ov000Actor;
-
-extern Ov000Unk217D760 data_0217d760;
-extern Ov000Unk2183660 data_02183660;
 
 extern void Field_OpenOverlaySubMenu(void);
 extern void Field_EnterMenu(void);
@@ -51,7 +18,7 @@ extern void func_ov000_021af964(s16 arg0, s16 arg1);
 extern void func_ov000_021af9e4(s16 arg0, s16 arg1);
 extern void func_ov000_021afadc(u16 arg0, u16 arg1, u32 arg2, u16 arg3, u16 arg4);
 extern void func_ov000_021afcd8(u16 arg0, u16 arg1, u32 arg2, u16 arg3, u16 arg4);
-extern void func_ov000_021b5da0(u16 warpId, Ov000WarpEntry *dst);
+extern void func_ov000_021b5da0(u16 warpId, FieldWarpEntry *dst);
 extern void Field_ApplyLightDarkTransition(void);
 extern void Field_PrepareSubWarp(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
 extern void Field_PrepareMainWarp(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
@@ -92,7 +59,7 @@ s32 func_ov000_021c2f90(s32 *args);
 s32 func_ov000_021c2ed0(s32 *args);
 
 s32 func_ov000_021c3d10(s32 *args) {
-    Ov000WarpEntry entry;
+    FieldWarpEntry entry;
     u16 warpId;
     u16 arg5;
     u16 posX;
@@ -111,25 +78,25 @@ s32 func_ov000_021c3d10(s32 *args) {
     posY = entry.y * 16 + 8 + ((entry.bits.yOff + 1) * 16 >> 1);
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        arg5 = data_0217d760.unk_F0;
+        arg5 = g_FieldTransitionState.unk_F0;
         if (arg5 != 2) {
             arg5 = entry.bits.arg5;
         }
         Field_PrepareSubWarp(entry.mapId, entry.bits.arg1, posX, posY, entry.bits.dir, arg5, entry.bits.arg6);
-        g_FieldState.flags_CB0 |= 2;
+        g_FieldState.flags_CB0.raw |= 2;
         Field_OpenOverlaySubMenu();
-        g_FieldState.flags_CB0 &= ~2;
+        g_FieldState.flags_CB0.raw &= ~2;
         func_ov000_021ccca0();
         return 0;
     }
 
-    arg5 = data_0217d760.unk_F0;
+    arg5 = g_FieldTransitionState.unk_F0;
     if (arg5 != 2) {
         arg5 = entry.bits.arg5;
     }
     Field_PrepareMainWarp(entry.mapId, entry.bits.arg1, posX, posY, entry.bits.dir, arg5, entry.bits.arg6);
     g_FieldFadeState.unk_10 = warpId;
-    g_FieldState.flags_CB0 |= 2;
+    g_FieldState.flags_CB0.raw |= 2;
     Field_ApplyLightDarkTransition();
     Field_EnterMenu();
     func_ov000_021ccd20();
@@ -413,7 +380,7 @@ s32 func_ov000_021c312c(s32 *args) {
             g_FieldMapState.unk_28 = -1;
         }
     } else {
-        Ov000Actor *actor = func_ov000_021e80b4(arg0);
+        FieldActor *actor = func_ov000_021e80b4(arg0);
         if (actor != NULL) {
             g_FieldMapState.unk_26 = actor->unk_64;
             if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {

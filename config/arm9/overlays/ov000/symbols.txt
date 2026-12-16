@@ -1834,7 +1834,7 @@ data_ov000_02200350 kind:bss addr:0x02200350
 data_ov000_02200354 kind:bss addr:0x02200354
 data_ov000_02200358 kind:bss addr:0x02200358
 data_ov000_0220035c kind:bss addr:0x0220035c
-data_ov000_02200360 kind:bss addr:0x02200360
+g_FieldHdmaWork kind:bss addr:0x02200360
 data_ov000_022003c4 kind:bss addr:0x022003c4
 data_ov000_02200428 kind:bss addr:0x02200428
 data_ov000_02202000 kind:bss addr:0x02202000 ambiguous
@@ -1847,7 +1847,7 @@ data_ov000_02202220 kind:bss addr:0x02202220 ambiguous
 data_ov000_02202222 kind:bss addr:0x02202222 ambiguous
 data_ov000_02204360 kind:bss addr:0x02204360
 data_ov000_02204428 kind:bss addr:0x02204428
-data_ov000_02204b28 kind:bss addr:0x02204b28
+g_FieldMainPalWork kind:bss addr:0x02204b28
 data_ov000_02204ca8 kind:bss addr:0x02204ca8
 data_ov000_02204d28 kind:bss addr:0x02204d28
 data_ov000_02204e60 kind:bss addr:0x02204e60
@@ -1858,7 +1858,7 @@ data_ov000_02204f44 kind:bss addr:0x02204f44
 data_ov000_02205f44 kind:bss addr:0x02205f44
 data_ov000_02208f44 kind:bss addr:0x02208f44
 data_ov000_02209360 kind:bss addr:0x02209360
-data_ov000_02209644 kind:bss addr:0x02209644
+g_FieldSubPalWork kind:bss addr:0x02209644
 data_ov000_022097c4 kind:bss addr:0x022097c4
 data_ov000_02209844 kind:bss addr:0x02209844
 data_ov000_022098c4 kind:bss addr:0x022098c4
@@ -1866,8 +1866,8 @@ data_ov000_02209960 kind:bss addr:0x02209960
 data_ov000_022099c4 kind:bss addr:0x022099c4
 data_ov000_02209a44 kind:bss addr:0x02209a44
 data_ov000_02209a48 kind:bss addr:0x02209a48
-data_ov000_02209a60 kind:bss addr:0x02209a60
-data_ov000_02209a70 kind:bss addr:0x02209a70
+g_FieldPadState kind:bss addr:0x02209a60
+g_FieldTouchState kind:bss addr:0x02209a70
 data_ov000_02209a88 kind:bss addr:0x02209a88
 data_ov000_02209a98 kind:bss addr:0x02209a98
 data_ov000_02209aa2 kind:bss addr:0x02209aa2
@@ -1888,7 +1888,7 @@ data_ov000_0220abf4 kind:bss addr:0x0220abf4
 data_ov000_0220ac3c kind:bss addr:0x0220ac3c
 data_ov000_0220ad60 kind:bss addr:0x0220ad60
 data_ov000_0220ae54 kind:bss addr:0x0220ae54
-data_ov000_0220ae60 kind:bss addr:0x0220ae60
+g_FieldDialogueState kind:bss addr:0x0220ae60
 data_ov000_0220ae94 kind:bss addr:0x0220ae94
 data_ov000_0220b360 kind:bss addr:0x0220b360
 data_ov000_0220b614 kind:bss addr:0x0220b614
@@ -1905,7 +1905,7 @@ data_ov000_02210fdc kind:bss addr:0x02210fdc ambiguous
 data_ov000_02212e8c kind:bss addr:0x02212e8c
 data_ov000_02216360 kind:bss addr:0x02216360
 data_ov000_02217360 kind:bss addr:0x02217360
-data_ov000_02217660 kind:bss addr:0x02217660
+g_FieldDialogRenderState kind:bss addr:0x02217660
 data_ov000_022176e4 kind:bss addr:0x022176e4
 data_ov000_02218044 kind:bss addr:0x02218044
 data_ov000_0221f024 kind:bss addr:0x0221f024 ambiguous
@@ -1930,7 +1930,7 @@ data_ov000_02222220 kind:bss addr:0x02222220 ambiguous
 data_ov000_02222222 kind:bss addr:0x02222222 ambiguous
 data_ov000_02224360 kind:bss addr:0x02224360
 data_ov000_02225360 kind:bss addr:0x02225360
-data_ov000_02225a60 kind:bss addr:0x02225a60
+g_FieldDialogMiscState kind:bss addr:0x02225a60
 data_ov000_02225adc kind:bss addr:0x02225adc
 data_ov000_02225ae4 kind:bss addr:0x02225ae4
 data_ov000_02225b5c kind:bss addr:0x02225b5c
@@ -1946,11 +1946,11 @@ data_ov000_0222a834 kind:bss addr:0x0222a834
 data_ov000_0222d360 kind:bss addr:0x0222d360
 data_ov000_0222dd54 kind:bss addr:0x0222dd54
 data_ov000_0222de54 kind:bss addr:0x0222de54
-data_ov000_0222de60 kind:bss addr:0x0222de60
+g_FieldOverlayFlagA kind:bss addr:0x0222de60
 data_ov000_0222def0 kind:bss addr:0x0222def0
 data_ov000_0222f360 kind:bss addr:0x0222f360
 data_ov000_0222ff00 kind:bss addr:0x0222ff00
-data_ov000_0222ff60 kind:bss addr:0x0222ff60
+g_FieldOverlayFlagB kind:bss addr:0x0222ff60
 data_ov000_0222ff94 kind:bss addr:0x0222ff94
 data_ov000_0222ff9c kind:bss addr:0x0222ff9c
 data_ov000_022300b6 kind:bss addr:0x022300b6 ambiguous
@@ -2073,7 +2073,7 @@ data_ov000_022e00f8 kind:bss addr:0x022e00f8
 data_ov000_022e00fb kind:bss addr:0x022e00fb
 data_ov000_022e0183 kind:bss addr:0x022e0183
 g_FieldMapRenderState kind:bss addr:0x022e1360
-data_ov000_022e1460 kind:bss addr:0x022e1460
+g_FieldMapSubState kind:bss addr:0x022e1460
 data_ov000_022e1544 kind:bss addr:0x022e1544
 data_ov000_022e1554 kind:bss addr:0x022e1554
 data_ov000_022e1560 kind:bss addr:0x022e1560
@@ -2187,8 +2187,8 @@ data_ov000_0233b7a4 kind:bss addr:0x0233b7a4
 data_ov000_0233b7ac kind:bss addr:0x0233b7ac
 data_ov000_0233b7b4 kind:bss addr:0x0233b7b4
 data_ov000_0233b7bc kind:bss addr:0x0233b7bc
-data_ov000_0233b7c4 kind:bss addr:0x0233b7c4
-data_ov000_0233b8f0 kind:bss addr:0x0233b8f0
+g_MapEventDataA kind:bss addr:0x0233b7c4
+g_MapEventDataB kind:bss addr:0x0233b8f0
 data_ov000_0233ba1c kind:bss addr:0x0233ba1c
 data_ov000_0233bb5c kind:bss addr:0x0233bb5c
 data_ov000_0233bc9c kind:bss addr:0x0233bc9c
@@ -2202,21 +2202,21 @@ data_ov000_02340176 kind:bss addr:0x02340176
 data_ov000_023404bc kind:bss addr:0x023404bc
 data_ov000_02340fd9 kind:bss addr:0x02340fd9
 data_ov000_02342360 kind:bss addr:0x02342360
-data_ov000_02342444 kind:bss addr:0x02342444
-data_ov000_0234c444 kind:bss addr:0x0234c444
+g_MapScriptBuf kind:bss addr:0x02342444
+g_CommonScriptBuf kind:bss addr:0x0234c444
 data_ov000_0234f027 kind:bss addr:0x0234f027
 data_ov000_02350178 kind:bss addr:0x02350178
 data_ov000_02360000 kind:bss addr:0x02360000
 data_ov000_0236017b kind:bss addr:0x0236017b
 data_ov000_0236017c kind:bss addr:0x0236017c
 data_ov000_02360360 kind:bss addr:0x02360360
-data_ov000_0236044c kind:bss addr:0x0236044c
+g_MapMessageBuf kind:bss addr:0x0236044c
 data_ov000_0236a44c kind:bss addr:0x0236a44c
 data_ov000_02380000 kind:bss addr:0x02380000
 data_ov000_0238017d kind:bss addr:0x0238017d
 data_ov000_0238021e kind:bss addr:0x0238021e
 data_ov000_0238344c kind:bss addr:0x0238344c
-data_ov000_02385360 kind:bss addr:0x02385360
+g_FieldWorkState kind:bss addr:0x02385360
 data_ov000_0238544c kind:bss addr:0x0238544c
 data_ov000_0238546c kind:bss addr:0x0238546c
 data_ov000_02385c6c kind:bss addr:0x02385c6c

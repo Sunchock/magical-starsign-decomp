@@ -13,23 +13,11 @@ typedef struct Ov000DialogEntry {
     /* 0x9C */ u16 unk_9C;
 } Ov000DialogEntry;
 
-typedef struct Ov000Unk2182260 {
-    /* 0x00 */ u8 unk_00[0x9E];
-    /* 0x9E */ u16 unk_9E;
-    /* 0xA0 */ u16 unk_A0;
-    /* 0xA2 */ u16 unk_A2;
-} Ov000Unk2182260;
-
 typedef struct Ov000Unk2183776Entry {
     /* 0x00 */ u8 unk_00[0x04];
     /* 0x04 */ u16 name[8];
     /* 0x14 */ u8 unk_14[0x10];
 } Ov000Unk2183776Entry;
-
-typedef struct Ov000Actor {
-    /* 0x00 */ u8 unk_00[0x66];
-    /* 0x66 */ u16 charId;
-} Ov000Actor;
 
 typedef struct Ov000DialogExpandState {
     /* 0x00 */ u8 unk_00[0xE4];
@@ -47,24 +35,6 @@ typedef struct Ov000DialogExpandState {
     /* 0xEC */ s16 unk_EC;
 } Ov000DialogExpandState;
 
-typedef struct Ov000DialogueState {
-    /* 0x00 */ u8 unk_00[0x30];
-    /* 0x30 */ struct {
-        u16 bits0_3 : 4;
-        u16 bit4 : 1;
-        u16 bits5_12 : 8;
-        u16 bits13_14 : 2;
-        u16 bit15 : 1;
-    } flags_30;
-} Ov000DialogueState;
-
-typedef struct Ov000DialogRenderState {
-    /* 0x00 */ u8 unk_00[0x6C];
-    /* 0x6C */ u16 zeroChar;
-    /* 0x6E */ u8 unk_6E[0x14];
-    /* 0x82 */ u16 unk_82;
-} Ov000DialogRenderState;
-
 extern u16 data_02074de0[];
 extern u16 data_02074df0[];
 extern Ov000Unk2183776Entry data_02183776[];
@@ -74,8 +44,6 @@ extern u16 *data_ov000_02200308;
 extern Ov000DialogEntry *data_ov000_0220030c;
 extern u16 data_ov000_0220abbc[];
 extern Ov000DialogExpandState data_ov000_0220ad60;
-extern Ov000DialogueState data_ov000_0220ae60;
-extern Ov000DialogRenderState data_ov000_02217660;
 
 extern BOOL func_02004010(u16 ch);
 extern BOOL func_0200402c(u16 ch);
@@ -92,7 +60,7 @@ extern s16 DialogStr_MeasureLineWidth(const u16 *start, const u16 *end);
 extern s16 DialogStr_CountChars(const u16 *start, const u16 *end);
 extern u16 DialogCtrl_GetArgCount(u16 opcode);
 extern u16 DialogStr_ReadCharOrNameSlot(const u16 *src, s32 index);
-extern Ov000Actor *func_ov000_021e8194(s32 index);
+extern FieldActor *func_ov000_021e8194(s32 index);
 
 void Dialog_ExpandText(Ov000DialogEntry *entry, const u16 *src);
 u16 *Dialog_ExpandTag(u16 opcode, const u16 *src, u16 *dst);
@@ -167,7 +135,7 @@ u16 *Dialog_ExpandControlCode0(u16 opcode, const u16 *src, u16 *dst) {
         data_ov000_0220ad60.flags_EA.bit2 = data_ov000_0220ad60.flags_EA.bit1;
         break;
     case 0xFF09:
-        if (data_ov000_0220ae60.flags_30.bit4 != 0) {
+        if (g_FieldDialogueState.flags_30.bits.bit4 != 0) {
             *dst = 0xF0;
             return dst + 1;
         }
@@ -253,7 +221,7 @@ u16 *Dialog_ExpandControlCode0(u16 opcode, const u16 *src, u16 *dst) {
         if ((u16)(data_ov000_0220ad60.unk_EC * 12) < pad) {
             pad -= (u16)(data_ov000_0220ad60.unk_EC * 12);
         }
-        switch (data_ov000_0220ae60.flags_30.bits13_14) {
+        switch (g_FieldDialogueState.flags_30.bits.bits13_14) {
         case 0:
         case 1:
             break;
@@ -340,7 +308,7 @@ u16 *Dialog_ExpandControlCode2(u16 opcode, const u16 *src, u16 *dst) {
                                        NameTable_GetStringPtr(8, (u16)(idx + 1)), FALSE);
         } else {
             dst = Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
-                                      data_ov000_02217660.zeroChar, 10);
+                                      g_FieldDialogRenderState.zeroChar, 10);
             *dst++ = 0;
             return DialogStr_CopyRangeWithCase(dst, NameTable_GetStringPtr(9, idx),
                                        NameTable_GetStringPtr(9, (u16)(idx + 1)), FALSE);
@@ -359,7 +327,7 @@ u16 *Dialog_ExpandControlCode6(u16 opcode, const u16 *src, u16 *dst) {
     case 0xFF60:
         data_ov000_0220ad60.unk_E4 = (u16)g_GameState.money;
         return Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
-                                  data_ov000_02217660.zeroChar, 10);
+                                  g_FieldDialogRenderState.zeroChar, 10);
     case 0xFF61: {
         u16 charId = func_ov000_021e8194(DialogStr_ReadCharOrNameSlot(src, 0))->charId;
         if (charId == 1 && g_GameState.flags.bits.heroGender == 0) {
@@ -382,30 +350,30 @@ u16 *Dialog_ExpandControlCodeA(u16 opcode, const u16 *src, u16 *dst) {
     case 0xFFA0:
         data_ov000_0220ad60.unk_E4 = DialogStr_ReadCharOrNameSlot(src, 0);
         return Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
-                                  data_ov000_02217660.zeroChar, 10);
+                                  g_FieldDialogRenderState.zeroChar, 10);
     case 0xFFA1:
         *dst = (u16)(*src + 0xFE0);
         if (*src + 0xFE0 <= 0xFE3) {
-            data_ov000_0220ae60.flags_30.bit4 = 1;
+            g_FieldDialogueState.flags_30.bits.bit4 = 1;
         }
         return dst + 1;
     case 0xFFA2:
-        data_ov000_0220ad60.unk_E4 = ((Ov000Unk2182260 *)data_02182260)->unk_A2;
+        data_ov000_0220ad60.unk_E4 = g_FieldEventState.unk_A2;
         return Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
-                                  data_ov000_02217660.zeroChar, 10);
+                                  g_FieldDialogRenderState.zeroChar, 10);
     case 0xFFA3:
         if (data_ov000_0220ad60.flags_EA.bit0 != 0) {
-            dst = Dialog_WriteArticle(dst, ((Ov000Unk2182260 *)data_02182260)->unk_9E);
+            dst = Dialog_WriteArticle(dst, g_FieldEventState.unk_9E);
             data_ov000_0220ad60.flags_EA.bit0 = 0;
         }
         return DialogStr_CopyRangeWithCase(dst,
-                                   NameTable_GetStringPtr(8, ((Ov000Unk2182260 *)data_02182260)->unk_9E),
-                                   NameTable_GetStringPtr(8, (u16)(((Ov000Unk2182260 *)data_02182260)->unk_9E + 1)),
+                                   NameTable_GetStringPtr(8, g_FieldEventState.unk_9E),
+                                   NameTable_GetStringPtr(8, (u16)(g_FieldEventState.unk_9E + 1)),
                                    FALSE);
     case 0xFFA4:
-        data_ov000_0220ad60.unk_E4 = ((Ov000Unk2182260 *)data_02182260)->unk_A0;
+        data_ov000_0220ad60.unk_E4 = g_FieldEventState.unk_A0;
         return Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
-                                  data_ov000_02217660.zeroChar, 10);
+                                  g_FieldDialogRenderState.zeroChar, 10);
     case 0xFFA5:
     case 0xFFA6:
     case 0xFFA7:
@@ -418,7 +386,7 @@ u16 *Dialog_ExpandControlCodeA(u16 opcode, const u16 *src, u16 *dst) {
         }
         return dst;
     case 0xFFAA:
-        data_ov000_02217660.unk_82 |= 0x10;
+        g_FieldDialogRenderState.flags_82.raw |= 0x10;
         return dst;
     case 0xFFAB:
         if (data_ov000_0220030c != NULL) {
@@ -430,14 +398,14 @@ u16 *Dialog_ExpandControlCodeA(u16 opcode, const u16 *src, u16 *dst) {
         if (data_ov000_0220030c != NULL) {
             data_ov000_0220ad60.unk_E4 = data_ov000_0220030c->unk_9A;
             return Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
-                                      data_ov000_02217660.zeroChar, 10);
+                                      g_FieldDialogRenderState.zeroChar, 10);
         }
         /* fallthrough */
     case 0xFFAD:
         if (data_ov000_0220030c != NULL) {
             data_ov000_0220ad60.unk_E4 = data_ov000_0220030c->unk_9C;
             return Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
-                                      data_ov000_02217660.zeroChar, 10);
+                                      g_FieldDialogRenderState.zeroChar, 10);
         }
         /* fallthrough */
     case 0xFFB0:
@@ -494,47 +462,47 @@ u16 *Dialog_ExpandControlCodeA(u16 opcode, const u16 *src, u16 *dst) {
         return dst;
     case 0xFFB7:
         return DialogStr_CopyRangeWithCase(dst,
-                                   NameTable_GetStringPtr(9, ((Ov000Unk2182260 *)data_02182260)->unk_9E),
-                                   NameTable_GetStringPtr(9, (u16)(((Ov000Unk2182260 *)data_02182260)->unk_9E + 1)),
+                                   NameTable_GetStringPtr(9, g_FieldEventState.unk_9E),
+                                   NameTable_GetStringPtr(9, (u16)(g_FieldEventState.unk_9E + 1)),
                                    FALSE);
     case 0xFFB8:
-        dst = Dialog_WriteArticle(dst, ((Ov000Unk2182260 *)data_02182260)->unk_9E);
+        dst = Dialog_WriteArticle(dst, g_FieldEventState.unk_9E);
         return DialogStr_CopyRangeWithCase(dst,
-                                   NameTable_GetStringPtr(8, ((Ov000Unk2182260 *)data_02182260)->unk_9E),
-                                   NameTable_GetStringPtr(8, (u16)(((Ov000Unk2182260 *)data_02182260)->unk_9E + 1)),
+                                   NameTable_GetStringPtr(8, g_FieldEventState.unk_9E),
+                                   NameTable_GetStringPtr(8, (u16)(g_FieldEventState.unk_9E + 1)),
                                    FALSE);
     case 0xFFB9:
-        data_ov000_0220ad60.unk_E4 = ((Ov000Unk2182260 *)data_02182260)->unk_A0;
+        data_ov000_0220ad60.unk_E4 = g_FieldEventState.unk_A0;
         if (data_ov000_0220ad60.unk_E4 == 1) {
             if (data_ov000_0220ad60.flags_EA.bit0 != 0) {
-                dst = Dialog_WriteArticle(dst, ((Ov000Unk2182260 *)data_02182260)->unk_9E);
+                dst = Dialog_WriteArticle(dst, g_FieldEventState.unk_9E);
                 data_ov000_0220ad60.flags_EA.bit0 = 0;
             }
             return DialogStr_CopyRangeWithCase(dst,
-                                       NameTable_GetStringPtr(8, ((Ov000Unk2182260 *)data_02182260)->unk_9E),
-                                       NameTable_GetStringPtr(8, (u16)(((Ov000Unk2182260 *)data_02182260)->unk_9E + 1)),
+                                       NameTable_GetStringPtr(8, g_FieldEventState.unk_9E),
+                                       NameTable_GetStringPtr(8, (u16)(g_FieldEventState.unk_9E + 1)),
                                        FALSE);
         } else {
             return DialogStr_CopyRangeWithCase(dst,
-                                       NameTable_GetStringPtr(9, ((Ov000Unk2182260 *)data_02182260)->unk_9E),
-                                       NameTable_GetStringPtr(9, (u16)(((Ov000Unk2182260 *)data_02182260)->unk_9E + 1)),
+                                       NameTable_GetStringPtr(9, g_FieldEventState.unk_9E),
+                                       NameTable_GetStringPtr(9, (u16)(g_FieldEventState.unk_9E + 1)),
                                        FALSE);
         }
     case 0xFFBA:
-        data_ov000_0220ad60.unk_E4 = ((Ov000Unk2182260 *)data_02182260)->unk_A0;
+        data_ov000_0220ad60.unk_E4 = g_FieldEventState.unk_A0;
         if (data_ov000_0220ad60.unk_E4 == 1) {
-            dst = Dialog_WriteArticle(dst, ((Ov000Unk2182260 *)data_02182260)->unk_9E);
+            dst = Dialog_WriteArticle(dst, g_FieldEventState.unk_9E);
             return DialogStr_CopyRangeWithCase(dst,
-                                       NameTable_GetStringPtr(8, ((Ov000Unk2182260 *)data_02182260)->unk_9E),
-                                       NameTable_GetStringPtr(8, (u16)(((Ov000Unk2182260 *)data_02182260)->unk_9E + 1)),
+                                       NameTable_GetStringPtr(8, g_FieldEventState.unk_9E),
+                                       NameTable_GetStringPtr(8, (u16)(g_FieldEventState.unk_9E + 1)),
                                        FALSE);
         } else {
             dst = Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
-                                      data_ov000_02217660.zeroChar, 10);
+                                      g_FieldDialogRenderState.zeroChar, 10);
             *dst++ = 0;
             return DialogStr_CopyRangeWithCase(dst,
-                                       NameTable_GetStringPtr(9, ((Ov000Unk2182260 *)data_02182260)->unk_9E),
-                                       NameTable_GetStringPtr(9, (u16)(((Ov000Unk2182260 *)data_02182260)->unk_9E + 1)),
+                                       NameTable_GetStringPtr(9, g_FieldEventState.unk_9E),
+                                       NameTable_GetStringPtr(9, (u16)(g_FieldEventState.unk_9E + 1)),
                                        FALSE);
         }
     default:
@@ -594,7 +562,7 @@ u16 *Dialog_WritePartyName(u16 idx, u16 *dst) {
     } else {
         const u16 *name;
         if (data_ov000_02200304 != 0 && idx == 1) {
-            data_ov000_02217660.unk_82 |= 0x10;
+            g_FieldDialogRenderState.flags_82.raw |= 0x10;
         }
         name = NameTable_GetPartyOrNpcName((u16)(idx + 2));
         return DialogStr_CopyRangeWithCase(dst, name, name + 8, FALSE);
@@ -626,7 +594,7 @@ u16 *Dialog_WriteDecimal(u16 *dst, s32 val, u16 padChar, u16 digits) {
     u16 i;
     u16 *ptr;
 
-    GlyphStr_FormatDecimal(buf, val, data_ov000_02217660.zeroChar, digits);
+    GlyphStr_FormatDecimal(buf, val, g_FieldDialogRenderState.zeroChar, digits);
     started = FALSE;
     ptr = buf;
     for (i = 0; i < digits; i++, ptr++) {

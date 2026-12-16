@@ -8,7 +8,7 @@ extern u32 data_ov000_02334ce4[];
 extern u32 data_ov000_023365f4[];
 extern FSFileID data_ov000_0233b6cc;
 extern FSFileID data_ov000_0233b6d4;
-extern u8 data_ov000_0234c444[];
+extern u8 g_CommonScriptBuf[];
 
 void Script_InitArchiveHeaders(void) {
     File_OpenHandle(data_ov000_021f8df4, &data_ov000_0233b6cc);
@@ -101,6 +101,6 @@ s32 func_ov000_021cbf04(s32 a, s32 b) {
 }
 
 void Script_GetEventBytecode(s32 eventId, const u8 **outPtr, u16 *outPc) {
-    *outPtr = data_ov000_0234c444 + data_ov000_02342360.commonBytecodeSize;
-    *outPc = ((u16 *)data_ov000_0234c444)[eventId + 1] & 0x3FFF;
+    *outPtr = g_CommonScriptBuf + data_ov000_02342360.commonBytecodeSize;
+    *outPc = ((u16 *)g_CommonScriptBuf)[eventId + 1] & 0x3FFF;
 }

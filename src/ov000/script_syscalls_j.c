@@ -4,11 +4,6 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Ov000Unk2182260 {
-    /* 0x00 */ u8 unk_00[0x94];
-    /* 0x94 */ u16 unk_94;
-} Ov000Unk2182260;
-
 typedef struct Ov000Unk233B7C4 {
     /* 0x00 */ u32 flags;
     /* 0x04 */ u8 unk_04[0x08];
@@ -22,8 +17,8 @@ typedef struct Ov000Unk233B8F0 {
     /* 0x04 */ u8 unk_04[0x08];
 } Ov000Unk233B8F0;
 
-extern Ov000Unk233B7C4 data_ov000_0233b7c4[];
-extern Ov000Unk233B8F0 data_ov000_0233b8f0[];
+extern Ov000Unk233B7C4 g_MapEventDataA[];
+extern Ov000Unk233B8F0 g_MapEventDataB[];
 
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
@@ -219,9 +214,9 @@ s32 func_ov000_021c2780(s32 *args) {
 
     if (arg1 < 0x19) {
         if (arg0 == 1) {
-            data_ov000_0233b7c4[arg1].flags &= ~0x800000;
+            g_MapEventDataA[arg1].flags &= ~0x800000;
         } else if (arg0 == 0) {
-            data_ov000_0233b7c4[arg1].flags |= 0x800000;
+            g_MapEventDataA[arg1].flags |= 0x800000;
         }
     }
     return 0;
@@ -233,9 +228,9 @@ s32 func_ov000_021c26f8(s32 *args) {
 
     if (arg1 < 0x19) {
         if (arg0 == 1) {
-            data_ov000_0233b8f0[arg1].flags.bit31 = 0;
+            g_MapEventDataB[arg1].flags.bit31 = 0;
         } else if (arg0 == 0) {
-            data_ov000_0233b8f0[arg1].flags.bit31 = 1;
+            g_MapEventDataB[arg1].flags.bit31 = 1;
         }
     }
     return 0;
@@ -251,7 +246,7 @@ s32 func_ov000_021c26b0(s32 *args) {
 }
 
 s32 func_ov000_021c268c(void) {
-    func_ov000_021bbe98(((Ov000Unk2182260 *)data_02182260)->unk_94);
+    func_ov000_021bbe98(g_FieldEventState.unk_94);
     return 0;
 }
 

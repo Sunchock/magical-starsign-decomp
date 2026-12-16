@@ -4,21 +4,6 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Ov000Unk2385360 {
-    /* 0x000 */ u8 unk_00[0x910];
-    /* 0x910 */ struct {
-        u32 bit0 : 1;
-        u32 bit1 : 1;
-        u32 bit2 : 1;
-        u32 rest : 29;
-    } flags_910;
-} Ov000Unk2385360;
-
-typedef struct Ov000Actor {
-    /* 0x00 */ u8 unk_00[0x64];
-    /* 0x64 */ u16 unk_64;
-} Ov000Actor;
-
 typedef struct Ov000PartyInfo {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ u32 unk_04;
@@ -31,15 +16,14 @@ typedef struct Ov000PartyStats {
     /* 0x14 */ s32 unk_14;
 } Ov000PartyStats;
 
-extern u8 data_0218454c[];
-extern u8 data_0218494c[];
+extern u8 g_FieldMainPalBackup[];
+extern u8 g_FieldSubPalBackup[];
 extern u8 data_ov000_02200428[];
-extern u8 data_ov000_02204b28[];
+extern u8 g_FieldMainPalWork[];
 extern u8 data_ov000_02204f44[];
-extern u8 data_ov000_02209644[];
+extern u8 g_FieldSubPalWork[];
 extern u8 data_ov000_02311564[];
 extern u8 data_ov000_02311964[];
-extern Ov000Unk2385360 data_ov000_02385360;
 
 extern void Mem_Copy(const void *src, void *dst, s32 size);
 extern void func_02002f34(void *dst, const void *src, s32 offset, s32 size);
@@ -63,7 +47,7 @@ extern Ov000PartyStats *func_ov000_021da838(u16 slot);
 extern void func_ov000_021dabb0(u16 slot, u16 hpDelta, u16 mpDelta);
 extern void func_ov000_021dabbc(u16 hpDelta, u16 mpDelta);
 extern void func_ov000_021dac0c(u16 mode);
-extern Ov000Actor *func_ov000_021e80b4(s32 index);
+extern FieldActor *func_ov000_021e80b4(s32 index);
 extern void func_ov000_021f2ed8(void);
 
 s32 ScriptSys_GetPartyCount(void);
@@ -141,7 +125,7 @@ s32 ScriptSys_ModifyPartyHpMp(s32 *args) {
     s32 target = func_ov000_021bbe8c(args, 2);
     u16 hpDelta = func_ov000_021bbe8c(args, 1);
     u16 mpDelta = func_ov000_021bbe8c(args, 0);
-    Ov000Actor *actor;
+    FieldActor *actor;
 
     if (target == -2) {
         func_ov000_021dabbc(hpDelta, mpDelta);
@@ -220,22 +204,22 @@ s32 ScriptSys_SetLightDarkPhase(s32 *args) {
     if (phase < 2) {
         prevPhase = g_GameState.flags.bits.lightDarkPhase;
         if (prevPhase != phase && apply != 0) {
-            data_ov000_02385360.flags_910.bit0 = 1;
+            g_FieldWorkState.flags_910.bits.bit0 = 1;
             g_GameState.flags.bits.lightDarkPhase = !g_GameState.flags.bits.lightDarkPhase;
             g_FieldMapState.unk_0C = Field_GetLightDarkPhase();
             g_FieldMapState.unk_0E = Map_GetEffectiveLightDarkPhase();
             func_ov000_021f2ed8();
-            data_ov000_02385360.flags_910.bit0 = 0;
+            g_FieldWorkState.flags_910.bits.bit0 = 0;
             func_ov000_021b62a8(func_ov000_021b5b94(g_FieldMapState.mapId), data_ov000_02311564);
             func_02002f34(data_ov000_02200428, g_FieldGfxState.unk_30, 0, 0x1C0);
             if (((ScriptVMContextBits *)&g_ScriptVM)->state == 4) {
-                Mem_Copy(data_ov000_02204b28, data_0218454c, 0x1C0);
+                Mem_Copy(g_FieldMainPalWork, g_FieldMainPalBackup, 0x1C0);
             }
             if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
                 func_ov000_021b6258(func_ov000_021b5b94(g_FieldMapState.subMapId), data_ov000_02311964);
                 func_02002f34(data_ov000_02204f44, g_FieldGfxState.unk_34, 0, 0x1C0);
                 if (((ScriptVMContextBits *)&g_ScriptVM)->state == 4) {
-                    Mem_Copy(data_ov000_02209644, data_0218494c, 0x1C0);
+                    Mem_Copy(g_FieldSubPalWork, g_FieldSubPalBackup, 0x1C0);
                 }
             }
         }
@@ -250,7 +234,7 @@ s32 ScriptSys_SetLightDarkPhase(s32 *args) {
             g_FieldMapState.unk_0E = Map_GetEffectiveLightDarkPhase();
         }
     }
-    data_ov000_02385360.flags_910.bit2 = 0;
+    g_FieldWorkState.flags_910.bits.bit2 = 0;
     return 0;
 }
 

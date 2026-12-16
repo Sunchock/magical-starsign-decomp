@@ -4,28 +4,7 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Ov000FieldFlagsCB0 {
-    u32 bit0 : 1;
-    u32 rest : 31;
-} Ov000FieldFlagsCB0;
-
-typedef struct Ov000Unk2182260 {
-    /* 0x00 */ u8 unk_00[0x90];
-    /* 0x90 */ u16 unk_90;
-} Ov000Unk2182260;
-
-typedef struct Ov000WorkState {
-    /* 0x000 */ u8 unk_00[0x910];
-    /* 0x910 */ struct {
-        u32 bit0 : 1;
-        u32 bit1 : 1;
-        u32 bit2 : 1;
-        u32 rest : 29;
-    } flags_910;
-} Ov000WorkState;
-
 extern s32 data_ov000_021ff33c;
-extern Ov000WorkState data_ov000_02385360;
 
 extern s32 Map_GetPlanetId(u16 mapId);
 extern u16 MapSlotBankB_GetPixelHeight(u16 layer);
@@ -161,7 +140,7 @@ void Field_UpdateLightDarkTimer(void) {
     if (g_FieldGfxState.flags_00.bits.bit29) {
         return;
     }
-    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bit0) {
+    if (g_FieldState.flags_CB0.bits.bit0) {
         return;
     }
     if (Map_GetPlanetId(g_FieldMapState.mapId) == 99) {
@@ -176,30 +155,30 @@ void Field_UpdateLightDarkTimer(void) {
 }
 
 void Field_ApplyLightDarkTransition(void) {
-    data_ov000_02385360.flags_910.bit2 = 0;
-    data_ov000_02385360.flags_910.bit0 = data_ov000_02385360.flags_910.bit2;
+    g_FieldWorkState.flags_910.bits.bit2 = 0;
+    g_FieldWorkState.flags_910.bits.bit0 = g_FieldWorkState.flags_910.bits.bit2;
     if (!g_GameState.flags.bits.unk_9) {
-        if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bit0) {
+        if (g_FieldState.flags_CB0.bits.bit0) {
             if (StoryFlag_Get(0x46C) != 0) {
                 StoryFlag_Set(0x46C, 0);
             }
         }
         return;
     }
-    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bit0) {
-        if (((Ov000Unk2182260 *)data_02182260)->unk_90 == 5) {
-            data_ov000_02385360.flags_910.bit0 = 1;
+    if (g_FieldState.flags_CB0.bits.bit0) {
+        if (g_FieldEventState.unk_90 == 5) {
+            g_FieldWorkState.flags_910.bits.bit0 = 1;
         } else if (StoryFlag_Get(0x46C) != 0) {
-            data_ov000_02385360.flags_910.bit0 = 1;
+            g_FieldWorkState.flags_910.bits.bit0 = 1;
             StoryFlag_Set(0x46C, 0);
         }
     } else {
-        data_ov000_02385360.flags_910.bit2 = 1;
-        data_ov000_02385360.flags_910.bit0 = data_ov000_02385360.flags_910.bit2;
+        g_FieldWorkState.flags_910.bits.bit2 = 1;
+        g_FieldWorkState.flags_910.bits.bit0 = g_FieldWorkState.flags_910.bits.bit2;
     }
     g_GameState.flags.bits.unk_9 = 0;
     g_GameState.flags.bits.lightDarkPhase = !g_GameState.flags.bits.lightDarkPhase;
-    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bit0) {
+    if (g_FieldState.flags_CB0.bits.bit0) {
         g_GameState.lightDarkCounter = 0;
     }
 }

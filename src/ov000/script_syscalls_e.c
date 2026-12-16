@@ -4,92 +4,10 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Ov000Unk217D760 {
-    /* 0x00 */ u8 unk_00[0xF0];
-    /* 0xF0 */ u16 unk_F0;
-} Ov000Unk217D760;
-
-typedef struct Ov000FieldStateExt {
-    /* 0x000 */ u8 unk_00[0xC08];
-    /* 0xC08 */ void *unk_C08;
-    /* 0xC0C */ u8 unk_C0C[0x2C];
-    /* 0xC38 */ void *unk_C38;
-    /* 0xC3C */ u8 unk_C3C[0x74];
-    /* 0xCB0 */ struct {
-        u32 bits0_13 : 14;
-        u32 bit14 : 1;
-        u32 bit15 : 1;
-        u32 bits16_17 : 2;
-        u32 bits18_19 : 2;
-        u32 bit20 : 1;
-        u32 bit21 : 1;
-        u32 rest : 10;
-    } flags_CB0;
-} Ov000FieldStateExt;
-
-typedef struct Ov000Unk2182260 {
-    /* 0x00 */ u8 unk_00[0x0C];
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ s16 unk_0E;
-    /* 0x10 */ s16 unk_10;
-    /* 0x12 */ u8 unk_12[0x2A];
-    /* 0x3C */ s16 unk_3C;
-    /* 0x3E */ s16 unk_3E;
-    /* 0x40 */ s16 unk_40;
-    /* 0x42 */ u8 unk_42[0x26];
-    /* 0x68 */ s16 unk_68;
-    /* 0x6A */ s16 unk_6A;
-    /* 0x6C */ s16 unk_6C;
-    /* 0x6E */ s16 unk_6E;
-    /* 0x70 */ u16 unk_70;
-    /* 0x72 */ u16 unk_72;
-    /* 0x74 */ s16 unk_74;
-    /* 0x76 */ s16 unk_76;
-    /* 0x78 */ u16 unk_78;
-    /* 0x7A */ u16 unk_7A;
-    /* 0x7C */ u16 unk_7C;
-    /* 0x7E */ u16 unk_7E;
-    /* 0x80 */ u16 unk_80;
-    /* 0x82 */ u16 unk_82;
-    /* 0x84 */ u16 unk_84;
-    /* 0x86 */ u16 unk_86;
-} Ov000Unk2182260;
-
-typedef struct Ov000Actor {
-    /* 0x00 */ u8 unk_00[0x46];
-    /* 0x46 */ u16 unk_46;
-    /* 0x48 */ struct {
-        u16 bit0 : 1;
-        u16 bit1 : 1;
-        u16 bit2 : 1;
-        u16 bits3_7 : 5;
-        u16 bits8_9 : 2;
-        u16 rest : 6;
-    } flags_48;
-} Ov000Actor;
 
 
-
-typedef struct Ov000Unk222DE60 {
-    /* 0x00 */ u8 unk_00[0x8C];
-    /* 0x8C */ u16 bit0 : 1;
-} Ov000Unk222DE60;
-
-typedef struct Ov000Unk22E1360 {
-    /* 0x000 */ u8 unk_00[0x1E4];
-    /* 0x1E4 */ struct {
-        u32 bits0_8 : 9;
-        u32 bit9 : 1;
-        u32 bit10 : 1;
-        u32 rest : 21;
-    } flags_1E4;
-} Ov000Unk22E1360;
-
-extern Ov000Unk217D760 data_0217d760;
-extern u8 data_ov000_02204b28[];
-extern u8 data_ov000_02209644[];
-extern Ov000Unk222DE60 data_ov000_0222de60;
-extern Ov000Unk22E1360 g_FieldMapRenderState;
+extern u8 g_FieldMainPalWork[];
+extern u8 g_FieldSubPalWork[];
 extern u8 data_ov000_02311564[];
 extern u8 data_ov000_02311964[];
 extern u8 data_ov000_0231dd64[];
@@ -105,10 +23,10 @@ extern void func_ov000_021ccff8(s32 kind, u16 arg1);
 extern void func_ov000_021cd2f8(s32 kind, u16 arg1);
 extern void func_ov000_021cd600(s32 mode, s32 kind, u16 arg2, u16 arg3);
 extern void func_ov000_021cd844(s32 mode, s32 kind, u16 arg2, u16 arg3);
-extern Ov000Actor *func_ov000_021e7fe8(s32 index);
-extern Ov000Actor *func_ov000_021e80b4(s32 index);
-extern void func_ov000_021eb070(Ov000Actor *actor);
-extern void func_ov000_021eb0a4(Ov000Actor *actor, u16 arg1);
+extern FieldActor *func_ov000_021e7fe8(s32 index);
+extern FieldActor *func_ov000_021e80b4(s32 index);
+extern void func_ov000_021eb070(FieldActor *actor);
+extern void func_ov000_021eb0a4(FieldActor *actor, u16 arg1);
 
 s32 func_ov000_021bfa08(s32 *args);
 s32 func_ov000_021bf8d4(s32 *args);
@@ -136,19 +54,19 @@ s32 func_ov000_021bfa08(s32 *args) {
         kind = 7;
     }
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        ((Ov000Unk2182260 *)data_02182260)->unk_3C = func_ov000_021bbe8c(args, 2);
-        ((Ov000Unk2182260 *)data_02182260)->unk_3E = func_ov000_021bbe8c(args, 1);
-        ((Ov000Unk2182260 *)data_02182260)->unk_40 = func_ov000_021bbe8c(args, 0);
+        g_FieldEventState.unk_3C = func_ov000_021bbe8c(args, 2);
+        g_FieldEventState.unk_3E = func_ov000_021bbe8c(args, 1);
+        g_FieldEventState.unk_40 = func_ov000_021bbe8c(args, 0);
         func_ov000_021cd600(arg5, kind, arg4, arg3);
     } else {
-        ((Ov000Unk2182260 *)data_02182260)->unk_0C = func_ov000_021bbe8c(args, 2);
-        ((Ov000Unk2182260 *)data_02182260)->unk_0E = func_ov000_021bbe8c(args, 1);
-        ((Ov000Unk2182260 *)data_02182260)->unk_10 = func_ov000_021bbe8c(args, 0);
+        g_FieldEventState.unk_0C = func_ov000_021bbe8c(args, 2);
+        g_FieldEventState.unk_0E = func_ov000_021bbe8c(args, 1);
+        g_FieldEventState.unk_10 = func_ov000_021bbe8c(args, 0);
         func_ov000_021cd844(arg5, kind, arg4, arg3);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            ((Ov000Unk2182260 *)data_02182260)->unk_3C = ((Ov000Unk2182260 *)data_02182260)->unk_0C;
-            ((Ov000Unk2182260 *)data_02182260)->unk_3E = ((Ov000Unk2182260 *)data_02182260)->unk_0E;
-            ((Ov000Unk2182260 *)data_02182260)->unk_40 = ((Ov000Unk2182260 *)data_02182260)->unk_10;
+            g_FieldEventState.unk_3C = g_FieldEventState.unk_0C;
+            g_FieldEventState.unk_3E = g_FieldEventState.unk_0E;
+            g_FieldEventState.unk_40 = g_FieldEventState.unk_10;
             func_ov000_021cd600(arg5, kind, arg4, arg3);
         }
     }
@@ -159,19 +77,19 @@ s32 func_ov000_021bf8d4(s32 *args) {
     u16 arg3 = func_ov000_021bbe8c(args, 3);
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        ((Ov000Unk2182260 *)data_02182260)->unk_3C = func_ov000_021bbe8c(args, 2);
-        ((Ov000Unk2182260 *)data_02182260)->unk_3E = func_ov000_021bbe8c(args, 1);
-        ((Ov000Unk2182260 *)data_02182260)->unk_40 = func_ov000_021bbe8c(args, 0);
+        g_FieldEventState.unk_3C = func_ov000_021bbe8c(args, 2);
+        g_FieldEventState.unk_3E = func_ov000_021bbe8c(args, 1);
+        g_FieldEventState.unk_40 = func_ov000_021bbe8c(args, 0);
         func_ov000_021ccff8(6, arg3);
     } else {
-        ((Ov000Unk2182260 *)data_02182260)->unk_0C = func_ov000_021bbe8c(args, 2);
-        ((Ov000Unk2182260 *)data_02182260)->unk_0E = func_ov000_021bbe8c(args, 1);
-        ((Ov000Unk2182260 *)data_02182260)->unk_10 = func_ov000_021bbe8c(args, 0);
+        g_FieldEventState.unk_0C = func_ov000_021bbe8c(args, 2);
+        g_FieldEventState.unk_0E = func_ov000_021bbe8c(args, 1);
+        g_FieldEventState.unk_10 = func_ov000_021bbe8c(args, 0);
         func_ov000_021cd2f8(6, arg3);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            ((Ov000Unk2182260 *)data_02182260)->unk_3C = ((Ov000Unk2182260 *)data_02182260)->unk_0C;
-            ((Ov000Unk2182260 *)data_02182260)->unk_3E = ((Ov000Unk2182260 *)data_02182260)->unk_0E;
-            ((Ov000Unk2182260 *)data_02182260)->unk_40 = ((Ov000Unk2182260 *)data_02182260)->unk_10;
+            g_FieldEventState.unk_3C = g_FieldEventState.unk_0C;
+            g_FieldEventState.unk_3E = g_FieldEventState.unk_0E;
+            g_FieldEventState.unk_40 = g_FieldEventState.unk_10;
             func_ov000_021ccff8(6, arg3);
         }
     }
@@ -190,19 +108,19 @@ s32 func_ov000_021bf74c(s32 *args) {
         kind = 11;
     }
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        ((Ov000Unk2182260 *)data_02182260)->unk_3C = func_ov000_021bbe8c(args, 2);
-        ((Ov000Unk2182260 *)data_02182260)->unk_3E = func_ov000_021bbe8c(args, 1);
-        ((Ov000Unk2182260 *)data_02182260)->unk_40 = func_ov000_021bbe8c(args, 0);
+        g_FieldEventState.unk_3C = func_ov000_021bbe8c(args, 2);
+        g_FieldEventState.unk_3E = func_ov000_021bbe8c(args, 1);
+        g_FieldEventState.unk_40 = func_ov000_021bbe8c(args, 0);
         func_ov000_021cd600(arg5, kind, arg4, arg3);
     } else {
-        ((Ov000Unk2182260 *)data_02182260)->unk_0C = func_ov000_021bbe8c(args, 2);
-        ((Ov000Unk2182260 *)data_02182260)->unk_0E = func_ov000_021bbe8c(args, 1);
-        ((Ov000Unk2182260 *)data_02182260)->unk_10 = func_ov000_021bbe8c(args, 0);
+        g_FieldEventState.unk_0C = func_ov000_021bbe8c(args, 2);
+        g_FieldEventState.unk_0E = func_ov000_021bbe8c(args, 1);
+        g_FieldEventState.unk_10 = func_ov000_021bbe8c(args, 0);
         func_ov000_021cd844(arg5, kind, arg4, arg3);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            ((Ov000Unk2182260 *)data_02182260)->unk_3C = ((Ov000Unk2182260 *)data_02182260)->unk_0C;
-            ((Ov000Unk2182260 *)data_02182260)->unk_3E = ((Ov000Unk2182260 *)data_02182260)->unk_0E;
-            ((Ov000Unk2182260 *)data_02182260)->unk_40 = ((Ov000Unk2182260 *)data_02182260)->unk_10;
+            g_FieldEventState.unk_3C = g_FieldEventState.unk_0C;
+            g_FieldEventState.unk_3E = g_FieldEventState.unk_0E;
+            g_FieldEventState.unk_40 = g_FieldEventState.unk_10;
             func_ov000_021cd600(arg5, kind, arg4, arg3);
         }
     }
@@ -213,19 +131,19 @@ s32 func_ov000_021bf618(s32 *args) {
     u16 arg3 = func_ov000_021bbe8c(args, 3);
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        ((Ov000Unk2182260 *)data_02182260)->unk_3C = func_ov000_021bbe8c(args, 2);
-        ((Ov000Unk2182260 *)data_02182260)->unk_3E = func_ov000_021bbe8c(args, 1);
-        ((Ov000Unk2182260 *)data_02182260)->unk_40 = func_ov000_021bbe8c(args, 0);
+        g_FieldEventState.unk_3C = func_ov000_021bbe8c(args, 2);
+        g_FieldEventState.unk_3E = func_ov000_021bbe8c(args, 1);
+        g_FieldEventState.unk_40 = func_ov000_021bbe8c(args, 0);
         func_ov000_021ccff8(10, arg3);
     } else {
-        ((Ov000Unk2182260 *)data_02182260)->unk_0C = func_ov000_021bbe8c(args, 2);
-        ((Ov000Unk2182260 *)data_02182260)->unk_0E = func_ov000_021bbe8c(args, 1);
-        ((Ov000Unk2182260 *)data_02182260)->unk_10 = func_ov000_021bbe8c(args, 0);
+        g_FieldEventState.unk_0C = func_ov000_021bbe8c(args, 2);
+        g_FieldEventState.unk_0E = func_ov000_021bbe8c(args, 1);
+        g_FieldEventState.unk_10 = func_ov000_021bbe8c(args, 0);
         func_ov000_021cd2f8(10, arg3);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            ((Ov000Unk2182260 *)data_02182260)->unk_3C = ((Ov000Unk2182260 *)data_02182260)->unk_0C;
-            ((Ov000Unk2182260 *)data_02182260)->unk_3E = ((Ov000Unk2182260 *)data_02182260)->unk_0E;
-            ((Ov000Unk2182260 *)data_02182260)->unk_40 = ((Ov000Unk2182260 *)data_02182260)->unk_10;
+            g_FieldEventState.unk_3C = g_FieldEventState.unk_0C;
+            g_FieldEventState.unk_3E = g_FieldEventState.unk_0E;
+            g_FieldEventState.unk_40 = g_FieldEventState.unk_10;
             func_ov000_021ccff8(10, arg3);
         }
     }
@@ -248,16 +166,15 @@ s32 func_ov000_021bf4d4(s32 *args) {
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         buf = data_ov000_0231e164;
         func_ov000_021b62f8(arg0, buf);
-        ((Ov000FieldStateExt *)&g_FieldState)->unk_C38 = buf;
+        g_FieldState.unk_C38 = buf;
         func_ov000_021cd600(arg3, kind, arg2, arg1);
     } else {
         buf = data_ov000_0231dd64;
         func_ov000_021b62f8(arg0, buf);
-        ((Ov000FieldStateExt *)&g_FieldState)->unk_C08 = buf;
+        g_FieldState.unk_C08 = buf;
         func_ov000_021cd844(arg3, kind, arg2, arg1);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            ((Ov000FieldStateExt *)&g_FieldState)->unk_C38 =
-                ((Ov000FieldStateExt *)&g_FieldState)->unk_C08;
+            g_FieldState.unk_C38 = g_FieldState.unk_C08;
             func_ov000_021cd600(arg3, kind, arg2, arg1);
         }
     }
@@ -272,16 +189,15 @@ s32 func_ov000_021bf3e4(s32 *args) {
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         buf = data_ov000_0231e164;
         func_ov000_021b62f8(arg0, buf);
-        ((Ov000FieldStateExt *)&g_FieldState)->unk_C38 = buf;
+        g_FieldState.unk_C38 = buf;
         func_ov000_021ccff8(8, arg1);
     } else {
         buf = data_ov000_0231dd64;
         func_ov000_021b62f8(arg0, buf);
-        ((Ov000FieldStateExt *)&g_FieldState)->unk_C08 = buf;
+        g_FieldState.unk_C08 = buf;
         func_ov000_021cd2f8(8, arg1);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            ((Ov000FieldStateExt *)&g_FieldState)->unk_C38 =
-                ((Ov000FieldStateExt *)&g_FieldState)->unk_C08;
+            g_FieldState.unk_C38 = g_FieldState.unk_C08;
             func_ov000_021ccff8(8, arg1);
         }
     }
@@ -312,22 +228,22 @@ s32 func_ov000_021bf1dc(s32 *args) {
         switch (((ScriptVMContextBits *)&g_ScriptVM)->state) {
         case 2:
         case 3:
-            if (data_0217d760.unk_F0 == 2) {
+            if (g_FieldTransitionState.unk_F0 == 2) {
                 if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-                    Mem_Fill(data_ov000_02209644, 0x400, 0xFFFFFFFF);
+                    Mem_Fill(g_FieldSubPalWork, 0x400, 0xFFFFFFFF);
                 } else {
-                    Mem_Fill(data_ov000_02204b28, 0x400, 0xFFFFFFFF);
+                    Mem_Fill(g_FieldMainPalWork, 0x400, 0xFFFFFFFF);
                     if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-                        Mem_Fill(data_ov000_02209644, 0x400, 0xFFFFFFFF);
+                        Mem_Fill(g_FieldSubPalWork, 0x400, 0xFFFFFFFF);
                     }
                 }
             } else {
                 if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-                    Mem_Zero(data_ov000_02209644, 0x400);
+                    Mem_Zero(g_FieldSubPalWork, 0x400);
                 } else {
-                    Mem_Zero(data_ov000_02204b28, 0x400);
+                    Mem_Zero(g_FieldMainPalWork, 0x400);
                     if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-                        Mem_Zero(data_ov000_02209644, 0x400);
+                        Mem_Zero(g_FieldSubPalWork, 0x400);
                     }
                 }
             }
@@ -341,8 +257,8 @@ s32 func_ov000_021bf070(s32 *args) {
     s32 arg2 = func_ov000_021bbe8c(args, 2);
     u16 arg1 = func_ov000_021bbe8c(args, 1);
     s16 arg0 = func_ov000_021bbe8c(args, 0);
-    Ov000Actor *actor2 = NULL;
-    Ov000Actor *actor1;
+    FieldActor *actor2 = NULL;
+    FieldActor *actor1;
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         actor1 = func_ov000_021e7fe8(arg2);
@@ -372,7 +288,7 @@ s32 func_ov000_021bf070(s32 *args) {
         actor2->flags_48.bit2 = actor1->flags_48.bit2;
         actor2->flags_48.bit1 = actor1->flags_48.bit1;
     }
-    g_FieldMapRenderState.flags_1E4.bit10 = 1;
+    g_FieldMapRenderState.flags_1E4.bits.bit10 = 1;
     return 0;
 }
 
@@ -382,8 +298,8 @@ s32 func_ov000_021beea0(s32 *args) {
     s16 arg2 = func_ov000_021bbe8c(args, 2);
     u16 arg1 = func_ov000_021bbe8c(args, 1);
     u16 arg0 = func_ov000_021bbe8c(args, 0);
-    Ov000Actor *actor2 = NULL;
-    Ov000Actor *actor1;
+    FieldActor *actor2 = NULL;
+    FieldActor *actor1;
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         actor1 = func_ov000_021e7fe8(arg4);
@@ -417,14 +333,14 @@ s32 func_ov000_021beea0(s32 *args) {
         actor2->unk_46 = actor1->unk_46;
         actor2->flags_48.bits8_9 = actor1->flags_48.bits8_9;
     }
-    g_FieldMapRenderState.flags_1E4.bit10 = 1;
+    g_FieldMapRenderState.flags_1E4.bits.bit10 = 1;
     return 0;
 }
 
 s32 func_ov000_021bedbc(s32 *args) {
     s32 arg0 = func_ov000_021bbe8c(args, 0);
-    Ov000Actor *actor2 = NULL;
-    Ov000Actor *actor1;
+    FieldActor *actor2 = NULL;
+    FieldActor *actor1;
 
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
         actor1 = func_ov000_021e7fe8(arg0);
@@ -447,37 +363,37 @@ s32 func_ov000_021bedbc(s32 *args) {
     if (actor2 != NULL) {
         func_ov000_021eb070(actor2);
     }
-    g_FieldMapRenderState.flags_1E4.bit9 = data_ov000_0222de60.bit0;
+    g_FieldMapRenderState.flags_1E4.bits.bit9 = g_FieldOverlayFlagA.flags_8C.bit0;
     return 0;
 }
 
 s32 func_ov000_021bec0c(s32 *args) {
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        ((Ov000FieldStateExt *)&g_FieldState)->flags_CB0.bit15 = 1;
-        ((Ov000Unk2182260 *)data_02182260)->unk_76 = -3;
-        ((Ov000FieldStateExt *)&g_FieldState)->flags_CB0.bits18_19 =
+        g_FieldState.flags_CB0.bits.bit15 = 1;
+        g_FieldEventState.unk_76 = -3;
+        g_FieldState.flags_CB0.bits.bits18_19 =
             func_ov000_021bbe8c(args, 3);
-        ((Ov000Unk2182260 *)data_02182260)->unk_72 = func_ov000_021bbe8c(args, 2);
-        ((Ov000Unk2182260 *)data_02182260)->unk_6C = func_ov000_021bbe8c(args, 1);
-        ((Ov000Unk2182260 *)data_02182260)->unk_6E = func_ov000_021bbe8c(args, 0);
+        g_FieldEventState.unk_72 = func_ov000_021bbe8c(args, 2);
+        g_FieldEventState.unk_6C = func_ov000_021bbe8c(args, 1);
+        g_FieldEventState.unk_6E = func_ov000_021bbe8c(args, 0);
         func_ov000_021ab328();
     } else {
-        ((Ov000FieldStateExt *)&g_FieldState)->flags_CB0.bit14 = 1;
-        ((Ov000Unk2182260 *)data_02182260)->unk_74 = -3;
-        ((Ov000FieldStateExt *)&g_FieldState)->flags_CB0.bits16_17 =
+        g_FieldState.flags_CB0.bits.bit14 = 1;
+        g_FieldEventState.unk_74 = -3;
+        g_FieldState.flags_CB0.bits.bits16_17 =
             func_ov000_021bbe8c(args, 3);
-        ((Ov000Unk2182260 *)data_02182260)->unk_70 = func_ov000_021bbe8c(args, 2);
-        ((Ov000Unk2182260 *)data_02182260)->unk_68 = func_ov000_021bbe8c(args, 1);
-        ((Ov000Unk2182260 *)data_02182260)->unk_6A = func_ov000_021bbe8c(args, 0);
+        g_FieldEventState.unk_70 = func_ov000_021bbe8c(args, 2);
+        g_FieldEventState.unk_68 = func_ov000_021bbe8c(args, 1);
+        g_FieldEventState.unk_6A = func_ov000_021bbe8c(args, 0);
         func_ov000_021ab474();
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            ((Ov000FieldStateExt *)&g_FieldState)->flags_CB0.bit15 = 1;
-            ((Ov000FieldStateExt *)&g_FieldState)->flags_CB0.bits18_19 =
-                ((Ov000FieldStateExt *)&g_FieldState)->flags_CB0.bits16_17;
-            ((Ov000Unk2182260 *)data_02182260)->unk_76 = -1;
-            ((Ov000Unk2182260 *)data_02182260)->unk_72 = ((Ov000Unk2182260 *)data_02182260)->unk_70;
-            ((Ov000Unk2182260 *)data_02182260)->unk_6C = ((Ov000Unk2182260 *)data_02182260)->unk_68;
-            ((Ov000Unk2182260 *)data_02182260)->unk_6E = ((Ov000Unk2182260 *)data_02182260)->unk_6A;
+            g_FieldState.flags_CB0.bits.bit15 = 1;
+            g_FieldState.flags_CB0.bits.bits18_19 =
+                g_FieldState.flags_CB0.bits.bits16_17;
+            g_FieldEventState.unk_76 = -1;
+            g_FieldEventState.unk_72 = g_FieldEventState.unk_70;
+            g_FieldEventState.unk_6C = g_FieldEventState.unk_68;
+            g_FieldEventState.unk_6E = g_FieldEventState.unk_6A;
             func_ov000_021ab328();
         }
     }
@@ -486,11 +402,11 @@ s32 func_ov000_021bec0c(s32 *args) {
 
 s32 func_ov000_021beb90(s32 *args) {
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        g_FieldState.flags_CB0 &= ~0x8000;
+        g_FieldState.flags_CB0.raw &= ~0x8000;
     } else {
-        g_FieldState.flags_CB0 &= ~0x4000;
+        g_FieldState.flags_CB0.raw &= ~0x4000;
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            g_FieldState.flags_CB0 &= ~0x8000;
+            g_FieldState.flags_CB0.raw &= ~0x8000;
         }
     }
     return 0;
@@ -498,26 +414,26 @@ s32 func_ov000_021beb90(s32 *args) {
 
 s32 func_ov000_021bea50(s32 *args) {
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        g_FieldState.flags_CB0 |= 0x200000;
-        ((Ov000Unk2182260 *)data_02182260)->unk_82 = 0;
-        ((Ov000Unk2182260 *)data_02182260)->unk_80 = func_ov000_021bbe8c(args, 2);
-        ((Ov000Unk2182260 *)data_02182260)->unk_84 = func_ov000_021bbe8c(args, 1);
-        ((Ov000Unk2182260 *)data_02182260)->unk_86 = func_ov000_021bbe8c(args, 0);
+        g_FieldState.flags_CB0.raw |= 0x200000;
+        g_FieldEventState.unk_82 = 0;
+        g_FieldEventState.unk_80 = func_ov000_021bbe8c(args, 2);
+        g_FieldEventState.unk_84 = func_ov000_021bbe8c(args, 1);
+        g_FieldEventState.unk_86 = func_ov000_021bbe8c(args, 0);
     } else {
-        g_FieldState.flags_CB0 |= 0x100000;
-        ((Ov000Unk2182260 *)data_02182260)->unk_7A = 0;
-        ((Ov000Unk2182260 *)data_02182260)->unk_78 = func_ov000_021bbe8c(args, 2);
-        ((Ov000Unk2182260 *)data_02182260)->unk_7C = func_ov000_021bbe8c(args, 1);
-        ((Ov000Unk2182260 *)data_02182260)->unk_7E = func_ov000_021bbe8c(args, 0);
+        g_FieldState.flags_CB0.raw |= 0x100000;
+        g_FieldEventState.unk_7A = 0;
+        g_FieldEventState.unk_78 = func_ov000_021bbe8c(args, 2);
+        g_FieldEventState.unk_7C = func_ov000_021bbe8c(args, 1);
+        g_FieldEventState.unk_7E = func_ov000_021bbe8c(args, 0);
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-            u16 v7E = ((Ov000Unk2182260 *)data_02182260)->unk_7E;
-            u16 v7C = ((Ov000Unk2182260 *)data_02182260)->unk_7C;
-            u16 v78 = ((Ov000Unk2182260 *)data_02182260)->unk_78;
-            g_FieldState.flags_CB0 |= 0x200000;
-            ((Ov000Unk2182260 *)data_02182260)->unk_82 = 0;
-            ((Ov000Unk2182260 *)data_02182260)->unk_80 = v78;
-            ((Ov000Unk2182260 *)data_02182260)->unk_84 = v7C;
-            ((Ov000Unk2182260 *)data_02182260)->unk_86 = v7E;
+            u16 v7E = g_FieldEventState.unk_7E;
+            u16 v7C = g_FieldEventState.unk_7C;
+            u16 v78 = g_FieldEventState.unk_78;
+            g_FieldState.flags_CB0.raw |= 0x200000;
+            g_FieldEventState.unk_82 = 0;
+            g_FieldEventState.unk_80 = v78;
+            g_FieldEventState.unk_84 = v7C;
+            g_FieldEventState.unk_86 = v7E;
         }
     }
     return 0;

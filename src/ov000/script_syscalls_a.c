@@ -3,59 +3,14 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Ov000Unk217D760 {
-    /* 0x00 */ u8 unk_00[0xF0];
-    /* 0xF0 */ u16 unk_F0;
-    /* 0xF2 */ u16 unk_F2;
-    /* 0xF4 */ u8 unk_F4[0x04];
-    /* 0xF8 */ u16 unk_F8;
-} Ov000Unk217D760;
-
-typedef struct Ov000Unk2385360 {
-    /* 0x000 */ u8 unk_00[0x910];
-    /* 0x910 */ struct {
-        u32 bit0 : 1;
-        u32 rest : 31;
-    } flags_910;
-} Ov000Unk2385360;
-
-typedef struct Ov000FieldFlagsCB0 {
-    u32 rest : 31;
-    u32 bit31 : 1;
-} Ov000FieldFlagsCB0;
-
-typedef struct Ov000MapEntry {
-    /* 0x00 */ u32 unk_0_23 : 24;
-    /* 0x00 */ u32 unk_24_25 : 2;
-    /* 0x00 */ u32 unk_26_31 : 6;
-} Ov000MapEntry;
-
-typedef struct Ov000WarpEntry {
-    /* 0x00 */ struct {
-        u32 xOff : 5;
-        u32 yOff : 5;
-        u32 dir : 4;
-        u32 arg1 : 2;
-        u32 arg5 : 5;
-        u32 arg6 : 5;
-        u32 rest : 6;
-    } bits;
-    /* 0x04 */ u32 unk_04;
-    /* 0x08 */ u16 mapId;
-    /* 0x0A */ u8 x;
-    /* 0x0B */ u8 y;
-} Ov000WarpEntry;
-
-extern Ov000Unk217D760 data_0217d760;
-extern Ov000Unk2385360 data_ov000_02385360;
-extern u8 data_0218454c[];
-extern u8 data_0218494c[];
-extern u16 data_ov000_02200360[];
+extern u8 g_FieldMainPalBackup[];
+extern u8 g_FieldSubPalBackup[];
+extern u16 g_FieldHdmaWork[];
 extern u8 data_ov000_02200428[];
-extern u8 data_ov000_02204b28[];
+extern u8 g_FieldMainPalWork[];
 extern u8 data_ov000_02204f44[];
-extern u8 data_ov000_02209644[];
-extern u16 data_ov000_02209a60[];
+extern u8 g_FieldSubPalWork[];
+extern u16 g_FieldPadState[];
 
 extern void Mem_Copy(const void *src, void *dst, s32 size);
 extern void func_020028f0(void *screen);
@@ -66,8 +21,8 @@ extern s32 HW_DivMod(s32 num, s32 den);
 extern void Field_WarpTransition(s32 arg0);
 extern void func_ov000_021b3fa0(void);
 extern void func_ov000_021b41d4(void);
-extern Ov000MapEntry *func_ov000_021b5bbc(u16 mapId);
-extern void func_ov000_021b5da0(u16 warpId, Ov000WarpEntry *dst);
+extern FieldMapEntry *func_ov000_021b5bbc(u16 mapId);
+extern void func_ov000_021b5da0(u16 warpId, FieldWarpEntry *dst);
 extern void Field_ApplyLightDarkTransition(void);
 extern u16 func_ov000_021b8588(u16 index);
 extern void Field_PrepareMainWarp(u16 mapId, u16 arg1, u16 posX, u16 posY, u16 dir, u16 arg5, u16 arg6);
@@ -101,7 +56,7 @@ s32 func_ov000_021bd018(s32 *args) {
 }
 
 s32 ScriptSys_GetSceneMode(void) {
-    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bit31) {
+    if (g_FieldState.flags_CB0.bits.bit31) {
         func_ov000_021bbe98(3);
     } else {
         switch (g_SceneSubState) {
@@ -142,7 +97,7 @@ s32 ScriptSys_GetMapBytecodeOffset(void) {
 }
 
 s32 func_ov000_021bced0(void) {
-    func_ov000_021bbe98(data_ov000_02209a60[1]);
+    func_ov000_021bbe98(g_FieldPadState[1]);
     return 0;
 }
 
@@ -161,21 +116,21 @@ s32 func_ov000_021bce70(s32 *args) {
 s32 func_ov000_021bcd78(s32 *args) {
     u16 savedMode;
 
-    if (data_0217d760.unk_F0 == 1) {
+    if (g_FieldTransitionState.unk_F0 == 1) {
         return 0;
     }
-    Mem_Copy(data_0218454c, data_ov000_02204b28, 0x400);
-    Mem_Copy(data_0218494c, data_ov000_02209644, 0x400);
+    Mem_Copy(g_FieldMainPalBackup, g_FieldMainPalWork, 0x400);
+    Mem_Copy(g_FieldSubPalBackup, g_FieldSubPalWork, 0x400);
     savedMode = g_FieldGfxState.flags_00.bits.mode;
     g_FieldGfxState.flags_00.bits.mode = 3;
     g_FieldFadeState.flags_1A.raw |= 8;
-    data_ov000_02200360[0x1C] = 0;
-    data_ov000_02200360[0x1E] = 0;
-    data_ov000_02200360[0x1D] = 0;
-    data_ov000_02200360[0] = *(u16 *)&g_FieldCtrlState.unk_EC;
-    data_ov000_02200360[1] = *(u16 *)&g_FieldCtrlState.unk_EE;
-    data_ov000_02200360[2] = *(u16 *)&g_FieldCtrlState.unk_F0;
-    data_0217d760.unk_F8 = func_ov000_021bbe8c(args, 0);
+    g_FieldHdmaWork[0x1C] = 0;
+    g_FieldHdmaWork[0x1E] = 0;
+    g_FieldHdmaWork[0x1D] = 0;
+    g_FieldHdmaWork[0] = *(u16 *)&g_FieldCtrlState.unk_EC;
+    g_FieldHdmaWork[1] = *(u16 *)&g_FieldCtrlState.unk_EE;
+    g_FieldHdmaWork[2] = *(u16 *)&g_FieldCtrlState.unk_F0;
+    g_FieldTransitionState.unk_F8 = func_ov000_021bbe8c(args, 0);
     func_ov000_021b41d4();
     g_FieldGfxState.flags_00.bits.mode = savedMode;
     return 0;
@@ -184,15 +139,15 @@ s32 func_ov000_021bcd78(s32 *args) {
 s32 func_ov000_021bcca8(s32 *args) {
     u16 savedMode;
 
-    if (data_0217d760.unk_F2 == 1) {
+    if (g_FieldTransitionState.unk_F2 == 1) {
         return 0;
     }
-    Mem_Copy(data_ov000_02204b28, data_0218454c, 0x400);
-    Mem_Copy(data_ov000_02209644, data_0218494c, 0x400);
+    Mem_Copy(g_FieldMainPalWork, g_FieldMainPalBackup, 0x400);
+    Mem_Copy(g_FieldSubPalWork, g_FieldSubPalBackup, 0x400);
     savedMode = g_FieldGfxState.flags_00.bits.mode;
     g_FieldGfxState.flags_00.bits.mode = 4;
     g_FieldFadeState.flags_1A.raw |= 8;
-    data_0217d760.unk_F8 = func_ov000_021bbe8c(args, 0);
+    g_FieldTransitionState.unk_F8 = func_ov000_021bbe8c(args, 0);
     func_ov000_021b3fa0();
     g_FieldGfxState.flags_00.bits.mode = savedMode;
     return 0;
@@ -224,24 +179,24 @@ s32 ScriptSys_WarpToCoords(s32 *args) {
     }
 
     flagB = FALSE;
-    if (g_FieldMapState.mapId == 0x1F && data_0217d760.unk_F2 == 7) {
+    if (g_FieldMapState.mapId == 0x1F && g_FieldTransitionState.unk_F2 == 7) {
         flagB = TRUE;
     }
-    if (mapId == 0x1F && data_0217d760.unk_F2 == 3) {
+    if (mapId == 0x1F && g_FieldTransitionState.unk_F2 == 3) {
         flagB = TRUE;
     }
 
-    arg5 = data_0217d760.unk_F0;
+    arg5 = g_FieldTransitionState.unk_F0;
     if (arg5 != 2) {
         arg5 = 0;
     }
 
     Field_PrepareMainWarp(mapId, arg1, (s16)(posX + 8), posY, dir, arg5, 0);
     storyFlag = StoryFlag_Get(0x46C);
-    g_FieldState.flags_CB0 |= 2;
+    g_FieldState.flags_CB0.raw |= 2;
     Field_ApplyLightDarkTransition();
     flagA = FALSE;
-    if (g_FieldMapState.mapId == 0x1F && data_ov000_02385360.flags_910.bit0 && storyFlag != 0) {
+    if (g_FieldMapState.mapId == 0x1F && g_FieldWorkState.flags_910.bits.bit0 && storyFlag != 0) {
         flagA = TRUE;
     }
 
@@ -258,7 +213,7 @@ s32 ScriptSys_WarpToCoords(s32 *args) {
 }
 
 s32 ScriptSys_WarpById(s32 *args) {
-    Ov000WarpEntry entry;
+    FieldWarpEntry entry;
     u16 warpId;
     u16 arg5;
     u16 posX;
@@ -270,14 +225,14 @@ s32 ScriptSys_WarpById(s32 *args) {
     posX = entry.x * 16 + ((entry.bits.xOff + 1) * 16 >> 1);
     posY = entry.y * 16 + 8 + ((entry.bits.yOff + 1) * 16 >> 1);
 
-    arg5 = data_0217d760.unk_F0;
+    arg5 = g_FieldTransitionState.unk_F0;
     if (arg5 != 2) {
         arg5 = entry.bits.arg5;
     }
 
     Field_PrepareMainWarp(entry.mapId, entry.bits.arg1, posX, posY, entry.bits.dir, arg5, entry.bits.arg6);
     g_FieldFadeState.unk_10 = warpId;
-    g_FieldState.flags_CB0 |= 2;
+    g_FieldState.flags_CB0.raw |= 2;
     Field_ApplyLightDarkTransition();
     Field_WarpTransition(0);
     func_ov000_021ccd20();

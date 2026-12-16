@@ -31,16 +31,10 @@ typedef struct BgLayerFlags {
 
 STATIC_ASSERT(sizeof(BgLayerFlags) == 0x38, BgLayerFlags_size);
 
-typedef struct Ov000MapRender22E1360 {
-    /* 0x000 */ u8 unk_00[0x1E4];
-    /* 0x1E4 */ u32 flags_1E4;
-} Ov000MapRender22E1360;
-
-extern BgScrollEntry data_0217d6fc[];
-extern BgLayerFlags data_0217d732[];
-extern BgScrollEntry data_0217d7a4[];
-extern BgLayerFlags data_0217d7da[];
-extern Ov000MapRender22E1360 g_FieldMapRenderState;
+extern BgScrollEntry g_BgLayerBankA[];
+extern BgLayerFlags g_BgLayerBankAFlags[];
+extern BgScrollEntry g_BgLayerBankB[];
+extern BgLayerFlags g_BgLayerBankBFlags[];
 
 extern u16 MapSlotBankA_GetPixelHeight(u16 slot);
 extern void func_ov000_0219736c(s32 arg0);
@@ -65,14 +59,14 @@ void MapLayerBankA_EnableAutoScroll(s32 slot, s32 mode, u16 arg2, u16 arg3) {
         if (slot == -1 || i == slot) {
             switch (mode) {
             case 0:
-                data_0217d732[i].flags.bits.bit1 = 1;
+                g_BgLayerBankAFlags[i].flags.bits.bit1 = 1;
                 break;
             case 1:
-                data_0217d732[i].flags.bits.bit2 = 1;
+                g_BgLayerBankAFlags[i].flags.bits.bit2 = 1;
                 break;
             case 2:
-                data_0217d732[i].flags.bits.bit1 = 1;
-                data_0217d732[i].flags.bits.bit2 = 1;
+                g_BgLayerBankAFlags[i].flags.bits.bit1 = 1;
+                g_BgLayerBankAFlags[i].flags.bits.bit2 = 1;
                 break;
             }
         }
@@ -102,14 +96,14 @@ void MapLayerBankB_EnableAutoScroll(s32 slot, s32 mode, u16 arg2, u16 arg3) {
         if (slot == -1 || i == slot) {
             switch (mode) {
             case 0:
-                data_0217d7da[i].flags.bits.bit1 = 1;
+                g_BgLayerBankBFlags[i].flags.bits.bit1 = 1;
                 break;
             case 1:
-                data_0217d7da[i].flags.bits.bit2 = 1;
+                g_BgLayerBankBFlags[i].flags.bits.bit2 = 1;
                 break;
             case 2:
-                data_0217d7da[i].flags.bits.bit1 = 1;
-                data_0217d7da[i].flags.bits.bit2 = 1;
+                g_BgLayerBankBFlags[i].flags.bits.bit1 = 1;
+                g_BgLayerBankBFlags[i].flags.bits.bit2 = 1;
                 break;
             }
         }
@@ -138,10 +132,10 @@ void MapLayerBankA_DisableAutoScroll(void) {
     g_FieldCtrlState.flags_12C.bits.bit8 = 0;
     i = 0;
     do {
-        data_0217d732[i].flags.bits.bit1 = 0;
-        data_0217d732[i].flags.bits.bit2 = 0;
+        g_BgLayerBankAFlags[i].flags.bits.bit1 = 0;
+        g_BgLayerBankAFlags[i].flags.bits.bit2 = 0;
     } while (++i < 3);
-    g_FieldMapRenderState.flags_1E4 |= 0x40000;
+    g_FieldMapRenderState.flags_1E4.raw |= 0x40000;
 }
 
 /* 0x021b9210 */
@@ -154,30 +148,30 @@ void MapLayerBankB_DisableAutoScroll(void) {
     g_FieldCtrlState.flags_12C.bits.bit8 = 0;
     i = 0;
     do {
-        data_0217d7da[i].flags.bits.bit1 = 0;
-        data_0217d7da[i].flags.bits.bit2 = 0;
+        g_BgLayerBankBFlags[i].flags.bits.bit1 = 0;
+        g_BgLayerBankBFlags[i].flags.bits.bit2 = 0;
     } while (++i < 3);
-    g_FieldMapRenderState.flags_1E4 |= 0x40000;
+    g_FieldMapRenderState.flags_1E4.raw |= 0x40000;
 }
 
 /* 0x021b9198 */
 void MapLayerBankA_WriteScrollPos(s32 slot, s32 x, s32 y) {
-    data_0217d6fc[slot].tileX = (s16)(x >> 4);
-    data_0217d6fc[slot].tileY = (s16)(y >> 4);
-    data_0217d6fc[slot].subX = (s16)(x << 4);
-    data_0217d6fc[slot].subY = (s16)(y << 4);
-    data_0217d6fc[slot].fineX = (u16)(x & 0xF);
-    data_0217d6fc[slot].fineY = (u16)(y & 0xF);
+    g_BgLayerBankA[slot].tileX = (s16)(x >> 4);
+    g_BgLayerBankA[slot].tileY = (s16)(y >> 4);
+    g_BgLayerBankA[slot].subX = (s16)(x << 4);
+    g_BgLayerBankA[slot].subY = (s16)(y << 4);
+    g_BgLayerBankA[slot].fineX = (u16)(x & 0xF);
+    g_BgLayerBankA[slot].fineY = (u16)(y & 0xF);
 }
 
 /* 0x021b9120 */
 void MapLayerBankB_WriteScrollPos(s32 slot, s32 x, s32 y) {
-    data_0217d7a4[slot].tileX = (s16)(x >> 4);
-    data_0217d7a4[slot].tileY = (s16)(y >> 4);
-    data_0217d7a4[slot].subX = (s16)(x << 4);
-    data_0217d7a4[slot].subY = (s16)(y << 4);
-    data_0217d7a4[slot].fineX = (u16)(x & 0xF);
-    data_0217d7a4[slot].fineY = (u16)(y & 0xF);
+    g_BgLayerBankB[slot].tileX = (s16)(x >> 4);
+    g_BgLayerBankB[slot].tileY = (s16)(y >> 4);
+    g_BgLayerBankB[slot].subX = (s16)(x << 4);
+    g_BgLayerBankB[slot].subY = (s16)(y << 4);
+    g_BgLayerBankB[slot].fineX = (u16)(x & 0xF);
+    g_BgLayerBankB[slot].fineY = (u16)(y & 0xF);
 }
 
 /* 0x021b9084 */

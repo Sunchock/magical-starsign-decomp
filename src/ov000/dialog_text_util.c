@@ -93,11 +93,6 @@ typedef struct DialogCursorState {
     } flags_E8;
 } DialogCursorState;
 
-typedef struct DialogActiveObjHolder {
-    /* 0x000 */ u8 unk_00[0xDA4];
-    /* 0xDA4 */ DialogCharObj *unk_DA4;
-} DialogActiveObjHolder;
-
 typedef struct DialogCaseState {
     /* 0x00 */ u8 unk_00[0xE6];
     /* 0xE6 */ u16 unk_E6;
@@ -113,59 +108,11 @@ typedef struct DialogCaseState {
     } flags_EA;
 } DialogCaseState;
 
-typedef struct Ov000Unk2182260 {
-    /* 0x00 */ u8 unk_00[0x8A];
-    /* 0x8A */ s16 unk_8A;
-    /* 0x8C */ s16 unk_8C;
-} Ov000Unk2182260;
-
-typedef struct DialogWindowState {
-    /* 0x00 */ u8 unk_00[0x26];
-    /* 0x26 */ s16 unk_26;
-    /* 0x28 */ s16 unk_28;
-    /* 0x2A */ s16 unk_2A;
-    /* 0x2C */ s16 unk_2C;
-    /* 0x2E */ s16 unk_2E;
-    /* 0x30 */ union {
-        u16 raw;
-        struct {
-            u16 bits0_3 : 4;
-            u16 bit4 : 1;
-            u16 bits5_7 : 3;
-            u16 bits8_9 : 2;
-            u16 bits10_12 : 3;
-            u16 bits13_14 : 2;
-            u16 bit15 : 1;
-        } bits;
-    } flags_30;
-} DialogWindowState;
-
 typedef struct DialogActor {
     /* 0x00 */ u8 unk_00[0x6E];
     /* 0x6E */ u16 unk_6E;
 } DialogActor;
 
-typedef struct DialogMiscState2217660 {
-    /* 0x00 */ u8 unk_00[0x76];
-    /* 0x76 */ u16 unk_76;
-} DialogMiscState2217660;
-
-typedef struct DialogMiscState2225A60 {
-    /* 0x00 */ u8 unk_00[0x78];
-    /* 0x78 */ u16 flags_78;
-} DialogMiscState2225A60;
-
-typedef struct DialogMapRenderState {
-    /* 0x000 */ u8 unk_00[0x1E4];
-    /* 0x1E4 */ u32 flags_1E4;
-} DialogMapRenderState;
-
-typedef struct DialogMapSubState {
-    /* 0x00 */ u8 unk_00[0xEC];
-    /* 0xEC */ s16 unk_EC;
-} DialogMapSubState;
-
-extern DialogActiveObjHolder data_02183660;
 extern DialogCharObj data_0218387c[18];
 extern DialogGlyphSlot data_02184408[18];
 extern DialogCursorState data_02184460;
@@ -176,11 +123,6 @@ extern const u16 *data_ov000_02200300;
 extern DialogRubyEntry data_ov000_0220abf4[8];
 extern DialogCaseState data_ov000_0220ad60;
 extern u16 data_ov000_0220ae54[];
-extern DialogWindowState data_ov000_0220ae60;
-extern DialogMiscState2217660 data_ov000_02217660;
-extern DialogMiscState2225A60 data_ov000_02225a60;
-extern DialogMapRenderState g_FieldMapRenderState;
-extern DialogMapSubState data_ov000_022e1460;
 
 extern void Mem_Fill(void *dst, u32 size, u32 value);
 extern u16 func_02004048(u16 ch);
@@ -221,7 +163,7 @@ void DialogCharObj_HandleControlTag(DialogCharObj *obj, s32 tag, const u16 *arg2
         obj->unk_92++;
         baseLine = data_02184460.unk_CA;
         if (obj->unk_92 - baseLine >= 5) {
-            data_ov000_02225a60.flags_78 |= 0x20;
+            g_FieldDialogMiscState.flags_78.raw |= 0x20;
             obj->unk_92 = baseLine + 4;
         }
         break;
@@ -254,7 +196,7 @@ void func_ov000_021c7120(void) {
 
     do {
         if (entry->flags_A0.bits.bit0 && entry->unk_04 < minVal) {
-            data_02183660.unk_DA4 = entry;
+            data_02183660.unk_DA4 = (FieldBubbleSubA *)entry;
             minVal = entry->unk_04;
             if (entry->flags_A0.bits.bit1) {
                 entry->unk_8C = data_02184460.unk_CC;
@@ -450,14 +392,14 @@ void DialogRuby_InitSlot(u32 arg0, s16 arg1, s16 arg2) {
     entry->unk_44 = (u16)arg0;
     entry->unk_46 = 0;
     entry->unk_3E = arg1;
-    entry->unk_40 = arg2 - data_ov000_0220ae60.unk_26;
+    entry->unk_40 = arg2 - g_FieldDialogueState.unk_26;
     if (arg0 <= 0xFE3) {
-        data_ov000_0220ae60.flags_30.bits.bit4 = 1;
+        g_FieldDialogueState.flags_30.bits.bit4 = 1;
     }
-    if (data_ov000_0220ae60.flags_30.bits.bits8_9 == 2) {
-        entry->unk_3E = data_ov000_0220ae60.unk_28 + 8;
+    if (g_FieldDialogueState.flags_30.bits.bits8_9 == 2) {
+        entry->unk_3E = g_FieldDialogueState.unk_28 + 8;
         if (entry->flags_42.raw & 1) {
-            entry->unk_3E += data_ov000_0220ae60.unk_2C;
+            entry->unk_3E += g_FieldDialogueState.unk_2C;
         }
     }
 }
@@ -478,7 +420,7 @@ void DialogRuby_SetTextFromStream(const u16 *src) {
         if (ch == 0xFFFF || ch == 0xFF01) {
             return;
         }
-        if (data_ov000_0220ae60.flags_30.bits.bits8_9 == 2 && ch == 0xF0) {
+        if (g_FieldDialogueState.flags_30.bits.bits8_9 == 2 && ch == 0xF0) {
             return;
         }
         *dst++ = *src++;
@@ -514,7 +456,7 @@ void DialogRuby_UpdateOrClearAll(s32 mode) {
                 entry->flags_48.bits.bit0 = 0;
                 break;
             case 1:
-                entry->unk_40 -= data_ov000_02217660.unk_76;
+                entry->unk_40 -= g_FieldDialogRenderState.unk_76;
                 if (entry->unk_40 < 0x88) {
                     entry->flags_48.bits.bit0 = 0;
                 }
@@ -530,13 +472,13 @@ void func_ov000_021c6a18(s32 arg0) {
     const DialogActorIconEntry *entry;
     u16 iconId;
 
-    if (data_ov000_0220ae60.flags_30.bits.bits13_14 >= 2) {
+    if (g_FieldDialogueState.flags_30.bits.bits13_14 >= 2) {
         return;
     }
-    if (((Ov000Unk2182260 *)data_02182260)->unk_8A >= 0) {
-        iconId = func_ov000_021e8194((u16)((Ov000Unk2182260 *)data_02182260)->unk_8A)->unk_6E;
-    } else if (((Ov000Unk2182260 *)data_02182260)->unk_8C >= 0) {
-        iconId = (u16)((Ov000Unk2182260 *)data_02182260)->unk_8C;
+    if (g_FieldEventState.unk_8A >= 0) {
+        iconId = func_ov000_021e8194((u16)g_FieldEventState.unk_8A)->unk_6E;
+    } else if (g_FieldEventState.unk_8C >= 0) {
+        iconId = (u16)g_FieldEventState.unk_8C;
     } else {
         return;
     }
@@ -550,8 +492,8 @@ void func_ov000_021c6a18(s32 arg0) {
             if (entry->values[arg0] == -1) {
                 return;
             }
-            g_FieldMapRenderState.flags_1E4 |= 0x10;
-            data_ov000_022e1460.unk_EC = entry->values[arg0];
+            g_FieldMapRenderState.flags_1E4.raw |= 0x10;
+            g_FieldMapSubState.unk_EC = entry->values[arg0];
             return;
         }
         entry++;

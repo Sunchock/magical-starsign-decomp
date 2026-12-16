@@ -164,8 +164,8 @@ typedef struct Ov010BitFlagEntry {
     u32 pad8;
 } Ov010BitFlagEntry;
 
-extern Ov010BgFlags data_0217d732[];
-extern Ov010BgFlags data_0217d7da[];
+extern Ov010BgFlags g_BgLayerBankAFlags[];
+extern Ov010BgFlags g_BgLayerBankBFlags[];
 extern Ov010ObjFlags20 data_0217e8b0[];
 extern Ov010ObjFlags20 data_0217ea90[];
 extern Ov010ObjFlags40 data_0217ec5e[];
@@ -186,8 +186,8 @@ extern Ov010BitFlagEntry data_0233b8f0[];
 void Ov010_PackFieldObjects(Ov010PackedFieldObjects *dst) {
     u16 i;
     u16 j;
-    Ov010BgFlags *bgFlagsA = data_0217d732;
-    Ov010BgFlags *bgFlagsB = data_0217d7da;
+    Ov010BgFlags *bgFlagsA = g_BgLayerBankAFlags;
+    Ov010BgFlags *bgFlagsB = g_BgLayerBankBFlags;
     Ov010BgReg *regA = (Ov010BgReg *)((u8 *)&g_FieldGfxState + 0x10);
     Ov010BgReg *regB = (Ov010BgReg *)((u8 *)&g_FieldGfxState + 0x24);
     Ov010BgScroll *scrollA = (Ov010BgScroll *)((u8 *)&g_FieldGfxState + 0x2A09C);

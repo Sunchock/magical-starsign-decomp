@@ -4,18 +4,6 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Rect16 {
-    s16 x;
-    s16 y;
-    u16 w;
-    u16 h;
-} Rect16;
-
-typedef struct Point16 {
-    s16 x;
-    s16 y;
-} Point16;
-
 typedef struct MapBoxTrigger {
     /* 0x00 */ union {
         u32 raw;
@@ -96,17 +84,17 @@ typedef struct MapMetadataEntry {
 
 extern MapSwitchEntry data_0217d87c[];
 extern MapEventTrigger data_ov000_021ff348;
-extern MapEventTrigger data_ov000_0233b7c4[];
-extern MapEventTrigger data_ov000_0233b8f0[];
+extern MapEventTrigger g_MapEventDataA[];
+extern MapEventTrigger g_MapEventDataB[];
 
-extern BOOL Rect16_ContainsPoint(const Rect16 *r, const Point16 *pt);
+extern BOOL Rect16_ContainsPoint(const FieldRect16 *r, const Vec2s *pt);
 extern void *Heap_Alloc(u32 size);
 extern void Heap_Free(void *ptr);
 extern void func_02024e68(void *dst, const void *src, s32 size);
 extern void func_ov000_021acc9c(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4, s32 arg5);
 extern MapMetadataEntry *func_ov000_021b5b94(u16 mapId);
 extern void func_ov000_021b5d7c(void *dst);
-extern void func_ov000_021e7fcc(void *actor, Point16 *outPos);
+extern void func_ov000_021e7fcc(void *actor, Vec2s *outPos);
 extern void *func_ov000_021e8194(s32 index);
 
 MapBoxTrigger *MapBoxTrigger_FindAtPoint(MapBoxTriggerList *list, u32 unused, s16 x, s16 y, BOOL shrink);
@@ -124,8 +112,8 @@ s32 MapSwitch_CountFlag5ByType(u16 type);
 
 /* 0x021b6e4c */
 MapBoxTrigger *MapBoxTrigger_FindAtPoint(MapBoxTriggerList *list, u32 unused, s16 x, s16 y, BOOL shrink) {
-    Rect16 rect;
-    Point16 pt;
+    FieldRect16 rect;
+    Vec2s pt;
     MapBoxTrigger *entry;
     u16 i;
 
@@ -154,14 +142,14 @@ MapBoxTrigger *MapBoxTrigger_FindAtPoint(MapBoxTriggerList *list, u32 unused, s1
 
 /* 0x021b6d78 */
 MapEventTrigger *MapTrigger_FindEventAtPoint(u32 unused, s16 x, s16 y, u16 *outIndex) {
-    Rect16 rect;
-    Point16 pt;
+    FieldRect16 rect;
+    Vec2s pt;
     MapEventTrigger *entry;
     u16 i;
 
     (void)unused;
     i = 0;
-    entry = data_ov000_0233b8f0;
+    entry = g_MapEventDataB;
     pt.x = x;
     pt.y = y;
     do {
@@ -211,8 +199,8 @@ MapEventTrigger *MapTrigger_FindGlobalEntryById(u16 id) {
 
 /* 0x021b6c44 */
 MapSwitchEntry *MapSwitch_FindAtPoint(u32 unused, s16 x, s16 y) {
-    Rect16 rect;
-    Point16 pt;
+    FieldRect16 rect;
+    Vec2s pt;
     MapSwitchEntry *entry;
     u16 i;
 
@@ -246,7 +234,7 @@ BOOL MapTrigger_FindType2Pos(u16 id, u16 *outPos) {
     u16 i;
 
     i = 0;
-    entry = data_ov000_0233b7c4;
+    entry = g_MapEventDataA;
     do {
         if (!entry->flags.bits.active) {
             break;
@@ -268,7 +256,7 @@ BOOL MapTrigger_FindType3Pos(u16 id, u16 *outPos) {
     u16 i;
 
     i = 0;
-    entry = data_ov000_0233b7c4;
+    entry = g_MapEventDataA;
     do {
         if (!entry->flags.bits.active) {
             break;
@@ -319,7 +307,7 @@ BOOL func_ov000_021b6a60(void) {
 
 /* 0x021b6964 */
 void MapSwitch_TriggerPlayerTileType9(void) {
-    Point16 pos;
+    Vec2s pos;
     MapSwitchEntry *entry;
     u16 i;
 
@@ -346,7 +334,7 @@ void MapSwitch_TriggerPlayerTileType9(void) {
 
 /* 0x021b67e8 */
 void MapSwitch_SetEnabledByType(u16 type, s32 enable) {
-    Point16 pos;
+    Vec2s pos;
     MapSwitchEntry *entry;
     u16 i;
 
