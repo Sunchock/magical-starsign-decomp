@@ -1,4 +1,9 @@
-#include "field.h"
+#include "field_core.h"
+#include "arm9_common.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
+#include "gfx.h"
 #include "game_state.h"
 #include "script.h"
 
@@ -16,7 +21,6 @@ extern u8 g_FieldTouchState[];
 extern u16 data_02072ef0[];
 
 extern void Heap_Init(void);
-extern void func_020029c8(void);
 extern void func_020029d4(void);
 extern void func_020029fc(void);
 extern void func_02002cfc(void *arg);

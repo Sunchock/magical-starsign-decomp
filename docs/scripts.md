@@ -9,9 +9,9 @@ Ce document décrit l'ensemble des scripts d'automatisation du dépôt : build *
 Orchestre toute la chaîne de compilation, d'édition de liens et de contrôle binaire pour les **16 modules** (`arm9`, `itcm`, `dtcm` et `ov000` à `ov012`).
 
 ### Étapes exécutées (build complet)
-1. **`dsd delink`** : découpe les binaires extraits en fichiers objets relogeables (`build/delinks/**/*.o`) selon `config/arm9/config.yaml` et `delinks.txt`.
+1. **`dsd delink`** : découpe les binaires extraits en fichiers objets relogeables (`build/delinks/**/*.o`) selon `config/arm9/config.yaml` et `delinks.txt` (ignoré automatiquement quand `config/` n'a pas changé, sauf `--rebuild`).
 2. **`dsd lcf`** : génère `build/arm9.lcf` et `build/objects.txt`. Pour chaque unité déclarée `complete` dans `delinks.txt`, `dsd` substitue automatiquement l'objet compilé (`build/src/**/*.o`) à l'objet délinké.
-3. **Compilation C/C++ (`mwccarm 1.2/sp4`)** : compile de manière incrémentale tous les fichiers `src/**/*.{c,cpp}` vers `build/src/**/*.o` (recompilation automatique si la source ou un header `include/` est plus récent que le `.o`).
+3. **Compilation C/C++ (`mwccarm 1.2/sp4`)** : compile en parallèle (`-j`/`--jobs`) et de manière incrémentale les fichiers `src/**/*.{c,cpp}` vers `build/src/**/*.o` en suivant les `#include "..."` transitifs réels de chaque source (plus `.flags.stamp` sur `MWCC_FLAGS`). Seuls les `.c`/`.cpp` impactés par une modification de header sont recompilés.
    - Flags utilisés : `-proc arm946e -O4,p -interworking -enum int -char signed -inline on,noauto -Cpp_exceptions off -RTTI off -nostdinc -Iinclude`.
 4. **Édition de liens (`mwldarm 1.2/sp4`)** : assemble tous les objets dans `build/arm9.nef` et génère les 16 binaires dans `build/build/`.
 5. **Vérification octet par octet (`dsd check modules --fail`)** : compare l'empreinte de chacun des 16 modules à l'original et échoue au moindre octet différent.
@@ -51,6 +51,7 @@ python scripts/build.py --no-check -s src/ov000/map_hdma_wave
 | `--max-lines N` | Nombre maximal de lignes d'écart affichées par `--diff` (défaut : 40). |
 | `-s UNIT`, `--unit-summary UNIT` | Une ligne `symbole taille %` par fonction de l'unité (remplace `--report` pendant l'itération). |
 | `--no-check` | Ignore l'édition de liens et `dsd check modules --fail` ; avec `--diff`/`-s`, active le mode rapide. |
+| `-j N`, `--jobs N` | Nombre de compilations C/C++ en parallèle (défaut : `min(CPU, 8)`). |
 | `-v`, `--verbose` | Affiche chaque commande et la sortie complète des outils. |
 
 ---

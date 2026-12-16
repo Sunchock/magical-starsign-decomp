@@ -1,6 +1,10 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 #include "types.h"
-#include "field.h"
+#include "arm9_common.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
 #include "gfx.h"
 
 typedef struct BgLayerAnim {
@@ -52,7 +56,6 @@ extern u8 data_ov000_021f84a8[];
 extern u8 data_ov000_021f84b0[];
 extern u8 data_ov000_021f84c0[];
 
-extern s32 Math_LerpAlt(s32 a, s32 b, s32 t, s32 tMax);
 extern u16 MapSlotBankA_GetPixelWidth(u16 slot);
 extern u16 MapSlotBankA_GetPixelHeight(u16 slot);
 extern u16 MapSlotBankB_GetPixelWidth(u16 slot);

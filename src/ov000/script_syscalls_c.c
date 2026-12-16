@@ -1,5 +1,9 @@
 #include "types.h"
-#include "field.h"
+#include "arm9_common.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_dialog.h"
+#include "gfx.h"
 #include "script.h"
 #include "game_state.h"
 
@@ -13,12 +17,9 @@ extern u8 data_ov000_022003c4[];
 extern u8 data_ov000_022098c4[];
 extern s32 data_ov000_022e1554[];
 
-extern void Mem_Copy(const void *src, void *dst, s32 size);
 extern u16 func_02005f98(s32 ch);
-extern void func_02005fac(s32 ch, u16 vol);
 extern void func_02006078(s32 ch, s32 frames);
 extern void func_020060b0(s32 ch, s32 frames);
-extern void func_020060fc(s32 ch, u16 seId);
 extern void func_020063b0(u16 bgmId);
 
 extern void Field_RequestExit(s32 arg0);

@@ -1,6 +1,11 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 #include "types.h"
-#include "field.h"
+#include "arm9_common.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
+#include "gfx.h"
 #include "script.h"
 #include "game_state.h"
 
@@ -88,8 +93,6 @@ extern MapEventTrigger g_MapEventDataA[];
 extern MapEventTrigger g_MapEventDataB[];
 
 extern BOOL Rect16_ContainsPoint(const FieldRect16 *r, const Vec2s *pt);
-extern void *Heap_Alloc(u32 size);
-extern void Heap_Free(void *ptr);
 extern void func_02024e68(void *dst, const void *src, s32 size);
 extern void func_ov000_021acc9c(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4, s32 arg5);
 extern MapMetadataEntry *func_ov000_021b5b94(u16 mapId);

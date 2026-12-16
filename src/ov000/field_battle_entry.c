@@ -1,9 +1,12 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
-#include "field.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_dialog.h"
 #include "game_state.h"
 #include "gfx.h"
 #include "types.h"
+#include "arm9_common.h"
 
 typedef struct MapEventEntry {
     union {
@@ -38,7 +41,6 @@ extern void func_0200d0dc(void);
 extern void func_0200d0a4(void);
 extern void func_ov000_021eac2c(s32, s32, s32);
 extern void func_ov000_021e7fcc(u32, void *);
-extern void func_02006004(s32);
 extern void Field_SyncAllPalettes(void);
 extern void func_ov000_0219dd40(void *, s32);
 extern void func_ov000_021a120c(FieldRect16 *, u16);

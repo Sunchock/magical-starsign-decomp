@@ -1,6 +1,10 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 #include "types.h"
-#include "field.h"
+#include "arm9_common.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
 #include "script.h"
 #include "game_state.h"
 
@@ -12,7 +16,6 @@ extern FieldPadExtState g_FieldPadState;
 extern u8 g_MapScriptBuf[];
 extern u8 g_MapMessageBuf[];
 
-extern void Mem_Copy(const void *src, void *dst, s32 size);
 extern void Field_WaitDialogueEnd(void);
 extern void func_ov000_021b41d4(void);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);

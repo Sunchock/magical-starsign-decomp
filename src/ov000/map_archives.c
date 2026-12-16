@@ -1,4 +1,7 @@
-#include "field.h"
+#include "field_core.h"
+#include "arm9_common.h"
+#include "field_map.h"
+#include "field_actor.h"
 #include "file.h"
 #include "game_state.h"
 
@@ -7,12 +10,8 @@ typedef struct MapPaletteInfo {
     s16 unk_06[4];
 } MapPaletteInfo;
 
-extern void *Heap_Alloc(u32 size);
-extern void Heap_Free(void *ptr);
-
 extern const void *func_ov000_021b5858(void);
 extern void func_ov000_021b5b28(s32 index, void *dst, s32 size);
-
 
 extern const char data_ov000_021f84c8[];
 extern const char data_ov000_021f84e0[];

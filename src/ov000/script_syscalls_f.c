@@ -1,6 +1,9 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 #include "types.h"
-#include "field.h"
+#include "arm9_common.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "gfx.h"
 #include "script.h"
 #include "game_state.h"
 
@@ -17,8 +20,6 @@ extern u8 g_FieldSubPalBackup[];
 extern u16 g_FieldHdmaWork[];
 extern u8 g_FieldMainPalWork[];
 extern u8 g_FieldSubPalWork[];
-
-extern void Mem_Copy(const void *src, void *dst, s32 size);
 
 extern void func_ov000_021b3fa0(void);
 extern void func_ov000_021b41d4(void);

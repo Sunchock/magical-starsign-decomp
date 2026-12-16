@@ -1,8 +1,12 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
 #include "types.h"
+#include "arm9_common.h"
 #include "gfx.h"
-#include "field.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
 #include "save.h"
 
 typedef struct FieldBlendFlags {
@@ -39,9 +43,6 @@ extern u8 data_02185642[];
 extern u8 data_ov000_02204f44[];
 extern u8 data_02187e42[];
 extern u8 data_ov000_02209360[];
-
-s32 Math_LerpAlt(s32 start, s32 end, s32 step, s32 total);
-void *Gx2d_GetBgTilePtr(void *screenBuf, s32 bgLayer, u32 x, u32 y);
 
 /* 0x021cc674 */
 void Field_StartBlendOut(void) {

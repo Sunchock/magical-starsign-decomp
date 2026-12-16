@@ -1,0 +1,181 @@
+#ifndef MAGICAL_STARSIGN_FIELD_MAP_H
+#define MAGICAL_STARSIGN_FIELD_MAP_H
+
+#include "types.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct FieldMapState {
+    /* 0x00 */ u8 unk_00[0x08];
+    /* 0x08 */ u16 mapId;
+    /* 0x0A */ u16 subMapId;
+    /* 0x0C */ u16 unk_0C;
+    /* 0x0E */ u16 unk_0E;
+    /* 0x10 */ u8 unk_10[0x0A];
+    /* 0x1A */ u16 unk_1A;
+    /* 0x1C */ u16 unk_1C;
+    /* 0x1E */ u16 unk_1E;
+    /* 0x20 */ u16 unk_20;
+    /* 0x22 */ u16 unk_22;
+    /* 0x24 */ u16 unk_24;
+    /* 0x26 */ s16 unk_26;
+    /* 0x28 */ s16 unk_28;
+} FieldMapState;
+
+typedef struct MapSlotInfo {
+    /* 0x00 */ union {
+        u16 raw;
+        struct {
+            u16 pagesXMinus1 : 3;
+            u16 pagesYMinus1 : 3;
+            u16 scrollModeX : 3;
+            u16 scrollModeY : 3;
+            u16 bit12 : 1;
+            u16 bit13 : 1;
+            u16 rest : 2;
+        } bits;
+    } dims;
+    /* 0x02 */ s8 speedX;
+    /* 0x03 */ s8 speedY;
+} MapSlotInfo;
+
+typedef union FieldGfxBankFlags {
+    u32 raw;
+    struct {
+        u32 mode : 2;
+        u32 eva : 5;
+        u32 evb : 5;
+        u32 evy : 4;
+        u32 b16 : 1;
+        u32 b17 : 1;
+        u32 b18 : 1;
+        u32 b19 : 1;
+        u32 b20 : 1;
+        u32 b21 : 1;
+        u32 b22 : 1;
+        u32 b23 : 1;
+        u32 activeSlot : 2;
+        u32 bit26 : 1;
+        u32 rest : 5;
+    } bits;
+} FieldGfxBankFlags;
+
+typedef union FieldGfxScrollFlags {
+    u32 raw;
+    struct {
+        u32 bit0 : 1;
+        u32 bit1 : 1;
+        u32 rest : 30;
+    } bits;
+} FieldGfxScrollFlags;
+
+typedef struct FieldGfxState {
+    /* 0x00 */ union {
+        u32 raw;
+        struct {
+            u32 mode : 4;
+            u32 bit4 : 1;
+            u32 bit5 : 1;
+            u32 bit6 : 1;
+            u32 bit7 : 1;
+            u32 bits8_11 : 4;
+            u32 bits12_15 : 4;
+            u32 bits16_19 : 4;
+            u32 bits20_23 : 4;
+            u32 bits24_25 : 2;
+            u32 bits26_27 : 2;
+            u32 bit28 : 1;
+            u32 bit29 : 1;
+            u32 rest : 2;
+        } bits;
+    } flags_00;
+    /* 0x04 */ union {
+        u16 raw;
+        struct {
+            u16 bit0 : 1;
+            u16 bit1 : 1;
+            u16 bit2 : 1;
+            u16 bit3 : 1;
+            u16 bits4_5 : 2;
+            u16 bits6_7 : 2;
+            u16 rest : 8;
+        } bits;
+    } flags_04;
+    /* 0x06 */ u16 unk_06;
+    /* 0x08 */ FieldGfxBankFlags flags_08;
+    /* 0x0C */ FieldGfxScrollFlags flags_0C;
+    /* 0x10 */ MapSlotInfo mainSlots[3];
+    /* 0x1C */ FieldGfxBankFlags flags_1C;
+    /* 0x20 */ FieldGfxScrollFlags flags_20;
+    /* 0x24 */ MapSlotInfo subSlots[3];
+    /* 0x30 */ void *unk_30;
+    /* 0x34 */ void *unk_34;
+} FieldGfxState;
+
+STATIC_ASSERT(sizeof(FieldGfxState) == 0x38, FieldGfxState_size);
+
+typedef struct FieldMapRenderState {
+    /* 0x000 */ u8 unk_00[0x1E4];
+    /* 0x1E4 */ union {
+        u32 raw;
+        struct {
+            u32 bits0_3 : 4;
+            u32 bit4 : 1;
+            u32 bit5 : 1;
+            u32 bits6_7 : 2;
+            u32 bit8 : 1;
+            u32 bit9 : 1;
+            u32 bit10 : 1;
+            u32 bit11 : 1;
+            u32 rest : 20;
+        } bits;
+    } flags_1E4;
+    /* 0x1E8 */ u8 unk_1E8[0x0C];
+    /* 0x1F4 */ u32 flags_1F4;
+} FieldMapRenderState;
+
+typedef struct FieldMapEntry {
+    /* 0x00 */ u32 unk_0_23 : 24;
+    /* 0x00 */ u32 unk_24_25 : 2;
+    /* 0x00 */ u32 unk_26_31 : 6;
+} FieldMapEntry;
+
+typedef struct FieldMapTileAttr {
+    u16 encounterTier : 2;
+    u16 areaIdx : 2;
+    u16 bits4_9 : 6;
+    u16 bit10 : 1;
+    u16 bit11 : 1;
+    u16 rest : 4;
+} FieldMapTileAttr;
+
+typedef struct FieldMapSubState {
+    /* 0x00 */ u8 unk_00[0xEC];
+    /* 0xEC */ s16 unk_EC;
+    /* 0xEE */ u8 unk_EE[0x04];
+    /* 0xF2 */ u16 unk_F2;
+    /* 0xF4 */ u8 unk_F4[0x0A];
+    /* 0xFE */ u16 unk_FE;
+} FieldMapSubState;
+
+extern FieldGfxState g_FieldGfxState;
+extern MapSlotInfo g_MapSlotBankA[];
+extern MapSlotInfo g_MapSlotBankB[];
+extern FieldMapState g_FieldMapState;
+extern FieldMapRenderState g_FieldMapRenderState;
+extern FieldMapSubState g_FieldMapSubState;
+extern u8 g_FieldMainPalWork[];
+extern u8 g_FieldSubPalWork[];
+extern u8 g_FieldMainPalBackup[];
+extern u8 g_FieldSubPalBackup[];
+
+void Map_LoadEventData(u32 mapId, s32 type, void *dst);
+void Map_OpenArchives(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* MAGICAL_STARSIGN_FIELD_MAP_H */

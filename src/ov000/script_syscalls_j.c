@@ -1,6 +1,7 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 #include "types.h"
-#include "field.h"
+#include "field_core.h"
+#include "field_map.h"
 #include "script.h"
 #include "game_state.h"
 

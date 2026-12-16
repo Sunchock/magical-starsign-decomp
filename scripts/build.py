@@ -5,9 +5,12 @@ import argparse
 import json
 import msvcrt
 import os
+import re
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,6 +29,8 @@ BUILD_OUT = BUILD_DIR / "build"
 REPORT_JSON = BUILD_DIR / "report.json"
 LOCK_FILE = BUILD_DIR / ".build.lock"
 CONFIG_STAMP = BUILD_DIR / ".config.stamp"
+FLAGS_STAMP = BUILD_DIR / ".flags.stamp"
+INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.MULTILINE)
 
 MWCC_FLAGS = [
     "-proc", "arm946e",
@@ -131,7 +136,89 @@ def get_newest_mtime(root: Path, suffixes: set) -> float:
     )
 
 
-def compile_sources(rebuild: bool = False, only: list | None = None) -> int:
+def get_included_headers(
+    file_path: Path,
+    direct_cache: dict[Path, list[Path]],
+    transitive_cache: dict[Path, set[Path]],
+) -> set[Path]:
+    resolved_root = file_path.resolve()
+    cached = transitive_cache.get(resolved_root)
+    if cached is not None:
+        return cached
+
+    deps: set[Path] = set()
+    stack = [resolved_root]
+    visited: set[Path] = {resolved_root}
+    while stack:
+        cur = stack.pop()
+        direct = direct_cache.get(cur)
+        if direct is None:
+            direct = []
+            try:
+                text = cur.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                text = ""
+            for inc in INCLUDE_RE.findall(text):
+                cand = (cur.parent / inc).resolve()
+                if not cand.is_file():
+                    cand = (INCLUDE_DIR / inc).resolve()
+                if cand.is_file():
+                    direct.append(cand)
+            direct_cache[cur] = direct
+        for dep in direct:
+            deps.add(dep)
+            if dep not in visited:
+                visited.add(dep)
+                stack.append(dep)
+
+    transitive_cache[resolved_root] = deps
+    return deps
+
+
+def _file_mtime(path: Path, mtime_cache: dict[Path, float]) -> float:
+    mt = mtime_cache.get(path)
+    if mt is None:
+        mt = path.stat().st_mtime
+        mtime_cache[path] = mt
+    return mt
+
+
+def source_max_mtime(
+    src_file: Path,
+    direct_cache: dict[Path, list[Path]],
+    transitive_cache: dict[Path, set[Path]],
+    mtime_cache: dict[Path, float],
+) -> float:
+    max_mt = _file_mtime(src_file.resolve(), mtime_cache)
+    for hdr in get_included_headers(src_file, direct_cache, transitive_cache):
+        mt = _file_mtime(hdr, mtime_cache)
+        if mt > max_mt:
+            max_mt = mt
+    return max_mt
+
+
+def _compile_one(src_file: Path, obj_file: Path, print_lock: threading.Lock) -> None:
+    cmd = [MWCC, *MWCC_FLAGS, "-c", src_file, "-o", obj_file]
+    proc = subprocess.run(
+        [str(c) for c in cmd], cwd=ROOT,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, errors="replace",
+    )
+    out = proc.stdout or ""
+    with print_lock:
+        if VERBOSE:
+            print(">", " ".join(_short(c) for c in cmd), flush=True)
+        if proc.returncode != 0:
+            if not VERBOSE:
+                print(">", " ".join(_short(c) for c in cmd), flush=True)
+            if out.strip():
+                print(out.rstrip(), flush=True)
+            raise BuildError(f"{MWCC.name} failed on {_short(src_file)} (exit {proc.returncode})")
+        if out.strip():
+            print(out.rstrip(), flush=True)
+
+
+def compile_sources(rebuild: bool = False, only: list | None = None, jobs: int = 1) -> int:
     if not SRC_DIR.exists():
         return 0
     if only is not None:
@@ -144,24 +231,43 @@ def compile_sources(rebuild: bool = False, only: list | None = None) -> int:
     if not sources:
         return 0
 
-    newest_header = get_newest_mtime(INCLUDE_DIR, {".h", ".hpp"})
-    compiled = 0
+    direct_cache: dict[Path, list[Path]] = {}
+    transitive_cache: dict[Path, set[Path]] = {}
+    mtime_cache: dict[Path, float] = {}
+
+    to_compile: list[tuple[Path, Path]] = []
     for src_file in sources:
         rel = src_file.relative_to(ROOT)
         obj_file = BUILD_DIR / rel.with_suffix(".o")
         obj_file.parent.mkdir(parents=True, exist_ok=True)
-        needs_build = (
-            rebuild
-            or not obj_file.exists()
-            or src_file.stat().st_mtime > obj_file.stat().st_mtime
-            or newest_header > obj_file.stat().st_mtime
-        )
+        needs_build = rebuild or not obj_file.exists()
         if not needs_build:
-            continue
-        # Compiler warnings are always shown; errors abort the build.
-        run([MWCC, *MWCC_FLAGS, "-c", src_file, "-o", obj_file], show_output=True)
-        compiled += 1
+            max_mt = source_max_mtime(src_file, direct_cache, transitive_cache, mtime_cache)
+            needs_build = max_mt > obj_file.stat().st_mtime
+        if needs_build:
+            to_compile.append((src_file, obj_file))
 
+    if to_compile:
+        print_lock = threading.Lock()
+        workers = min(max(1, jobs), len(to_compile))
+        if workers <= 1:
+            for src_file, obj_file in to_compile:
+                _compile_one(src_file, obj_file, print_lock)
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = [
+                    pool.submit(_compile_one, src_file, obj_file, print_lock)
+                    for src_file, obj_file in to_compile
+                ]
+                try:
+                    for fut in as_completed(futures):
+                        fut.result()
+                except Exception:
+                    for fut in futures:
+                        fut.cancel()
+                    raise
+
+    compiled = len(to_compile)
     if only is None:
         print(f"Compiled {compiled}/{len(sources)} source file(s).")
     return compiled
@@ -178,7 +284,13 @@ def resolve_unit_source(unit: str) -> Path:
 
 def config_is_stale() -> bool:
     """True when delink/objdiff outputs must be regenerated (config/ changed)."""
-    if not CONFIG_STAMP.exists() or not (BUILD_DIR / "objdiff.json").exists():
+    required = (
+        CONFIG_STAMP,
+        BUILD_DIR / "objdiff.json",
+        BUILD_DIR / "arm9.lcf",
+        BUILD_DIR / "objects.txt",
+    )
+    if any(not p.exists() for p in required):
         return True
     newest = get_newest_mtime(CONFIG_DIR, {".txt", ".yaml", ".yml"})
     return newest > CONFIG_STAMP.stat().st_mtime
@@ -319,6 +431,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-check", action="store_true",
                         help="Skip link + 'dsd check modules' (iteration mode). With --diff/--unit-summary, "
                              "only the given unit is compiled.")
+    parser.add_argument("-j", "--jobs", type=int, default=min(os.cpu_count() or 4, 8),
+                        help="Parallel C/C++ compile workers (default: min(cpu_count, 8)).")
     parser.add_argument("-v", "--verbose", action="store_true",
                         help="Echo every command and tool output.")
     return parser.parse_args()
@@ -329,16 +443,27 @@ def build(args: argparse.Namespace) -> None:
     units = [u for u in ([args.diff[0]] if args.diff else []) + ([args.unit_summary] if args.unit_summary else [])]
     want_report = args.report or bool(args.report_unit) or args.report_quiet
     fast = args.no_check and units and not want_report and not args.rebuild
+    jobs = max(1, args.jobs)
 
-    # Delink/LCF/objdiff config only when config/ changed (or a full build is requested).
-    if not fast or config_is_stale():
+    flags_text = "\n".join(MWCC_FLAGS)
+    flags_stale = not FLAGS_STAMP.exists() or FLAGS_STAMP.read_text(encoding="utf-8") != flags_text
+    rebuild_sources = args.rebuild or flags_stale
+
+    # Delink/LCF/objdiff config only when config/ changed (or --rebuild is requested).
+    if args.rebuild or config_is_stale():
         regenerate_config()
 
     if fast:
         # Iteration mode: compile only the unit(s) under study, no link.
-        compile_sources(only=[resolve_unit_source(u) for u in dict.fromkeys(units)])
+        compile_sources(
+            rebuild=rebuild_sources,
+            only=[resolve_unit_source(u) for u in dict.fromkeys(units)],
+            jobs=jobs,
+        )
     else:
-        compile_sources(rebuild=args.rebuild)
+        compile_sources(rebuild=rebuild_sources, jobs=jobs)
+        if flags_stale:
+            FLAGS_STAMP.write_text(flags_text, encoding="utf-8")
         if not args.no_check:
             run([MWLD, *MWLD_FLAGS, f"@{BUILD_DIR / 'objects.txt'}", BUILD_DIR / "arm9.lcf",
                  "-o", BUILD_DIR / "arm9.nef"])

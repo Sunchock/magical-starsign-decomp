@@ -1,7 +1,11 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 #include "types.h"
+#include "arm9_common.h"
 #include "character.h"
-#include "field.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
 #include "script.h"
 #include "game_state.h"
 #include "gfx.h"
@@ -124,7 +128,6 @@ extern DialogRubyEntry data_ov000_0220abf4[8];
 extern DialogCaseState data_ov000_0220ad60;
 extern u16 data_ov000_0220ae54[];
 
-extern void Mem_Fill(void *dst, u32 size, u32 value);
 extern u16 func_02004048(u16 ch);
 extern u16 func_02004064(u16 ch);
 extern u16 *func_020046d4(u16 *dst, const u16 *src, const u16 *srcEnd, BOOL writeTerminator);

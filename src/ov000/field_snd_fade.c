@@ -1,6 +1,8 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
-#include "field.h"
+#include "field_core.h"
+#include "field_map.h"
 #include "types.h"
+#include "arm9_common.h"
 
 typedef struct FieldHdmaFadeState {
     /* 0x00 */ u16 duration;
@@ -37,11 +39,6 @@ extern u16 g_FieldHdmaWork[];
 extern FieldSndFadeChannel data_ov000_0220b9d4[5];
 extern FieldSndFadeChannel data_ov000_0220ba10[5];
 extern u16 data_ov000_022e1560;
-
-extern s32 Math_LerpAlt(s32 start, s32 end, s32 step, s32 total);
-extern s32 Math_Lerp(s32 start, s32 end, s32 step, s32 total);
-extern void func_02005f5c(s32 ch, s32 pan);
-extern void func_02005fac(s32 ch, u16 vol);
 
 void func_ov000_021cca04(FieldHdmaFadeState *state);
 void func_ov000_021cc948(FieldHdmaFadeState *state);

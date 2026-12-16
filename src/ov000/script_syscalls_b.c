@@ -1,5 +1,9 @@
 #include "types.h"
-#include "field.h"
+#include "arm9_common.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
 #include "script.h"
 #include "game_state.h"
 
@@ -11,10 +15,8 @@ typedef struct Ov000FieldFlagsBit0 {
 extern u16 data_02072ef0[];
 extern u16 data_02072f00[];
 
-extern void func_02002a34(void);
 extern s16 func_02005f48(s32 ch);
 extern u16 func_02005f98(s32 ch);
-extern void func_02006004(s32 ch);
 
 extern void Field_RequestExit(s32 arg0);
 extern FieldMapTileAttr *Map_GetTriggerTilePtr(s32 tileX, s32 tileY);

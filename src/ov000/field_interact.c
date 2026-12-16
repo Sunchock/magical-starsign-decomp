@@ -1,6 +1,11 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 #include "types.h"
-#include "field.h"
+#include "arm9_common.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
+#include "gfx.h"
 #include "script.h"
 #include "game_state.h"
 
@@ -62,7 +67,6 @@ extern Ov000TargetState data_ov000_022d6460;
 extern Ov000InteractObj g_MapEventDataA[];
 
 extern BOOL Rect16_ContainsPoint(const FieldRect16 *rect, const Vec2s *pt);
-extern u16 Anim_RandU16(void);
 extern s32 HW_DivMod(s32 num, s32 den);
 
 extern FieldMapTileAttr *Map_GetTriggerTilePtr(s32 tileX, s32 tileY);

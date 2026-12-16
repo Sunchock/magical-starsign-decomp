@@ -1,5 +1,6 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 #include "types.h"
+#include "arm9_common.h"
 
 typedef struct FieldDirEntry {
     u16 keyMask;   /* +0x00 */
@@ -21,8 +22,6 @@ extern u8 data_ov000_021f7aa0[];
 extern FieldDirEntry data_ov000_021f7b14[];
 extern u16 data_ov000_021f8dd8[];
 extern u16 data_ov000_021f8de4[];
-
-extern u16 LCG_Next(void);
 
 /* 0x021cdbbc */
 u16 Field_DirFromKeys(u32 keys) {

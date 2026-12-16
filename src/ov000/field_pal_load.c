@@ -1,13 +1,11 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
-#include "field.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
 #include "gfx.h"
 #include "types.h"
-
-void Mem_Copy(void *dst, const void *src, u32 size);
-void Mem_Fill(void *dst, u32 size, u32 value);
-void Mem_Zero(void *dst, u32 size);
-void func_02002f34(void *dst, const void *src, u16 idx, u32 size);
+#include "arm9_common.h"
 
 extern u8 data_ov000_02200428[];
 extern u8 data_ov000_02204f44[];

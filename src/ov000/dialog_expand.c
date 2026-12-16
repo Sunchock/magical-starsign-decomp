@@ -1,5 +1,8 @@
 #include "types.h"
-#include "field.h"
+#include "arm9_common.h"
+#include "field_core.h"
+#include "field_actor.h"
+#include "field_dialog.h"
 #include "script.h"
 #include "game_state.h"
 
@@ -49,7 +52,6 @@ extern BOOL func_02004010(u16 ch);
 extern BOOL func_0200402c(u16 ch);
 extern void GlyphStr_FormatDecimal(u16 *out, s32 val, u16 zeroChar, u16 digits);
 extern u16 *func_020046d4(u16 *dst, const u16 *src, const u16 *srcEnd, BOOL writeTerminator);
-extern const u16 *NameTable_GetStringPtr(s32 tableId, u16 index);
 extern const u16 *NameTable_GetPartyOrNpcName(u16 charId);
 
 extern void DialogStr_SkipToCondBranchOrEnd(const u16 *src);

@@ -1,5 +1,9 @@
 #include "types.h"
-#include "field.h"
+#include "arm9_common.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
 #include "script.h"
 #include "game_state.h"
 
@@ -195,10 +199,6 @@ extern u8 g_MapScriptBuf[];
 extern u8 g_CommonScriptBuf[];
 extern u8 g_MapMessageBuf[];
 extern u8 data_ov000_0236a44c[];
-
-extern void *Heap_Alloc(u32 size);
-extern void Heap_Free(void *ptr);
-extern void Mem_Copy(const void *src, void *dst, u32 size);
 
 extern void Field_RequestExit(s32 arg0);
 extern void func_ov000_0219dd40(void *arg0, u16 arg1);

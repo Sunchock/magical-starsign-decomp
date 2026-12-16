@@ -1,5 +1,9 @@
 #include "types.h"
-#include "field.h"
+#include "arm9_common.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_dialog.h"
+#include "gfx.h"
 #include "script.h"
 #include "game_state.h"
 
@@ -12,10 +16,8 @@ extern u8 data_ov000_02204f44[];
 extern u8 g_FieldSubPalWork[];
 extern u16 g_FieldPadState[];
 
-extern void Mem_Copy(const void *src, void *dst, s32 size);
 extern void func_020028f0(void *screen);
 extern void func_02002928(void *screen);
-extern u16 Anim_RandU16(void);
 extern s32 HW_DivMod(s32 num, s32 den);
 
 extern void Field_WarpTransition(s32 arg0);

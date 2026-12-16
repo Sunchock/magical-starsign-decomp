@@ -1,5 +1,6 @@
 #include "script.h"
-#include "field.h"
+#include "field_core.h"
+#include "field_map.h"
 
 extern u8 data_ov000_021f8780[];
 extern ScriptSyscallFunc data_ov000_021f8880[];

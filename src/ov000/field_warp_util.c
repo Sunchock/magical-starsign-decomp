@@ -1,9 +1,12 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
-#include "field.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
 #include "game_state.h"
 #include "gfx.h"
 #include "types.h"
+#include "arm9_common.h"
 
 typedef struct FieldWarpCond {
     u32 id : 12;
@@ -20,8 +23,6 @@ typedef struct FieldExitFlagBits {
     u32 bit30 : 1;
     u32 bit31 : 1;
 } FieldExitFlagBits;
-
-extern u16 Anim_RandU16(void);
 
 extern u16 Field_DirGetOpposite(u16 arg0);
 extern u16 func_ov000_021cdb64(u32 arg0);

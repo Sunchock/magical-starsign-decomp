@@ -1,10 +1,12 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 #include "types.h"
+#include "arm9_common.h"
 #include "gfx.h"
-#include "field.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
 
-void Mem_Copy(const void *src, void *dst, u32 size);
-void func_02005eb8(BgAnimObj *obj, const void *src, void *dst, u32 arg3, u32 arg4, u16 arg5, u16 arg6, u16 arg7);
 void Field_UpdateSubPalFade(BgAnimObj *obj);
 void Field_UpdateMainPalFade(BgAnimObj *obj);
 FieldActor *func_ov000_021e7fe8(u16 idx);

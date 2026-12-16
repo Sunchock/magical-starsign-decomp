@@ -1,6 +1,5 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 #include "types.h"
-#include "field.h"
 #include "gfx.h"
 
 typedef struct MapHdmaWork {

@@ -1,4 +1,8 @@
-#include "field.h"
+#include "field_core.h"
+#include "arm9_common.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
 #include "game_state.h"
 #include "gfx.h"
 
@@ -25,7 +29,6 @@ extern Ov000Unk220B960 data_ov000_0220b960;
 extern Ov000Unk2225B60 data_ov000_02225b60;
 extern u8 data_ov000_022e1544[];
 
-extern void func_020029c8(void);
 extern void func_02002a44(PadState *pad);
 extern void Touch_UpdateState(TouchState *touch);
 extern void func_02002da8(PadState *pad);

@@ -1,5 +1,8 @@
 #include "types.h"
-#include "field.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "gfx.h"
 #include "script.h"
 #include "game_state.h"
 

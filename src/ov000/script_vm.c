@@ -1,5 +1,9 @@
 #include "types.h"
-#include "field.h"
+#include "arm9_common.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
 
 typedef union ScriptVMOperand {
     s32 i;
@@ -45,7 +49,6 @@ extern s32 data_ov000_021ff360[];
 extern const u8 *data_0218231c[];
 extern u16 data_0218232c[];
 
-void Mem_Copy(const void *src, void *dst, s32 size);
 const u8 *Script_GetCommonBytecodePtr(void);
 void Script_GetMapSlotBytecode(u16 arg0, u32 slot, const u8 **outPtr, u16 *outPc);
 

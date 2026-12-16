@@ -1,5 +1,7 @@
 #include "types.h"
-#include "field.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_dialog.h"
 #include "script.h"
 #include "game_state.h"
 #include "file.h"

@@ -1,8 +1,12 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 #include "types.h"
+#include "arm9_common.h"
 #include "character.h"
 #include "equip_stats.h"
-#include "field.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
 #include "gfx.h"
 #include "script.h"
 #include "game_state.h"
@@ -23,9 +27,7 @@ typedef struct Ov000GfxStateBackup {
     /* 0x2EA84 */ u8 battleFormationBackup[BATTLE_FORMATION_SLOTS];
 } Ov000GfxStateBackup;
 
-
 extern void func_02003f58(void);
-extern u32 LCG_Next(void);
 
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);

@@ -1,7 +1,6 @@
-#include "field.h"
-
-extern void *Heap_Alloc(u32 size);
-extern void Heap_Free(void *ptr);
+#include "field_map.h"
+#include "arm9_common.h"
+#include "file.h"
 
 extern FSFileID data_ov000_0233b69c;
 extern FSFileID data_ov000_0233b6a4;

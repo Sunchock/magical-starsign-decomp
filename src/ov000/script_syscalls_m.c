@@ -1,6 +1,10 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 #include "types.h"
-#include "field.h"
+#include "arm9_common.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
 #include "script.h"
 #include "game_state.h"
 
@@ -17,7 +21,6 @@ extern u8 data_ov000_02200428[];
 extern u16 data_ov000_0220ae54[];
 extern u8 g_MapMessageBuf[];
 
-extern void Gx2d_ClearBgRect(u8 *gx, const void *rect, s32 bg, s32 markDirty);
 extern void Field_FadeOutToWhiteAndClear(void);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);

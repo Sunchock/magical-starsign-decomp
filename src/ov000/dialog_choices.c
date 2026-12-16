@@ -1,6 +1,10 @@
 /* Reverse emission order for mwccarm 1.2/sp4 */
 #include "types.h"
-#include "field.h"
+#include "arm9_common.h"
+#include "field_core.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
 #include "script.h"
 #include "game_state.h"
 #include "gfx.h"
@@ -47,9 +51,7 @@ extern Ov000DialogCursor data_ov000_0220abec;
 extern Ov000DialogChoiceBox data_ov000_0220abf4[8];
 
 extern BOOL Rect16_ContainsPoint(const FieldRect16 *r, const Vec2s *pt);
-extern const u16 *NameTable_GetStringPtr(s32 tableId, u16 index);
 extern const u16 *NameTable_GetPartyOrNpcName(u16 id);
-extern void func_020060fc(s32 ch, s16 seId);
 
 extern void func_ov000_0219d3ac(s16 x, s16 y, u16 unk);
 extern void MapLayer_UpdateBlendPingPong(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
