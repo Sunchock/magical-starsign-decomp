@@ -170,15 +170,6 @@ typedef struct Ov000DialogActor {
     } flags_A8;
 } Ov000DialogActor;
 
-typedef struct Ov000Dialog2153660 {
-    /* 0x00 */ u8 unk_00[0x04];
-    /* 0x04 */ struct {
-        u16 bits0_5 : 6;
-        u16 bits6_7 : 2;
-        u16 rest : 8;
-    } flags_04;
-} Ov000Dialog2153660;
-
 typedef struct Ov000Dialog2184660 {
     /* 0x000 */ u8 unk_000[0xEFC];
     /* 0xEFC */ u32 frameCounter;
@@ -283,7 +274,6 @@ typedef struct Ov000Dialog220A360 {
 } Ov000Dialog220A360;
 
 extern Ov000Dialog21531AC data_021531ac;
-extern Ov000Dialog2153660 data_02153660;
 extern Ov000Dialog2183660 data_02183660;
 extern Ov000SubWindow data_0218387c[18];
 extern Ov000SubTimer data_02184408[18];
@@ -308,7 +298,7 @@ extern Ov000DialogQueue data_ov000_0220b960;
 extern u8 data_ov000_0220ba4c[];
 extern Ov000Dialog2217660 data_ov000_02217660;
 extern Ov000Dialog222DE60 data_ov000_0222de60;
-extern Ov000Dialog22E1360 data_ov000_022e1360;
+extern Ov000Dialog22E1360 g_FieldMapRenderState;
 
 extern u16 func_02004048(u16 ch);
 extern u16 func_02004064(u16 ch);
@@ -358,7 +348,7 @@ void Dialog_ResetState(void) {
         data_ov000_0220ae60.flags_30.bits.bit11) {
         data_ov000_0220ae60.flags_30.raw |= 0x1000;
     }
-    data_ov000_022e1360.flags_1E4.bit9 = data_ov000_0222de60.flags_8C.bit0;
+    g_FieldMapRenderState.flags_1E4.bit9 = data_ov000_0222de60.flags_8C.bit0;
 }
 
 void func_ov000_021ca220(void) {
@@ -374,7 +364,7 @@ void Dialog_ResetSpeakerActor(void) {
     }
     actor = func_ov000_021e8194((u16)((Ov000Dialog2182260 *)data_02182260)->speakerActorIdx);
     actor->flags_A8.bit24 = 0;
-    if (!((Ov000DialogFieldFlagsCB0 *)&data_02181660.flags_CB0)->bit6) {
+    if (!((Ov000DialogFieldFlagsCB0 *)&g_FieldState.flags_CB0)->bit6) {
         return;
     }
     if (!actor->flags_A8.bit10) {
@@ -383,7 +373,7 @@ void Dialog_ResetSpeakerActor(void) {
     if (actor->flags_A8.bit5) {
         return;
     }
-    func_ov000_021e8344(actor, ((Ov000DialogFieldFlagsCB0 *)&data_02181660.flags_CB0)->bits10_13);
+    func_ov000_021e8344(actor, ((Ov000DialogFieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits10_13);
 }
 
 void Dialog_UpdateLines(void) {
@@ -552,7 +542,7 @@ void Dialog_Open(const u16 *msg) {
 void DialogBuf_ApplyTextSpeed(Ov000DialogBuf *buf) {
     buf->flags_12E0.bits.bit15 = 0;
     buf->unk_12C4 = 0;
-    switch (data_02153660.flags_04.bits6_7) {
+    switch (g_FieldGfxState.flags_04.bits.bits6_7) {
         case 0:
             buf->unk_12C2 = 1;
             buf->unk_12B8 = 10;

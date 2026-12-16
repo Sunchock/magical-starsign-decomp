@@ -4,13 +4,7 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Ov000Unk217F760 {
-    /* 0x00 */ u8 unk_00[0x08];
-    /* 0x08 */ u16 mapId;
-} Ov000Unk217F760;
-
 extern u16 g_Inventory[];
-extern Ov000Unk217F760 data_0217f760;
 
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
@@ -97,7 +91,7 @@ s32 ScriptSys_SetSavedMapId(s32 *args) {
 
 s32 ScriptSys_GetCurrentMapId(s32 *args) {
     (void)args;
-    func_ov000_021bbe98(data_0217f760.mapId);
+    func_ov000_021bbe98(g_FieldMapState.mapId);
     return 0;
 }
 

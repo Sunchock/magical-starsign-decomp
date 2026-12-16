@@ -179,7 +179,7 @@ extern u16 data_ov000_0220ae54[];
 extern DialogWindowState data_ov000_0220ae60;
 extern DialogMiscState2217660 data_ov000_02217660;
 extern DialogMiscState2225A60 data_ov000_02225a60;
-extern DialogMapRenderState data_ov000_022e1360;
+extern DialogMapRenderState g_FieldMapRenderState;
 extern DialogMapSubState data_ov000_022e1460;
 
 extern void Mem_Fill(void *dst, u32 size, u32 value);
@@ -550,7 +550,7 @@ void func_ov000_021c6a18(s32 arg0) {
             if (entry->values[arg0] == -1) {
                 return;
             }
-            data_ov000_022e1360.flags_1E4 |= 0x10;
+            g_FieldMapRenderState.flags_1E4 |= 0x10;
             data_ov000_022e1460.unk_EC = entry->values[arg0];
             return;
         }
@@ -565,7 +565,7 @@ BOOL DialogStr_EvalPartyCondition(s32 cond) {
         return TRUE;
     }
     if (cond == 4) {
-        return data_02182060.unk_8C > 1;
+        return g_FieldWarpState.unk_8C > 1;
     }
     switch (cond) {
     case 0:
@@ -574,7 +574,7 @@ BOOL DialogStr_EvalPartyCondition(s32 cond) {
         return func_ov000_021da838(0)->flags.bits.unk_0 == 1;
     case 2:
     case 3:
-        for (i = 0; i < data_02182060.unk_8C; i++) {
+        for (i = 0; i < g_FieldWarpState.unk_8C; i++) {
             if (cond - 2 != data_ov000_021f8c80[func_ov000_021da838(i)->charId]) {
                 return FALSE;
             }

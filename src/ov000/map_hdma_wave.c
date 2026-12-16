@@ -3,25 +3,6 @@
 #include "field.h"
 #include "gfx.h"
 
-typedef struct Ov000GfxBlendBits {
-    union {
-        u32 raw;
-        struct {
-            u32 bits0_23 : 24;
-            u32 bits24_25 : 2;
-            u32 bit26 : 1;
-            u32 rest : 5;
-        } bits;
-    };
-} Ov000GfxBlendBits;
-
-typedef struct Ov000GfxState {
-    /* 0x00 */ u8 unk_00[0x08];
-    /* 0x08 */ Ov000GfxBlendBits flags_08;
-    /* 0x0C */ u8 unk_0C[0x10];
-    /* 0x1C */ Ov000GfxBlendBits flags_1C;
-} Ov000GfxState;
-
 typedef union Ov000BgFlags16 {
     u16 raw;
     struct {
@@ -73,29 +54,6 @@ typedef struct Ov000BgCtrlB {
     /* 0xEA */ Ov000BgFlags16 flags_EA;
 } Ov000BgCtrlB;
 
-typedef struct Ov000FieldWaveCtrl {
-    /* 0x000 */ u8 unk_00[0x12C];
-    /* 0x12C */ union {
-        u32 raw;
-        struct {
-            u32 unk_0_6 : 7;
-            u32 bit7 : 1;
-            u32 bit8 : 1;
-            u32 rest : 23;
-        } bits;
-    } flags_12C;
-} Ov000FieldWaveCtrl;
-
-typedef struct Ov000WaveState {
-    /* 0x00 */ u8 unk_00[0x1A];
-    /* 0x1A */ u16 unk_1A;
-    /* 0x1C */ u16 unk_1C;
-    /* 0x1E */ u16 unk_1E;
-    /* 0x20 */ u16 unk_20;
-    /* 0x22 */ u16 unk_22;
-    /* 0x24 */ u16 unk_24;
-} Ov000WaveState;
-
 typedef union Ov000HdmaFlags {
     u32 raw;
     struct {
@@ -130,13 +88,10 @@ typedef struct Ov000HdmaTables {
     /* 0x12FB84 */ Ov000HdmaBgTables bg[6];
 } Ov000HdmaTables;
 
-extern Ov000GfxState data_02153660;
 extern Ov000BgCtrlA data_0217d660;
 extern Ov000BgSlotEntry data_0217d730[];
 extern Ov000BgCtrlB data_0217d760;
 extern Ov000BgSlotEntry data_0217d7d8[];
-extern Ov000FieldWaveCtrl data_0217f660;
-extern Ov000WaveState data_0217f760;
 extern Ov000HdmaTables data_ov000_02200360;
 extern Ov000HdmaFlags data_ov000_02385c6c;
 
@@ -157,16 +112,16 @@ void MapHdma_UpdateBankAWave(void) {
     data_ov000_02385c6c.bits.bit22 |= data_0217d760.flags_42.bits.bit2;
 
     if (data_0217d660.flags_D2.bits.bit1 || data_0217d760.flags_0A.bits.bit1 || data_0217d760.flags_42.bits.bit1) {
-        phase = data_0217f760.unk_1A;
-        amp = data_0217f760.unk_1E;
+        phase = g_FieldMapState.unk_1A;
+        amp = g_FieldMapState.unk_1E;
         base1 = data_0217d660.unk_A4;
         base2 = data_0217d660.unk_DC;
         base3 = data_0217d760.unk_14;
-        if (data_0217f660.flags_12C.bits.bit7) {
+        if (g_FieldCtrlState.flags_12C.bits.bit7) {
             i = 0;
             do {
                 u16 delta = (u16)((amp * Math_Sin256(phase)) >> 8);
-                phase += data_0217f760.unk_22;
+                phase += g_FieldMapState.unk_22;
                 data_ov000_02200360.bg[0].hofs[i] = base1 + delta;
                 data_ov000_02200360.bg[1].hofs[i] = base2 - delta;
                 data_ov000_02200360.bg[2].hofs[i] = base3 + delta;
@@ -175,7 +130,7 @@ void MapHdma_UpdateBankAWave(void) {
             i = 0;
             do {
                 u16 delta = (u16)((amp * Math_Sin256(phase)) >> 8);
-                phase += data_0217f760.unk_22;
+                phase += g_FieldMapState.unk_22;
                 data_ov000_02200360.bg[0].hofs[i] = base1 + delta;
                 data_ov000_02200360.bg[1].hofs[i] = base2 + delta;
                 data_ov000_02200360.bg[2].hofs[i] = base3 + delta;
@@ -184,17 +139,17 @@ void MapHdma_UpdateBankAWave(void) {
     }
 
     if (data_0217d660.flags_D2.bits.bit2 || data_0217d760.flags_0A.bits.bit2 || data_0217d760.flags_42.bits.bit2) {
-        phase = data_0217f760.unk_1A;
-        amp = data_0217f760.unk_1E;
+        phase = g_FieldMapState.unk_1A;
+        amp = g_FieldMapState.unk_1E;
         base1 = data_0217d660.unk_A6;
         base2 = data_0217d660.unk_DE;
         base3 = data_0217d760.unk_16;
-        if (data_0217f660.flags_12C.bits.bit8) {
+        if (g_FieldCtrlState.flags_12C.bits.bit8) {
             i = 0;
             do {
                 u16 delta = (u16)((amp * Math_Sin256(phase)) >> 8);
                 data_ov000_02200360.bg[0].vofs[i] = base1 + delta;
-                phase += data_0217f760.unk_22;
+                phase += g_FieldMapState.unk_22;
                 data_ov000_02200360.bg[1].vofs[i] = base2 - delta;
                 data_ov000_02200360.bg[2].vofs[i] = base3 + delta;
             } while (++i < 0xC0);
@@ -203,14 +158,14 @@ void MapHdma_UpdateBankAWave(void) {
             do {
                 u16 delta = (u16)((amp * Math_Sin256(phase)) >> 8);
                 data_ov000_02200360.bg[0].vofs[i] = base1 + delta;
-                phase += data_0217f760.unk_22;
+                phase += g_FieldMapState.unk_22;
                 data_ov000_02200360.bg[1].vofs[i] = base2 + delta;
                 data_ov000_02200360.bg[2].vofs[i] = base3 + delta;
             } while (++i < 0xC0);
         }
     }
 
-    data_0217f760.unk_1A += data_0217f760.unk_22 * (data_0217d730[data_02153660.flags_08.bits.bits24_25].unk_00 + 1);
+    g_FieldMapState.unk_1A += g_FieldMapState.unk_22 * (data_0217d730[g_FieldGfxState.flags_08.bits.activeSlot].unk_00 + 1);
 }
 
 /* 0x021ba4b4 */
@@ -230,16 +185,16 @@ void MapHdma_UpdateBankBWave(void) {
     data_ov000_02385c6c.bits.bit30 |= data_0217d760.flags_EA.bits.bit2;
 
     if (data_0217d760.flags_7A.bits.bit1 || data_0217d760.flags_EA.bits.bit1 || data_0217d760.flags_EA.bits.bit1) {
-        phase = data_0217f760.unk_1C;
-        amp = data_0217f760.unk_20;
+        phase = g_FieldMapState.unk_1C;
+        amp = g_FieldMapState.unk_20;
         base1 = data_0217d760.unk_4C;
         base2 = data_0217d760.unk_84;
         base3 = data_0217d760.unk_BC;
-        if (data_0217f660.flags_12C.bits.bit7) {
+        if (g_FieldCtrlState.flags_12C.bits.bit7) {
             i = 0;
             do {
                 u16 delta = (u16)((amp * Math_Sin256(phase)) >> 8);
-                phase += data_0217f760.unk_24;
+                phase += g_FieldMapState.unk_24;
                 data_ov000_02200360.bg[3].hofs[i] = base1 + delta;
                 data_ov000_02200360.bg[4].hofs[i] = base2 - delta;
                 data_ov000_02200360.bg[5].hofs[i] = base3 + delta;
@@ -248,7 +203,7 @@ void MapHdma_UpdateBankBWave(void) {
             i = 0;
             do {
                 u16 delta = (u16)((amp * Math_Sin256(phase)) >> 8);
-                phase += data_0217f760.unk_24;
+                phase += g_FieldMapState.unk_24;
                 data_ov000_02200360.bg[3].hofs[i] = base1 + delta;
                 data_ov000_02200360.bg[4].hofs[i] = base2 + delta;
                 data_ov000_02200360.bg[5].hofs[i] = base3 + delta;
@@ -257,17 +212,17 @@ void MapHdma_UpdateBankBWave(void) {
     }
 
     if (data_0217d760.flags_7A.bits.bit2 || data_0217d760.flags_EA.bits.bit2 || data_0217d760.flags_EA.bits.bit2) {
-        phase = data_0217f760.unk_1C;
-        amp = data_0217f760.unk_20;
+        phase = g_FieldMapState.unk_1C;
+        amp = g_FieldMapState.unk_20;
         base1 = data_0217d760.unk_4E;
         base2 = data_0217d760.unk_86;
         base3 = data_0217d760.unk_BE;
-        if (data_0217f660.flags_12C.bits.bit8) {
+        if (g_FieldCtrlState.flags_12C.bits.bit8) {
             i = 0;
             do {
                 u16 delta = (u16)((amp * Math_Sin256(phase)) >> 8);
                 data_ov000_02200360.bg[3].vofs[i] = base1 + delta;
-                phase += data_0217f760.unk_24;
+                phase += g_FieldMapState.unk_24;
                 data_ov000_02200360.bg[4].vofs[i] = base2 - delta;
                 data_ov000_02200360.bg[5].vofs[i] = base3 + delta;
             } while (++i < 0xC0);
@@ -276,14 +231,14 @@ void MapHdma_UpdateBankBWave(void) {
             do {
                 u16 delta = (u16)((amp * Math_Sin256(phase)) >> 8);
                 data_ov000_02200360.bg[3].vofs[i] = base1 + delta;
-                phase += data_0217f760.unk_24;
+                phase += g_FieldMapState.unk_24;
                 data_ov000_02200360.bg[4].vofs[i] = base2 + delta;
                 data_ov000_02200360.bg[5].vofs[i] = base3 + delta;
             } while (++i < 0xC0);
         }
     }
 
-    data_0217f760.unk_1C += data_0217f760.unk_24 * (data_0217d7d8[data_02153660.flags_1C.bits.bits24_25].unk_00 + 1);
+    g_FieldMapState.unk_1C += g_FieldMapState.unk_24 * (data_0217d7d8[g_FieldGfxState.flags_1C.bits.activeSlot].unk_00 + 1);
 }
 
 /* 0x021ba3c8 */
@@ -302,7 +257,7 @@ void MapHdma_UpdateBankAWaveHofs(s32 amp, u16 step, u16 *phasePtr) {
         phase += step;
     } while (++i < 0xC0);
 
-    *phasePtr += step * (data_0217d730[data_02153660.flags_08.bits.bits24_25].unk_00 + 1);
+    *phasePtr += step * (data_0217d730[g_FieldGfxState.flags_08.bits.activeSlot].unk_00 + 1);
 }
 
 /* 0x021ba290 */
@@ -327,7 +282,7 @@ void MapHdma_UpdateAllWaveHofs(s32 amp, u16 step, u16 *phasePtr) {
         phase += step;
     } while (++i < 0xC0);
 
-    *phasePtr += step * (data_0217d730[data_02153660.flags_08.bits.bits24_25].unk_00 + 1);
+    *phasePtr += step * (data_0217d730[g_FieldGfxState.flags_08.bits.activeSlot].unk_00 + 1);
 }
 
 /* 0x021ba1ac */
@@ -346,7 +301,7 @@ void MapHdma_UpdateBankBWaveHofs(s32 amp, u16 step, u16 *phasePtr) {
         phase += step;
     } while (++i < 0xC0);
 
-    *phasePtr += step * (data_0217d730[data_02153660.flags_1C.bits.bits24_25].unk_00 + 1);
+    *phasePtr += step * (data_0217d730[g_FieldGfxState.flags_1C.bits.activeSlot].unk_00 + 1);
 }
 
 /* 0x021b9fe4 */

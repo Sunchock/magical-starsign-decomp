@@ -176,10 +176,10 @@ extern Ov010ObjEntry14 data_0217f274[];
 extern Ov010ObjFlags14 data_0217f298[];
 extern Ov010ObjEntry14 data_0217f4a4[];
 extern Ov010ObjFlags14 data_0217f4c8[];
-extern u8 data_0217f660[];
+extern u8 g_FieldCtrlState[];
 extern Ov010ObjSmallFlags data_0217f6d8[];
 extern Ov010ObjSmallFlags data_0217f714[];
-extern u8 data_0217f760[];
+extern u8 g_FieldMapState[];
 extern Ov010BitFlagEntry data_0233b7c4[];
 extern Ov010BitFlagEntry data_0233b8f0[];
 
@@ -188,11 +188,11 @@ void Ov010_PackFieldObjects(Ov010PackedFieldObjects *dst) {
     u16 j;
     Ov010BgFlags *bgFlagsA = data_0217d732;
     Ov010BgFlags *bgFlagsB = data_0217d7da;
-    Ov010BgReg *regA = (Ov010BgReg *)((u8 *)&data_02153660 + 0x10);
-    Ov010BgReg *regB = (Ov010BgReg *)((u8 *)&data_02153660 + 0x24);
-    Ov010BgScroll *scrollA = (Ov010BgScroll *)((u8 *)&data_02153660 + 0x2A09C);
-    Ov010BgScroll *scrollB = (Ov010BgScroll *)((u8 *)&data_02153660 + 0x2A144);
-    u8 *fb = (u8 *)&data_02153660;
+    Ov010BgReg *regA = (Ov010BgReg *)((u8 *)&g_FieldGfxState + 0x10);
+    Ov010BgReg *regB = (Ov010BgReg *)((u8 *)&g_FieldGfxState + 0x24);
+    Ov010BgScroll *scrollA = (Ov010BgScroll *)((u8 *)&g_FieldGfxState + 0x2A09C);
+    Ov010BgScroll *scrollB = (Ov010BgScroll *)((u8 *)&g_FieldGfxState + 0x2A144);
+    u8 *fb = (u8 *)&g_FieldGfxState;
 
     for (i = 0; i < 3; i++) {
         if (regA[i].b6_8 == 3 && ((regA[i].b0_2 + 1) * 0x100) == 0x100) {
@@ -334,12 +334,12 @@ void Ov010_PackFieldObjects(Ov010PackedFieldObjects *dst) {
         dst->listJ[i].b11_13 = sJ[i].b11_13;
     }
 
-    dst->tailA[0] = *(u16 *)(data_0217f660 + 0xEC);
-    dst->tailA[1] = *(u16 *)(data_0217f660 + 0xEE);
-    dst->tailA[2] = *(u16 *)(data_0217f660 + 0xF0);
-    dst->tailA[3] = *(u16 *)(data_0217f660 + 0xF2);
-    dst->tailA[4] = *(u16 *)(data_0217f660 + 0xF4);
-    dst->tailA[5] = *(u16 *)(data_0217f660 + 0xF6);
+    dst->tailA[0] = *(u16 *)(g_FieldCtrlState + 0xEC);
+    dst->tailA[1] = *(u16 *)(g_FieldCtrlState + 0xEE);
+    dst->tailA[2] = *(u16 *)(g_FieldCtrlState + 0xF0);
+    dst->tailA[3] = *(u16 *)(g_FieldCtrlState + 0xF2);
+    dst->tailA[4] = *(u16 *)(g_FieldCtrlState + 0xF4);
+    dst->tailA[5] = *(u16 *)(g_FieldCtrlState + 0xF6);
 
     for (i = 0; i < 4; i++) {
         dst->bitsA[i] = 0;
@@ -350,11 +350,11 @@ void Ov010_PackFieldObjects(Ov010PackedFieldObjects *dst) {
         }
     }
 
-    dst->tailB[0] = *(u16 *)(data_0217f760 + 8);
-    dst->tailB[1] = *(u16 *)(data_0217f760 + 10);
-    dst->tailB[2] = *(u16 *)(data_0217f760 + 0x10);
-    dst->tailB[3] = *(s16 *)(data_0217f760 + 0x26);
-    dst->tailB[4] = *(s16 *)(data_0217f760 + 0x28);
-    dst->tailB9 = (*(u32 *)(data_0217f660 + 0x12C) >> 9) & 1;
-    dst->tailB10 = (*(u32 *)(data_0217f660 + 0x12C) >> 10) & 1;
+    dst->tailB[0] = *(u16 *)(g_FieldMapState + 8);
+    dst->tailB[1] = *(u16 *)(g_FieldMapState + 10);
+    dst->tailB[2] = *(u16 *)(g_FieldMapState + 0x10);
+    dst->tailB[3] = *(s16 *)(g_FieldMapState + 0x26);
+    dst->tailB[4] = *(s16 *)(g_FieldMapState + 0x28);
+    dst->tailB9 = (*(u32 *)(g_FieldCtrlState + 0x12C) >> 9) & 1;
+    dst->tailB10 = (*(u32 *)(g_FieldCtrlState + 0x12C) >> 10) & 1;
 }

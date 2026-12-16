@@ -175,9 +175,9 @@ typedef struct Ov010PackedActor {
 extern void Mem_Copy(const void *src, void *dst, s32 size);
 
 extern Ov010Entry4 data_02181e98[];
-extern Ov010FieldBlock data_02153660;
-extern Ov010Src2060 data_02182060;
-extern u8 data_02182160[];
+extern Ov010FieldBlock g_FieldGfxState;
+extern Ov010Src2060 g_FieldWarpState;
+extern u8 g_FieldScriptArchiveState[];
 extern u8 data_021820fc[];
 extern u8 data_0218219c[];
 extern Ov010ActorState data_0217f790[];

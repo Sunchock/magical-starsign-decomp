@@ -23,7 +23,6 @@ typedef struct Ov000GfxStateBackup {
     /* 0x2EA84 */ u8 battleFormationBackup[BATTLE_FORMATION_SLOTS];
 } Ov000GfxStateBackup;
 
-extern Ov000GfxStateBackup data_02153660;
 
 extern void func_02003f58(void);
 extern u32 LCG_Next(void);
@@ -127,13 +126,13 @@ s32 ScriptSys_BackupRestoreFormation(s32 *args) {
     if (mode != 0) {
         u16 i = 0;
         do {
-            g_GameState.battleFormation[i] = data_02153660.battleFormationBackup[i];
+            g_GameState.battleFormation[i] = ((Ov000GfxStateBackup *)&g_FieldGfxState)->battleFormationBackup[i];
             i++;
         } while (i < 8);
     } else {
         u16 i = 0;
         do {
-            data_02153660.battleFormationBackup[i] = g_GameState.battleFormation[i];
+            ((Ov000GfxStateBackup *)&g_FieldGfxState)->battleFormationBackup[i] = g_GameState.battleFormation[i];
             i++;
         } while (i < 8);
     }

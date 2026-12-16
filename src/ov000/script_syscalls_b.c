@@ -3,16 +3,6 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef union Ov000GfxState {
-    u32 raw;
-    struct {
-        u32 mode : 4;
-        u32 unk_4 : 25;
-        u32 bit29 : 1;
-        u32 unk_30 : 2;
-    } bits;
-} Ov000GfxState;
-
 typedef struct Ov000FieldFlagsBit0 {
     u32 bit0 : 1;
     u32 rest : 31;
@@ -36,7 +26,6 @@ typedef struct Ov000MapTileAttr {
     u16 rest : 12;
 } Ov000MapTileAttr;
 
-extern Ov000GfxState data_02153660;
 extern u16 data_02072ef0[];
 extern u16 data_02072f00[];
 
@@ -140,9 +129,9 @@ s32 ScriptSys_GetDefaultTableByteDirect(s32 *args) {
 s32 func_ov000_021bd368(s32 *args) {
     u16 val = func_ov000_021bbe8c(args, 0);
     if (val == 1) {
-        ((Ov000FieldFlagsBit0 *)&data_02181660.flags_CB4)->bit0 = 0;
+        ((Ov000FieldFlagsBit0 *)&g_FieldState.flags_CB4)->bit0 = 0;
     } else if (val == 0) {
-        ((Ov000FieldFlagsBit0 *)&data_02181660.flags_CB4)->bit0 = 1;
+        ((Ov000FieldFlagsBit0 *)&g_FieldState.flags_CB4)->bit0 = 1;
     }
     return 0;
 }
@@ -163,7 +152,7 @@ s32 ScriptSys_StartBattle(s32 *args) {
 
     encId = func_ov000_021bbe8c(args, 1);
     arg0 = func_ov000_021bbe8c(args, 0);
-    if (data_02153660.bits.bit29) {
+    if (g_FieldGfxState.flags_00.bits.bit29) {
         encId = 0x39;
         actor = func_ov000_021e80b4(-1);
         if (actor != NULL && actor->unk_54 != NULL) {
@@ -176,7 +165,7 @@ s32 ScriptSys_StartBattle(s32 *args) {
     }
     func_ov000_021cdf90(encId, arg0);
     Field_RequestExit(1);
-    data_02181660.flags_CB0 |= 2;
+    g_FieldState.flags_CB0 |= 2;
     return 1;
 }
 
@@ -188,9 +177,9 @@ s32 ScriptSys_GetBattleResult(void) {
 s32 func_ov000_021bd1c8(s32 *args) {
     u16 val = func_ov000_021bbe8c(args, 0);
     if (val == 1) {
-        *(u16 *)&data_02182060.unk_90[8] &= ~0x80;
+        *(u16 *)&g_FieldWarpState.unk_90[8] &= ~0x80;
     } else if (val == 0) {
-        *(u16 *)&data_02182060.unk_90[8] |= 0x80;
+        *(u16 *)&g_FieldWarpState.unk_90[8] |= 0x80;
     }
     return 0;
 }
@@ -213,7 +202,7 @@ s32 ScriptSys_OpenShop(s32 *args) {
     }
     data_02072f00[0] = 2;
     data_02072f00[1] = func_ov000_021bbe8c(args, 1);
-    data_02153660.bits.mode = 10;
+    g_FieldGfxState.flags_00.bits.mode = 10;
     Field_RequestExit(2);
     return 1;
 }
@@ -222,7 +211,7 @@ s32 ScriptSys_StartSubScene(s32 *args) {
     func_ov000_021cc490();
     data_02072ef0[0] = 0;
     data_02072ef0[1] = func_ov000_021bbe8c(args, 0);
-    data_02153660.bits.mode = 10;
+    g_FieldGfxState.flags_00.bits.mode = 10;
     Field_RequestExit(3);
     return 1;
 }

@@ -16,27 +16,6 @@ typedef struct Point16 {
     s16 y;
 } Point16;
 
-typedef struct Ov000GfxState {
-    /* 0x00 */ union {
-        u32 raw;
-        struct {
-            u32 mode : 4;
-            u32 unk_4_23 : 20;
-            u32 bits24_25 : 2;
-            u32 bits26_27 : 2;
-            u32 rest : 4;
-        } bits;
-    } flags_00;
-    /* 0x04 */ union {
-        u16 raw;
-        struct {
-            u16 bits0_1 : 2;
-            u16 bit2 : 1;
-            u16 rest : 13;
-        } bits;
-    } flags_04;
-} Ov000GfxState;
-
 typedef struct Ov000FieldWarpState {
     /* 0x000 */ u8 unk_00[0x78];
     /* 0x078 */ s16 targetX;
@@ -55,15 +34,6 @@ typedef struct Ov000FieldWarpState {
         } bits;
     } flags_98;
 } Ov000FieldWarpState;
-
-typedef struct Ov000FieldSaveExt {
-    /* 0x000 */ u8 unk_00[0x12C];
-    /* 0x12C */ struct {
-        u32 bits0_10 : 11;
-        u32 bit11 : 1;
-        u32 rest : 20;
-    } flags_12C;
-} Ov000FieldSaveExt;
 
 typedef struct Ov000NpcManager {
     /* 0x00 */ u8 unk_00[0xDC];
@@ -119,10 +89,8 @@ typedef struct Ov000MapTileData {
     u8 unk_00[8];
 } Ov000MapTileData;
 
-extern Ov000GfxState data_02153660;
 extern Ov000MapTileData *data_0215f6d0[];
 extern Ov000MapTileData *data_0215f6dc[];
-extern Ov000FieldSaveExt data_0217f660;
 extern const u8 data_ov000_021f8488[];
 extern const u8 data_ov000_021f848c[];
 extern const u8 data_ov000_021f8490[];
@@ -158,8 +126,8 @@ s32 Field_UpdateRandomEncounter(const Point16 *offset) {
     u16 base;
     u16 range;
 
-    if (!data_02153660.flags_04.bits.bit2 ||
-        ((Ov000FieldWarpState *)&data_02182060)->flags_98.bits.bit7) {
+    if (!g_FieldGfxState.flags_04.bits.bit2 ||
+        ((Ov000FieldWarpState *)&g_FieldWarpState)->flags_98.bits.bit7) {
         return 0;
     }
 
@@ -186,19 +154,19 @@ s32 Field_UpdateRandomEncounter(const Point16 *offset) {
         break;
     }
 
-    if (((Ov000FieldWarpState *)&data_02182060)->flags_98.bits.bit8) {
+    if (((Ov000FieldWarpState *)&g_FieldWarpState)->flags_98.bits.bit8) {
         base <<= 1;
         range <<= 1;
     }
-    if (((Ov000FieldWarpState *)&data_02182060)->flags_98.bits.bit9) {
+    if (((Ov000FieldWarpState *)&g_FieldWarpState)->flags_98.bits.bit9) {
         range >>= 1;
         base >>= 1;
     }
 
-    ((Ov000FieldWarpState *)&data_02182060)->stepCounter +=
+    ((Ov000FieldWarpState *)&g_FieldWarpState)->stepCounter +=
         base + HW_DivMod(Anim_RandU16(), range);
-    if (((Ov000FieldWarpState *)&data_02182060)->stepCounter >= 100) {
-        ((Ov000FieldWarpState *)&data_02182060)->stepCounter = 0;
+    if (((Ov000FieldWarpState *)&g_FieldWarpState)->stepCounter >= 100) {
+        ((Ov000FieldWarpState *)&g_FieldWarpState)->stepCounter = 0;
         g_Encounter.areaIdx = tile->areaIdx;
         return 1;
     }
@@ -208,8 +176,8 @@ s32 Field_UpdateRandomEncounter(const Point16 *offset) {
 Ov000MapTileData *Map_GetTileData(s32 layer, s32 y, s32 x) {
     Ov000MapTileData *table;
 
-    if (data_0217f660.flags_12C.bit11) {
-        if (data_02153660.flags_00.bits.bits24_25 == 2) {
+    if (g_FieldCtrlState.flags_12C.bits.bit11) {
+        if (g_FieldGfxState.flags_00.bits.bits24_25 == 2) {
             table = data_0215f6dc[layer];
         } else {
             table = data_0215f6d0[layer];
@@ -265,7 +233,7 @@ void Field_UpdateTargetActorCursor(void) {
     }
     func_ov000_021e7fcc(actor, &pos);
     {
-        Ov000FieldWarpState *warp = (Ov000FieldWarpState *)&data_02182060;
+        Ov000FieldWarpState *warp = (Ov000FieldWarpState *)&g_FieldWarpState;
         s16 y = pos.y - 8;
         s16 x = pos.x;
         warp->flags_98.bits.bit6 = 1;
@@ -308,7 +276,7 @@ Ov000Actor *Field_HitTestNpcActor(const Point16 *pt) {
     u32 minDist;
 
     hitCount = 0;
-    for (i = 0; i < ((Ov000NpcManager *)&data_02182160)->npcCount; i++) {
+    for (i = 0; i < ((Ov000NpcManager *)&g_FieldScriptArchiveState)->npcCount; i++) {
         actor = func_ov000_021e8194((u16)(i + 6));
         if (actor->flags_A8.bit0 && !actor->flags_AC.bit0) {
             rect.x = (actor->x >> 4) - ((u32)actor->width >> 1);

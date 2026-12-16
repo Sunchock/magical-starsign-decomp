@@ -3,52 +3,6 @@
 #include "field.h"
 #include "gfx.h"
 
-typedef struct Ov000GfxBlendBits {
-    union {
-        u32 raw;
-        struct {
-            u32 bits0_23 : 24;
-            u32 bits24_25 : 2;
-            u32 bit26 : 1;
-            u32 rest : 5;
-        } bits;
-    };
-} Ov000GfxBlendBits;
-
-typedef struct Ov000GfxState {
-    /* 0x00 */ union {
-        u32 raw;
-        struct {
-            u32 mode : 4;
-            u32 unk_4 : 20;
-            u32 bits24_25 : 2;
-            u32 bits26_27 : 2;
-            u32 bit28 : 1;
-            u32 bit29 : 1;
-            u32 rest : 2;
-        } bits;
-    } flags_00;
-    /* 0x04 */ u32 flags_04;
-    /* 0x08 */ Ov000GfxBlendBits flags_08;
-    /* 0x0C */ u8 unk_0C[0x10];
-    /* 0x1C */ Ov000GfxBlendBits flags_1C;
-} Ov000GfxState;
-
-typedef struct MapSlotInfo {
-    /* 0x00 */ union {
-        u16 raw;
-        struct {
-            u16 pagesXMinus1 : 3;
-            u16 pagesYMinus1 : 3;
-            u16 modeX : 3;
-            u16 modeY : 3;
-            u16 rest : 4;
-        } bits;
-    } dims;
-    /* 0x02 */ s8 speedX;
-    /* 0x03 */ s8 speedY;
-} MapSlotInfo;
-
 typedef struct BgScrollLayer {
     /* 0x00 */ s16 tileX;
     /* 0x02 */ s16 tileY;
@@ -79,24 +33,6 @@ typedef struct BgScrollLayer {
     } flags_36;
 } BgScrollLayer;
 
-typedef struct Ov000Unk217F660 {
-    /* 0x000 */ u8 unk_00[0xF8];
-    /* 0x0F8 */ s16 unk_F8;
-    /* 0x0FA */ s16 unk_FA;
-    /* 0x0FC */ s16 unk_FC;
-    /* 0x0FE */ s16 unk_FE;
-    /* 0x100 */ u8 unk_100[0x2C];
-    /* 0x12C */ struct {
-        u32 bit0 : 1;
-        u32 bits1_4 : 4;
-        u32 bit5 : 1;
-        u32 bit6 : 1;
-        u32 bits7_10 : 4;
-        u32 bit11 : 1;
-        u32 rest : 20;
-    } flags_12C;
-} Ov000Unk217F660;
-
 typedef struct Ov000Unk2209A60 {
     /* 0x00 */ u8 unk_00[0xC6];
     /* 0xC6 */ struct {
@@ -113,12 +49,8 @@ typedef struct Ov000Unk2209B60 {
     } flags_4C;
 } Ov000Unk2209B60;
 
-extern Ov000GfxState data_02153660;
-extern MapSlotInfo data_02153670[];
-extern MapSlotInfo data_02153684[];
 extern BgScrollLayer data_0217d6fc[];
 extern BgScrollLayer data_0217d7a4[];
-extern Ov000Unk217F660 data_0217f660;
 extern s32 data_ov000_021ff33c;
 extern Ov000Unk2209A60 data_ov000_02209a60;
 extern Ov000Unk2209B60 data_ov000_02209b60;
@@ -143,8 +75,8 @@ s32 MapScroll_CalcMode3Delta(s32 speed, s32 axis, s32 offset, s32 step);
 
 /* 0x021bbd20 */
 void MapScroll_UpdateAllLayers(void) {
-    MapSlotInfo *slotA = data_02153670;
-    MapSlotInfo *slotB = data_02153684;
+    MapSlotInfo *slotA = g_MapSlotBankA;
+    MapSlotInfo *slotB = g_MapSlotBankB;
     BgScrollLayer *layerA = data_0217d6fc;
     BgScrollLayer *layerB = data_0217d7a4;
     u16 i = 0;
@@ -154,16 +86,16 @@ void MapScroll_UpdateAllLayers(void) {
         layerA->flags_36.bit6 = 0;
         layerB->flags_36.bit5 = 0;
         layerB->flags_36.bit6 = 0;
-        if (i != 0 || data_02153660.flags_08.bits.bit26) {
-            data_0217f660.flags_12C.bit11 = 0;
+        if (i != 0 || g_FieldGfxState.flags_08.bits.bit26) {
+            g_FieldCtrlState.flags_12C.bits.bit11 = 0;
             MapScroll_UpdateLayerPosition(slotA, layerA, i, 0);
             MapScroll_StepLayerTilesAndTimers(layerA, i, 0);
         }
-        if (data_0217f660.flags_12C.bit0 && (i != 0 || data_02153660.flags_1C.bits.bit26)) {
-            data_0217f660.flags_12C.bit11 = 1;
+        if (g_FieldCtrlState.flags_12C.bits.bit0 && (i != 0 || g_FieldGfxState.flags_1C.bits.bit26)) {
+            g_FieldCtrlState.flags_12C.bits.bit11 = 1;
             MapScroll_UpdateLayerPosition(slotB, layerB, i, 1);
             MapScroll_StepLayerTilesAndTimers(layerB, i, 1);
-            data_0217f660.flags_12C.bit11 = 0;
+            g_FieldCtrlState.flags_12C.bits.bit11 = 0;
         }
         i++;
         slotA++;
@@ -172,10 +104,10 @@ void MapScroll_UpdateAllLayers(void) {
         layerB++;
     } while (i < 3);
 
-    data_0217f660.unk_F8 = 0;
-    data_0217f660.unk_FA = 0;
-    data_0217f660.unk_FC = 0;
-    data_0217f660.unk_FE = 0;
+    g_FieldCtrlState.unk_F8 = 0;
+    g_FieldCtrlState.unk_FA = 0;
+    g_FieldCtrlState.unk_FC = 0;
+    g_FieldCtrlState.unk_FE = 0;
 }
 
 /* 0x021bb818 */
@@ -211,12 +143,12 @@ void MapScroll_UpdateLayerPosition(MapSlotInfo *slot, BgScrollLayer *layer, u16 
     if (layer->flags_36.bit3) {
         Math_LerpVec2(&layer->lerpStart, &layer->lerpEnd, &layer->pos, layer->lerpTimerX, layer->lerpDurationX);
     } else {
-        if (bank != 0 && data_02153660.flags_00.bits.bits24_25 == 2) {
-            dx = MapScroll_CalcAxisDelta(slot->dims.bits.modeX, slot->speedX, 0, data_0217f660.unk_FC, layer->stepX, bank);
-            dy = MapScroll_CalcAxisDelta(slot->dims.bits.modeY, slot->speedY, 1, data_0217f660.unk_FE, layer->stepY, bank);
+        if (bank != 0 && g_FieldGfxState.flags_00.bits.bits24_25 == 2) {
+            dx = MapScroll_CalcAxisDelta(slot->dims.bits.scrollModeX, slot->speedX, 0, g_FieldCtrlState.unk_FC, layer->stepX, bank);
+            dy = MapScroll_CalcAxisDelta(slot->dims.bits.scrollModeY, slot->speedY, 1, g_FieldCtrlState.unk_FE, layer->stepY, bank);
         } else {
-            dx = MapScroll_CalcAxisDelta(slot->dims.bits.modeX, slot->speedX, 0, data_0217f660.unk_F8, layer->stepX, bank);
-            dy = MapScroll_CalcAxisDelta(slot->dims.bits.modeY, slot->speedY, 1, data_0217f660.unk_FA, layer->stepY, bank);
+            dx = MapScroll_CalcAxisDelta(slot->dims.bits.scrollModeX, slot->speedX, 0, g_FieldCtrlState.unk_F8, layer->stepX, bank);
+            dy = MapScroll_CalcAxisDelta(slot->dims.bits.scrollModeY, slot->speedY, 1, g_FieldCtrlState.unk_FA, layer->stepY, bank);
         }
         layer->pos.x += dx;
         layer->pos.y += dy;
@@ -232,7 +164,7 @@ void MapScroll_UpdateLayerPosition(MapSlotInfo *slot, BgScrollLayer *layer, u16 
         }
     }
 
-    if (slot->dims.bits.modeX != 3 && !layer->flags_36.bit4) {
+    if (slot->dims.bits.scrollModeX != 3 && !layer->flags_36.bit4) {
         if (bank != 0) {
             layer->pos.x = func_ov000_021b82b0(layer->pos.x, (s16)layerIdx, 1);
         } else {
@@ -257,7 +189,7 @@ void MapScroll_UpdateLayerPosition(MapSlotInfo *slot, BgScrollLayer *layer, u16 
         }
     }
 
-    if (slot->dims.bits.modeY != 3 && !layer->flags_36.bit4) {
+    if (slot->dims.bits.scrollModeY != 3 && !layer->flags_36.bit4) {
         if (bank != 0) {
             layer->pos.y = func_ov000_021b81d8(layer->pos.y, (s16)layerIdx, 1);
         } else {
@@ -393,11 +325,11 @@ s32 MapScroll_CalcAxisDelta(s32 mode, s32 speed, s32 axis, s32 offset, s16 step,
         break;
     case 3:
         if (bank != 0) {
-            if (data_0217f660.flags_12C.bit6) {
+            if (g_FieldCtrlState.flags_12C.bits.bit6) {
                 speed = 0;
             }
         } else {
-            if (data_0217f660.flags_12C.bit5) {
+            if (g_FieldCtrlState.flags_12C.bits.bit5) {
                 speed = 0;
             }
         }

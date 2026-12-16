@@ -2,12 +2,6 @@
 #include "file.h"
 #include "game_state.h"
 
-typedef struct MapRenderTimeState {
-    u8 unk_00[0x0C];
-    u16 unk_0C;
-    u16 unk_0E;
-} MapRenderTimeState;
-
 typedef struct MapArchiveWork {
     u8 unk_00[0x914];
     const void *unk_914;
@@ -24,7 +18,6 @@ extern void Heap_Free(void *ptr);
 extern const void *func_ov000_021b5858(void);
 extern void func_ov000_021b5b28(s32 index, void *dst, s32 size);
 
-extern MapRenderTimeState data_0217f760;
 extern MapArchiveWork data_ov000_02385360;
 
 extern const char data_ov000_021f84c8[];
@@ -212,20 +205,20 @@ void func_ov000_021b62f8(s32 index, void *dst) {
 
 /* 0x021b62a8 */
 void func_ov000_021b62a8(const MapPaletteInfo *info, void *dst) {
-    if (data_0217f760.unk_0C == 1 && info->unk_06[1] == -1) {
+    if (g_FieldMapState.unk_0C == 1 && info->unk_06[1] == -1) {
         func_ov000_021b62f8((u16)info->unk_06[0], dst);
         return;
     }
-    func_ov000_021b62f8((u16)info->unk_06[data_0217f760.unk_0C], dst);
+    func_ov000_021b62f8((u16)info->unk_06[g_FieldMapState.unk_0C], dst);
 }
 
 /* 0x021b6258 */
 void func_ov000_021b6258(const MapPaletteInfo *info, void *dst) {
-    if (data_0217f760.unk_0E == 1 && info->unk_06[1] == -1) {
+    if (g_FieldMapState.unk_0E == 1 && info->unk_06[1] == -1) {
         func_ov000_021b62f8((u16)info->unk_06[0], dst);
         return;
     }
-    func_ov000_021b62f8((u16)info->unk_06[data_0217f760.unk_0E], dst);
+    func_ov000_021b62f8((u16)info->unk_06[g_FieldMapState.unk_0E], dst);
 }
 
 /* 0x021b61e4 */

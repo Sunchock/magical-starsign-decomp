@@ -3,37 +3,6 @@
 #include "field.h"
 #include "gfx.h"
 
-typedef struct Ov000GfxState {
-    /* 0x00 */ union {
-        u32 raw;
-        struct {
-            u32 mode : 4;
-            u32 unk_4 : 20;
-            u32 bits24_25 : 2;
-            u32 bits26_27 : 2;
-            u32 bit28 : 1;
-            u32 bit29 : 1;
-            u32 rest : 2;
-        } bits;
-    } flags_00;
-} Ov000GfxState;
-
-typedef struct MapSlotInfo {
-    union {
-        u16 raw;
-        struct {
-            u16 pagesXMinus1 : 3;
-            u16 pagesYMinus1 : 3;
-            u16 scrollModeX : 3;
-            u16 scrollModeY : 3;
-            u16 bit12 : 1;
-            u16 bit13 : 1;
-            u16 rest : 2;
-        } bits;
-    } dims;
-    u16 unk_02;
-} MapSlotInfo;
-
 typedef struct BgScrollEntry {
     /* 0x00 */ s16 tileX;
     /* 0x02 */ s16 tileY;
@@ -62,43 +31,16 @@ typedef struct BgLayerFlags {
 
 STATIC_ASSERT(sizeof(BgLayerFlags) == 0x38, BgLayerFlags_size);
 
-typedef struct Ov000Field217F660 {
-    /* 0x000 */ u8 unk_00[0x12C];
-    /* 0x12C */ union {
-        u32 raw;
-        struct {
-            u32 bit0 : 1;
-            u32 unk_1_6 : 6;
-            u32 bit7 : 1;
-            u32 bit8 : 1;
-            u32 rest : 23;
-        } bits;
-    } flags_12C;
-} Ov000Field217F660;
-
-typedef struct Ov000MapState217F760 {
-    /* 0x00 */ u8 unk_00[0x1E];
-    /* 0x1E */ u16 unk_1E;
-    /* 0x20 */ u16 unk_20;
-    /* 0x22 */ u16 unk_22;
-    /* 0x24 */ u16 unk_24;
-} Ov000MapState217F760;
-
 typedef struct Ov000MapRender22E1360 {
     /* 0x000 */ u8 unk_00[0x1E4];
     /* 0x1E4 */ u32 flags_1E4;
 } Ov000MapRender22E1360;
 
-extern Ov000GfxState data_02153660;
-extern MapSlotInfo data_02153670[];
-extern MapSlotInfo data_02153684[];
 extern BgScrollEntry data_0217d6fc[];
 extern BgLayerFlags data_0217d732[];
 extern BgScrollEntry data_0217d7a4[];
 extern BgLayerFlags data_0217d7da[];
-extern Ov000Field217F660 data_0217f660;
-extern Ov000MapState217F760 data_0217f760;
-extern Ov000MapRender22E1360 data_ov000_022e1360;
+extern Ov000MapRender22E1360 g_FieldMapRenderState;
 
 extern u16 MapSlotBankA_GetPixelHeight(u16 slot);
 extern void func_ov000_0219736c(s32 arg0);
@@ -116,8 +58,8 @@ void MapLayerBankA_WriteScrollPos(s32 slot, s32 x, s32 y);
 void MapLayerBankA_EnableAutoScroll(s32 slot, s32 mode, u16 arg2, u16 arg3) {
     u16 i;
 
-    data_0217f760.unk_1E = arg2;
-    data_0217f760.unk_22 = arg3;
+    g_FieldMapState.unk_1E = arg2;
+    g_FieldMapState.unk_22 = arg3;
     i = 0;
     do {
         if (slot == -1 || i == slot) {
@@ -153,8 +95,8 @@ void MapLayerBankA_EnableAutoScroll(s32 slot, s32 mode, u16 arg2, u16 arg3) {
 void MapLayerBankB_EnableAutoScroll(s32 slot, s32 mode, u16 arg2, u16 arg3) {
     u16 i;
 
-    data_0217f760.unk_20 = arg2;
-    data_0217f760.unk_24 = arg3;
+    g_FieldMapState.unk_20 = arg2;
+    g_FieldMapState.unk_24 = arg3;
     i = 0;
     do {
         if (slot == -1 || i == slot) {
@@ -190,32 +132,32 @@ void MapLayerBankB_EnableAutoScroll(s32 slot, s32 mode, u16 arg2, u16 arg3) {
 void MapLayerBankA_DisableAutoScroll(void) {
     u16 i;
 
-    data_0217f660.flags_12C.bits.bit7 = 0;
-    data_0217f760.unk_1E = 4;
-    data_0217f760.unk_22 = 1;
-    data_0217f660.flags_12C.bits.bit8 = 0;
+    g_FieldCtrlState.flags_12C.bits.bit7 = 0;
+    g_FieldMapState.unk_1E = 4;
+    g_FieldMapState.unk_22 = 1;
+    g_FieldCtrlState.flags_12C.bits.bit8 = 0;
     i = 0;
     do {
         data_0217d732[i].flags.bits.bit1 = 0;
         data_0217d732[i].flags.bits.bit2 = 0;
     } while (++i < 3);
-    data_ov000_022e1360.flags_1E4 |= 0x40000;
+    g_FieldMapRenderState.flags_1E4 |= 0x40000;
 }
 
 /* 0x021b9210 */
 void MapLayerBankB_DisableAutoScroll(void) {
     u16 i;
 
-    data_0217f660.flags_12C.bits.bit7 = 0;
-    data_0217f760.unk_20 = 4;
-    data_0217f760.unk_24 = 1;
-    data_0217f660.flags_12C.bits.bit8 = 0;
+    g_FieldCtrlState.flags_12C.bits.bit7 = 0;
+    g_FieldMapState.unk_20 = 4;
+    g_FieldMapState.unk_24 = 1;
+    g_FieldCtrlState.flags_12C.bits.bit8 = 0;
     i = 0;
     do {
         data_0217d7da[i].flags.bits.bit1 = 0;
         data_0217d7da[i].flags.bits.bit2 = 0;
     } while (++i < 3);
-    data_ov000_022e1360.flags_1E4 |= 0x40000;
+    g_FieldMapRenderState.flags_1E4 |= 0x40000;
 }
 
 /* 0x021b9198 */
@@ -242,7 +184,7 @@ void MapLayerBankB_WriteScrollPos(s32 slot, s32 x, s32 y) {
 void MapLayer_SetScrollBoth(Vec2s *pos) {
     Vec2s local;
 
-    switch (data_02153660.flags_00.bits.bits24_25) {
+    switch (g_FieldGfxState.flags_00.bits.bits24_25) {
     case 0:
         MapLayerBankA_SetScrollAll(pos);
         break;
@@ -297,18 +239,18 @@ void MapLayerBankA_SetScrollClamped(u16 slot, Vec2s *pos) {
     u16 x;
     u16 y;
 
-    modeX = data_02153670[slot].dims.bits.scrollModeX;
+    modeX = g_MapSlotBankA[slot].dims.bits.scrollModeX;
     if (modeX == 1 || modeX == 3) {
         x = 0;
     } else {
         x = pos->x;
     }
 
-    modeY = data_02153670[slot].dims.bits.scrollModeY;
+    modeY = g_MapSlotBankA[slot].dims.bits.scrollModeY;
     if (modeY == 1 || modeY == 3) {
         y = 0;
-        if (data_0217f660.flags_12C.bits.bit0 &&
-            data_02153660.flags_00.bits.bits24_25 == 1 &&
+        if (g_FieldCtrlState.flags_12C.bits.bit0 &&
+            g_FieldGfxState.flags_00.bits.bits24_25 == 1 &&
             MapSlotBankA_GetPixelHeight(slot) >= 0xC0) {
             y = 0xD0;
         }
@@ -326,14 +268,14 @@ void MapLayerBankB_SetScrollClamped(u16 slot, Vec2s *pos) {
     u16 x;
     u16 y;
 
-    modeX = data_02153684[slot].dims.bits.scrollModeX;
+    modeX = g_MapSlotBankB[slot].dims.bits.scrollModeX;
     if (modeX == 1 || modeX == 3) {
         x = 0;
     } else {
         x = pos->x;
     }
 
-    modeY = data_02153684[slot].dims.bits.scrollModeY;
+    modeY = g_MapSlotBankB[slot].dims.bits.scrollModeY;
     if (modeY == 1 || modeY == 3) {
         y = 0;
     } else {

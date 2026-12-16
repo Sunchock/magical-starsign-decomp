@@ -2072,7 +2072,7 @@ data_ov000_022e0000 kind:bss addr:0x022e0000
 data_ov000_022e00f8 kind:bss addr:0x022e00f8
 data_ov000_022e00fb kind:bss addr:0x022e00fb
 data_ov000_022e0183 kind:bss addr:0x022e0183
-data_ov000_022e1360 kind:bss addr:0x022e1360
+g_FieldMapRenderState kind:bss addr:0x022e1360
 data_ov000_022e1460 kind:bss addr:0x022e1460
 data_ov000_022e1544 kind:bss addr:0x022e1544
 data_ov000_022e1554 kind:bss addr:0x022e1554

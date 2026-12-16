@@ -4,45 +4,10 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef union Ov000GfxFlags00 {
-    u32 raw;
-    struct {
-        u32 mode : 4;
-        u32 unk_4_28 : 25;
-        u32 bit29 : 1;
-        u32 rest : 2;
-    } bits;
-} Ov000GfxFlags00;
-
-typedef struct Ov000GfxFlags0C {
-    u32 bit0 : 1;
-    u32 bit1 : 1;
-    u32 rest : 30;
-} Ov000GfxFlags0C;
-
-typedef struct Ov000GfxFlags20 {
-    u32 bit0 : 1;
-    u32 bit1 : 1;
-    u32 rest : 30;
-} Ov000GfxFlags20;
-
-typedef struct Ov000GfxState {
-    /* 0x00 */ Ov000GfxFlags00 flags_00;
-    /* 0x04 */ u8 unk_04[0x08];
-    /* 0x0C */ Ov000GfxFlags0C flags_0C;
-    /* 0x10 */ u8 unk_10[0x10];
-    /* 0x20 */ Ov000GfxFlags20 flags_20;
-} Ov000GfxState;
-
 typedef struct Ov000FieldFlagsCB0 {
     u32 bit0 : 1;
     u32 rest : 31;
 } Ov000FieldFlagsCB0;
-
-typedef struct Ov000Unk217F760 {
-    /* 0x00 */ u8 unk_00[0x08];
-    /* 0x08 */ u16 mapId;
-} Ov000Unk217F760;
 
 typedef struct Ov000Unk2182260 {
     /* 0x00 */ u8 unk_00[0x90];
@@ -59,8 +24,6 @@ typedef struct Ov000WorkState {
     } flags_910;
 } Ov000WorkState;
 
-extern Ov000GfxState data_02153660;
-extern Ov000Unk217F760 data_0217f760;
 extern s32 data_ov000_021ff33c;
 extern Ov000WorkState data_ov000_02385360;
 
@@ -87,14 +50,14 @@ s32 func_ov000_021b8460(s32 coord, s32 layer, s32 tileMode) {
         limit = (u16)(limit << 4);
     }
     if (coord < 0) {
-        if (data_02153660.flags_0C.bit0) {
+        if (g_FieldGfxState.flags_0C.bits.bit0) {
             data_ov000_021ff33c = 1;
             coord = (s16)(limit + coord);
         } else {
             coord = 0;
         }
     } else if (coord > limit) {
-        if (data_02153660.flags_0C.bit0) {
+        if (g_FieldGfxState.flags_0C.bits.bit0) {
             data_ov000_021ff33c = 1;
             coord = (s16)(coord - limit);
         } else {
@@ -117,14 +80,14 @@ s32 func_ov000_021b8388(s32 coord, s32 layer, s32 tileMode) {
         limit = (u16)(limit << 4);
     }
     if (coord < 0) {
-        if (data_02153660.flags_0C.bit1) {
+        if (g_FieldGfxState.flags_0C.bits.bit1) {
             data_ov000_021ff33c = 1;
             coord = (s16)(limit + coord);
         } else {
             coord = 0;
         }
     } else if (coord > limit) {
-        if (data_02153660.flags_0C.bit1) {
+        if (g_FieldGfxState.flags_0C.bits.bit1) {
             data_ov000_021ff33c = 1;
             coord = (s16)(coord - limit);
         } else {
@@ -147,14 +110,14 @@ s32 func_ov000_021b82b0(s32 coord, s32 layer, s32 tileMode) {
         limit = (u16)(limit << 4);
     }
     if (coord < 0) {
-        if (data_02153660.flags_20.bit0) {
+        if (g_FieldGfxState.flags_20.bits.bit0) {
             data_ov000_021ff33c = 1;
             coord = (s16)(limit + coord);
         } else {
             coord = 0;
         }
     } else if (coord > limit) {
-        if (data_02153660.flags_20.bit0) {
+        if (g_FieldGfxState.flags_20.bits.bit0) {
             data_ov000_021ff33c = 1;
             coord = (s16)(coord - limit);
         } else {
@@ -177,14 +140,14 @@ s32 func_ov000_021b81d8(s32 coord, s32 layer, s32 tileMode) {
         limit = (u16)(limit << 4);
     }
     if (coord < 0) {
-        if (data_02153660.flags_20.bit1) {
+        if (g_FieldGfxState.flags_20.bits.bit1) {
             data_ov000_021ff33c = 1;
             coord = (s16)(limit + coord);
         } else {
             coord = 0;
         }
     } else if (coord > limit) {
-        if (data_02153660.flags_20.bit1) {
+        if (g_FieldGfxState.flags_20.bits.bit1) {
             data_ov000_021ff33c = 1;
             coord = (s16)(coord - limit);
         } else {
@@ -195,13 +158,13 @@ s32 func_ov000_021b81d8(s32 coord, s32 layer, s32 tileMode) {
 }
 
 void Field_UpdateLightDarkTimer(void) {
-    if (data_02153660.flags_00.bits.bit29) {
+    if (g_FieldGfxState.flags_00.bits.bit29) {
         return;
     }
-    if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bit0) {
+    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bit0) {
         return;
     }
-    if (Map_GetPlanetId(data_0217f760.mapId) == 99) {
+    if (Map_GetPlanetId(g_FieldMapState.mapId) == 99) {
         return;
     }
     if (!g_GameState.flags.bits.unk_9) {
@@ -216,14 +179,14 @@ void Field_ApplyLightDarkTransition(void) {
     data_ov000_02385360.flags_910.bit2 = 0;
     data_ov000_02385360.flags_910.bit0 = data_ov000_02385360.flags_910.bit2;
     if (!g_GameState.flags.bits.unk_9) {
-        if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bit0) {
+        if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bit0) {
             if (StoryFlag_Get(0x46C) != 0) {
                 StoryFlag_Set(0x46C, 0);
             }
         }
         return;
     }
-    if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bit0) {
+    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bit0) {
         if (((Ov000Unk2182260 *)data_02182260)->unk_90 == 5) {
             data_ov000_02385360.flags_910.bit0 = 1;
         } else if (StoryFlag_Get(0x46C) != 0) {
@@ -236,7 +199,7 @@ void Field_ApplyLightDarkTransition(void) {
     }
     g_GameState.flags.bits.unk_9 = 0;
     g_GameState.flags.bits.lightDarkPhase = !g_GameState.flags.bits.lightDarkPhase;
-    if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bit0) {
+    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bit0) {
         g_GameState.lightDarkCounter = 0;
     }
 }
@@ -249,7 +212,7 @@ void Field_SetLightDarkPhase(u16 phase, u16 apply) {
         return;
     }
     if (g_GameState.flags.bits.lightDarkPhase == phase) {
-        if (data_0217f760.mapId == 0x1F) {
+        if (g_FieldMapState.mapId == 0x1F) {
             g_GameState.flags.bits.unk_9 = 0;
         }
         return;

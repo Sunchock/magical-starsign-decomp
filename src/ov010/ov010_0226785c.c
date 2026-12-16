@@ -8,7 +8,7 @@ extern void Ov010_UnpackActorStates(void *src);
 extern void Ov010_UnpackStub(void *src);
 
 extern u8 data_02184660[];
-extern u8 data_02153660[];
+extern u8 g_FieldGfxState[];
 extern u8 data_02153664[];
 
 void Ov010_UnpackSnapshot(u16 *src) {
@@ -16,7 +16,7 @@ void Ov010_UnpackSnapshot(u16 *src) {
         return;
     }
     *(u32 *)(data_02184660 + 0xEFC) = *(u32 *)(src + 2);
-    Mem_Copy(src + 0xC, data_02153660, 4);
+    Mem_Copy(src + 0xC, g_FieldGfxState, 4);
     Mem_Copy(src + 0x14, data_02153664, 2);
     Ov010_UnpackFieldObjects(src + 0x1C);
     Ov010_UnpackFieldMiscState((u8 *)src + 0x808);

@@ -35,11 +35,6 @@ typedef struct ScriptVMPcHolderLocal {
     /* 0xC8C */ u16 *pcPtr;
 } ScriptVMPcHolderLocal;
 
-typedef struct Ov000Unk217F760 {
-    u8 unk_00[0x08];
-    u16 unk_08;
-} Ov000Unk217F760;
-
 typedef struct Ov000FieldFlagsCB0 {
     u32 b0 : 1;
     u32 b1_2 : 2;
@@ -52,15 +47,13 @@ typedef struct Ov000Unk2182260 {
     u16 unk_90;
 } Ov000Unk2182260;
 
-extern ScriptVMPcHolderLocal data_02182660;
-extern ScriptVMContextLocal data_02183260;
+extern ScriptVMPcHolderLocal g_ScriptVMPcHolder;
+extern ScriptVMContextLocal g_ScriptVM;
 extern s32 data_02182340[];
 extern u16 data_021832e0[];
 extern u16 data_021832f2;
-extern u32 data_02153660;
 extern u16 data_ov000_021ff354[];
 extern s32 data_ov000_021ff360[];
-extern Ov000Unk217F760 data_0217f760;
 extern const u8 *data_0218231c[];
 extern u16 data_0218232c[];
 
@@ -82,14 +75,14 @@ void func_ov000_021bbe98(s32 val);
 void func_ov000_021bbec0(s32 *args, s32 index, s32 val);
 
 void ScriptVM_InitContext(const u8 *code, u16 eventIndex) {
-    data_02183260.eventIndex = eventIndex;
-    data_02183260.flags.b4 = 0;
-    data_02181660.curInstrPtr = NULL;
-    data_02181660.mainScriptPtr = code;
-    data_02183260.savedSp = 0;
-    data_02183260.waitFrames = 0;
-    data_02183260.unk_98 = 0;
-    data_02183260.flags.b5 = 0;
+    g_ScriptVM.eventIndex = eventIndex;
+    g_ScriptVM.flags.b4 = 0;
+    g_FieldState.curInstrPtr = NULL;
+    g_FieldState.mainScriptPtr = code;
+    g_ScriptVM.savedSp = 0;
+    g_ScriptVM.waitFrames = 0;
+    g_ScriptVM.unk_98 = 0;
+    g_ScriptVM.flags.b5 = 0;
 }
 
 void func_ov000_021bc770(u32 slot) {
@@ -107,21 +100,21 @@ void func_ov000_021bc770(u32 slot) {
         return;
     }
     pcPtr = &data_0218232c[slot];
-    Script_GetMapSlotBytecode(data_0217f760.unk_08, slot, &data_0218231c[slot], pcPtr);
+    Script_GetMapSlotBytecode(g_FieldMapState.mapId, slot, &data_0218231c[slot], pcPtr);
     if (data_0218231c[slot] == NULL) {
         return;
     }
 
-    savedB4 = data_02183260.flags.b4;
-    savedB5 = data_02183260.flags.b5;
+    savedB4 = g_ScriptVM.flags.b4;
+    savedB5 = g_ScriptVM.flags.b5;
     savedSlotPc = data_0218232c[slot];
-    savedSp = data_02183260.sp;
-    savedActivePtr = data_02181660.activeScriptPtr;
+    savedSp = g_ScriptVM.sp;
+    savedActivePtr = g_FieldState.activeScriptPtr;
 
     saveStack = FALSE;
-    if (slot == 0 && ((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->b3) {
+    if (slot == 0 && ((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->b3) {
         saveStack = TRUE;
-    } else if (slot == 2 && ((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->b0) {
+    } else if (slot == 2 && ((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->b0) {
         saveStack = TRUE;
     }
 
@@ -130,17 +123,17 @@ void func_ov000_021bc770(u32 slot) {
         Mem_Copy(data_02182340, backupStack, 4000);
     }
 
-    data_02183260.flags.state = slot;
-    data_02183260.sp = 0;
-    data_02183260.flags.b4 = 0;
-    data_02183260.flags.b5 = 0;
+    g_ScriptVM.flags.state = slot;
+    g_ScriptVM.sp = 0;
+    g_ScriptVM.flags.b4 = 0;
+    g_ScriptVM.flags.b5 = 0;
     ScriptVM_Execute(data_0218231c[slot], pcPtr, 1);
 
     data_0218232c[slot] = savedSlotPc;
-    data_02183260.flags.b4 = savedB4;
-    data_02183260.flags.b5 = savedB5;
-    data_02183260.sp = savedSp;
-    data_02181660.activeScriptPtr = savedActivePtr;
+    g_ScriptVM.flags.b4 = savedB4;
+    g_ScriptVM.flags.b5 = savedB5;
+    g_ScriptVM.sp = savedSp;
+    g_FieldState.activeScriptPtr = savedActivePtr;
 
     if (saveStack) {
         Mem_Copy(backupFp, data_021832e0, 10);
@@ -151,24 +144,24 @@ void func_ov000_021bc770(u32 slot) {
 void ScriptVM_Update(void) {
     u16 mode;
 
-    if (data_02183260.waitFrames != 0) {
-        data_02183260.waitFrames--;
+    if (g_ScriptVM.waitFrames != 0) {
+        g_ScriptVM.waitFrames--;
         return;
     }
 
     mode = ((Ov000Unk2182260 *)data_02182260)->unk_90;
-    data_02153660 &= ~0x10000000;
-    if (mode == 6 && data_02181660.unk_CA8 == 0) {
+    g_FieldGfxState.flags_00.raw &= ~0x10000000;
+    if (mode == 6 && g_FieldState.unk_CA8 == 0) {
         Mem_Copy(data_021832e0, data_ov000_021ff354, 10);
         Mem_Copy(data_02182340, data_ov000_021ff360, 4000);
     }
 
-    data_02183260.flags.state = 4;
-    data_02183260.sp = data_02183260.savedSp;
-    ScriptVM_Execute(data_02181660.mainScriptPtr, &data_021832f2, 0);
+    g_ScriptVM.flags.state = 4;
+    g_ScriptVM.sp = g_ScriptVM.savedSp;
+    ScriptVM_Execute(g_FieldState.mainScriptPtr, &data_021832f2, 0);
     mode = ((Ov000Unk2182260 *)data_02182260)->unk_90;
-    data_02183260.savedSp = data_02183260.sp;
-    if (mode == 6 && !((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->b0) {
+    g_ScriptVM.savedSp = g_ScriptVM.sp;
+    if (mode == 6 && !((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->b0) {
         Mem_Copy(data_ov000_021ff354, data_021832e0, 10);
         Mem_Copy(data_ov000_021ff360, data_02182340, 4000);
     }
@@ -182,22 +175,22 @@ void ScriptVM_Execute(const u8 *code, u16 *pc, s32 singleStep) {
     u16 *fp;
     ScriptVMContextLocal *ctx;
 
-    if (data_02183260.flags.b4) {
+    if (g_ScriptVM.flags.b4) {
         code = Script_GetCommonBytecodePtr();
     } else {
-        data_02181660.activeScriptPtr = code;
+        g_FieldState.activeScriptPtr = code;
     }
 
-    ctx = &data_02183260;
+    ctx = &g_ScriptVM;
     sp = ctx->sp;
     stack = data_02182340;
     fp = data_021832e0;
-    data_02182660.pcPtr = pc;
+    g_ScriptVMPcHolder.pcPtr = pc;
     done = 0;
 
     do {
         const u8 *instr = ScriptVM_FetchInstruction(code, op.bytes, pc);
-        data_02181660.curInstrPtr = instr;
+        g_FieldState.curInstrPtr = instr;
         switch (*instr) {
         case 0:
             stack[sp] = stack[fp[op.f.b0] + (s16)op.f.mid16];
@@ -265,7 +258,7 @@ void ScriptVM_Execute(const u8 *code, u16 *pc, s32 singleStep) {
             sp -= op.f.mid16;
             stack[sp] = retVal;
             sp++;
-            code = data_02181660.activeScriptPtr;
+            code = g_FieldState.activeScriptPtr;
             break;
         }
         case 7: {
@@ -387,7 +380,7 @@ void ScriptVM_Execute(const u8 *code, u16 *pc, s32 singleStep) {
         }
     } while (done == 0);
 
-    data_02183260.sp = sp;
+    g_ScriptVM.sp = sp;
 }
 
 const u8 *ScriptVM_FetchInstruction(const u8 *code, u8 *outBytes, u16 *pc) {
@@ -409,8 +402,8 @@ void func_ov000_021bbec0(s32 *args, s32 index, s32 val) {
 }
 
 void func_ov000_021bbe98(s32 val) {
-    data_02182340[data_02183260.sp] = val;
-    data_02183260.sp++;
+    data_02182340[g_ScriptVM.sp] = val;
+    g_ScriptVM.sp++;
 }
 
 s32 func_ov000_021bbe8c(s32 *args, s32 index) {

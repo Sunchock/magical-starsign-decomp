@@ -156,10 +156,10 @@ extern Ov010ObjEntry14 data_0217f274[];
 extern Ov010ObjFlags14 data_0217f298[];
 extern Ov010ObjEntry14 data_0217f4a4[];
 extern Ov010ObjFlags14 data_0217f4c8[];
-extern u8 data_0217f660[];
+extern u8 g_FieldCtrlState[];
 extern Ov010ObjSmallFlags data_0217f6d8[];
 extern Ov010ObjSmallFlags data_0217f714[];
-extern u8 data_0217f760[];
+extern u8 g_FieldMapState[];
 extern u8 data_02185560[];
 extern u8 data_02185580[];
 
@@ -175,9 +175,9 @@ void Ov010_UnpackFieldObjects(Ov010PackedFieldObjects *src) {
     u16 j;
     Ov010BgFlags *bgFlagsA = data_0217d732;
     Ov010BgFlags *bgFlagsB = data_0217d7da;
-    Ov010BgScroll *scrollA = (Ov010BgScroll *)((u8 *)&data_02153660 + 0x2A09C);
-    Ov010BgScroll *scrollB = (Ov010BgScroll *)((u8 *)&data_02153660 + 0x2A144);
-    u8 *fb = (u8 *)&data_02153660;
+    Ov010BgScroll *scrollA = (Ov010BgScroll *)((u8 *)&g_FieldGfxState + 0x2A09C);
+    Ov010BgScroll *scrollB = (Ov010BgScroll *)((u8 *)&g_FieldGfxState + 0x2A144);
+    u8 *fb = (u8 *)&g_FieldGfxState;
     u8 *pA;
     u8 *pB;
 
@@ -300,12 +300,12 @@ void Ov010_UnpackFieldObjects(Ov010PackedFieldObjects *src) {
         sJ[i].b11_13 = src->listJ[i].b11_13;
     }
 
-    *(u16 *)(data_0217f660 + 0xEC) = src->tailA[0];
-    *(u16 *)(data_0217f660 + 0xEE) = src->tailA[1];
-    *(u16 *)(data_0217f660 + 0xF0) = src->tailA[2];
-    *(u16 *)(data_0217f660 + 0xF2) = src->tailA[3];
-    *(u16 *)(data_0217f660 + 0xF4) = src->tailA[4];
-    *(u16 *)(data_0217f660 + 0xF6) = src->tailA[5];
+    *(u16 *)(g_FieldCtrlState + 0xEC) = src->tailA[0];
+    *(u16 *)(g_FieldCtrlState + 0xEE) = src->tailA[1];
+    *(u16 *)(g_FieldCtrlState + 0xF0) = src->tailA[2];
+    *(u16 *)(g_FieldCtrlState + 0xF2) = src->tailA[3];
+    *(u16 *)(g_FieldCtrlState + 0xF4) = src->tailA[4];
+    *(u16 *)(g_FieldCtrlState + 0xF6) = src->tailA[5];
 
     pA = data_02185560;
     pB = data_02185580;
@@ -316,11 +316,11 @@ void Ov010_UnpackFieldObjects(Ov010PackedFieldObjects *src) {
         }
     }
 
-    *(u16 *)(data_0217f760 + 8) = src->tailB[0];
-    *(u16 *)(data_0217f760 + 10) = src->tailB[1];
-    *(u16 *)(data_0217f760 + 0x10) = src->tailB[2];
-    *(s16 *)(data_0217f760 + 0x26) = src->tailB[3];
-    *(s16 *)(data_0217f760 + 0x28) = src->tailB[4];
-    ((Ov010TailFlags *)(data_0217f660 + 0x12C))->b9 = src->tailB9;
-    ((Ov010TailFlags *)(data_0217f660 + 0x12C))->b10 = src->tailB10;
+    *(u16 *)(g_FieldMapState + 8) = src->tailB[0];
+    *(u16 *)(g_FieldMapState + 10) = src->tailB[1];
+    *(u16 *)(g_FieldMapState + 0x10) = src->tailB[2];
+    *(s16 *)(g_FieldMapState + 0x26) = src->tailB[3];
+    *(s16 *)(g_FieldMapState + 0x28) = src->tailB[4];
+    ((Ov010TailFlags *)(g_FieldCtrlState + 0x12C))->b9 = src->tailB9;
+    ((Ov010TailFlags *)(g_FieldCtrlState + 0x12C))->b10 = src->tailB10;
 }

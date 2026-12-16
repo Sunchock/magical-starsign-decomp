@@ -4,25 +4,6 @@
 #include "game_state.h"
 #include "file.h"
 
-typedef union FieldScriptFlags {
-    u32 raw;
-    struct {
-        u32 mode : 4;
-        u32 unk_4_7 : 4;
-        u32 unk_8_11 : 4;
-        u32 unk_12_15 : 4;
-        u32 unk_16_19 : 4;
-        u32 unk_20_23 : 4;
-        u32 unk_24_25 : 2;
-        u32 unk_26_31 : 6;
-    } bits;
-} FieldScriptFlags;
-
-typedef struct FieldMapIdHolder {
-    u8 unk_00[0x08];
-    u16 mapId;
-} FieldMapIdHolder;
-
 typedef struct FieldFlagsCB0 {
     u32 bit0 : 1;
     u32 bit1 : 1;
@@ -51,8 +32,6 @@ typedef struct FieldUnk2182260 {
     u16 unk_A6;
 } FieldUnk2182260;
 
-extern FieldScriptFlags data_02153660;
-extern FieldMapIdHolder data_0217f760;
 extern u8 data_02182248[];
 extern const u8 *data_0218231c[];
 extern u8 data_0218387c[];
@@ -151,13 +130,13 @@ const char *Dialogue_GetLocalizedFilePath(void) {
 void Field_LoadMapScriptsAndDialogues(void) {
     u16 prevUnk8;
 
-    prevUnk8 = data_02153660.bits.unk_8_11;
-    Map_LoadEventData(data_0217f760.mapId, 7, data_ov000_0233b7c4);
-    Map_LoadEventData(data_0217f760.mapId, 4, data_ov000_0233b8f0);
+    prevUnk8 = g_FieldGfxState.flags_00.bits.bits8_11;
+    Map_LoadEventData(g_FieldMapState.mapId, 7, data_ov000_0233b7c4);
+    Map_LoadEventData(g_FieldMapState.mapId, 4, data_ov000_0233b8f0);
     func_ov000_021cc14c(data_ov000_0234c444);
-    Script_LoadMapBytecode(data_0217f760.mapId, data_ov000_02342444);
+    Script_LoadMapBytecode(g_FieldMapState.mapId, data_ov000_02342444);
     func_ov000_021cc01c(data_ov000_0236a44c);
-    Dialogue_LoadMapMessages(data_0217f760.mapId, data_ov000_0236044c);
+    Dialogue_LoadMapMessages(g_FieldMapState.mapId, data_ov000_0236044c);
     func_ov000_021cb2e8(data_ov000_02209bb0);
     func_ov000_021cb164(data_ov000_0220b9d4);
     func_ov000_021cb14c(data_ov000_0222ff94);
@@ -166,25 +145,25 @@ void Field_LoadMapScriptsAndDialogues(void) {
     }
     func_ov000_021cddd4();
 
-    data_02181660.flags_CB0 &= ~0x80000000U;
-    if (((FieldFlagsCB0 *)&data_02181660.flags_CB0)->bit0) {
-        data_02181660.flags_CB0 &= ~0x00000002U;
-        data_02181660.flags_CB0 &= ~0x00000040U;
-        data_02181660.flags_CB0 &= ~0x00000200U;
-        data_02181660.flags_CB0 &= ~0x00000080U;
-        data_02181660.flags_CB0 &= ~0x00000100U;
-        data_02181660.flags_CB0 &= ~0x00004000U;
-        data_02181660.flags_CB0 &= ~0x00008000U;
-        data_02181660.flags_CB0 &= ~0x00100000U;
-        data_02181660.flags_CB0 &= ~0x00200000U;
-        data_02181660.flags_CB0 &= ~0x00400000U;
-        data_02181660.flags_CB0 &= ~0x00800000U;
-        data_02181660.flags_CB0 &= ~0x01000000U;
-        data_02181660.flags_CB0 &= ~0x02000000U;
-        data_02181660.flags_CB0 &= ~0x04000000U;
-        data_02153660.bits.mode = 1;
-        data_02181660.flags_CB4 &= ~0x00000002U;
-        data_02181660.unk_CAC = 0;
+    g_FieldState.flags_CB0 &= ~0x80000000U;
+    if (((FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bit0) {
+        g_FieldState.flags_CB0 &= ~0x00000002U;
+        g_FieldState.flags_CB0 &= ~0x00000040U;
+        g_FieldState.flags_CB0 &= ~0x00000200U;
+        g_FieldState.flags_CB0 &= ~0x00000080U;
+        g_FieldState.flags_CB0 &= ~0x00000100U;
+        g_FieldState.flags_CB0 &= ~0x00004000U;
+        g_FieldState.flags_CB0 &= ~0x00008000U;
+        g_FieldState.flags_CB0 &= ~0x00100000U;
+        g_FieldState.flags_CB0 &= ~0x00200000U;
+        g_FieldState.flags_CB0 &= ~0x00400000U;
+        g_FieldState.flags_CB0 &= ~0x00800000U;
+        g_FieldState.flags_CB0 &= ~0x01000000U;
+        g_FieldState.flags_CB0 &= ~0x02000000U;
+        g_FieldState.flags_CB0 &= ~0x04000000U;
+        g_FieldGfxState.flags_00.bits.mode = 1;
+        g_FieldState.flags_CB4 &= ~0x00000002U;
+        g_FieldState.unk_CAC = 0;
         ((FieldUnk2182260 *)data_02182260)->unk_A6 = 0;
         func_ov000_021d409c();
         func_ov000_021d3f7c();
@@ -196,19 +175,19 @@ void Field_LoadMapScriptsAndDialogues(void) {
             func_ov000_021cb440(data_0218231c, 0);
         }
         if (g_SceneSubState != 7) {
-            data_02153660.bits.unk_8_11 = 0;
-            data_02153660.bits.unk_12_15 = 0;
-            data_02153660.bits.unk_16_19 = 0;
-            data_02153660.bits.unk_20_23 = 0;
+            g_FieldGfxState.flags_00.bits.bits8_11 = 0;
+            g_FieldGfxState.flags_00.bits.bits12_15 = 0;
+            g_FieldGfxState.flags_00.bits.bits16_19 = 0;
+            g_FieldGfxState.flags_00.bits.bits20_23 = 0;
             if (g_SceneSubState == 0 || g_SceneSubState == 4 || g_SceneSubState == 6) {
-                data_02153660.bits.unk_24_25 = 0;
+                g_FieldGfxState.flags_00.bits.bits24_25 = 0;
             }
             func_ov000_021bc770(1);
         }
     }
 
-    if (data_02153660.bits.unk_8_11 != prevUnk8) {
-        Map_LoadEventData(data_0217f760.mapId, 7, data_ov000_0233b7c4);
+    if (g_FieldGfxState.flags_00.bits.bits8_11 != prevUnk8) {
+        Map_LoadEventData(g_FieldMapState.mapId, 7, data_ov000_0233b7c4);
         func_ov000_021cddd4();
     }
 }

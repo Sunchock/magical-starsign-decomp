@@ -17,6 +17,18 @@ typedef struct ScriptVMContext {
     /* 0x9A */ u16 flags;
 } ScriptVMContext;
 
+typedef struct ScriptVMContextBits {
+    /* 0x00 */ u8 unk_00[0x9A];
+    /* 0x9A */ u16 state : 3;
+    u16 b3 : 1;
+    u16 b4 : 1;
+    u16 b5 : 1;
+    u16 b6 : 1;
+    u16 b7_8 : 2;
+    u16 b9 : 1;
+    u16 rest : 6;
+} ScriptVMContextBits;
+
 typedef struct ScriptVMPcHolder {
     /* 0x000 */ u8 unk_00[0xC8C];
     /* 0xC8C */ u16 *pcPtr;
@@ -36,8 +48,8 @@ typedef struct DialogueArchiveState {
 
 typedef s32 (*ScriptSyscallFunc)(s32 *args);
 
-extern ScriptVMPcHolder data_02182660;
-extern ScriptVMContext data_02183260;
+extern ScriptVMPcHolder g_ScriptVMPcHolder;
+extern ScriptVMContext g_ScriptVM;
 extern s32 data_02182340[];
 extern u16 data_021832e0[];
 extern ScriptArchiveState data_ov000_02342360;

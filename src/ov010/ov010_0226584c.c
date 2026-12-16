@@ -56,9 +56,9 @@ typedef struct Ov010Dst58ac {
 extern void Mem_Copy(const void *src, void *dst, s32 size);
 
 extern Ov010Entry4 data_02181e98[];
-extern Ov010FieldBlock data_02153660;
-extern Ov010Src2060 data_02182060;
-extern u8 data_02182160[];
+extern Ov010FieldBlock g_FieldGfxState;
+extern Ov010Src2060 g_FieldWarpState;
+extern u8 g_FieldScriptArchiveState[];
 extern u8 data_021820fc[];
 extern u8 data_0218219c[];
 
@@ -79,28 +79,28 @@ void Ov010_PackFieldMiscState(Ov010Dst58ac *dst) {
     } while (i < 0x60);
 
     for (i = 0; i < 6; i++) {
-        dst->arrA[i] = data_02153660.arrA[i];
+        dst->arrA[i] = g_FieldGfxState.arrA[i];
     }
 
     for (i = 0; i < 8; i++) {
-        dst->arrB[i] = data_02153660.arrB[i];
+        dst->arrB[i] = g_FieldGfxState.arrB[i];
     }
 
-    dst->unk_24E = data_02182060.unk_8C;
-    dst->unk_250 = data_02182060.unk_8E;
-    dst->unk_252 = (u16)data_02182060.unk_94;
-    dst->flags.b0 = data_02182060.flags.b0;
-    dst->flags.b1 = data_02182060.flags.b3;
-    dst->flags.b2 = data_02182060.flags.b4;
-    dst->flags.b3 = data_02182060.flags.b5;
-    dst->unk_254 = data_02182060.unk_96;
+    dst->unk_24E = g_FieldWarpState.unk_8C;
+    dst->unk_250 = g_FieldWarpState.unk_8E;
+    dst->unk_252 = (u16)g_FieldWarpState.unk_94;
+    dst->flags.b0 = g_FieldWarpState.flags.b0;
+    dst->flags.b1 = g_FieldWarpState.flags.b3;
+    dst->flags.b2 = g_FieldWarpState.flags.b4;
+    dst->flags.b3 = g_FieldWarpState.flags.b5;
+    dst->unk_254 = g_FieldWarpState.unk_96;
 }
 
 void Ov010_PackWindowState(u8 *dst) {
-    *(u16 *)(dst + 0x140) = *(u16 *)(data_02182160 + 0xDC);
-    *(u16 *)(dst + 0x142) = *(u16 *)(data_02182160 + 0xDE);
-    *(u16 *)(dst + 0x144) = *(u16 *)(data_02182160 + 0xE0);
-    *(u16 *)(dst + 0x146) = *(u16 *)(data_02182160 + 0xE2);
+    *(u16 *)(dst + 0x140) = *(u16 *)(g_FieldScriptArchiveState + 0xDC);
+    *(u16 *)(dst + 0x142) = *(u16 *)(g_FieldScriptArchiveState + 0xDE);
+    *(u16 *)(dst + 0x144) = *(u16 *)(g_FieldScriptArchiveState + 0xE0);
+    *(u16 *)(dst + 0x146) = *(u16 *)(g_FieldScriptArchiveState + 0xE2);
     Mem_Copy(data_021820fc, dst, 0xA0);
     Mem_Copy(data_0218219c, dst + 0xA0, 0xA0);
 }

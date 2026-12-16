@@ -4,47 +4,6 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Ov000GfxState {
-    /* 0x00 */ union {
-        u32 raw;
-        struct {
-            u32 mode : 4;
-            u32 unk_4 : 20;
-            u32 bits24_25 : 2;
-            u32 bits26_27 : 2;
-            u32 rest : 4;
-        } bits;
-    } flags_00;
-    /* 0x04 */ u8 unk_04[0x2C];
-    /* 0x30 */ void *unk_30;
-    /* 0x34 */ void *unk_34;
-} Ov000GfxState;
-
-typedef struct Ov000FieldFadeState {
-    /* 0x00 */ u8 unk_00[0x1A];
-    /* 0x1A */ struct {
-        u16 bits0_2 : 3;
-        u16 bit3 : 1;
-        u16 rest : 12;
-    } flags_1A;
-} Ov000FieldFadeState;
-
-typedef struct Ov000Unk217F660 {
-    /* 0x000 */ u8 unk_00[0x12C];
-    /* 0x12C */ struct {
-        u32 bit0 : 1;
-        u32 rest : 31;
-    } flags_12C;
-} Ov000Unk217F660;
-
-typedef struct Ov000Unk217F760 {
-    /* 0x00 */ u8 unk_00[0x08];
-    /* 0x08 */ u16 mapId;
-    /* 0x0A */ u16 unk_0A;
-    /* 0x0C */ u16 unk_0C;
-    /* 0x0E */ u16 unk_0E;
-} Ov000Unk217F760;
-
 typedef struct Ov000Unk2385360 {
     /* 0x000 */ u8 unk_00[0x910];
     /* 0x910 */ struct {
@@ -54,12 +13,6 @@ typedef struct Ov000Unk2385360 {
         u32 rest : 29;
     } flags_910;
 } Ov000Unk2385360;
-
-typedef struct ScriptVMContextBits {
-    /* 0x00 */ u8 unk_00[0x9A];
-    /* 0x9A */ u16 state : 3;
-    u16 rest : 13;
-} ScriptVMContextBits;
 
 typedef struct Ov000Actor {
     /* 0x00 */ u8 unk_00[0x64];
@@ -78,15 +31,6 @@ typedef struct Ov000PartyStats {
     /* 0x14 */ s32 unk_14;
 } Ov000PartyStats;
 
-typedef struct Ov000PosPair {
-    s16 x;
-    s16 y;
-} Ov000PosPair;
-
-extern Ov000GfxState data_02153660;
-extern Ov000FieldFadeState data_0217d860;
-extern Ov000Unk217F660 data_0217f660;
-extern Ov000Unk217F760 data_0217f760;
 extern u8 data_0218454c[];
 extern u8 data_0218494c[];
 extern u8 data_ov000_02200428[];
@@ -112,7 +56,7 @@ extern void func_ov000_021bbec0(s32 *args, s32 index, s32 val);
 extern void func_ov000_021d8180(void);
 extern void func_ov000_021d8470(u16 slot);
 extern void func_ov000_021d8bd0(u16 charId);
-extern void func_ov000_021d8f80(u16 slot, u16 charId, u16 dir, Ov000PosPair *pos);
+extern void func_ov000_021d8f80(u16 slot, u16 charId, u16 dir, Vec2s *pos);
 extern s32 func_ov000_021da7e4(u16 charId);
 extern Ov000PartyInfo *func_ov000_021da824(u16 slot);
 extern Ov000PartyStats *func_ov000_021da838(u16 slot);
@@ -136,7 +80,7 @@ s32 ScriptSys_GetLightDarkPhase(void);
 s32 ScriptSys_GetPlayTimeSeconds(void);
 
 s32 ScriptSys_GetPartyCount(void) {
-    func_ov000_021bbe98(data_02182060.unk_8C);
+    func_ov000_021bbe98(g_FieldWarpState.unk_8C);
     return 0;
 }
 
@@ -248,7 +192,7 @@ s32 ScriptSys_RemovePartyMember(s32 *args) {
 s32 ScriptSys_SetPartyMemberSpawn(s32 *args) {
     s16 charId;
     u16 slot;
-    Ov000PosPair pos;
+    Vec2s pos;
     u16 dir;
 
     slot = func_ov000_021bbe8c(args, 4);
@@ -278,32 +222,32 @@ s32 ScriptSys_SetLightDarkPhase(s32 *args) {
         if (prevPhase != phase && apply != 0) {
             data_ov000_02385360.flags_910.bit0 = 1;
             g_GameState.flags.bits.lightDarkPhase = !g_GameState.flags.bits.lightDarkPhase;
-            data_0217f760.unk_0C = Field_GetLightDarkPhase();
-            data_0217f760.unk_0E = Map_GetEffectiveLightDarkPhase();
+            g_FieldMapState.unk_0C = Field_GetLightDarkPhase();
+            g_FieldMapState.unk_0E = Map_GetEffectiveLightDarkPhase();
             func_ov000_021f2ed8();
             data_ov000_02385360.flags_910.bit0 = 0;
-            func_ov000_021b62a8(func_ov000_021b5b94(data_0217f760.mapId), data_ov000_02311564);
-            func_02002f34(data_ov000_02200428, data_02153660.unk_30, 0, 0x1C0);
-            if (((ScriptVMContextBits *)&data_02183260)->state == 4) {
+            func_ov000_021b62a8(func_ov000_021b5b94(g_FieldMapState.mapId), data_ov000_02311564);
+            func_02002f34(data_ov000_02200428, g_FieldGfxState.unk_30, 0, 0x1C0);
+            if (((ScriptVMContextBits *)&g_ScriptVM)->state == 4) {
                 Mem_Copy(data_ov000_02204b28, data_0218454c, 0x1C0);
             }
-            if (data_0217f660.flags_12C.bit0 && data_02153660.flags_00.bits.bits24_25 == 1) {
-                func_ov000_021b6258(func_ov000_021b5b94(data_0217f760.unk_0A), data_ov000_02311964);
-                func_02002f34(data_ov000_02204f44, data_02153660.unk_34, 0, 0x1C0);
-                if (((ScriptVMContextBits *)&data_02183260)->state == 4) {
+            if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
+                func_ov000_021b6258(func_ov000_021b5b94(g_FieldMapState.subMapId), data_ov000_02311964);
+                func_02002f34(data_ov000_02204f44, g_FieldGfxState.unk_34, 0, 0x1C0);
+                if (((ScriptVMContextBits *)&g_ScriptVM)->state == 4) {
                     Mem_Copy(data_ov000_02209644, data_0218494c, 0x1C0);
                 }
             }
         }
         if (prevPhase == phase && apply != 0 &&
-            data_02153660.flags_00.bits.bits26_27 == 1 &&
-            data_0217d860.flags_1A.bit3) {
-            data_0217d860.flags_1A.bit3 = 0;
+            g_FieldGfxState.flags_00.bits.bits26_27 == 1 &&
+            g_FieldFadeState.flags_1A.bits.bit3) {
+            g_FieldFadeState.flags_1A.bits.bit3 = 0;
         }
         Field_SetLightDarkPhase(phase, apply);
         if (apply != 0) {
-            data_0217f760.unk_0C = Field_GetLightDarkPhase();
-            data_0217f760.unk_0E = Map_GetEffectiveLightDarkPhase();
+            g_FieldMapState.unk_0C = Field_GetLightDarkPhase();
+            g_FieldMapState.unk_0E = Map_GetEffectiveLightDarkPhase();
         }
     }
     data_ov000_02385360.flags_910.bit2 = 0;

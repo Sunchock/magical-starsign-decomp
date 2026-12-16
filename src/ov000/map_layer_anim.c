@@ -3,52 +3,6 @@
 #include "field.h"
 #include "gfx.h"
 
-typedef struct Ov000GfxBlendBits {
-    union {
-        u32 raw;
-        struct {
-            u32 bits0_23 : 24;
-            u32 bits24_25 : 2;
-            u32 bit26 : 1;
-            u32 rest : 5;
-        } bits;
-    };
-} Ov000GfxBlendBits;
-
-typedef struct Ov000GfxScrollFlags {
-    union {
-        u32 raw;
-        struct {
-            u32 bit0 : 1;
-            u32 bit1 : 1;
-            u32 rest : 30;
-        } bits;
-    };
-} Ov000GfxScrollFlags;
-
-typedef struct Ov000GfxState {
-    /* 0x00 */ u8 unk_00[0x08];
-    /* 0x08 */ Ov000GfxBlendBits flags_08;
-    /* 0x0C */ Ov000GfxScrollFlags flags_0C;
-    /* 0x10 */ u8 unk_10[0x0C];
-    /* 0x1C */ Ov000GfxBlendBits flags_1C;
-    /* 0x20 */ Ov000GfxScrollFlags flags_20;
-} Ov000GfxState;
-
-typedef struct MapSlotInfo {
-    union {
-        u16 raw;
-        struct {
-            u16 pagesXMinus1 : 3;
-            u16 pagesYMinus1 : 3;
-            u16 wrapX : 3;
-            u16 wrapY : 3;
-            u16 rest : 4;
-        } bits;
-    } dims;
-    u16 unk_02;
-} MapSlotInfo;
-
 typedef struct BgLayerAnim {
     /* 0x00 */ u8 unk_00[0x04];
     /* 0x04 */ s16 x;
@@ -89,14 +43,6 @@ typedef struct Ov000FrameCounterState {
     /* 0xEFC */ u32 frameCounter;
 } Ov000FrameCounterState;
 
-typedef struct Ov000PosPair {
-    s16 x;
-    s16 y;
-} Ov000PosPair;
-
-extern Ov000GfxState data_02153660;
-extern MapSlotInfo data_02153670[];
-extern MapSlotInfo data_02153684[];
 extern BgLayerAnim data_0217d6fc[3];
 extern BgLayerAnim data_0217d7a4[3];
 extern Ov000FrameCounterState data_02184660;
@@ -114,10 +60,10 @@ extern u16 MapSlotBankB_GetPixelHeight(u16 slot);
 
 extern void func_ov000_021ab56c(void);
 extern void func_ov000_021ab6b8(void);
-extern void MapLayerBankB_GetScrollPos(u16 layer, Ov000PosPair *outPos);
-extern void MapLayerBankA_GetScrollPos(u16 layer, Ov000PosPair *outPos);
-extern void MapLayerBankB_SetScrollClamped(u16 layer, Ov000PosPair *pos);
-extern void MapLayerBankA_SetScrollClamped(u16 layer, Ov000PosPair *pos);
+extern void MapLayerBankB_GetScrollPos(u16 layer, Vec2s *outPos);
+extern void MapLayerBankA_GetScrollPos(u16 layer, Vec2s *outPos);
+extern void MapLayerBankB_SetScrollClamped(u16 layer, Vec2s *pos);
+extern void MapLayerBankA_SetScrollClamped(u16 layer, Vec2s *pos);
 extern void func_ov000_021cdb90(u16 angle, s16 *outX, s16 *outY);
 
 void MapLayerBankA_SetShakeOffset(u16 layer, u16 period, u16 ampX, u16 ampY);
@@ -128,7 +74,7 @@ void MapLayerBankA_SetAllShakeOffsets(u16 period, u16 ampX, u16 ampY) {
     u16 i = 0;
 
     do {
-        if (i != 0 || data_02153660.flags_08.bits.bit26) {
+        if (i != 0 || g_FieldGfxState.flags_08.bits.bit26) {
             MapLayerBankA_SetShakeOffset(i, period, ampX, ampY);
         }
     } while (++i < 3);
@@ -139,7 +85,7 @@ void MapLayerBankB_SetAllShakeOffsets(u16 period, u16 ampX, u16 ampY) {
     u16 i = 0;
 
     do {
-        if (i != 0 || data_02153660.flags_1C.bits.bit26) {
+        if (i != 0 || g_FieldGfxState.flags_1C.bits.bit26) {
             MapLayerBankB_SetShakeOffset(i, period, ampX, ampY);
         }
     } while (++i < 3);
@@ -233,25 +179,25 @@ void MapLayerBankB_StartDirectionalScroll(u16 layer, u16 angle, u16 speedIdx, u1
 }
 
 /* 0x021baf90 */
-void MapLayerBankA_StartScrollInterpAbs(u16 layer, u16 duration, Ov000PosPair *targetPos) {
-    MapSlotInfo *slot = &data_02153670[layer];
+void MapLayerBankA_StartScrollInterpAbs(u16 layer, u16 duration, Vec2s *targetPos) {
+    MapSlotInfo *slot = &g_MapSlotBankA[layer];
     BgLayerAnim *anim = &data_0217d6fc[layer];
-    Ov000PosPair curPos;
+    Vec2s curPos;
     u16 dim;
     u16 div;
 
-    if (slot->dims.bits.wrapX == 1 || slot->dims.bits.wrapY == 1 ||
-        slot->dims.bits.wrapX == 3 || slot->dims.bits.wrapY == 3) {
+    if (slot->dims.bits.scrollModeX == 1 || slot->dims.bits.scrollModeY == 1 ||
+        slot->dims.bits.scrollModeX == 3 || slot->dims.bits.scrollModeY == 3) {
         return;
     }
 
     MapLayerBankA_GetScrollPos(layer, &curPos);
-    if (data_02153660.flags_0C.bits.bit0) {
+    if (g_FieldGfxState.flags_0C.bits.bit0) {
         dim = MapSlotBankA_GetPixelWidth(layer);
         div = HW_Div(curPos.x, dim);
         targetPos->x = dim * div + targetPos->x;
     }
-    if (data_02153660.flags_0C.bits.bit1) {
+    if (g_FieldGfxState.flags_0C.bits.bit1) {
         dim = MapSlotBankA_GetPixelHeight(layer);
         div = HW_Div(curPos.y, dim);
         targetPos->y = dim * div + targetPos->y;
@@ -270,25 +216,25 @@ void MapLayerBankA_StartScrollInterpAbs(u16 layer, u16 duration, Ov000PosPair *t
 }
 
 /* 0x021bae38 */
-void MapLayerBankB_StartScrollInterpAbs(u16 layer, u16 duration, Ov000PosPair *targetPos) {
-    MapSlotInfo *slot = &data_02153684[layer];
+void MapLayerBankB_StartScrollInterpAbs(u16 layer, u16 duration, Vec2s *targetPos) {
+    MapSlotInfo *slot = &g_MapSlotBankB[layer];
     BgLayerAnim *anim = &data_0217d7a4[layer];
-    Ov000PosPair curPos;
+    Vec2s curPos;
     u16 dim;
     u16 div;
 
-    if (slot->dims.bits.wrapX == 1 || slot->dims.bits.wrapY == 1 ||
-        slot->dims.bits.wrapX == 3 || slot->dims.bits.wrapY == 3) {
+    if (slot->dims.bits.scrollModeX == 1 || slot->dims.bits.scrollModeY == 1 ||
+        slot->dims.bits.scrollModeX == 3 || slot->dims.bits.scrollModeY == 3) {
         return;
     }
 
     MapLayerBankB_GetScrollPos(layer, &curPos);
-    if (data_02153660.flags_20.bits.bit0) {
+    if (g_FieldGfxState.flags_20.bits.bit0) {
         dim = MapSlotBankB_GetPixelWidth(layer);
         div = HW_Div(curPos.x, dim);
         targetPos->x = dim * div + targetPos->x;
     }
-    if (data_02153660.flags_20.bits.bit1) {
+    if (g_FieldGfxState.flags_20.bits.bit1) {
         dim = MapSlotBankB_GetPixelHeight(layer);
         div = HW_Div(curPos.y, dim);
         targetPos->y = dim * div + targetPos->y;
@@ -307,11 +253,11 @@ void MapLayerBankB_StartScrollInterpAbs(u16 layer, u16 duration, Ov000PosPair *t
 }
 
 /* 0x021bad38 */
-void MapLayerBankA_StartScrollInterpRel(u16 layer, u16 duration, Ov000PosPair *deltaPos) {
+void MapLayerBankA_StartScrollInterpRel(u16 layer, u16 duration, Vec2s *deltaPos) {
     BgLayerAnim *anim = &data_0217d6fc[layer];
 
     if (duration == 0) {
-        Ov000PosPair pos;
+        Vec2s pos;
 
         MapLayerBankA_GetScrollPos(layer, &pos);
         pos.x += deltaPos->x;
@@ -339,11 +285,11 @@ void MapLayerBankA_StartScrollInterpRel(u16 layer, u16 duration, Ov000PosPair *d
 }
 
 /* 0x021bac38 */
-void MapLayerBankB_StartScrollInterpRel(u16 layer, u16 duration, Ov000PosPair *deltaPos) {
+void MapLayerBankB_StartScrollInterpRel(u16 layer, u16 duration, Vec2s *deltaPos) {
     BgLayerAnim *anim = &data_0217d7a4[layer];
 
     if (duration == 0) {
-        Ov000PosPair pos;
+        Vec2s pos;
 
         MapLayerBankB_GetScrollPos(layer, &pos);
         pos.x += deltaPos->x;

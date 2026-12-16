@@ -114,16 +114,6 @@ typedef struct Ov000Unk220A360 {
     /* 0xB0C */ u32 unk_B0C;
 } Ov000Unk220A360;
 
-typedef struct Ov000GfxState {
-    /* 0x00 */ u32 flags_00;
-    /* 0x04 */ struct {
-        u16 bits0_5 : 6;
-        u16 bits6_7 : 2;
-        u16 rest : 8;
-    } flags_04;
-    /* 0x06 */ u16 unk_06;
-} Ov000GfxState;
-
 typedef struct Ov000Unk2217660 {
     /* 0x00 */ u8 unk_00[0x78];
     /* 0x78 */ u16 unk_78;
@@ -206,7 +196,6 @@ typedef struct Ov000Unk2225A60 {
     } flags_78;
 } Ov000Unk2225A60;
 
-extern Ov000GfxState data_02153660;
 extern Ov000Unk2183660 data_02183660;
 extern Unk218387C data_0218387c;
 extern Unk218387CSubA data_02184360;
@@ -363,7 +352,7 @@ void DialogBox_Update(void) {
             HW_DivMod(data_ov000_0220a360.unk_B0C, data_ov000_0220ae60.unk_14) != 0) {
             goto inc_tick;
         }
-    } else if (data_02153660.flags_04.bits6_7 == 0) {
+    } else if (g_FieldGfxState.flags_04.bits.bits6_7 == 0) {
         if (data_ov000_0220a360.unk_B0C & 1) {
             goto inc_tick;
         }

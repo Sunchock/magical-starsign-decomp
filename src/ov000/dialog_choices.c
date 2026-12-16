@@ -17,20 +17,6 @@ typedef struct Point16 {
     s16 y;
 } Point16;
 
-typedef union Ov000GfxFlags00 {
-    u32 raw;
-    struct {
-        u32 mode : 4;
-        u32 unk_4_28 : 25;
-        u32 bit29 : 1;
-        u32 rest : 2;
-    } bits;
-} Ov000GfxFlags00;
-
-typedef struct Ov000GfxState {
-    /* 0x00 */ Ov000GfxFlags00 flags_00;
-} Ov000GfxState;
-
 typedef struct Ov000SubState {
     /* 0x000 */ u8 unk_00[0xA64];
     /* 0xA64 */ union {
@@ -66,11 +52,6 @@ typedef union Ov000FieldFlagsCB0 {
     } bits;
 } Ov000FieldFlagsCB0;
 
-typedef struct Ov000Unk217F760 {
-    /* 0x00 */ u8 unk_00[0x08];
-    /* 0x08 */ u16 mapId;
-} Ov000Unk217F760;
-
 typedef struct Ov000Unk2182260 {
     /* 0x00 */ u8 unk_00[0x68];
     /* 0x68 */ u16 unk_68;
@@ -95,17 +76,6 @@ typedef struct Ov000Unk2182260 {
     /* 0x94 */ u8 unk_94[0x04];
     /* 0x98 */ u16 unk_98;
 } Ov000Unk2182260;
-
-typedef struct ScriptVMContextBits {
-    /* 0x00 */ u8 unk_00[0x9A];
-    /* 0x9A */ struct {
-        u16 state : 3;
-        u16 b3 : 1;
-        u16 b4 : 1;
-        u16 b5 : 1;
-        u16 rest : 10;
-    } bits;
-} ScriptVMContextBits;
 
 typedef struct Ov000DialogCursor {
     /* 0x00 */ s16 x;
@@ -197,8 +167,6 @@ typedef struct Ov000Actor {
     /* 0x6E */ u16 unk_6E;
 } Ov000Actor;
 
-extern Ov000GfxState data_02153660;
-extern Ov000Unk217F760 data_0217f760;
 extern u8 data_021820fc[];
 extern Ov000SubState data_02187660;
 extern PadState data_ov000_02209a60;
@@ -248,35 +216,35 @@ void Dialogue_DrawContinuePrompt(void);
 void Dialogue_DrawSpeakerName(void);
 
 void Field_UpdateDialogueFrame(void) {
-    if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit14) {
-        if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bits16_17 != 3) {
+    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit14) {
+        if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bits16_17 != 3) {
             MapLayerBankA_SetAllShakeOffsets(
                 ((Ov000Unk2182260 *)data_02182260)->unk_70,
                 ((Ov000Unk2182260 *)data_02182260)->unk_68,
                 ((Ov000Unk2182260 *)data_02182260)->unk_6A);
         }
-        if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bits16_17 != 2) {
+        if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bits16_17 != 2) {
             func_ov000_021e84f0(
                 ((Ov000Unk2182260 *)data_02182260)->unk_70,
                 ((Ov000Unk2182260 *)data_02182260)->unk_68,
                 ((Ov000Unk2182260 *)data_02182260)->unk_6A);
         }
     }
-    if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit15) {
-        if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bits18_19 != 3) {
+    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit15) {
+        if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bits18_19 != 3) {
             MapLayerBankB_SetAllShakeOffsets(
                 ((Ov000Unk2182260 *)data_02182260)->unk_72,
                 ((Ov000Unk2182260 *)data_02182260)->unk_6C,
                 ((Ov000Unk2182260 *)data_02182260)->unk_6E);
         }
-        if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bits18_19 != 2) {
+        if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bits18_19 != 2) {
             func_ov000_021e8480(
                 ((Ov000Unk2182260 *)data_02182260)->unk_72,
                 ((Ov000Unk2182260 *)data_02182260)->unk_6C,
                 ((Ov000Unk2182260 *)data_02182260)->unk_6E);
         }
     }
-    if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit20) {
+    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit20) {
         MapLayer_UpdateBlendPingPong(
             ((Ov000Unk2182260 *)data_02182260)->unk_78,
             ((Ov000Unk2182260 *)data_02182260)->unk_7A,
@@ -284,7 +252,7 @@ void Field_UpdateDialogueFrame(void) {
             ((Ov000Unk2182260 *)data_02182260)->unk_7E);
         ((Ov000Unk2182260 *)data_02182260)->unk_7A++;
     }
-    if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit21) {
+    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit21) {
         MapLayer_UpdateBlendPingPong(
             ((Ov000Unk2182260 *)data_02182260)->unk_80,
             ((Ov000Unk2182260 *)data_02182260)->unk_82,
@@ -293,7 +261,7 @@ void Field_UpdateDialogueFrame(void) {
         ((Ov000Unk2182260 *)data_02182260)->unk_82++;
     }
 
-    switch (data_02153660.flags_00.bits.mode) {
+    switch (g_FieldGfxState.flags_00.bits.mode) {
     case 0:
     case 1:
     default:
@@ -301,12 +269,12 @@ void Field_UpdateDialogueFrame(void) {
     case 2:
         return;
     case 3:
-        if (data_02187660.flags_A64.bits.bit3 && data_02153660.flags_00.bits.bit29) {
+        if (data_02187660.flags_A64.bits.bit3 && g_FieldGfxState.flags_00.bits.bit29) {
             break;
         }
         /* fallthrough */
     case 4:
-        if (!((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit4) {
+        if (!((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit4) {
             return;
         }
         break;
@@ -319,7 +287,7 @@ void Field_UpdateDialogueFrame(void) {
         return;
     case 11:
     case 12:
-        if (!data_02187660.flags_A64.bits.bit3 || !data_02153660.flags_00.bits.bit29) {
+        if (!data_02187660.flags_A64.bits.bit3 || !g_FieldGfxState.flags_00.bits.bit29) {
             return;
         }
         break;
@@ -328,15 +296,15 @@ void Field_UpdateDialogueFrame(void) {
         return;
     }
 
-    if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit0) {
-        if (!((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit1) {
+    if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit0) {
+        if (!((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit1) {
             Field_StepEventState();
-            if (!((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit0 &&
-                ((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit9) {
+            if (!((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit0 &&
+                ((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit9) {
                 func_ov000_021cf1d4(func_ov000_021e8194(0), 0, ((Ov000Unk2182260 *)data_02182260)->unk_98);
             }
         }
-        if (((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit3) {
+        if (((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit3) {
             func_ov000_021bc770(0);
         }
     } else {
@@ -346,15 +314,15 @@ void Field_UpdateDialogueFrame(void) {
     func_ov000_021db504(data_021820fc);
     func_ov000_021db2dc(data_021820fc);
     func_ov000_021db170(data_021820fc);
-    ((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit7 = 0;
-    data_02181660.unk_CAC++;
+    ((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit7 = 0;
+    g_FieldState.unk_CAC++;
 }
 
 void Field_TickFlaggedMapSlot(void) {
-    if (Script_GetMapSlotFlags(data_0217f760.mapId, (u16)(((Ov000Unk2182260 *)data_02182260)->unk_92 + 4), 0x8000) != 0) {
-        ((ScriptVMContextBits *)&data_02183260)->bits.b3 = 1;
+    if (Script_GetMapSlotFlags(g_FieldMapState.mapId, (u16)(((Ov000Unk2182260 *)data_02182260)->unk_92 + 4), 0x8000) != 0) {
+        ((ScriptVMContextBits *)&g_ScriptVM)->b3 = 1;
         Field_StepEventState();
-        ((ScriptVMContextBits *)&data_02183260)->bits.b3 = 0;
+        ((ScriptVMContextBits *)&g_ScriptVM)->b3 = 0;
     }
 }
 
@@ -363,7 +331,7 @@ void Field_StepEventState(void) {
     case 0:
     case 6:
         Field_UpdateEventAndDialogue();
-        if (((ScriptVMContextBits *)&data_02183260)->bits.b5) {
+        if (((ScriptVMContextBits *)&g_ScriptVM)->b5) {
             return;
         }
         break;
@@ -374,17 +342,17 @@ void Field_StepEventState(void) {
     case 5:
         break;
     }
-    data_02181660.unk_CA8++;
+    g_FieldState.unk_CA8++;
 }
 
 void Field_UpdateEventAndDialogue(void) {
     const u8 *code;
     u16 eventIndex;
 
-    if (data_02181660.unk_CA8 == -1) {
-        data_02181660.unk_CA8 = 0;
+    if (g_FieldState.unk_CA8 == -1) {
+        g_FieldState.unk_CA8 = 0;
         if (((Ov000Unk2182260 *)data_02182260)->unk_90 == 0) {
-            Script_GetMapSlotBytecode(data_0217f760.mapId, (u16)(((Ov000Unk2182260 *)data_02182260)->unk_92 + 4), &code, &eventIndex);
+            Script_GetMapSlotBytecode(g_FieldMapState.mapId, (u16)(((Ov000Unk2182260 *)data_02182260)->unk_92 + 4), &code, &eventIndex);
         } else {
             Script_GetEventBytecode(((Ov000Unk2182260 *)data_02182260)->unk_92, &code, &eventIndex);
         }
@@ -402,22 +370,22 @@ void Field_UpdateEventAndDialogue(void) {
             Dialogue_HandleInput(&data_ov000_02209a60, &data_ov000_02209a70);
         }
         if (data_ov000_0220ae60.flags_30.bit0) {
-            data_02183260.waitFrames = 1;
+            g_ScriptVM.waitFrames = 1;
         }
     } else {
-        if (data_02153660.flags_00.bits.mode != 1) {
-            switch (data_02153660.flags_00.bits.mode) {
+        if (g_FieldGfxState.flags_00.bits.mode != 1) {
+            switch (g_FieldGfxState.flags_00.bits.mode) {
             case 3:
             case 11:
             case 12:
-                if (data_02187660.flags_A64.bits.bit3 && data_02153660.flags_00.bits.bit29) {
+                if (data_02187660.flags_A64.bits.bit3 && g_FieldGfxState.flags_00.bits.bit29) {
                     ScriptVM_Update();
                     return;
                 }
                 break;
             }
             if (data_ov000_0220ae60.flags_30.bit0) {
-                data_02183260.waitFrames = 1;
+                g_ScriptVM.waitFrames = 1;
             }
         } else {
             ScriptVM_Update();
@@ -571,7 +539,7 @@ void Dialogue_DrawSpeakerName(void) {
     s32 width;
     s32 x;
 
-    if (!((Ov000FieldFlagsCB0 *)&data_02181660.flags_CB0)->bits.bit0) {
+    if (!((Ov000FieldFlagsCB0 *)&g_FieldState.flags_CB0)->bits.bit0) {
         return;
     }
     if (!data_ov000_0220ae60.flags_30.bit0 && !data_ov000_0220ae60.flags_30.bit11) {

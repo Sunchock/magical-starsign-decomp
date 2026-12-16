@@ -2,16 +2,6 @@
 #include "game_state.h"
 #include "script.h"
 
-typedef union FieldGfxFlags {
-    u32 raw;
-    struct {
-        u32 mode : 4;
-        u32 unk_4 : 25;
-        u32 bit29 : 1;
-        u32 unk_30 : 2;
-    } bits;
-} FieldGfxFlags;
-
 typedef union FieldBitFlags {
     u32 raw;
     struct {
@@ -42,11 +32,6 @@ typedef struct FieldSubState {
     FieldBitFlags flags_A64;
 } FieldSubState;
 
-typedef struct FieldMapIdHolder {
-    u8 unk_00[0x08];
-    u16 mapId;
-} FieldMapIdHolder;
-
 typedef struct FieldActor {
     s16 x;
     s16 y;
@@ -54,12 +39,9 @@ typedef struct FieldActor {
     u16 dir;
 } FieldActor;
 
-extern FieldGfxFlags data_02153660;
-extern FieldFadeState data_0217d860;
 extern FieldWorkState data_ov000_02385360;
-extern FieldMapRenderState data_ov000_022e1360;
+extern FieldMapRenderState g_FieldMapRenderState;
 extern FieldSubState data_02187660;
-extern FieldMapIdHolder data_0217f760;
 extern u16 data_ov000_02200360[];
 extern u8 data_ov000_02209a70[];
 extern u16 data_02072ef0[];
@@ -126,7 +108,7 @@ static inline u16 Field_EnableIrq(void) {
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
 void func_ov000_02197518(void) {
-    if (data_02153660.bits.bit29 && (g_SceneSubState == 2 || g_SceneSubState == 3)) {
+    if (g_FieldGfxState.flags_00.bits.bit29 && (g_SceneSubState == 2 || g_SceneSubState == 3)) {
         Field_DisableIrq();
         func_0201616c(2);
         func_02014390(0);
@@ -147,7 +129,7 @@ void func_ov000_02197518(void) {
 }
 
 void func_ov000_0219744c(void) {
-    if (data_02153660.bits.bit29 && (g_SceneSubState == 2 || g_SceneSubState == 3)) {
+    if (g_FieldGfxState.flags_00.bits.bit29 && (g_SceneSubState == 2 || g_SceneSubState == 3)) {
         Field_DisableIrq();
         func_020162b8(1, func_ov011_01fff240);
         func_020162b8(2, func_ov011_01ffeec0);
@@ -175,7 +157,7 @@ void func_ov000_021973c4(void) {
 }
 
 void func_ov000_0219736c(void) {
-    data_ov000_022e1360.flags_1E4 &= ~0x40000U;
+    g_FieldMapRenderState.flags_1E4 &= ~0x40000U;
     Field_DisableIrq();
     func_020161b4(2);
     func_02014390(1);
@@ -228,9 +210,9 @@ void Field_Main(void) {
         break;
     case 7:
         func_ov000_0219ca30();
-        data_02182060.unk_8C = 0;
-        *(u16 *)&data_02182160.mapBytecodeOffset = 0;
-        data_02181660.flags_CB0 &= ~1U;
+        g_FieldWarpState.unk_8C = 0;
+        *(u16 *)&g_FieldScriptArchiveState.mapBytecodeOffset = 0;
+        g_FieldState.flags_CB0 &= ~1U;
         Field_LoadMapScriptsAndDialogues();
         Script_StartEvent(0);
         break;
@@ -250,7 +232,7 @@ void func_ov000_02197100(void) {
     u16 i;
 
     func_ov000_021e8194(0);
-    g_GameState.currentMapId = data_0217f760.mapId;
+    g_GameState.currentMapId = g_FieldMapState.mapId;
     i = 0;
     do {
         actor = func_ov000_021e8194(i);
@@ -275,35 +257,35 @@ void func_ov000_02196f9c(void) {
 
     func_ov000_0219744c();
     func_ov000_02197408();
-    func_ov000_02199b4c(data_0217f760.mapId);
+    func_ov000_02199b4c(g_FieldMapState.mapId);
     data_ov000_02200360[0x1C] = 0;
     data_ov000_02200360[0x1E] = 0;
     data_ov000_02200360[0x1D] = 0;
-    warpFlags = (FieldBitFlags *)&data_02182060.flags_12C;
-    data_ov000_02200360[0] = data_02182060.unk_EC;
-    data_ov000_02200360[1] = data_02182060.unk_EE;
-    data_ov000_02200360[2] = data_02182060.unk_F0;
+    warpFlags = (FieldBitFlags *)&g_FieldWarpState.flags_12C;
+    data_ov000_02200360[0] = g_FieldWarpState.unk_EC;
+    data_ov000_02200360[1] = g_FieldWarpState.unk_EE;
+    data_ov000_02200360[2] = g_FieldWarpState.unk_F0;
     if (warpFlags->bits.bit0) {
-        data_ov000_02200360[0x32] = data_02182060.unk_F2;
-        data_ov000_02200360[0x33] = data_02182060.unk_F4;
-        data_ov000_02200360[0x34] = data_02182060.unk_F6;
+        data_ov000_02200360[0x32] = g_FieldWarpState.unk_F2;
+        data_ov000_02200360[0x33] = g_FieldWarpState.unk_F4;
+        data_ov000_02200360[0x34] = g_FieldWarpState.unk_F6;
     }
 
-    fieldFlags = (FieldBitFlags *)&data_02181660.flags_CB0;
+    fieldFlags = (FieldBitFlags *)&g_FieldState.flags_CB0;
     if (!fieldFlags->bits.bit0 || g_SceneSubState != 2) {
         if (g_SceneSubState == 4) {
             func_ov000_021ce808();
         } else {
-            data_02153660.bits.mode = 3;
-            data_0217d860.flags_1A |= 8;
+            g_FieldGfxState.flags_00.bits.mode = 3;
+            g_FieldFadeState.flags_1A.raw |= 8;
             func_ov000_021b41d4();
         }
     }
 
     if (fieldFlags->bits.bit0) {
-        data_02153660.bits.mode = 1;
+        g_FieldGfxState.flags_00.bits.mode = 1;
     } else {
-        data_02153660.bits.mode = 0;
+        g_FieldGfxState.flags_00.bits.mode = 0;
     }
 
     do {

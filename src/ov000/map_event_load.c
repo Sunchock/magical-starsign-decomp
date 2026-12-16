@@ -1,14 +1,5 @@
 #include "field.h"
 
-typedef struct MapWeatherFlags {
-    u32 unk_0_7 : 8;
-    u32 unk_8_11 : 4;
-    u32 unk_12_15 : 4;
-    u32 unk_16_19 : 4;
-    u32 unk_20_23 : 4;
-    u32 unk_24_31 : 8;
-} MapWeatherFlags;
-
 extern void *Heap_Alloc(u32 size);
 extern void Heap_Free(void *ptr);
 
@@ -20,7 +11,6 @@ extern FSFileID data_ov000_0233b6c4;
 
 extern const char data_ov000_021f85b8[];
 extern const char data_ov000_021f8618[];
-extern MapWeatherFlags data_02153660;
 
 BOOL func_ov000_021b5ffc(s32 index, void *dst) {
     u32 *header;
@@ -52,7 +42,7 @@ void Map_LoadEventData(u32 mapId, s32 type, void *dst) {
         entryIdx = entryIdx + 1;
         File_ReadAtOffset(data_ov000_021f85b8, subOffsets, 0x10, header[entryIdx]);
         File_ReadAtOffset(data_ov000_021f85b8, dst, 0x12C,
-                          header[entryIdx] + 0x10 + subOffsets[data_02153660.unk_8_11]);
+                          header[entryIdx] + 0x10 + subOffsets[g_FieldGfxState.flags_00.bits.bits8_11]);
     }
     Heap_Free(header);
 }
@@ -65,7 +55,7 @@ void func_ov000_021b5e7c(s32 index, void *dst) {
     File_ReadHeader(data_ov000_0233b6ac, header, 0xC88);
     File_ReadIdAtOffset(data_ov000_0233b6ac, subOffsets, 0x10, header[index + 1]);
     File_ReadIdAtOffset(data_ov000_0233b6ac, dst, 0x140,
-                        header[index + 1] + 0x10 + subOffsets[data_02153660.unk_16_19]);
+                        header[index + 1] + 0x10 + subOffsets[g_FieldGfxState.flags_00.bits.bits16_19]);
     Heap_Free(header);
 }
 
@@ -77,7 +67,7 @@ void func_ov000_021b5dd4(s32 index, void *dst) {
     File_ReadHeader(data_ov000_0233b6ac, header, 0xC88);
     File_ReadIdAtOffset(data_ov000_0233b6ac, subOffsets, 0x10, header[index + 1]);
     File_ReadIdAtOffset(data_ov000_0233b6ac, dst, 0x140,
-                        header[index + 1] + 0x10 + subOffsets[data_02153660.unk_20_23]);
+                        header[index + 1] + 0x10 + subOffsets[g_FieldGfxState.flags_00.bits.bits20_23]);
     Heap_Free(header);
 }
 

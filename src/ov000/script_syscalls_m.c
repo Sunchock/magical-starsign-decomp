@@ -4,21 +4,10 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Ov000Unk217F760 {
-    /* 0x00 */ u8 unk_00[0x08];
-    /* 0x08 */ u16 mapId;
-} Ov000Unk217F760;
-
 typedef struct Ov000Unk2182260 {
     /* 0x00 */ u8 unk_00[0x96];
     /* 0x96 */ u16 unk_96;
 } Ov000Unk2182260;
-
-typedef struct ScriptVMContextBits {
-    /* 0x00 */ u8 unk_00[0x9A];
-    /* 0x9A */ u16 state : 3;
-    u16 rest : 13;
-} ScriptVMContextBits;
 
 typedef struct Ov000Actor {
     /* 0x00 */ u8 unk_00[0x64];
@@ -96,12 +85,11 @@ typedef struct Ov000Unk22E1460 {
 } Ov000Unk22E1460;
 
 extern u16 g_Inventory[];
-extern Ov000Unk217F760 data_0217f760;
 extern u8 data_ov000_02200428[];
 extern u16 data_ov000_0220ae54[];
 extern Ov000DialogueState data_ov000_0220ae60;
 extern Ov000Unk222FF60 data_ov000_0222ff60;
-extern Ov000Unk22E1360 data_ov000_022e1360;
+extern Ov000Unk22E1360 g_FieldMapRenderState;
 extern Ov000Unk22E1460 data_ov000_022e1460;
 extern u8 data_ov000_0236044c[];
 
@@ -153,10 +141,10 @@ s32 ScriptSys_ShowMapMessage(s32 *args) {
     const u8 *msg;
     u32 portrait;
 
-    if (((ScriptVMContextBits *)&data_02183260)->state != 4) {
+    if (((ScriptVMContextBits *)&g_ScriptVM)->state != 4) {
         return 0;
     }
-    data_ov000_022e1360.flags_1E4.bit11 = data_ov000_0222ff60.bit0;
+    g_FieldMapRenderState.flags_1E4.bit11 = data_ov000_0222ff60.bit0;
     speaker = func_ov000_021bbe8c(args, 3);
     arg2 = func_ov000_021bbe8c(args, 2);
     arg1 = func_ov000_021bbe8c(args, 1);
@@ -183,7 +171,7 @@ msg_lookup:
     if (msg != NULL) {
         func_ov000_021cdd58(arg2);
         if (data_ov000_0222ff60.flags_30.bits13_14 < 2) {
-            data_ov000_022e1360.flags_1E4.bit4 = 1;
+            g_FieldMapRenderState.flags_1E4.bit4 = 1;
             if (arg1 == -1 && actor != NULL) {
                 data_ov000_022e1460.unk_EC = actor->unk_6E;
             } else {
@@ -191,8 +179,8 @@ msg_lookup:
             }
         }
         Dialog_Open(msg);
-        data_ov000_022e1360.flags_1E4.bit10 = 1;
-        data_ov000_022e1360.flags_1E4.bit5 = 1;
+        g_FieldMapRenderState.flags_1E4.bit10 = 1;
+        g_FieldMapRenderState.flags_1E4.bit5 = 1;
         if (data_ov000_0220ae60.unk_8A == -1) {
             data_ov000_0222ff60.unk_06 = -1;
             if (data_ov000_0220ae60.unk_8C >= 0) {
@@ -221,10 +209,10 @@ s32 ScriptSys_ShowCommonMessage(s32 *args) {
     const u8 *msg;
     u32 portrait;
 
-    if (((ScriptVMContextBits *)&data_02183260)->state != 4) {
+    if (((ScriptVMContextBits *)&g_ScriptVM)->state != 4) {
         return 0;
     }
-    data_ov000_022e1360.flags_1E4.bit11 = data_ov000_0222ff60.bit0;
+    g_FieldMapRenderState.flags_1E4.bit11 = data_ov000_0222ff60.bit0;
     speaker = func_ov000_021bbe8c(args, 3);
     arg2 = func_ov000_021bbe8c(args, 2);
     arg1 = func_ov000_021bbe8c(args, 1);
@@ -251,7 +239,7 @@ msg_lookup:
     if (msg != NULL) {
         func_ov000_021cdd58(arg2);
         if (data_ov000_0222ff60.flags_30.bits13_14 < 2) {
-            data_ov000_022e1360.flags_1E4.bit4 = 1;
+            g_FieldMapRenderState.flags_1E4.bit4 = 1;
             if (arg1 == -1 && actor != NULL) {
                 data_ov000_022e1460.unk_EC = actor->unk_6E;
             } else {
@@ -259,8 +247,8 @@ msg_lookup:
             }
         }
         Dialog_Open(msg);
-        data_ov000_022e1360.flags_1E4.bit10 = 1;
-        data_ov000_022e1360.flags_1E4.bit5 = 1;
+        g_FieldMapRenderState.flags_1E4.bit10 = 1;
+        g_FieldMapRenderState.flags_1E4.bit5 = 1;
         if (data_ov000_0220ae60.unk_8A == -1) {
             data_ov000_0222ff60.unk_06 = -1;
             if (data_ov000_0220ae60.unk_8C >= 0) {
@@ -350,7 +338,7 @@ s32 func_ov000_021c4b10(s32 *args) {
     u16 arg0 = func_ov000_021bbe8c(args, 0);
 
     if (arg0 < 2) {
-        data_ov000_022e1360.flags_1E4.bit8 = 1;
+        g_FieldMapRenderState.flags_1E4.bit8 = 1;
         data_ov000_022e1460.unk_F2 = arg0;
         ((Ov000Unk2182260 *)data_02182260)->unk_96 = arg0;
     }
@@ -361,7 +349,7 @@ s32 ScriptSys_LoadMapMessages(s32 *args) {
     s16 arg0 = func_ov000_021bbe8c(args, 0);
 
     if (arg0 == -1) {
-        Dialogue_LoadMapMessages(data_0217f760.mapId, data_ov000_0236044c);
+        Dialogue_LoadMapMessages(g_FieldMapState.mapId, data_ov000_0236044c);
     } else if (arg0 < 800) {
         Dialogue_LoadMapMessages((u16)arg0, data_ov000_0236044c);
     }

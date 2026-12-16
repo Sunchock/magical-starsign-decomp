@@ -42,31 +42,12 @@ typedef struct FieldStateLocal {
     /* 0xCB4 */ FieldFlagsCB4 flags_CB4;
 } FieldStateLocal;
 
-typedef union FieldScriptFlags {
-    u32 raw;
-    struct {
-        u32 mode : 4;
-        u32 unk_4_7 : 4;
-        u32 unk_8_11 : 4;
-        u32 unk_12_15 : 4;
-        u32 unk_16_19 : 4;
-        u32 unk_20_23 : 4;
-        u32 unk_24_25 : 2;
-        u32 unk_26_31 : 6;
-    } bits;
-} FieldScriptFlags;
-
 typedef struct Unk2153660State {
-    /* 0x00000 */ FieldScriptFlags flags;
+    /* 0x00000 */ u32 flags;
     /* 0x00004 */ u8 unk_00004[0x2ECB8];
     /* 0x2ECBC */ u32 unk_2ECBC[4];
     /* 0x2ECCC */ u16 unk_2ECCC[4];
 } Unk2153660State;
-
-typedef struct FieldMapIdHolder {
-    u8 unk_00[0x08];
-    u16 mapId;
-} FieldMapIdHolder;
 
 typedef struct FieldUnk2182260 {
     u8 unk_00[0xA6];
@@ -334,8 +315,6 @@ typedef struct Unk220B960 {
     /* 0x64 */ u16 unk_64;
 } Unk220B960;
 
-extern Unk2153660State data_02153660;
-extern FieldMapIdHolder data_0217f760;
 extern Unk2182248 data_02182248;
 extern Unk218231C data_0218231c;
 extern Unk218387C data_0218387c;
@@ -380,9 +359,9 @@ void Field_ReloadMapScriptsAndState(void);
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
 void func_ov000_021cba48(void) {
-    if (((FieldStateLocal *)&data_02181660)->flags_CB0.bit0) {
-        data_02181660.flags_CB0 &= ~0x00008000U;
-        data_02181660.flags_CB0 &= ~0x00200000U;
+    if (((FieldStateLocal *)&g_FieldState)->flags_CB0.bit0) {
+        g_FieldState.flags_CB0 &= ~0x00008000U;
+        g_FieldState.flags_CB0 &= ~0x00200000U;
     }
 }
 
@@ -393,34 +372,34 @@ void Field_ReloadMapScriptsAndState(void) {
     func_ov000_021cb164(&data_ov000_0220b9d4);
     func_ov000_021cb14c(&data_ov000_0222ff94);
 
-    ((FieldStateLocal *)&data_02181660)->flags_CB0.bit31 = 1;
-    if (((FieldStateLocal *)&data_02181660)->flags_CB0.bit0) {
+    ((FieldStateLocal *)&g_FieldState)->flags_CB0.bit31 = 1;
+    if (((FieldStateLocal *)&g_FieldState)->flags_CB0.bit0) {
         void *buf;
 
-        data_02181660.flags_CB0 &= ~0x00000002U;
-        data_02181660.flags_CB0 &= ~0x00000040U;
-        data_02181660.flags_CB0 &= ~0x00000200U;
-        data_02181660.flags_CB0 &= ~0x00000080U;
-        data_02181660.flags_CB0 &= ~0x00000100U;
-        data_02181660.flags_CB0 &= ~0x00004000U;
-        data_02181660.flags_CB0 &= ~0x00008000U;
-        data_02181660.flags_CB0 &= ~0x00100000U;
-        data_02181660.flags_CB0 &= ~0x00200000U;
-        data_02181660.flags_CB0 &= ~0x00400000U;
-        data_02181660.flags_CB0 &= ~0x00800000U;
-        data_02181660.flags_CB0 &= ~0x01000000U;
-        data_02181660.flags_CB0 &= ~0x02000000U;
-        data_02181660.flags_CB0 &= ~0x04000000U;
+        g_FieldState.flags_CB0 &= ~0x00000002U;
+        g_FieldState.flags_CB0 &= ~0x00000040U;
+        g_FieldState.flags_CB0 &= ~0x00000200U;
+        g_FieldState.flags_CB0 &= ~0x00000080U;
+        g_FieldState.flags_CB0 &= ~0x00000100U;
+        g_FieldState.flags_CB0 &= ~0x00004000U;
+        g_FieldState.flags_CB0 &= ~0x00008000U;
+        g_FieldState.flags_CB0 &= ~0x00100000U;
+        g_FieldState.flags_CB0 &= ~0x00200000U;
+        g_FieldState.flags_CB0 &= ~0x00400000U;
+        g_FieldState.flags_CB0 &= ~0x00800000U;
+        g_FieldState.flags_CB0 &= ~0x01000000U;
+        g_FieldState.flags_CB0 &= ~0x02000000U;
+        g_FieldState.flags_CB0 &= ~0x04000000U;
 
-        data_02153660.flags.bits.mode = 1;
-        data_02153660.flags.bits.unk_8_11 = 0;
-        data_02153660.flags.bits.unk_12_15 = 0;
-        data_02153660.flags.bits.unk_16_19 = 0;
-        data_02153660.flags.bits.unk_20_23 = 0;
-        data_02153660.flags.bits.unk_24_25 = 0;
+        g_FieldGfxState.flags_00.bits.mode = 1;
+        g_FieldGfxState.flags_00.bits.bits8_11 = 0;
+        g_FieldGfxState.flags_00.bits.bits12_15 = 0;
+        g_FieldGfxState.flags_00.bits.bits16_19 = 0;
+        g_FieldGfxState.flags_00.bits.bits20_23 = 0;
+        g_FieldGfxState.flags_00.bits.bits24_25 = 0;
 
-        data_02181660.flags_CB4 &= ~0x00000002U;
-        data_02181660.unk_CAC = 0;
+        g_FieldState.flags_CB4 &= ~0x00000002U;
+        g_FieldState.unk_CAC = 0;
         ((FieldUnk2182260 *)data_02182260)->unk_A6 = 0;
 
         func_ov000_021d409c();
@@ -428,56 +407,56 @@ void Field_ReloadMapScriptsAndState(void) {
 
         buf = Heap_Alloc(0xA000);
         Mem_Copy(scriptBuf, buf, 0xA000);
-        Script_LoadMapBytecode(data_0217f760.mapId, scriptBuf);
+        Script_LoadMapBytecode(g_FieldMapState.mapId, scriptBuf);
         func_ov000_021bc770(1);
         Mem_Copy(buf, scriptBuf, 0xA000);
         Heap_Free(buf);
     } else {
-        Script_LoadMapBytecode(data_0217f760.mapId, scriptBuf);
-        Dialogue_LoadMapMessages(data_0217f760.mapId, data_ov000_0236044c);
+        Script_LoadMapBytecode(g_FieldMapState.mapId, scriptBuf);
+        Dialogue_LoadMapMessages(g_FieldMapState.mapId, data_ov000_0236044c);
         func_ov000_021cb528(&data_02182248);
         func_ov000_021cb440(&data_0218231c, 1);
 
-        data_02153660.flags.bits.unk_8_11 = 0;
-        data_02153660.flags.bits.unk_12_15 = 0;
-        data_02153660.flags.bits.unk_16_19 = 0;
-        data_02153660.flags.bits.unk_20_23 = 0;
-        data_02153660.flags.bits.unk_24_25 = 0;
+        g_FieldGfxState.flags_00.bits.bits8_11 = 0;
+        g_FieldGfxState.flags_00.bits.bits12_15 = 0;
+        g_FieldGfxState.flags_00.bits.bits16_19 = 0;
+        g_FieldGfxState.flags_00.bits.bits20_23 = 0;
+        g_FieldGfxState.flags_00.bits.bits24_25 = 0;
 
         if (data_ov000_02209b60.flags_4C.bit5) {
-            data_02153660.flags.bits.unk_8_11 = data_ov000_02209b60.unk_42;
+            g_FieldGfxState.flags_00.bits.bits8_11 = data_ov000_02209b60.unk_42;
             data_ov000_02209b60.flags_4C.bit5 = 0;
         }
         if (data_ov000_02209b60.flags_4C.bit6) {
-            data_02153660.flags.bits.unk_16_19 = data_ov000_02209b60.unk_44;
+            g_FieldGfxState.flags_00.bits.bits16_19 = data_ov000_02209b60.unk_44;
             data_ov000_02209b60.flags_4C.bit6 = 0;
         }
         func_ov000_021bc770(1);
     }
 
-    Map_LoadEventData(data_0217f760.mapId, 7, data_ov000_0233b7c4);
-    Map_LoadEventData(data_0217f760.mapId, 4, data_ov000_0233b8f0);
+    Map_LoadEventData(g_FieldMapState.mapId, 7, data_ov000_0233b7c4);
+    Map_LoadEventData(g_FieldMapState.mapId, 4, data_ov000_0233b8f0);
 }
 
 void Field_ReloadMapScriptsPreserveMode(void) {
-    u16 saved = data_02153660.flags.bits.unk_24_25;
+    u16 saved = g_FieldGfxState.flags_00.bits.bits24_25;
     Field_ReloadMapScriptsAndState();
-    data_02153660.flags.bits.unk_24_25 = saved;
+    g_FieldGfxState.flags_00.bits.bits24_25 = saved;
 }
 
 void Field_ResetAllMapBuffers(void) {
-    Map_LoadEventData(data_0217f760.mapId, 7, data_ov000_0233b7c4);
-    Map_LoadEventData(data_0217f760.mapId, 4, data_ov000_0233b8f0);
+    Map_LoadEventData(g_FieldMapState.mapId, 7, data_ov000_0233b7c4);
+    Map_LoadEventData(g_FieldMapState.mapId, 4, data_ov000_0233b8f0);
     func_ov000_021cddd4();
     func_ov000_021cc14c(data_ov000_0234c444);
-    Script_LoadMapBytecode(data_0217f760.mapId, data_ov000_02342444);
+    Script_LoadMapBytecode(g_FieldMapState.mapId, data_ov000_02342444);
     func_ov000_021cc01c(data_ov000_0236a44c);
-    Dialogue_LoadMapMessages(data_0217f760.mapId, data_ov000_0236044c);
+    Dialogue_LoadMapMessages(g_FieldMapState.mapId, data_ov000_0236044c);
     func_ov000_021cb2e8(&data_ov000_02209bb0);
     func_ov000_021cb1e0(&data_0218387c);
     func_ov000_021cb164(&data_ov000_0220b9d4);
     func_ov000_021cb14c(&data_ov000_0222ff94);
-    data_02181660.flags_CB0 &= ~0x80000000U;
+    g_FieldState.flags_CB0 &= ~0x80000000U;
     func_ov000_021cb528(&data_02182248);
     func_ov000_021cb440(&data_0218231c, 1);
 }
@@ -557,8 +536,8 @@ void func_ov000_021cb440(Unk218231C *arg0, s32 clearBuf) {
 
     i = 0;
     do {
-        data_02153660.unk_2ECBC[i] = 0;
-        data_02153660.unk_2ECCC[i] = 0;
+        ((Unk2153660State *)&g_FieldGfxState)->unk_2ECBC[i] = 0;
+        ((Unk2153660State *)&g_FieldGfxState)->unk_2ECCC[i] = 0;
     } while (++i < 4);
 }
 

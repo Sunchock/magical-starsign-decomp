@@ -94,16 +94,7 @@ typedef struct MapMetadataEntry {
     /* 0x08 */ s16 unk_08;
 } MapMetadataEntry;
 
-typedef struct MapCurrentInfo {
-    /* 0x00 */ u8 unk_00[0x08];
-    /* 0x08 */ u16 mapId;
-    /* 0x0A */ u16 subMapId;
-    /* 0x0C */ u16 unk_0C;
-    /* 0x0E */ u16 unk_0E;
-} MapCurrentInfo;
-
 extern MapSwitchEntry data_0217d87c[];
-extern MapCurrentInfo data_0217f760;
 extern MapEventTrigger data_ov000_021ff348;
 extern MapEventTrigger data_ov000_0233b7c4[];
 extern MapEventTrigger data_ov000_0233b8f0[];
@@ -308,9 +299,9 @@ BOOL func_ov000_021b6af8(u16 mapId) {
 
 /* 0x021b6aac */
 BOOL func_ov000_021b6aac(void) {
-    MapMetadataEntry *entry = func_ov000_021b5b94(data_0217f760.mapId);
+    MapMetadataEntry *entry = func_ov000_021b5b94(g_FieldMapState.mapId);
 
-    if (data_0217f760.unk_0C == 1 && entry->unk_08 == -1) {
+    if (g_FieldMapState.unk_0C == 1 && entry->unk_08 == -1) {
         return FALSE;
     }
     return TRUE;
@@ -318,9 +309,9 @@ BOOL func_ov000_021b6aac(void) {
 
 /* 0x021b6a60 */
 BOOL func_ov000_021b6a60(void) {
-    MapMetadataEntry *entry = func_ov000_021b5b94(data_0217f760.subMapId);
+    MapMetadataEntry *entry = func_ov000_021b5b94(g_FieldMapState.subMapId);
 
-    if (data_0217f760.unk_0E == 1 && entry->unk_08 == -1) {
+    if (g_FieldMapState.unk_0E == 1 && entry->unk_08 == -1) {
         return FALSE;
     }
     return TRUE;
