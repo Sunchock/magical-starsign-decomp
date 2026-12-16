@@ -251,7 +251,10 @@ def print_symbol_diff(unit: str, sym: str, max_lines: int) -> None:
 
 def print_report() -> None:
     out = run([OBJDIFF_CLI, "-C", BUILD_DIR, "report", "generate", "-o", "-"])
-    data = json.loads(out)
+    start = out.find("{")
+    if start < 0:
+        raise BuildError("objdiff-cli report returned no JSON payload")
+    data = json.loads(out[start:])
     m = data["measures"]
     print(f"\n=== Matching Report ({m.get('matched_functions', 0)}/{m.get('total_functions', 0)} fns, "
           f"{m.get('matched_code', 0)}/{m.get('total_code', 0)} bytes) ===")
