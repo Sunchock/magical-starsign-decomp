@@ -9,6 +9,7 @@ Sous-commandes :
   summary [MODULE...]        Tableau d'avancement par module (+ estimation des lots restants).
   gaps MODULE [--limit N]    Plages `.text` pas encore couvertes par une unité `src/`.
   plan MODULE [OPTIONS]      Découpe un lot en grappes contiguës pour les sous-agents.
+  context MODULE START [END] Pré-résout literal pools, appels, prototypes et globales d'une grappe.
   wip MODULE [--below PCT]   Fonctions en C sous le seuil de matching (défaut 95 %).
   status [MODULE...]         Bloc Markdown prêt à coller dans PLAN.md / JOURNAL.md.
 
@@ -18,11 +19,13 @@ Le rapport objdiff est régénéré depuis `build/objdiff.json` (lancer d'abord
 """
 
 import argparse
+import bisect
 import json
 import math
 import re
 import subprocess
 import sys
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -50,7 +53,28 @@ MAIN_SPLITS = {
 SYM_RE = re.compile(
     r"^(\S+)\s+kind:function\((arm|thumb),size=0x([0-9a-fA-F]+)[^)]*\)\s+addr:0x([0-9a-fA-F]+)"
 )
+ALL_SYM_RE = re.compile(r"^(\S+)\s+kind:(\S+)\s+addr:0x([0-9a-fA-F]+)")
+SIZE_IN_KIND_RE = re.compile(r"size=0x([0-9a-fA-F]+)")
+RELOC_RE = re.compile(r"^from:0x([0-9a-fA-F]+)\s+kind:(\S+)\s+to:0x([0-9a-fA-F]+)\s+module:(\S+)")
+OV_MOD_RE = re.compile(r"^overlays?\(([0-9,]+)\)$")
 SECTION_RE = re.compile(r"^\s+(\.\w+)\s+start:0x([0-9a-fA-F]+)\s+end:0x([0-9a-fA-F]+)")
+
+
+@dataclass
+class Symbol:
+    name: str
+    kind: str
+    addr: int
+    size: int = 0
+    module: str = ""
+
+
+@dataclass
+class Reloc:
+    from_addr: int
+    kind: str
+    to_addr: int
+    target_modules: list[str]
 
 
 @dataclass
@@ -95,6 +119,349 @@ def module_dirs() -> dict[str, Path]:
         if d.is_dir():
             dirs[d.name] = d
     return dirs
+
+
+def resolve_module_dir(mod_name: str) -> tuple[str, Path]:
+    base = "main" if mod_name.startswith("main:") else mod_name
+    dirs = module_dirs()
+    if base not in dirs:
+        choices = ", ".join([*dirs.keys(), *MAIN_SPLITS.keys()])
+        sys.exit(f"Module inconnu : {mod_name} (choix : {choices})")
+    return base, dirs[base]
+
+
+def parse_reloc_modules(raw: str) -> list[str]:
+    m = OV_MOD_RE.match(raw)
+    if m:
+        return [f"ov{int(idx):03d}" for idx in m.group(1).split(",")]
+    return [raw]
+
+
+def load_all_symbols() -> tuple[dict[str, dict[int, Symbol]], dict[str, tuple[list[int], list[Symbol]]]]:
+    by_addr: dict[str, dict[int, Symbol]] = {}
+    sized_index: dict[str, tuple[list[int], list[Symbol]]] = {}
+    for mod_name, d in module_dirs().items():
+        sym_path = d / "symbols.txt"
+        if not sym_path.exists():
+            continue
+        mod_map: dict[int, Symbol] = {}
+        sized: list[Symbol] = []
+        for line in sym_path.read_text(encoding="utf-8").splitlines():
+            m = ALL_SYM_RE.match(line)
+            if not m:
+                continue
+            name, kind_raw, addr = m.group(1), m.group(2), int(m.group(3), 16)
+            kind = kind_raw.split("(", 1)[0]
+            sm = SIZE_IN_KIND_RE.search(kind_raw)
+            size = int(sm.group(1), 16) if sm else 0
+            sym = Symbol(name=name, kind=kind, addr=addr, size=size, module=mod_name)
+            if addr not in mod_map or mod_map[addr].kind == "label":
+                mod_map[addr] = sym
+            if size > 0 and kind != "label":
+                sized.append(sym)
+        sized.sort(key=lambda s: s.addr)
+        by_addr[mod_name] = mod_map
+        sized_index[mod_name] = ([s.addr for s in sized], sized)
+    return by_addr, sized_index
+
+
+def load_relocs(mod_dir: Path) -> list[Reloc]:
+    reloc_path = mod_dir / "relocs.txt"
+    if not reloc_path.exists():
+        return []
+    relocs: list[Reloc] = []
+    for line in reloc_path.read_text(encoding="utf-8").splitlines():
+        m = RELOC_RE.match(line.strip())
+        if not m:
+            continue
+        relocs.append(Reloc(
+            from_addr=int(m.group(1), 16),
+            kind=m.group(2),
+            to_addr=int(m.group(3), 16),
+            target_modules=parse_reloc_modules(m.group(4)),
+        ))
+    relocs.sort(key=lambda r: r.from_addr)
+    return relocs
+
+
+def resolve_reloc_symbol(
+    reloc: Reloc,
+    current_mod: str,
+    by_addr: dict[str, dict[int, Symbol]],
+    sized_index: dict[str, tuple[list[int], list[Symbol]]],
+) -> tuple[str, str]:
+    candidates = list(reloc.target_modules)
+    if current_mod in candidates:
+        candidates.remove(current_mod)
+        candidates.insert(0, current_mod)
+    if "main" not in candidates:
+        candidates.append("main")
+
+    for mod in candidates:
+        sym = by_addr.get(mod, {}).get(reloc.to_addr)
+        if sym is not None:
+            return sym.name, sym.kind
+
+    for mod in candidates:
+        addrs, syms = sized_index.get(mod, ([], []))
+        idx = bisect.bisect_right(addrs, reloc.to_addr) - 1
+        if idx >= 0:
+            sym = syms[idx]
+            if sym.addr <= reloc.to_addr < sym.addr + sym.size:
+                off = reloc.to_addr - sym.addr
+                label = sym.name if off == 0 else f"{sym.name}+0x{off:x}"
+                return label, sym.kind
+
+    return f"0x{reloc.to_addr:08x}", "unknown"
+
+
+def _clean_c_text(text: str) -> str:
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    text = re.sub(r"//[^\n]*", "", text)
+    return text
+
+
+def load_c_sources_cache() -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
+    """Précharge (chemin_relatif, texte_nettoyé) pour include/*.h et src/**/*.{c,cpp}."""
+    inc_cache = [
+        (p.relative_to(ROOT).as_posix(), _clean_c_text(p.read_text(encoding="utf-8", errors="ignore")))
+        for p in sorted((ROOT / "include").glob("*.h"))
+    ]
+    src_files = sorted([
+        *(ROOT / "src").rglob("*.c"),
+        *(ROOT / "src").rglob("*.cpp"),
+    ])
+    src_cache = [
+        (p.relative_to(ROOT).as_posix(), _clean_c_text(p.read_text(encoding="utf-8", errors="ignore")))
+        for p in src_files
+    ]
+    return inc_cache, src_cache
+
+
+def extract_prototypes(
+    needed_fns: set[str],
+    cache: tuple[list[tuple[str, str]], list[tuple[str, str]]] | None = None,
+) -> dict[str, tuple[str, str]]:
+    """Retourne {nom_fn: (signature, chemin_relatif)} par priorité include/ -> def src/ -> extern src/."""
+    if not needed_fns:
+        return {}
+    found: dict[str, tuple[str, str]] = {}
+    remaining = set(needed_fns)
+
+    inc_entries, src_entries = cache if cache is not None else load_c_sources_cache()
+
+    def scan_entries(entries: list[tuple[str, str]], mode: str) -> None:
+        nonlocal remaining
+        if not remaining:
+            return
+        for rel, cleaned in entries:
+            hits = [n for n in remaining if n in cleaned]
+            if not hits:
+                continue
+            names_alt = "|".join(re.escape(n) for n in hits)
+            if mode == "header":
+                pat = re.compile(
+                    rf"^[ \t]*((?:extern\s+)?(?:inline\s+|static\s+)?[A-Za-z_][\w\s\*]*?\b({names_alt})\s*\([^;{{]*\))\s*;",
+                    re.M,
+                )
+            elif mode == "def":
+                pat = re.compile(
+                    rf"^((?:[A-Za-z_][\w\s\*]*?\s+\*?|\*?)\b({names_alt})\s*\([^;{{]*\))\s*\{{",
+                    re.M,
+                )
+            else:
+                pat = re.compile(
+                    rf"^[ \t]*((?:extern\s+)?[A-Za-z_][\w\s\*]*?\b({names_alt})\s*\([^;{{]*\))\s*;",
+                    re.M,
+                )
+            for m in pat.finditer(cleaned):
+                sig = re.sub(r"\s+", " ", m.group(1)).strip()
+                fn_name = m.group(2)
+                if fn_name in found:
+                    continue
+                if sig.startswith(("typedef ", "#", "return ", "if ", "while ", "for ", "switch ", "else ")):
+                    continue
+                if sig.startswith("extern "):
+                    sig = sig[len("extern "):].strip()
+                if "(*" in sig.split("(", 1)[0]:
+                    continue
+                found[fn_name] = (sig, rel)
+                remaining.discard(fn_name)
+            if not remaining:
+                return
+
+    scan_entries(inc_entries, "header")
+    scan_entries(src_entries, "def")
+    scan_entries(src_entries, "extern")
+    return found
+
+
+def extract_global_decls(
+    needed_globals: set[str],
+    cache: tuple[list[tuple[str, str]], list[tuple[str, str]]] | None = None,
+) -> tuple[dict[str, tuple[str, str]], dict[str, dict[str, int]]]:
+    """Retourne ({nom: (decl, chemin_include)}, {nom: {type: count_dans_src}})."""
+    if not needed_globals:
+        return {}, {}
+    in_headers: dict[str, tuple[str, str]] = {}
+    remaining = set(needed_globals)
+    inc_entries, src_entries = cache if cache is not None else load_c_sources_cache()
+
+    for rel, cleaned in inc_entries:
+        hits = [n for n in remaining if n in cleaned]
+        if not hits:
+            continue
+        names_alt = "|".join(re.escape(n) for n in hits)
+        pat = re.compile(
+            rf"^[ \t]*(extern\s+[^;{{=]*?\b({names_alt})\b[^;{{=]*)\s*;",
+            re.M,
+        )
+        for m in pat.finditer(cleaned):
+            decl = re.sub(r"\s+", " ", m.group(1)).strip()
+            gname = m.group(2)
+            if re.search(rf"\b{re.escape(gname)}\s*\(", decl):
+                continue
+            if gname not in in_headers:
+                in_headers[gname] = (decl, rel)
+                remaining.discard(gname)
+
+    in_src: dict[str, Counter] = {n: Counter() for n in remaining}
+    if remaining:
+        for _, cleaned in src_entries:
+            hits = [n for n in remaining if n in cleaned]
+            if not hits:
+                continue
+            names_alt = "|".join(re.escape(n) for n in hits)
+            pat = re.compile(
+                rf"^[ \t]*extern\s+([^;{{=\n]+?)\s*\b({names_alt})\b\s*(\[[^\]]*\])?\s*;",
+                re.M,
+            )
+            for m in pat.finditer(cleaned):
+                ty = re.sub(r"\s+", " ", m.group(1)).strip()
+                gname = m.group(2)
+                arr = "[]" if m.group(3) else ""
+                if "(" in ty:
+                    continue
+                in_src[gname][f"{ty}{arr}"] += 1
+
+    src_summary = {n: dict(c.most_common()) for n, c in in_src.items() if c}
+    return in_headers, src_summary
+
+
+def build_cluster_context(
+    mod_name: str,
+    fns: list[Function],
+    relocs: list[Reloc],
+    by_addr: dict[str, dict[int, Symbol]],
+    sized_index: dict[str, tuple[list[int], list[Symbol]]],
+    include_protos: bool = True,
+    include_globals: bool = True,
+    source_cache: tuple[list[tuple[str, str]], list[tuple[str, str]]] | None = None,
+) -> dict:
+    base_mod = "main" if mod_name.startswith("main:") else mod_name
+    reloc_addrs = [r.from_addr for r in relocs]
+    cluster_fn_names = {f.name for f in fns}
+    called_fns: list[str] = []
+    seen_called: set[str] = set()
+    ref_globals: list[str] = []
+    seen_globals: set[str] = set()
+    fn_entries: list[dict] = []
+
+    for f in reversed(fns):
+        lo = bisect.bisect_left(reloc_addrs, f.addr)
+        hi = bisect.bisect_left(reloc_addrs, f.addr + f.size)
+        calls: list[str] = []
+        seen_f_calls: set[str] = set()
+        pool: list[dict[str, str]] = []
+
+        for r in relocs[lo:hi]:
+            if r.kind in ("arm_call", "arm_call_thumb", "arm_branch"):
+                if r.kind == "arm_branch" and f.addr <= r.to_addr < f.addr + f.size:
+                    continue
+                tname, _ = resolve_reloc_symbol(r, base_mod, by_addr, sized_index)
+                if tname not in seen_f_calls:
+                    seen_f_calls.add(tname)
+                    calls.append(tname)
+                if tname not in cluster_fn_names and tname not in seen_called and not tname.startswith("0x"):
+                    seen_called.add(tname)
+                    called_fns.append(tname)
+            elif r.kind == "load":
+                tname, tkind = resolve_reloc_symbol(r, base_mod, by_addr, sized_index)
+                pool.append({
+                    "from": f"0x{r.from_addr:08x}",
+                    "target": tname,
+                    "kind": tkind,
+                })
+                base_sym = tname.split("+", 1)[0]
+                if tkind == "function":
+                    if base_sym not in cluster_fn_names and base_sym not in seen_called:
+                        seen_called.add(base_sym)
+                        called_fns.append(base_sym)
+                elif tkind in ("data", "bss") and base_sym not in seen_globals:
+                    seen_globals.add(base_sym)
+                    ref_globals.append(base_sym)
+
+        fn_entries.append({
+            "addr": f"0x{f.addr:08x}",
+            "size": f.size,
+            "name": f.name,
+            "calls": calls,
+            "pool": pool,
+        })
+
+    if source_cache is None and (include_protos or include_globals):
+        source_cache = load_c_sources_cache()
+    protos = extract_prototypes(set(called_fns), source_cache) if include_protos else {}
+    missing_protos = [n for n in called_fns if n not in protos] if include_protos else []
+    hdr_globals, src_globals = extract_global_decls(set(ref_globals), source_cache) if include_globals else ({}, {})
+
+    start_addr = min(f.addr for f in fns)
+    end_addr = max(f.addr + f.size for f in fns)
+    return {
+        "module": mod_name,
+        "start": f"0x{start_addr:08x}",
+        "end": f"0x{end_addr:08x}",
+        "fns": len(fns),
+        "bytes": sum(f.size for f in fns),
+        "functions_rev": fn_entries,
+        "prototypes": {k: {"sig": v[0], "file": v[1]} for k, v in sorted(protos.items())},
+        "missing_prototypes": missing_protos,
+        "header_globals": {k: {"decl": v[0], "file": v[1]} for k, v in sorted(hdr_globals.items())},
+        "src_globals": {k: src_globals[k] for k in ref_globals if k in src_globals},
+    }
+
+
+def format_cluster_context(ctx: dict) -> str:
+    lines = [
+        f"# Contexte {ctx['module']} {ctx['start']}–{ctx['end']} ({ctx['fns']} fns, {ctx['bytes']} o, ordre inverse)"
+    ]
+    for fn in ctx["functions_rev"]:
+        lines.append(f"{fn['addr']} (0x{fn['size']:x}) {fn['name']}")
+        if fn["calls"]:
+            lines.append(f"  calls: {', '.join(fn['calls'])}")
+        if fn["pool"]:
+            items = [
+                f"{p['from'][2:]}->{p['target']}" + (" (fn)" if p["kind"] == "function" else "")
+                for p in fn["pool"]
+            ]
+            lines.append(f"  pool: {', '.join(items)}")
+    if ctx["prototypes"]:
+        lines.append("Prototypes connus :")
+        for _, info in sorted(ctx["prototypes"].items(), key=lambda kv: (kv[1]["file"], kv[0])):
+            lines.append(f"  {info['sig']};  /* {info['file']} */")
+    if ctx["missing_prototypes"]:
+        lines.append(f"Sans prototype connu : {', '.join(ctx['missing_prototypes'])}")
+    if ctx["header_globals"]:
+        lines.append("Globales dans include/ :")
+        for _, info in sorted(ctx["header_globals"].items(), key=lambda kv: (kv[1]["file"], kv[0])):
+            lines.append(f"  {info['decl']};  /* {info['file']} */")
+    if ctx["src_globals"]:
+        lines.append("Globales hors include/ (vues dans src/) :")
+        for name, counts in ctx["src_globals"].items():
+            summary = ", ".join(f"{ty}:{cnt}" for ty, cnt in counts.items())
+            multi = " [types multiples]" if len(counts) > 1 else ""
+            lines.append(f"  {name}: {summary}{multi}")
+    return "\n".join(lines)
 
 
 def parse_delinks(path: Path) -> tuple[tuple[int, int] | None, list[Unit]]:
@@ -379,6 +746,17 @@ def cmd_plan(args) -> None:
 
     tot_bytes = sum(f.size for cl in selected for f in cl)
 
+    contexts: list[dict] | None = None
+    if getattr(args, "context", False):
+        _, mod_dir = resolve_module_dir(mod.name)
+        relocs = load_relocs(mod_dir)
+        by_addr, sized_index = load_all_symbols()
+        source_cache = load_c_sources_cache()
+        contexts = [
+            build_cluster_context(mod.name, cl, relocs, by_addr, sized_index, source_cache=source_cache)
+            for cl in selected
+        ]
+
     if args.json:
         payload = {
             "module": mod.name,
@@ -400,6 +778,7 @@ def cmd_plan(args) -> None:
                         }
                         for f in reversed(cl)
                     ],
+                    **({"context": contexts[idx - 1]} if contexts is not None else {}),
                 }
                 for idx, cl in enumerate(selected, 1)
             ],
@@ -430,6 +809,57 @@ def cmd_plan(args) -> None:
             suffix = cluster_suffix(idx, len(selected))
             print(f"{prefix}{suffix}.c:")
             print(f"    .text       start:0x{start:08x} end:0x{end:08x}")
+
+    if contexts is not None:
+        for idx, ctx in enumerate(contexts, 1):
+            print(f"\n--- Grappe {idx} ---")
+            print(format_cluster_context(ctx))
+
+
+def cmd_context(args) -> None:
+    mod = resolve(load_modules(need_report=False), [args.module])[0]
+    target = args.start
+    selected: list[Function] = []
+
+    if args.end is None and ("/" in target or "\\" in target or target.endswith(".c") or target.endswith(".cpp")):
+        norm = target.replace("\\", "/")
+        unit = next((u for u in mod.units if u.name == norm or u.report_name == norm), None)
+        if unit is None:
+            sys.exit(f"Unité introuvable dans {mod.name} : {target}")
+        selected = [f for f in mod.functions if f.unit == unit.name]
+    else:
+        try:
+            start_addr = int(target, 0)
+        except ValueError:
+            sys.exit(f"Adresse ou unité invalide : {target}")
+        if args.end is not None:
+            try:
+                end_addr = int(args.end, 0)
+            except ValueError:
+                sys.exit(f"Adresse de fin invalide : {args.end}")
+            selected = [f for f in mod.functions if start_addr <= f.addr < end_addr]
+        else:
+            selected = [f for f in mod.functions if f.addr <= start_addr < f.addr + f.size]
+
+    if not selected:
+        sys.exit(f"Aucune fonction trouvée pour {args.module} ({target}" + (f"..{args.end}" if args.end else "") + ").")
+
+    _, mod_dir = resolve_module_dir(mod.name)
+    relocs = load_relocs(mod_dir)
+    by_addr, sized_index = load_all_symbols()
+    ctx = build_cluster_context(
+        mod.name,
+        selected,
+        relocs,
+        by_addr,
+        sized_index,
+        include_protos=not args.no_prototypes,
+        include_globals=not args.no_globals,
+    )
+    if args.json:
+        print(json.dumps(ctx, indent=2, ensure_ascii=False))
+    else:
+        print(format_cluster_context(ctx))
 
 
 def cmd_wip(args) -> None:
@@ -499,8 +929,18 @@ def main() -> int:
     pl.add_argument("--max-bytes", type=int, default=DEFAULT_CLUSTER_BYTES,
                     help=f"Taille max en octets d'une grappe (défaut : {DEFAULT_CLUSTER_BYTES}).")
     pl.add_argument("--delinks", default=None, help="Préfixe d'unité pour générer le bloc delinks.txt (ex. src/ov000/lot9).")
+    pl.add_argument("--context", action="store_true", help="Afficher le contexte pré-résolu (pools, appels, prototypes) de chaque grappe.")
     pl.add_argument("--json", action="store_true", help="Sortie structurée JSON.")
     pl.set_defaults(func=cmd_plan)
+
+    cx = sub.add_parser("context", help="Pré-résout pools littéraux, appels, prototypes et globales d'une plage ou unité.")
+    cx.add_argument("module")
+    cx.add_argument("start", help="Adresse hex de début (ex. 0x021cc210) ou nom d'unité (ex. src/ov000/field_pal_copy.c).")
+    cx.add_argument("end", nargs="?", default=None, help="Adresse hex de fin (exclue). Omise : fonction unique à START ou unité.")
+    cx.add_argument("--no-prototypes", action="store_true", help="Ne pas extraire les prototypes C depuis include/ et src/.")
+    cx.add_argument("--no-globals", action="store_true", help="Ne pas lister les déclarations de globales depuis include/ et src/.")
+    cx.add_argument("--json", action="store_true", help="Sortie structurée JSON.")
+    cx.set_defaults(func=cmd_context)
 
     w = sub.add_parser("wip", help="Fonctions en C sous le seuil de matching.")
     w.add_argument("module")
