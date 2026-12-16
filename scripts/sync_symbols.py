@@ -125,10 +125,12 @@ def cmd_find(args: argparse.Namespace) -> int:
     return 0 if hits else 1
 
 
-def apply_renames_to_file(sym_path: Path, renames: dict[int, str], dry_run: bool) -> int:
+def apply_renames_to_file(
+    sym_path: Path, renames: dict[int, str], dry_run: bool
+) -> list[tuple[str, str]]:
     lines = sym_path.read_text(encoding="utf-8").splitlines()
     existing_names = {e["name"] for e in parse_symbols(sym_path)}
-    changed = 0
+    applied: list[tuple[str, str]] = []
     new_lines = []
 
     for raw in lines:
@@ -146,13 +148,107 @@ def apply_renames_to_file(sym_path: Path, renames: dict[int, str], dry_run: bool
                 existing_names.discard(old_name)
                 existing_names.add(new_name)
                 new_lines.append(f"{new_name} {m.group('rest')}")
-                changed += 1
+                applied.append((old_name, new_name))
                 continue
         new_lines.append(raw)
 
-    if changed and not dry_run:
+    if applied and not dry_run:
         sym_path.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
-    return changed
+    return applied
+
+
+def iter_source_files(scope_dir: Path | None = None) -> list[Path]:
+    """Collect .c/.cpp/.h files under src/ (or scope_dir) and .h files under include/."""
+    files: list[Path] = []
+    src_root = scope_dir if scope_dir is not None else ROOT / "src"
+    if src_root.exists():
+        for ext in ("*.c", "*.cpp", "*.h"):
+            files.extend(src_root.rglob(ext))
+    inc_root = ROOT / "include"
+    if inc_root.exists():
+        files.extend(inc_root.rglob("*.h"))
+    return sorted(set(files))
+
+
+def update_sources(
+    renames_by_mod: dict[str, list[tuple[str, str]]],
+    modules: dict[str, tuple[Path, str]],
+    dry_run: bool,
+) -> tuple[int, int]:
+    """Replace whole-word renamed symbol references across src/ and include/."""
+    if not any(renames_by_mod.values()):
+        return 0, 0
+
+    names_by_mod: dict[str, set[str]] = {
+        mod: {e["name"] for e in parse_symbols(sym_path)}
+        for mod, (sym_path, _space) in modules.items()
+    }
+
+    old_name_batches: dict[str, list[str]] = {}
+    for mod, pairs in renames_by_mod.items():
+        for old_name, _new_name in pairs:
+            old_name_batches.setdefault(old_name, []).append(mod)
+
+    global_map: dict[str, str] = {}
+    scoped_maps: dict[str, dict[str, str]] = {}
+    for mod, pairs in renames_by_mod.items():
+        for old_name, new_name in pairs:
+            other_mods = sorted(
+                other_mod
+                for other_mod, names in names_by_mod.items()
+                if other_mod != mod and old_name in names
+            )
+            batch_conflict = len(old_name_batches.get(old_name, [])) > 1
+            if other_mods or batch_conflict:
+                if mod.startswith("ov"):
+                    joined = ", ".join(other_mods) if other_mods else "multiple modules in batch"
+                    print(
+                        f"  [WARN] '{old_name}' also exists in {joined}; "
+                        f"restricting source update to src/{mod}/ and include/."
+                    )
+                    scoped_maps.setdefault(mod, {})[old_name] = new_name
+                else:
+                    joined = ", ".join(other_mods) if other_mods else "multiple modules in batch"
+                    print(
+                        f"  [WARN] '{old_name}' also exists in {joined}; "
+                        f"updating across src/ and include/."
+                    )
+                    global_map[old_name] = new_name
+            else:
+                global_map[old_name] = new_name
+
+    passes: list[tuple[Path | None, dict[str, str]]] = []
+    if global_map:
+        passes.append((None, global_map))
+    for mod, mapping in sorted(scoped_maps.items()):
+        if mapping:
+            passes.append((ROOT / "src" / mod, mapping))
+
+    updated_files: set[Path] = set()
+    total_replacements = 0
+
+    for scope_dir, mapping in passes:
+        pattern = "|".join(re.escape(k) for k in sorted(mapping, key=len, reverse=True))
+        rx = re.compile(rf"\b({pattern})\b")
+        for path in iter_source_files(scope_dir):
+            with path.open("r", encoding="utf-8", newline="") as f:
+                text = f.read()
+            new_text, count = rx.subn(lambda m: mapping[m.group(1)], text)
+            if count > 0:
+                updated_files.add(path)
+                total_replacements += count
+                rel_path = path.relative_to(ROOT).as_posix()
+                print(f"  [src] {rel_path}: {count} replacement(s)")
+                if not dry_run:
+                    with path.open("w", encoding="utf-8", newline="") as f:
+                        f.write(new_text)
+
+    suffix = " (dry-run)" if dry_run else ""
+    print(
+        f"Sources updated: {total_replacements} replacement(s) "
+        f"in {len(updated_files)} file(s){suffix}"
+    )
+    return len(updated_files), total_replacements
 
 
 def cmd_rename(args: argparse.Namespace) -> int:
@@ -162,16 +258,19 @@ def cmd_rename(args: argparse.Namespace) -> int:
         return 1
     sym_path, _ = modules[args.module]
     addr = int(args.addr, 16)
-    changed = apply_renames_to_file(sym_path, {addr: args.name}, dry_run=args.dry_run)
-    if changed == 0:
+    applied = apply_renames_to_file(sym_path, {addr: args.name}, dry_run=args.dry_run)
+    if not applied:
         print(f"No symbol updated at 0x{addr:08x} in {args.module}.")
+    elif args.update_sources:
+        update_sources({args.module: applied}, modules, dry_run=args.dry_run)
     return 0
 
 
 def cmd_apply_json(args: argparse.Namespace) -> int:
     modules = get_module_map()
-    payload = json.loads(Path(args.json_file).read_text(encoding="utf-8"))
+    payload = json.loads(Path(args.json_file).read_text(encoding="utf-8-sig"))
     total = 0
+    applied_by_mod: dict[str, list[tuple[str, str]]] = {}
     for mod, mapping in payload.items():
         if mod not in modules:
             print(f"[WARN] Unknown module '{mod}', skipping.")
@@ -179,8 +278,12 @@ def cmd_apply_json(args: argparse.Namespace) -> int:
         sym_path, _ = modules[mod]
         renames = {int(k, 16): v for k, v in mapping.items()}
         print(f"[{mod}]")
-        total += apply_renames_to_file(sym_path, renames, dry_run=args.dry_run)
+        applied = apply_renames_to_file(sym_path, renames, dry_run=args.dry_run)
+        applied_by_mod[mod] = applied
+        total += len(applied)
     print(f"Total renamed: {total}" + (" (dry-run)" if args.dry_run else ""))
+    if args.update_sources and total > 0:
+        update_sources(applied_by_mod, modules, dry_run=args.dry_run)
     return 0
 
 
@@ -228,10 +331,20 @@ def main() -> int:
     p_ren.add_argument("addr", help="Hex address (e.g. 0x02003798).")
     p_ren.add_argument("name", help="New symbol name.")
     p_ren.add_argument("--dry-run", action="store_true")
+    p_ren.add_argument(
+        "--update-sources",
+        action="store_true",
+        help="Also replace renamed symbol references across src/ and include/.",
+    )
 
     p_app = sub.add_parser("apply-json", help="Batch-rename symbols from a JSON file.")
     p_app.add_argument("json_file", help="Path to JSON mapping {module: {0xaddr: name}}.")
     p_app.add_argument("--dry-run", action="store_true")
+    p_app.add_argument(
+        "--update-sources",
+        action="store_true",
+        help="Also replace renamed symbol references across src/ and include/.",
+    )
 
     p_exp = sub.add_parser("export-ghidra", help="Export all named symbols to JSON for Ghidra.")
     p_exp.add_argument("output", help="Output JSON file path.")

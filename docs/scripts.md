@@ -68,11 +68,11 @@ python scripts/sync_symbols.py check
 python scripts/sync_symbols.py find 0x021ba1b0 -m ov000
 python scripts/sync_symbols.py find "^MapHdma_" --limit 10
 
-# Renommer un symbole dans un module par son adresse
-python scripts/sync_symbols.py rename main 0x02003b64 Planet_GetOrbitAngle
+# Renommer un symbole dans un module par son adresse (+ références dans src/ et include/)
+python scripts/sync_symbols.py rename main 0x02003b64 Planet_GetOrbitAngle [--update-sources] [--dry-run]
 
-# Appliquer un lot de renommages depuis un fichier JSON {module: {0xaddr: name}}
-python scripts/sync_symbols.py apply-json renames.json [--dry-run]
+# Appliquer un lot de renommages depuis un fichier JSON {module: {0xaddr: name}} (+ références dans src/ et include/)
+python scripts/sync_symbols.py apply-json renames.json [--update-sources] [--dry-run]
 
 # Exporter tous les symboles nommés vers un JSON (avec espace mémoire Ghidra)
 python scripts/sync_symbols.py export-ghidra build/named_symbols.json
@@ -83,8 +83,8 @@ python scripts/sync_symbols.py export-ghidra build/named_symbols.json
 | `stats` | Affiche le nombre et le pourcentage de symboles/fonctions nommés pour chaque module. |
 | `check` | Contrôle qu'aucun nom de symbole n'est dupliqué dans un même module (code retour non nul en cas d'erreur). |
 | `find` | Recherche compacte (`module adresse taille type nom`) par adresse hexadécimale ou regex de nom (`-m MODULE`, `--limit N`). |
-| `rename` | Renomme proprement un symbole à une adresse donnée en vérifiant l'absence de collision (`--dry-run` disponible). |
-| `apply-json` | Applique des renommages en lot sur plusieurs modules depuis un JSON (`--dry-run` disponible). |
+| `rename` | Renomme proprement un symbole à une adresse donnée en vérifiant l'absence de collision (`--update-sources` propage le nouveau nom en mot entier dans `src/` et `include/`, `--dry-run` disponible). |
+| `apply-json` | Applique des renommages en lot sur plusieurs modules depuis un JSON (`--update-sources` et `--dry-run` disponibles). |
 | `export-ghidra` | Exporte les symboles nommés annotés de leur espace d'adressage Ghidra (`ARM9_Main_Memory`, `ITCM`, `DTCM`, `overlay_00`..`overlay_12`). |
 
 ---
