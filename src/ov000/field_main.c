@@ -45,7 +45,7 @@ extern void func_ov000_021b3fa0(void);
 extern void func_ov000_021b41d4(void);
 extern void func_ov000_021b642c(void);
 extern void Field_SaveMapEventFlags(void);
-extern void func_ov000_021ce808(void);
+extern void Field_TriggerEvent1B(void);
 extern void func_ov000_021d7208(void);
 extern void func_ov000_021e7dac(void);
 extern FieldActor *func_ov000_021e8194(s32 index);
@@ -247,7 +247,7 @@ void func_ov000_02196f9c(void) {
     fieldFlags = (FieldBitFlags *)&g_FieldState.flags_CB0;
     if (!fieldFlags->bits.bit0 || g_SceneSubState != 2) {
         if (g_SceneSubState == 4) {
-            func_ov000_021ce808();
+            Field_TriggerEvent1B();
         } else {
             g_FieldGfxState.flags_00.bits.mode = 3;
             g_FieldFadeState.flags_1A.raw |= 8;

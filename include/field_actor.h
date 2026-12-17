@@ -60,7 +60,9 @@ typedef struct FieldActor {
     /* 0x96 */ s16 unk_96;
     /* 0x98 */ s16 unk_98;
     /* 0x9A */ u16 unk_9A;
-    /* 0x9C */ u8 unk_9C[0x0C];
+    /* 0x9C */ u8 unk_9C[0x04];
+    /* 0xA0 */ u16 unk_A0;
+    /* 0xA2 */ u8 unk_A2[0x06];
     /* 0xA8 */ struct {
         u32 bit0 : 1;
         u32 bit1 : 1;

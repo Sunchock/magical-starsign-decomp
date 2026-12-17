@@ -160,6 +160,112 @@ typedef struct FieldMapSubState {
     /* 0xFE */ u16 unk_FE;
 } FieldMapSubState;
 
+typedef struct FieldLcdScreenRegs {
+    /* 0x00 */ vu16 bldCnt;
+    /* 0x02 */ vu16 bldAlpha;
+    /* 0x04 */ vu16 bldY;
+    /* 0x06 */ u16 unk_06;
+    /* 0x08 */ vu32 flags_08;
+    /* 0x0C */ u8 unk_0C[0x10];
+    /* 0x1C */ vu16 bg3Hofs;
+    /* 0x1E */ u8 unk_1E[0x06];
+    /* 0x24 */ vu16 bg3Vofs;
+    /* 0x26 */ u8 unk_26[0x06];
+    /* 0x2C */ vu16 winIn;
+    /* 0x2E */ vu16 winOut;
+    /* 0x30 */ vu16 win0H;
+    /* 0x32 */ vu16 win1H;
+    /* 0x34 */ vu16 win0V;
+    /* 0x36 */ vu16 win1V;
+    /* 0x38 */ u8 unk_38[0x2C];
+} FieldLcdScreenRegs;
+
+STATIC_ASSERT(sizeof(FieldLcdScreenRegs) == 0x64, FieldLcdScreenRegs_size);
+
+typedef struct FieldLcdShadow {
+    /* 0x00 */ FieldLcdScreenRegs main;
+    /* 0x64 */ FieldLcdScreenRegs sub;
+} FieldLcdShadow;
+
+STATIC_ASSERT(sizeof(FieldLcdShadow) == 0xC8, FieldLcdShadow_size);
+
+typedef struct FieldEffectWork {
+    /* 0x0000 */ union {
+        u8 raw[0x1000];
+        s16 s16Buf[0x800];
+        u16 u16Buf[0x800];
+        struct {
+            s16 x;
+            s16 y;
+            u8 animId;
+            u8 pad_05;
+            u16 w;
+            u16 h;
+            u16 frame;
+        } sprite;
+        struct {
+            s16 x;
+            s16 y;
+            u8 animId;
+            u8 pad_05;
+            u16 unk_06;
+            s16 targetX;
+            s16 targetY;
+            u32 dualScreen;
+            u8 unk_10;
+        } actor;
+        struct {
+            u8 tileBuf[0x800];
+            u16 tileIdx;
+            u16 savedBldCnt;
+            u16 savedBldAlpha;
+            u16 savedBldY;
+            u16 scrollX;
+            u16 scrollY;
+            u16 eva;
+            u16 evb;
+            u32 dualScreen;
+        } weather;
+        struct {
+            u16 savedBldCnt;
+            u16 savedBldAlpha;
+            u16 savedBldY;
+            u8 unk_06[0x42];
+            u16 scrollX;
+            u16 scrollY;
+            u16 eva;
+            u16 evb;
+            u32 dualScreen;
+        } fog;
+        struct {
+            s16 cx;
+            s16 cy;
+            u16 radius;
+            u16 bldY;
+        } iris;
+    } u;
+    /* 0x1000 */ u16 unk_1000;
+    /* 0x1002 */ u16 state;
+    /* 0x1004 */ u16 timer;
+    /* 0x1006 */ union {
+        u16 raw;
+        struct {
+            u16 active : 1;
+            u16 rest : 15;
+        } bits;
+    } flags;
+} FieldEffectWork;
+
+STATIC_ASSERT(sizeof(FieldEffectWork) == 0x1008, FieldEffectWork_size);
+
+typedef struct FieldSpriteAnimFrame {
+    /* 0x00 */ u8 unk_00[0x0A];
+    /* 0x0A */ s16 scaleX;
+    /* 0x0C */ s16 scaleY;
+} FieldSpriteAnimFrame;
+
+STATIC_ASSERT(sizeof(FieldSpriteAnimFrame) == 0x0E, FieldSpriteAnimFrame_size);
+
 extern FieldGfxState g_FieldGfxState;
 extern MapSlotInfo g_MapSlotBankA[];
 extern MapSlotInfo g_MapSlotBankB[];

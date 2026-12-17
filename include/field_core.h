@@ -206,7 +206,7 @@ typedef struct FieldEventState {
     /* 0x88 */ s16 speakerActorIdx;
     /* 0x8A */ s16 unk_8A;
     /* 0x8C */ s16 unk_8C;
-    /* 0x8E */ u8 unk_8E[0x02];
+    /* 0x8E */ u16 unk_8E;
     /* 0x90 */ u16 unk_90;
     /* 0x92 */ u16 unk_92;
     /* 0x94 */ u16 unk_94;
@@ -216,7 +216,7 @@ typedef struct FieldEventState {
     /* 0x9E */ u16 unk_9E;
     /* 0xA0 */ u16 unk_A0;
     /* 0xA2 */ u16 unk_A2;
-    /* 0xA4 */ u8 unk_A4[0x02];
+    /* 0xA4 */ u16 unk_A4;
     /* 0xA6 */ u16 unk_A6;
 } FieldEventState;
 
@@ -243,7 +243,13 @@ typedef struct FieldWorkState {
     /* 0x90C */ union {
         u32 raw;
         struct {
-            u32 unk_0 : 31;
+            u32 bits0_14 : 15;
+            u32 bit15 : 1;
+            u32 bit16 : 1;
+            u32 bits17_22 : 6;
+            u32 bit23 : 1;
+            u32 bit24 : 1;
+            u32 bits25_30 : 6;
             u32 bit31 : 1;
         } bits;
     } flags_90C;

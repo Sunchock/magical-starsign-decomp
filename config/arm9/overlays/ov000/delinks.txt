@@ -165,3 +165,31 @@ src/ov000/field_battle_entry.c:
 
 src/ov000/field_warp_util.c:
     .text       start:0x021ce198 end:0x021ce77c
+
+src/ov000/field_event_trig_a.c:
+    .text       start:0x021ce77c end:0x021cec18
+
+src/ov000/field_event_trig_b.c:
+    .text       start:0x021cec18 end:0x021cf290
+
+src/ov000/field_eff_title.c:
+    .text       start:0x021cf290 end:0x021cf7e4
+    complete
+
+src/ov000/field_eff_banner.c:
+    .text       start:0x021cf7e4 end:0x021cfc8c
+    complete
+
+src/ov000/field_eff_actor.c:
+    .text       start:0x021cfc8c end:0x021cff54
+    complete
+
+src/ov000/field_eff_iris.c:
+    .text       start:0x021cff54 end:0x021d0814
+
+src/ov000/field_eff_weather_a.c:
+    .text       start:0x021d0814 end:0x021d1094
+    complete
+
+src/ov000/field_eff_weather_b.c:
+    .text       start:0x021d1094 end:0x021d19a4

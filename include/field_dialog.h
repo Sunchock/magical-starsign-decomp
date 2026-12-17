@@ -236,7 +236,9 @@ typedef struct FieldActiveObjState {
         u16 rest : 13;
     } flags_C4;
     /* 0x0C6 */ u16 unk_C6;
-    /* 0x0C8 */ u8 unk_C8[0xCDC];
+    /* 0x0C8 */ u8 unk_C8[0x150];
+    /* 0x218 */ u32 flags_218;
+    /* 0x21C */ u8 unk_21C[0xB88];
     /* 0xDA4 */ FieldBubbleSubA *unk_DA4;
 } FieldActiveObjState;
 
