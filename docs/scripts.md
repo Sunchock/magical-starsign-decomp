@@ -201,3 +201,28 @@ python scripts/progress.py --cached summary
 | `status [MODULE...]` | Tableau Markdown des chiffres d'avancement (par défaut : tous les modules cibles, hors `main:sdk`). |
 
 *Les « lots estimés » supposent ~50 fonctions par lot (rythme observé en Phase 5.1).*
+
+---
+
+## 8. `scripts/ghidra_query.py` — Requêtes Ghidra compactes (sans bruit MCP)
+
+Interroge directement l'API REST locale du plugin Ghidra (`http://127.0.0.1:8089`, surchargeable via `GHIDRA_URL` ou `--url`) pour les opérations de **lecture** (`decompile`, `disasm`, `mem`) en supprimant `variant_notice`, `variant_candidates`, `revision` et le surcoût JSON du MCP. Les écritures batch (`apply_documentation`, `save_program`) restent assurées par Ghidra MCP.
+
+```powershell
+# Décompiler toutes les fonctions d'une unité (ordre inverse d'adresses par défaut)
+python scripts/ghidra_query.py decompile --unit src/ov000/field_eff_actor
+
+# Décompiler une plage ou une liste d'adresses/symboles (résolution automatique de overlay_NN::)
+python scripts/ghidra_query.py decompile -m ov000 --range 0x021ce77c 0x021ce8bc
+python scripts/ghidra_query.py decompile -m ov000 0x021ce77c,0x021ce808 [--force] [--json]
+
+# Désassemblage compact d'une fonction et lecture d'une constante du literal pool
+python scripts/ghidra_query.py disasm -m ov000 0x021ce77c
+python scripts/ghidra_query.py mem -m ov000 0x021cf86c 4
+```
+
+| Sous-commande | Rôle |
+| :--- | :--- |
+| `decompile` (`dec`) | Pseudo-C brut (ou `--json` compact) pour une liste d'adresses/noms, `--range START END` ou `--unit UNIT` (`--force` pour `/force_decompile`, `--asc` pour l'ordre croissant). |
+| `disasm` (`dis`) | Désassemblage compact `adresse  instruction` via `/disassemble_function`. |
+| `mem` | Octets hex + mots little-endian `u32`/`u16` via `/read_memory` (évite les zéros silencieux sans préfixe `overlay_NN::`). |
