@@ -23,6 +23,7 @@ import bisect
 import json
 import math
 import re
+import struct
 import subprocess
 import sys
 from collections import Counter
@@ -31,6 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "arm9"
+EXTRACT_DIR = ROOT / "extract"
 BUILD_DIR = ROOT / "build"
 REPORT_JSON = BUILD_DIR / "report.json"
 OBJDIFF_CLI = ROOT / "tools" / "objdiff-cli.exe"
@@ -82,6 +84,7 @@ class Function:
     name: str
     addr: int
     size: int
+    mode: str = "arm"
     unit: str | None = None
     pct: float | None = None  # fuzzy match % (None = absent du rapport)
 
@@ -348,6 +351,108 @@ def extract_global_decls(
     return in_headers, src_summary
 
 
+def _read_yaml_base_addr(yaml_path: Path, default: int) -> int:
+    if not yaml_path.exists():
+        return default
+    m = re.search(r"^\s*base_address:\s*(0x[0-9a-fA-F]+|\d+)\b", yaml_path.read_text(encoding="utf-8"), re.M)
+    return int(m.group(1), 0) if m else default
+
+
+def load_module_binary(mod_name: str) -> tuple[int, bytes] | None:
+    """Charge (base_address, octets) depuis extract/ pour le module donné, ou None si absent."""
+    base = "main" if mod_name.startswith("main:") else mod_name
+    if base == "main":
+        bin_path = EXTRACT_DIR / "arm9" / "arm9.bin"
+        if not bin_path.exists():
+            return None
+        return _read_yaml_base_addr(EXTRACT_DIR / "arm9" / "arm9.yaml", 0x02000000), bin_path.read_bytes()
+    if base in ("itcm", "dtcm"):
+        bin_path = EXTRACT_DIR / "arm9" / f"{base}.bin"
+        if not bin_path.exists():
+            return None
+        default = 0x01FF8000 if base == "itcm" else 0x027E0000
+        return _read_yaml_base_addr(EXTRACT_DIR / "arm9" / f"{base}.yaml", default), bin_path.read_bytes()
+    if base.startswith("ov") and base[2:].isdigit():
+        ov_id = int(base[2:])
+        ov_yaml = EXTRACT_DIR / "arm9_overlays" / "overlays.yaml"
+        if not ov_yaml.exists():
+            return None
+        in_entry = False
+        base_addr: int | None = None
+        file_name: str | None = None
+        for line in ov_yaml.read_text(encoding="utf-8").splitlines():
+            m_id = re.match(r"^\s*-\s*id:\s*(\d+)\s*$", line)
+            if m_id:
+                if in_entry:
+                    break
+                in_entry = int(m_id.group(1)) == ov_id
+                continue
+            if not in_entry:
+                continue
+            m_base = re.match(r"^\s*base_address:\s*(0x[0-9a-fA-F]+|\d+)\s*$", line)
+            if m_base:
+                base_addr = int(m_base.group(1), 0)
+            m_file = re.match(r"^\s*file_name:\s*(\S+)\s*$", line)
+            if m_file:
+                file_name = m_file.group(1)
+        if base_addr is None or not file_name:
+            return None
+        bin_path = EXTRACT_DIR / "arm9_overlays" / file_name
+        if not bin_path.exists():
+            return None
+        return base_addr, bin_path.read_bytes()
+    return None
+
+
+def extract_pool_constants(
+    fn: Function,
+    base_addr: int,
+    binary: bytes,
+    reloc_load_addrs: set[int],
+) -> list[tuple[int, int]]:
+    """Extrait les constantes u32 non relogées des literal pools (LDR PC-relative) de fn."""
+    if fn.addr < base_addr or fn.addr + fn.size > base_addr + len(binary):
+        return []
+    fn_relocs = {a for a in reloc_load_addrs if fn.addr <= a < fn.addr + fn.size}
+    pool_data = set(fn_relocs)
+    consts: dict[int, int] = {}
+
+    if fn.mode == "thumb":
+        for a in fn_relocs:
+            pool_data.add(a + 2)
+        for addr in range(fn.addr, fn.addr + fn.size - 1, 2):
+            if addr in pool_data:
+                continue
+            insn = struct.unpack_from("<H", binary, addr - base_addr)[0]
+            if (insn & 0xF800) == 0x4800:
+                target = ((addr + 4) & ~3) + ((insn & 0xFF) << 2)
+                if fn.addr <= target <= fn.addr + fn.size - 4:
+                    pool_data.add(target)
+                    pool_data.add(target + 2)
+                    if target not in reloc_load_addrs:
+                        consts[target] = struct.unpack_from("<I", binary, target - base_addr)[0]
+    else:
+        for addr in range(fn.addr, fn.addr + fn.size - 3, 4):
+            if addr in pool_data:
+                continue
+            insn = struct.unpack_from("<I", binary, addr - base_addr)[0]
+            if (insn >> 28) == 0xF:
+                continue
+            if (insn & 0x0F7F0000) == 0x051F0000:
+                imm = insn & 0xFFF
+                target = (addr + 8 + imm) if (insn & 0x00800000) else (addr + 8 - imm)
+                if fn.addr <= target <= fn.addr + fn.size - 4 and (target % 4) == 0:
+                    pool_data.add(target)
+                    if target not in reloc_load_addrs:
+                        consts[target] = struct.unpack_from("<I", binary, target - base_addr)[0]
+
+    return sorted(consts.items())
+
+
+def _format_pool_const(val: int) -> str:
+    return f"0x{val:08x}" if val >= 0x01000000 else f"0x{val:x}"
+
+
 def build_cluster_context(
     mod_name: str,
     fns: list[Function],
@@ -357,6 +462,7 @@ def build_cluster_context(
     include_protos: bool = True,
     include_globals: bool = True,
     source_cache: tuple[list[tuple[str, str]], list[tuple[str, str]]] | None = None,
+    module_binary: tuple[int, bytes] | None = None,
 ) -> dict:
     base_mod = "main" if mod_name.startswith("main:") else mod_name
     reloc_addrs = [r.from_addr for r in relocs]
@@ -373,6 +479,7 @@ def build_cluster_context(
         calls: list[str] = []
         seen_f_calls: set[str] = set()
         pool: list[dict[str, str]] = []
+        reloc_load_addrs: set[int] = set()
 
         for r in relocs[lo:hi]:
             if r.kind in ("arm_call", "arm_call_thumb", "arm_branch"):
@@ -386,6 +493,7 @@ def build_cluster_context(
                     seen_called.add(tname)
                     called_fns.append(tname)
             elif r.kind == "load":
+                reloc_load_addrs.add(r.from_addr)
                 tname, tkind = resolve_reloc_symbol(r, base_mod, by_addr, sized_index)
                 pool.append({
                     "from": f"0x{r.from_addr:08x}",
@@ -400,6 +508,15 @@ def build_cluster_context(
                 elif tkind in ("data", "bss") and base_sym not in seen_globals:
                     seen_globals.add(base_sym)
                     ref_globals.append(base_sym)
+
+        if module_binary is not None:
+            for caddr, cval in extract_pool_constants(f, module_binary[0], module_binary[1], reloc_load_addrs):
+                pool.append({
+                    "from": f"0x{caddr:08x}",
+                    "target": _format_pool_const(cval),
+                    "kind": "const",
+                })
+            pool.sort(key=lambda p: int(p["from"], 16))
 
         fn_entries.append({
             "addr": f"0x{f.addr:08x}",
@@ -441,7 +558,9 @@ def format_cluster_context(ctx: dict) -> str:
             lines.append(f"  calls: {', '.join(fn['calls'])}")
         if fn["pool"]:
             items = [
-                f"{p['from'][2:]}->{p['target']}" + (" (fn)" if p["kind"] == "function" else "")
+                f"{p['from'][2:]}={p['target']}"
+                if p["kind"] == "const"
+                else f"{p['from'][2:]}->{p['target']}" + (" (fn)" if p["kind"] == "function" else "")
                 for p in fn["pool"]
             ]
             lines.append(f"  pool: {', '.join(items)}")
@@ -499,7 +618,7 @@ def parse_symbols(path: Path, text_range: tuple[int, int] | None) -> list[Functi
         addr = int(m.group(4), 16)
         if text_range and not (text_range[0] <= addr < text_range[1]):
             continue
-        fns.append(Function(m.group(1), addr, int(m.group(3), 16)))
+        fns.append(Function(m.group(1), addr, int(m.group(3), 16), mode=m.group(2)))
     fns.sort(key=lambda f: f.addr)
     return fns
 
@@ -752,8 +871,17 @@ def cmd_plan(args) -> None:
         relocs = load_relocs(mod_dir)
         by_addr, sized_index = load_all_symbols()
         source_cache = load_c_sources_cache()
+        module_binary = load_module_binary(mod.name)
         contexts = [
-            build_cluster_context(mod.name, cl, relocs, by_addr, sized_index, source_cache=source_cache)
+            build_cluster_context(
+                mod.name,
+                cl,
+                relocs,
+                by_addr,
+                sized_index,
+                source_cache=source_cache,
+                module_binary=module_binary,
+            )
             for cl in selected
         ]
 
@@ -847,6 +975,7 @@ def cmd_context(args) -> None:
     _, mod_dir = resolve_module_dir(mod.name)
     relocs = load_relocs(mod_dir)
     by_addr, sized_index = load_all_symbols()
+    module_binary = load_module_binary(mod.name)
     ctx = build_cluster_context(
         mod.name,
         selected,
@@ -855,6 +984,7 @@ def cmd_context(args) -> None:
         sized_index,
         include_protos=not args.no_prototypes,
         include_globals=not args.no_globals,
+        module_binary=module_binary,
     )
     if args.json:
         print(json.dumps(ctx, indent=2, ensure_ascii=False))

@@ -196,7 +196,7 @@ python scripts/progress.py --cached summary
 | `summary [MODULE...]` | Tableau d'avancement (modules : `itcm`, `dtcm`, `ov000`–`ov012`, `main:game`, `main:middleware`, `main:sdk`, `main`). |
 | `gaps MODULE` | Plages contiguës de fonctions sans unité `src/` (point de départ pour choisir le prochain lot). |
 | `plan MODULE` | Découpe automatiquement un lot en grappes contiguës prêtes pour sous-agents (`--from`, `--fns`, `--max-bytes`, `--delinks`, `--context`, `--json`). |
-| `context MODULE START [END]` | Pré-résout depuis `relocs.txt`/`symbols.txt` les literal pools (`pool_addr -> symbole`), les appels + prototypes (`include/`/`src/`) et les globales (`--no-prototypes`, `--no-globals`, `--json`). |
+| `context MODULE START [END]` | Pré-résout depuis `relocs.txt`/`symbols.txt`/`extract/` les literal pools (`pool_addr->symbole` et constantes brutes `pool_addr=0xVALEUR`), les appels + prototypes (`include/`/`src/`) et les globales (`--no-prototypes`, `--no-globals`, `--json`). |
 | `wip MODULE [--below PCT]` | Fonctions écrites en C sous le seuil de matching, groupées par unité (cibles de la Phase 6). |
 | `status [MODULE...]` | Tableau Markdown des chiffres d'avancement (par défaut : tous les modules cibles, hors `main:sdk`). |
 
