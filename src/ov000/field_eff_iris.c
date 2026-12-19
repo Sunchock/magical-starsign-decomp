@@ -33,8 +33,8 @@ extern u8 data_ov000_022ce668[];
 
 u32 HW_Sqrt(u32 val);
 void func_ov000_0219736c(s32 arg0);
-void func_ov000_021e4ba4(s32 arg0, u16 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5, void *arg6);
-void func_ov000_021e4b30(s32 arg0, u16 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5, void *arg6);
+void FieldPalAnim_AllocMain(s32 arg0, u16 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5, void *arg6);
+void FieldPalAnim_AllocSub(s32 arg0, u16 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5, void *arg6);
 FieldActor *func_ov000_021e7fe8(u16 idx);
 FieldActor *func_ov000_021e80b4(u16 idx);
 
@@ -61,12 +61,12 @@ void FieldEff_PalFlash_Actors(void *arg0, FieldEffectWork *work) {
         return;
     }
 
-    func_ov000_021e4ba4(2, actorA->unk_70 + 1, 8, 1, 0xF, 3, data_ov000_0227b978);
-    func_ov000_021e4ba4(2, actorA->unk_70 + 2, 8, 1, 0xF, 3, data_ov000_0227b9d8);
-    func_ov000_021e4ba4(2, actorA->unk_70 + 3, 8, 1, 0xF, 3, data_ov000_0227ba38);
-    func_ov000_021e4b30(2, actorB->unk_70 + 1, 8, 1, 0xF, 3, data_ov000_022ce5a8);
-    func_ov000_021e4b30(2, actorB->unk_70 + 2, 8, 1, 0xF, 3, data_ov000_022ce608);
-    func_ov000_021e4b30(2, actorB->unk_70 + 3, 8, 1, 0xF, 3, data_ov000_022ce668);
+    FieldPalAnim_AllocMain(2, actorA->unk_70 + 1, 8, 1, 0xF, 3, data_ov000_0227b978);
+    FieldPalAnim_AllocMain(2, actorA->unk_70 + 2, 8, 1, 0xF, 3, data_ov000_0227b9d8);
+    FieldPalAnim_AllocMain(2, actorA->unk_70 + 3, 8, 1, 0xF, 3, data_ov000_0227ba38);
+    FieldPalAnim_AllocSub(2, actorB->unk_70 + 1, 8, 1, 0xF, 3, data_ov000_022ce5a8);
+    FieldPalAnim_AllocSub(2, actorB->unk_70 + 2, 8, 1, 0xF, 3, data_ov000_022ce608);
+    FieldPalAnim_AllocSub(2, actorB->unk_70 + 3, 8, 1, 0xF, 3, data_ov000_022ce668);
     work->flags.bits.active = 0;
 }
 

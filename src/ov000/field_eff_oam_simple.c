@@ -51,8 +51,8 @@ void *func_02004d74(void *hdr);
 void FieldEffOam_GetDimensions(const CellOamEntry *entry, u16 *outSize);
 CellData *FieldEffAnim_GetFrameCell(u16 animId, u16 frame, s32 mode);
 s32 FieldEff_DrawAffineOamCellMain(CellData *cell, u16 animId, u16 frame, s16 arg3, s32 arg4, s32 arg5, s32 arg6);
-void func_ov000_021e55f8(u16 param_0, s32 param_1);
-void func_ov000_021e55a4(u16 param_0, s32 param_1);
+void FieldOam_PushMainSortEntry(u16 param_0, s32 param_1);
+void FieldOam_PushSubSortEntry(u16 param_0, s32 param_1);
 
 CellData *FieldEff_SampleAnimSeq4Cell(AnimSlotWork *slot, u16 animId, u16 frameTime, s32 mode);
 s32 FieldEff_DrawSubOamSimple(u16 animId, u16 frame, u16 param_2, s32 prio, s16 x, s16 y, u16 mode, s32 wrapX8);
@@ -166,7 +166,7 @@ s32 FieldEff_DrawMainOamSimpleEx(u16 animId, u16 frame, u16 param_2, s32 prio, s
             oam->attr1 = ((cellX + x) & 0x1FF) | (entry->attr1.attr1Hi << 9);
             attr2 = (prio << 10) | (entry->attr2.bits.tile + 0x200);
             oam->attr2 = attr2 | ((entry->attr2.bits.pal + 0xC) << 12);
-            func_ov000_021e55f8(param_2, prio);
+            FieldOam_PushMainSortEntry(param_2, prio);
         }
     }
 
@@ -212,7 +212,7 @@ s32 FieldEff_DrawMainOamSimple(u16 animId, u16 frame, u16 param_2, s32 prio, s16
             oam->attr1 = ((cellX + x) & 0x1FF) | (entry->attr1.attr1Hi << 9);
             attr2 = (prio << 10) | (entry->attr2.bits.tile + 0x200);
             oam->attr2 = attr2 | ((entry->attr2.bits.pal + 0xC) << 12);
-            func_ov000_021e55f8(param_2, prio);
+            FieldOam_PushMainSortEntry(param_2, prio);
         }
         entry++;
     }
@@ -256,7 +256,7 @@ s32 FieldEff_DrawSubOamSimple(u16 animId, u16 frame, u16 param_2, s32 prio, s16 
             oam->attr1 = ((cellX + x) & 0x1FF) | (entry->attr1.attr1Hi << 9);
             attr2 = (prio << 10) | (entry->attr2.bits.tile + 0x200);
             oam->attr2 = attr2 | ((entry->attr2.bits.pal + 0xC) << 12);
-            func_ov000_021e55a4(param_2, 0);
+            FieldOam_PushSubSortEntry(param_2, 0);
             entry++;
         }
     }

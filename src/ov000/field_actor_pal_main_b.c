@@ -80,7 +80,7 @@ void FieldActor_LoadSubOamGfx(FieldActor *actor);
 void FieldActor_LoadSubPalette(Ov000ActorInfo *info, FieldActor *actor);
 s32 FieldActorPal_TryShareMain(FieldActor *actor);
 void FieldActorPal_LoadMain(FieldActor *actor, u16 palSlot, u16 count, s32 param3, s32 param4);
-void func_ov000_021e4c18(void *work);
+void FieldPalAnim_ClearSlots(void *work);
 Ov000ActorInfo *func_ov000_021e797c(u16 index);
 s32 func_ov000_021e79f4(u16 index, s32 slot);
 u32 func_ov000_021e7a4c(u16 index, s32 slot);
@@ -122,7 +122,7 @@ void FieldActor_RebuildAllMainGfx(void)
         i++;
     } while (i < 2);
 
-    func_ov000_021e4c18(data_ov000_022ce728);
+    FieldPalAnim_ClearSlots(data_ov000_022ce728);
 
     tileIdx = *(u16 *)(data_02185460 + 0xF6);
     vramDst = *(u8 **)(g_GameFrameState + 0xEF0);

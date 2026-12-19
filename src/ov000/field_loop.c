@@ -59,11 +59,11 @@ extern void Field_SetupPartyWarpExit(void);
 extern void Field_StartWarpWalkOut(void);
 extern void FieldEff_UpdateAllSystems(void);
 extern s32 FieldParty_FindMemberSlot(s32 arg0);
-extern void func_ov000_021e4710(void);
-extern void func_ov000_021e47e4(void);
-extern void func_ov000_021e4e74(void);
-extern void func_ov000_021e5084(void);
-extern void func_ov000_021e52b0(void);
+extern void FieldOam_RenderSub(void);
+extern void FieldOam_RenderMain(void);
+extern void FieldOam_CommitSubSlots(void);
+extern void FieldOam_CommitMainSlots(void);
+extern void FieldOam_ResetCounts(void);
 extern void func_ov000_021edca4(PadState *pad, TouchState *touch);
 extern void func_ov000_021ee504(void);
 extern void func_ov000_021ef4c0(void);
@@ -353,7 +353,7 @@ void Field_DispatchInput(PadState *pad, TouchState *touch) {
 void func_ov000_021965b4(void) {
     g_FieldGfxState.flags_00.bits.bit6 = 0;
     g_FieldDialogRenderState.unk_7A = 0;
-    func_ov000_021e52b0();
+    FieldOam_ResetCounts();
 }
 
 void Field_UpdateSubsystems(void) {
@@ -362,16 +362,16 @@ void Field_UpdateSubsystems(void) {
     }
     func_ov000_021ac710();
     func_ov000_021ac5d0();
-    func_ov000_021e47e4();
-    func_ov000_021e4710();
+    FieldOam_RenderMain();
+    FieldOam_RenderSub();
     func_ov000_021ee504();
     func_ov000_021f2c08();
     func_ov000_021ef4c0();
     FieldEff_UpdateAllSystems();
     func_ov000_021a02dc();
     func_ov000_021a020c();
-    func_ov000_021e5084();
-    func_ov000_021e4e74();
+    FieldOam_CommitMainSlots();
+    FieldOam_CommitSubSlots();
 }
 
 void Field_RequestExit(s32 reason) {

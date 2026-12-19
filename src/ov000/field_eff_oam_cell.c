@@ -11,10 +11,10 @@
 
 
 void FieldEffOam_GetDimensions(const FieldCellOam *attr, u16 *outSize);
-void func_ov000_021e55f8(s32 sortKey, u16 priority);
-void func_ov000_021e5514(s32 scaleX, s32 scaleY, s32 rotation, s32 doubleSize, u16 count);
-void func_ov000_021e55a4(s32 sortKey, u16 priority);
-void func_ov000_021e5484(s32 scaleX, s32 scaleY, s32 rotation, s32 doubleSize, u16 count);
+void FieldOam_PushMainSortEntry(s32 sortKey, u16 priority);
+void FieldOam_SetMainAffineRange(s32 scaleX, s32 scaleY, s32 rotation, s32 doubleSize, u16 count);
+void FieldOam_PushSubSortEntry(s32 sortKey, u16 priority);
+void FieldOam_SetSubAffineRange(s32 scaleX, s32 scaleY, s32 rotation, s32 doubleSize, u16 count);
 
 s32 FieldEff_DrawAffineOamCellSub(const FieldCellData *cell, u16 animId, u16 frame, s16 sortKey, u16 priority, s16 x, s16 y);
 
@@ -98,7 +98,7 @@ s32 FieldEff_DrawAffineOamCellMain(const FieldCellData *cell, u16 animId, u16 fr
                 oam->attr0 = (entry->attr0Hi << 8) | (screenY & 0xFF);
                 oam->attr1 = (entry->attr1Hi << 9) | ((objX + baseX) & 0x1FF);
                 oam->attr2 = (entry->tile + 0x200) | prioShift | ((entry->pal + 0xC) << 12);
-                func_ov000_021e55f8(sortKey, priority);
+                FieldOam_PushMainSortEntry(sortKey, priority);
                 drawnCount++;
             }
             i++;
@@ -107,7 +107,7 @@ s32 FieldEff_DrawAffineOamCellMain(const FieldCellData *cell, u16 animId, u16 fr
     }
 
     if (isAffine && drawnCount != 0) {
-        func_ov000_021e5514(frameData->scaleX, frameData->scaleY, frameData->rotation, 1, drawnCount);
+        FieldOam_SetMainAffineRange(frameData->scaleX, frameData->scaleY, frameData->rotation, 1, drawnCount);
     }
 
     if (g_FieldOverlayFlagB.flags_32.bit1) {
@@ -197,7 +197,7 @@ s32 FieldEff_DrawAffineOamCellSub(const FieldCellData *cell, u16 animId, u16 fra
                 oam->attr0 = (entry->attr0Hi << 8) | (screenY & 0xFF);
                 oam->attr1 = (entry->attr1Hi << 9) | ((objX + baseX) & 0x1FF);
                 oam->attr2 = (entry->tile + 0x200) | prioShift | ((entry->pal + 0xC) << 12);
-                func_ov000_021e55a4(sortKey, priority);
+                FieldOam_PushSubSortEntry(sortKey, priority);
                 drawnCount++;
             }
             i++;
@@ -206,7 +206,7 @@ s32 FieldEff_DrawAffineOamCellSub(const FieldCellData *cell, u16 animId, u16 fra
     }
 
     if (isAffine && drawnCount != 0) {
-        func_ov000_021e5484(frameData->scaleX, frameData->scaleY, frameData->rotation, 1, drawnCount);
+        FieldOam_SetSubAffineRange(frameData->scaleX, frameData->scaleY, frameData->rotation, 1, drawnCount);
     }
 
     return 0;

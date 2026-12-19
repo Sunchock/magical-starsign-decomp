@@ -322,3 +322,34 @@ src/ov000/field_actor_pal_main_b.c:
 
 src/ov000/field_actor_rebuild.c:
     .text       start:0x021e0ec8 end:0x021e130c
+
+src/ov000/field_actor_cam_check.c:
+    .text       start:0x021e130c end:0x021e17ac
+    complete
+
+src/ov000/field_actor_oam_a.c:
+    .text       start:0x021e17ac end:0x021e2018
+
+src/ov000/field_actor_oam_b.c:
+    .text       start:0x021e2018 end:0x021e27f0
+
+src/ov000/field_actor_oam_c.c:
+    .text       start:0x021e27f0 end:0x021e30d4
+
+src/ov000/field_actor_oam_d.c:
+    .text       start:0x021e30d4 end:0x021e39b4
+
+src/ov000/field_actor_oam_render.c:
+    .text       start:0x021e39b4 end:0x021e4220
+
+src/ov000/field_actor_oam_loop.c:
+    .text       start:0x021e4220 end:0x021e49ec
+
+src/ov000/field_actor_pal_anim.c:
+    .text       start:0x021e49ec end:0x021e4df4
+
+src/ov000/field_oam_affine.c:
+    .text       start:0x021e4df4 end:0x021e5484
+
+src/ov000/field_oam_flush.c:
+    .text       start:0x021e5484 end:0x021e564c

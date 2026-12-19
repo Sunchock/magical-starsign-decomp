@@ -11,10 +11,10 @@
 
 FieldCellData *FieldEffAnim_GetFrameCell(u16 animId, u16 frame, u16 unk2);
 void FieldEffOam_GetDimensions(const FieldCellOam *oam, FieldOamSize *sizeOut);
-void func_ov000_021e55f8(s16 unk0, u16 unk1);
-void func_ov000_021e5514(s32 scaleX, s32 scaleY, s32 rot, s32 unk3, u16 count);
-void func_ov000_021e55a4(s16 unk0, u16 unk1);
-void func_ov000_021e5484(s32 scaleX, s32 scaleY, s32 rot, s32 unk3, u16 count);
+void FieldOam_PushMainSortEntry(s16 unk0, u16 unk1);
+void FieldOam_SetMainAffineRange(s32 scaleX, s32 scaleY, s32 rot, s32 unk3, u16 count);
+void FieldOam_PushSubSortEntry(s16 unk0, u16 unk1);
+void FieldOam_SetSubAffineRange(s32 scaleX, s32 scaleY, s32 rot, s32 unk3, u16 count);
 
 s32 FieldEff_DrawAffineOamAnimSub(u16 animId, u16 frame, s16 unk2, u16 unk3, s16 x, s16 y, u16 unk6);
 
@@ -92,7 +92,7 @@ s32 FieldEff_DrawAffineOamAnimMain(u16 animId, u16 frame, s16 unk2, u16 unk3, s1
                 dst->attr0 = ((u16)oam->attr0Hi << 8) | (screenY & 0xFF);
                 dst->attr1 = ((u16)oam->attr1Hi << 9) | ((oamX + baseX) & 0x1FF);
                 dst->attr2 = ((oam->tile + 0x200) | palBits) | ((oam->pal + 0xC) << 12);
-                func_ov000_021e55f8(unk2, unk3);
+                FieldOam_PushMainSortEntry(unk2, unk3);
                 drawnCount++;
             }
             i++;
@@ -101,7 +101,7 @@ s32 FieldEff_DrawAffineOamAnimMain(u16 animId, u16 frame, s16 unk2, u16 unk3, s1
     }
 
     if (drawnCount != 0) {
-        func_ov000_021e5514(animFrame->scaleX, animFrame->scaleY, animFrame->rotation, 1, drawnCount);
+        FieldOam_SetMainAffineRange(animFrame->scaleX, animFrame->scaleY, animFrame->rotation, 1, drawnCount);
     }
 
     if (g_FieldOverlayFlagB.flags_32.bit1) {
@@ -185,7 +185,7 @@ s32 FieldEff_DrawAffineOamAnimSub(u16 animId, u16 frame, s16 unk2, u16 unk3, s16
                 dst->attr0 = ((u16)oam->attr0Hi << 8) | (screenY & 0xFF);
                 dst->attr1 = ((u16)oam->attr1Hi << 9) | ((oamX + baseX) & 0x1FF);
                 dst->attr2 = ((oam->tile + 0x200) | palBits) | ((oam->pal + 0xC) << 12);
-                func_ov000_021e55a4(unk2, unk3);
+                FieldOam_PushSubSortEntry(unk2, unk3);
                 drawnCount++;
             }
             i++;
@@ -194,7 +194,7 @@ s32 FieldEff_DrawAffineOamAnimSub(u16 animId, u16 frame, s16 unk2, u16 unk3, s16
     }
 
     if (drawnCount != 0) {
-        func_ov000_021e5484(animFrame->scaleX, animFrame->scaleY, animFrame->rotation, 1, drawnCount);
+        FieldOam_SetSubAffineRange(animFrame->scaleX, animFrame->scaleY, animFrame->rotation, 1, drawnCount);
     }
 
     return 0;
