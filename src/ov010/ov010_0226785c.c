@@ -7,7 +7,7 @@ extern void Ov010_UnpackWindowState(void *src);
 extern void Ov010_UnpackActorStates(void *src);
 extern void Ov010_UnpackStub(void *src);
 
-extern u8 data_02184660[];
+extern u8 g_GameFrameState[];
 extern u8 g_FieldGfxState[];
 extern u8 data_02153664[];
 
@@ -15,7 +15,7 @@ void Ov010_UnpackSnapshot(u16 *src) {
     if (src[0] != 1) {
         return;
     }
-    *(u32 *)(data_02184660 + 0xEFC) = *(u32 *)(src + 2);
+    *(u32 *)(g_GameFrameState + 0xEFC) = *(u32 *)(src + 2);
     Mem_Copy(src + 0xC, g_FieldGfxState, 4);
     Mem_Copy(src + 0x14, data_02153664, 2);
     Ov010_UnpackFieldObjects(src + 0x1C);

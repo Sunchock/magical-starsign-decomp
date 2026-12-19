@@ -245,7 +245,8 @@ typedef struct FieldActiveObjState {
 extern FieldDialogueState g_FieldDialogueState;
 extern FieldDialogRenderState g_FieldDialogRenderState;
 extern FieldDialogMiscState g_FieldDialogMiscState;
-extern FieldActiveObjState data_02183660;
+extern FieldActiveObjState g_FieldActiveObjState;
+extern const u16 *g_DialogTokenPtr;
 
 #ifdef __cplusplus
 }

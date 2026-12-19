@@ -19,7 +19,9 @@ typedef struct FieldActorSub {
 typedef struct FieldActor {
     /* 0x00 */ s16 x;
     /* 0x02 */ s16 y;
-    /* 0x04 */ u8 unk_04[0x18];
+    /* 0x04 */ s16 subX;
+    /* 0x06 */ s16 subY;
+    /* 0x08 */ u8 unk_08[0x14];
     /* 0x1C */ u16 width;
     /* 0x1E */ u16 height;
     /* 0x20 */ u8 unk_20[0x18];
@@ -59,7 +61,7 @@ typedef struct FieldActor {
     /* 0x94 */ u16 unk_94;
     /* 0x96 */ s16 unk_96;
     /* 0x98 */ s16 unk_98;
-    /* 0x9A */ u16 unk_9A;
+    /* 0x9A */ s16 unk_9A;
     /* 0x9C */ u8 unk_9C[0x04];
     /* 0xA0 */ u16 unk_A0;
     /* 0xA2 */ u8 unk_A2[0x06];
@@ -71,7 +73,9 @@ typedef struct FieldActor {
         u32 bits6_9 : 4;
         u32 bit10 : 1;
         u32 bit11 : 1;
-        u32 bits12_23 : 12;
+        u32 bits12_17 : 6;
+        u32 bit18 : 1;
+        u32 bits19_23 : 5;
         u32 bit24 : 1;
         u32 bits25_27 : 3;
         u32 bits28_29 : 2;

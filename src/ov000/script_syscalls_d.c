@@ -8,11 +8,6 @@
 #include "script.h"
 #include "game_state.h"
 
-typedef struct Ov000CamPos {
-    s16 x;
-    s16 y;
-} Ov000CamPos;
-
 typedef struct Ov000ActorCam {
     /* 0x00 */ u8 unk_00[0x64];
     /* 0x64 */ u16 unk_64;
@@ -20,8 +15,8 @@ typedef struct Ov000ActorCam {
 
 extern vu16 g_FieldHdmaWork[];
 
-extern void MapLayerBankB_GetActiveScrollPos(Ov000CamPos *outPos);
-extern void MapLayerBankA_GetActiveScrollPos(Ov000CamPos *outPos);
+extern void MapLayerBankB_GetActiveScrollPos(Vec2s *outPos);
+extern void MapLayerBankA_GetActiveScrollPos(Vec2s *outPos);
 extern void MapLayerBankB_DisableAutoScroll(void);
 extern void MapLayerBankA_DisableAutoScroll(void);
 extern void MapLayerBankB_EnableAutoScroll(s16 arg0, u16 arg1, u16 arg2, u16 arg3);
@@ -29,7 +24,7 @@ extern void MapLayerBankA_EnableAutoScroll(s16 arg0, u16 arg1, u16 arg2, u16 arg
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void Field_EventSetSubPalFade(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
 extern void Field_EventSetMainPalFade(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
-extern void FieldParticle_SpawnEmitter(u16 arg0, u16 arg1, Ov000CamPos *pos);
+extern void FieldParticle_SpawnEmitter(u16 arg0, u16 arg1, Vec2s *pos);
 extern void FieldEff_LoadPack(u16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern void func_ov000_021d7ca4(u16 arg0);
 extern void func_ov000_021d7d28(u16 arg0);
@@ -114,7 +109,7 @@ s32 func_ov000_021be7b4(void) {
 }
 
 s32 ScriptSys_SetCameraOffset(s32 *args) {
-    Ov000CamPos pos;
+    Vec2s pos;
     s16 arg1 = func_ov000_021bbe8c(args, 1);
     s16 arg0 = func_ov000_021bbe8c(args, 0);
 
@@ -360,8 +355,8 @@ s32 func_ov000_021bde74(s32 *args) {
 }
 
 s32 func_ov000_021bddc4(s32 *args) {
-    Ov000CamPos pos;
-    Ov000CamPos camPos;
+    Vec2s pos;
+    Vec2s camPos;
     u16 arg3;
     u16 arg0;
 

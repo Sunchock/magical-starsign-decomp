@@ -73,7 +73,7 @@ s32 func_ov000_021c3d10(s32 *args) {
     func_ov000_021b5da0(warpId, &entry);
 
     if (g_FieldGfxState.flags_00.bits.bits26_27 == 1) {
-        if (data_02183660.unk_C6 != func_ov000_021f2e18(entry.mapId)) {
+        if (g_FieldActiveObjState.unk_C6 != func_ov000_021f2e18(entry.mapId)) {
             return ScriptSys_WarpById(args);
         }
     }

@@ -25,7 +25,7 @@ typedef struct Ov000Unk2225B60 {
 extern vu16 g_FieldHdmaWork[];
 extern PadState g_FieldPadState;
 extern TouchState g_FieldTouchState;
-extern Ov000Unk220B960 data_ov000_0220b960;
+extern Ov000Unk220B960 g_FieldDialogQueue;
 extern Ov000Unk2225B60 data_ov000_02225b60;
 extern u8 data_ov000_022e1544[];
 
@@ -242,7 +242,7 @@ void Field_FadeOutToWhiteAndClear(void) {
     g_FieldGfxState.flags_00.bits.mode = 2;
     g_FieldCtrlState.flags_12C.bits.bit2 = 1;
     g_FieldDialogMiscState.flags_F8.bits.bit4 = 1;
-    for (i = 0; i < data_ov000_0220b960.unk_60; i++) {
+    for (i = 0; i < g_FieldDialogQueue.unk_60; i++) {
         Field_UpdateFrame();
         func_020029c8();
         func_ov000_02199abc();

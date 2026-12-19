@@ -25,9 +25,9 @@ typedef struct MapEventEntry {
 
 extern u16 data_02072f20[];
 extern u8 data_021822c4[];
-extern u8 data_ov000_02209b60[];
+extern u8 g_FieldMapAreaCtrl[];
 extern u8 data_ov000_02225b60[];
-extern u8 data_ov000_0220ad60[];
+extern u8 g_FieldDialogCtrl[];
 extern u8 data_ov000_0220ba4c[];
 extern u8 data_ov000_021f7ba4[];
 extern u8 g_FieldHdmaWork[];
@@ -73,11 +73,11 @@ void Field_StartBattle(s32 param_1, s16 param_2) {
             data_02072f20[1] = 0x700;
             data_02072f20[2] = 0xe;
         }
-        unk3e = *(u16 *)(data_ov000_02209b60 + 0x3e);
+        unk3e = *(u16 *)(g_FieldMapAreaCtrl + 0x3e);
         if (unk3e != 0) {
             g_Encounter.groupId = unk3e - 1;
         }
-        unk40 = *(u16 *)(data_ov000_02209b60 + 0x40);
+        unk40 = *(u16 *)(g_FieldMapAreaCtrl + 0x40);
         if (unk40 != 0) {
             g_Encounter.subIdx = unk40 - 1;
         }
@@ -194,7 +194,7 @@ void func_ov000_021cdc48(void) {
     switch (g_FieldDialogueState.unk_22) {
     case 0:
         if (g_FieldDialogueState.flags_30.bits.bit12 != 0) {
-            s16 v = *(s16 *)(data_ov000_0220ad60 + 0xf2);
+            s16 v = *(s16 *)(g_FieldDialogCtrl + 0xf2);
             rect.x = 0;
             rect.y = v * 16 + 0x78;
             rect.w = 0x100;

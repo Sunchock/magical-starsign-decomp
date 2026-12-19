@@ -8,13 +8,8 @@
 #include "field_core.h"
 #include "field_map.h"
 
-extern u8 data_ov000_02282b60[];
-extern FieldOamSlot data_ov000_0222ff9c[];
-extern u8 data_ov000_022d5760[];
-extern FieldOamSlot data_ov000_02282bcc[];
 
 FieldCellData *FieldEffAnim_GetFrameCell(u16 animId, u16 frame, u16 unk2);
-FieldSpriteAnimFrame *FieldEffAnim_GetFrame(u16 animId, u16 frame);
 void FieldEffOam_GetDimensions(const FieldCellOam *oam, FieldOamSize *sizeOut);
 void func_ov000_021e55f8(s16 unk0, u16 unk1);
 void func_ov000_021e5514(s32 scaleX, s32 scaleY, s32 rot, s32 unk3, u16 count);
@@ -59,10 +54,10 @@ s32 FieldEff_DrawAffineOamAnimMain(u16 animId, u16 frame, s16 unk2, u16 unk3, s1
             s32 scaledH;
             s32 screenY;
 
-            if (*(u16 *)(data_ov000_02282b60 + 0x64) >= 0x80) {
+            if (*(u16 *)(g_FieldMainOamWork + 0x64) >= 0x80) {
                 break;
             }
-            dst = &data_ov000_0222ff9c[*(u16 *)(data_ov000_02282b60 + 0x64)];
+            dst = &g_FieldMainOamSlots[*(u16 *)(g_FieldMainOamWork + 0x64)];
             FieldEffOam_GetDimensions(oam, &size);
 
             baseX = x32 - (size.w >> 1);
@@ -152,10 +147,10 @@ s32 FieldEff_DrawAffineOamAnimSub(u16 animId, u16 frame, s16 unk2, u16 unk3, s16
             s32 scaledH;
             s32 screenY;
 
-            if (*(u16 *)(data_ov000_022d5760 + 0x94) >= 0x80) {
+            if (*(u16 *)(g_FieldSubOamWork + 0x94) >= 0x80) {
                 break;
             }
-            dst = &data_ov000_02282bcc[*(u16 *)(data_ov000_022d5760 + 0x94)];
+            dst = &g_FieldSubOamSlots[*(u16 *)(g_FieldSubOamWork + 0x94)];
             FieldEffOam_GetDimensions(oam, &size);
 
             baseX = x32 - (size.w >> 1);

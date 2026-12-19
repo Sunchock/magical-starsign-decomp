@@ -53,7 +53,7 @@ s32 func_ov000_021c25a4(s32 *args) {
     u16 arg0 = func_ov000_021bbe8c(args, 0);
 
     if (g_FieldGfxState.flags_00.bits.bits26_27 == 1) {
-        if (data_02183660.unk_C6 != func_ov000_021f2e18(arg0)) {
+        if (g_FieldActiveObjState.unk_C6 != func_ov000_021f2e18(arg0)) {
             func_ov000_021bbe98(1);
             return 0;
         }

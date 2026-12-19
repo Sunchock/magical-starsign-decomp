@@ -32,7 +32,6 @@ extern Ov000Unk217D732Entry g_BgLayerBankAFlags[];
 extern Ov000Unk217D732Entry g_BgLayerBankBFlags[];
 extern Ov000Unk2183760 data_02183760;
 extern u8 g_FieldSubPalBackup[];
-extern u8 data_ov000_02204f44[];
 extern u8 g_FieldSubPalWork[];
 extern s32 data_ov000_022e1554[];
 
@@ -258,7 +257,7 @@ s32 func_ov000_021c4498(s32 *args) {
         } else if (((ScriptVMContextBits *)&g_ScriptVM)->state == 1) {
             if (savedBits26_27 != 3) {
                 Mem_Zero(g_FieldSubPalWork, 0x400);
-                func_020028f0(data_ov000_02204f44);
+                func_020028f0(g_FieldSubBgWork);
             }
         }
         break;
@@ -368,7 +367,7 @@ s32 func_ov000_021c3f38(s32 *args) {
     dir = func_ov000_021bbe8c(args, 0);
 
     if (g_FieldGfxState.flags_00.bits.bits26_27 == 1) {
-        if (data_02183660.unk_C6 != func_ov000_021f2e18(mapId)) {
+        if (g_FieldActiveObjState.unk_C6 != func_ov000_021f2e18(mapId)) {
             return ScriptSys_WarpToCoords(args);
         }
         if (g_FieldMapState.mapId == mapId && g_GameState.flags.bits.unk_9) {

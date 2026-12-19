@@ -13,7 +13,7 @@ FieldActor *func_ov000_021e7fe8(u16 idx);
 FieldActor *func_ov000_021e80b4(u16 idx);
 u16 func_ov000_021e922c(u16 charId);
 
-extern BgAnimObj data_02182248;
+extern BgAnimObj g_FieldMainPalFade;
 extern BgAnimObj data_02182278;
 extern u8 data_021846cc[];
 extern u8 data_021848cc[];
@@ -91,12 +91,12 @@ void Field_StartMainPalFade(s32 param_1, u32 param_2, u32 param_3, u32 param_4) 
         break;
     }
 
-    func_02005eb8(&data_02182248, g_FieldMainPalBackup, g_FieldState.unk_C08, param_3, param_2, (u16)g_FieldEventState.unk_0C, (u16)g_FieldEventState.unk_0E, (u16)g_FieldEventState.unk_10);
+    func_02005eb8(&g_FieldMainPalFade, g_FieldMainPalBackup, g_FieldState.unk_C08, param_3, param_2, (u16)g_FieldEventState.unk_0C, (u16)g_FieldEventState.unk_0E, (u16)g_FieldEventState.unk_10);
     ((PalStartFlags *)((u8 *)&g_FieldEventState + 0x16))->bits.bit0 = 1;
     if (param_3 <= 1) {
         *(u16 *)((u8 *)&g_FieldScriptArchiveState + 0xFA) = 0;
         *(u16 *)((u8 *)&g_FieldScriptArchiveState + 0xFC) = 1;
-        Field_UpdateMainPalFade(&data_02182248);
+        Field_UpdateMainPalFade(&g_FieldMainPalFade);
     }
 }
 

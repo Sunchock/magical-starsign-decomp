@@ -36,7 +36,7 @@ typedef struct FieldSndFadeWork {
 } FieldSndFadeWork;
 
 extern u16 g_FieldHdmaWork[];
-extern FieldSndFadeChannel data_ov000_0220b9d4[5];
+extern FieldSndFadeChannel g_FieldSndFadeChannels[5];
 extern FieldSndFadeChannel data_ov000_0220ba10[5];
 extern u16 data_ov000_022e1560;
 
@@ -106,12 +106,12 @@ void Field_StartSndVolFade(u32 ch, u16 start, u16 end, u32 duration) {
         return;
     }
 
-    entry = &data_ov000_0220b9d4[ch];
+    entry = &g_FieldSndFadeChannels[ch];
     entry->flags.active = 1;
     entry->start = start;
     entry->end = end;
     entry->step = 0;
-    data_ov000_0220b9d4[ch].duration = duration;
+    g_FieldSndFadeChannels[ch].duration = duration;
 }
 
 void Field_StartSndPanFade(u32 ch, s16 start, s16 end, u32 duration) {

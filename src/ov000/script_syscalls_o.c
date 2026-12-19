@@ -22,9 +22,7 @@ typedef struct Ov000PartyStats {
 
 extern u8 g_FieldMainPalBackup[];
 extern u8 g_FieldSubPalBackup[];
-extern u8 data_ov000_02200428[];
 extern u8 g_FieldMainPalWork[];
-extern u8 data_ov000_02204f44[];
 extern u8 g_FieldSubPalWork[];
 extern u8 data_ov000_02311564[];
 extern u8 data_ov000_02311964[];
@@ -212,13 +210,13 @@ s32 ScriptSys_SetLightDarkPhase(s32 *args) {
             func_ov000_021f2ed8();
             g_FieldWorkState.flags_910.bits.bit0 = 0;
             func_ov000_021b62a8(func_ov000_021b5b94(g_FieldMapState.mapId), data_ov000_02311564);
-            func_02002f34(data_ov000_02200428, g_FieldGfxState.unk_30, 0, 0x1C0);
+            func_02002f34(g_FieldMainBgWork, g_FieldGfxState.unk_30, 0, 0x1C0);
             if (((ScriptVMContextBits *)&g_ScriptVM)->state == 4) {
                 Mem_Copy(g_FieldMainPalWork, g_FieldMainPalBackup, 0x1C0);
             }
             if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
                 func_ov000_021b6258(func_ov000_021b5b94(g_FieldMapState.subMapId), data_ov000_02311964);
-                func_02002f34(data_ov000_02204f44, g_FieldGfxState.unk_34, 0, 0x1C0);
+                func_02002f34(g_FieldSubBgWork, g_FieldGfxState.unk_34, 0, 0x1C0);
                 if (((ScriptVMContextBits *)&g_ScriptVM)->state == 4) {
                     Mem_Copy(g_FieldSubPalWork, g_FieldSubPalBackup, 0x1C0);
                 }

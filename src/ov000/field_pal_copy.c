@@ -38,9 +38,8 @@ extern u8 data_ov000_02204d28[];
 extern u8 data_02184d4c[];
 extern u8 data_ov000_02209844[];
 extern u8 data_0218514c[];
-extern u8 data_02184460[];
+extern u8 g_FieldBubbleCursor[];
 extern u8 data_02185642[];
-extern u8 data_ov000_02204f44[];
 extern u8 data_02187e42[];
 extern u8 data_ov000_02209360[];
 
@@ -154,14 +153,14 @@ void Field_CopySubObjPalette(s32 slot) {
 void Field_BackupSubBgAndResetBubble(void) {
     void *tilePtr;
 
-    Mem_Copy((u8 *)0x06208000 + *(s16 *)(data_02184460 + 0xca) * 0x800, data_02185642, 0x2800);
-    tilePtr = Gx2d_GetBgTilePtr(data_ov000_02204f44, 1, 0, (u16)(*(s16 *)(data_02184460 + 0xca) << 1));
+    Mem_Copy((u8 *)0x06208000 + *(s16 *)(g_FieldBubbleCursor + 0xca) * 0x800, data_02185642, 0x2800);
+    tilePtr = Gx2d_GetBgTilePtr(g_FieldSubBgWork, 1, 0, (u16)(*(s16 *)(g_FieldBubbleCursor + 0xca) << 1));
     Mem_Copy(tilePtr, data_02187e42, 0x280);
 
-    if (data_02183660.unk_DA4 != NULL && data_02183660.unk_DA4->textBuf < data_02183660.unk_DA4->textPtr) {
-        data_02183660.unk_DA4->textPtr = data_02183660.unk_DA4->textBuf;
-        data_02183660.unk_DA4->curX = data_02183660.unk_DA4->startX;
-        data_02183660.unk_DA4->curY = data_02183660.unk_DA4->startY;
+    if (g_FieldActiveObjState.unk_DA4 != NULL && g_FieldActiveObjState.unk_DA4->textBuf < g_FieldActiveObjState.unk_DA4->textPtr) {
+        g_FieldActiveObjState.unk_DA4->textPtr = g_FieldActiveObjState.unk_DA4->textBuf;
+        g_FieldActiveObjState.unk_DA4->curX = g_FieldActiveObjState.unk_DA4->startX;
+        g_FieldActiveObjState.unk_DA4->curY = g_FieldActiveObjState.unk_DA4->startY;
     }
 }
 
@@ -171,9 +170,9 @@ void Field_RestoreSubBg(void) {
     u8 *src;
     u16 i;
 
-    Mem_Copy(data_02185642, (u8 *)0x06208000 + *(s16 *)(data_02184460 + 0xca) * 0x800, 0x2800);
+    Mem_Copy(data_02185642, (u8 *)0x06208000 + *(s16 *)(g_FieldBubbleCursor + 0xca) * 0x800, 0x2800);
     src = data_02187e42;
-    tilePtr = (u8 *)Gx2d_GetBgTilePtr(data_ov000_02204f44, 1, 0, (u16)(*(s16 *)(data_02184460 + 0xca) << 1));
+    tilePtr = (u8 *)Gx2d_GetBgTilePtr(g_FieldSubBgWork, 1, 0, (u16)(*(s16 *)(g_FieldBubbleCursor + 0xca) << 1));
 
     i = 0;
     do {

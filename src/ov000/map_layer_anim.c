@@ -49,7 +49,7 @@ typedef struct Ov000FrameCounterState {
 
 extern BgLayerAnim g_BgLayerBankA[3];
 extern BgLayerAnim g_BgLayerBankB[3];
-extern Ov000FrameCounterState data_02184660;
+extern Ov000FrameCounterState g_GameFrameState;
 extern vu16 g_FieldHdmaWork[];
 extern u8 data_ov000_021f84a0[];
 extern u8 data_ov000_021f84a8[];
@@ -99,7 +99,7 @@ void MapLayerBankA_SetShakeOffset(u16 layer, u16 period, u16 ampX, u16 ampY) {
     s16 x;
     s16 y;
 
-    if (((data_02184660.frameCounter / period) & 1) == 0) {
+    if (((g_GameFrameState.frameCounter / period) & 1) == 0) {
         x = -ampX;
         y = -ampY;
     } else {
@@ -115,7 +115,7 @@ void MapLayerBankB_SetShakeOffset(u16 layer, u16 period, u16 ampX, u16 ampY) {
     s16 x;
     s16 y;
 
-    if (((data_02184660.frameCounter / period) & 1) == 0) {
+    if (((g_GameFrameState.frameCounter / period) & 1) == 0) {
         x = -ampX;
         y = -ampY;
     } else {
@@ -138,7 +138,7 @@ void MapLayer_UpdateBlendPingPong(u16 duration, u16 counter, u16 startVal, u16 e
     }
 
     t = HW_DivMod(counter, duration + 1);
-    if ((data_02184660.frameCounter / duration) & 1) {
+    if ((g_GameFrameState.frameCounter / duration) & 1) {
         val = Math_LerpAlt(startVal, endVal, t, duration);
     } else {
         val = Math_LerpAlt(endVal, startVal, t, duration);

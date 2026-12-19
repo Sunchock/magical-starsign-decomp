@@ -117,15 +117,14 @@ typedef struct DialogActor {
     /* 0x6E */ u16 unk_6E;
 } DialogActor;
 
-extern DialogCharObj data_0218387c[18];
-extern DialogGlyphSlot data_02184408[18];
-extern DialogCursorState data_02184460;
+extern DialogCharObj g_FieldBubbleState[18];
+extern DialogGlyphSlot g_FieldBubbleTimers[18];
+extern DialogCursorState g_FieldBubbleCursor;
 extern const DialogActorIconEntry data_ov000_021f7e0c[];
 extern const s32 data_ov000_021f8c80[];
 extern const DialogCtrlTagInfo data_ov000_021f8cbc[];
-extern const u16 *data_ov000_02200300;
-extern DialogRubyEntry data_ov000_0220abf4[8];
-extern DialogCaseState data_ov000_0220ad60;
+extern DialogRubyEntry g_FieldDialogBufSubs[8];
+extern DialogCaseState g_FieldDialogCtrl;
 extern u16 data_ov000_0220ae54[];
 
 extern u16 func_02004048(u16 ch);
@@ -159,12 +158,12 @@ void DialogCharObj_HandleControlTag(DialogCharObj *obj, s32 tag, const u16 *arg2
     switch (tag) {
     case 0xFF01:
         obj->unk_90 = obj->unk_8C;
-        data_02184460.unk_E0++;
-        if (data_02184460.unk_E0 >= 5) {
-            data_02184460.unk_E0 = 0;
+        g_FieldBubbleCursor.unk_E0++;
+        if (g_FieldBubbleCursor.unk_E0 >= 5) {
+            g_FieldBubbleCursor.unk_E0 = 0;
         }
         obj->unk_92++;
-        baseLine = data_02184460.unk_CA;
+        baseLine = g_FieldBubbleCursor.unk_CA;
         if (obj->unk_92 - baseLine >= 5) {
             g_FieldDialogMiscState.flags_78.raw |= 0x20;
             obj->unk_92 = baseLine + 4;
@@ -193,23 +192,23 @@ void func_ov000_021c7120(void) {
     BOOL found = FALSE;
     u16 i = 0;
     u32 minVal = 0xFFFFFFFF;
-    DialogCharObj *entry = data_0218387c;
+    DialogCharObj *entry = g_FieldBubbleState;
 
-    data_02183660.unk_DA4 = NULL;
+    g_FieldActiveObjState.unk_DA4 = NULL;
 
     do {
         if (entry->flags_A0.bits.bit0 && entry->unk_04 < minVal) {
-            data_02183660.unk_DA4 = (FieldBubbleSubA *)entry;
+            g_FieldActiveObjState.unk_DA4 = (FieldBubbleSubA *)entry;
             minVal = entry->unk_04;
             if (entry->flags_A0.bits.bit1) {
-                entry->unk_8C = data_02184460.unk_CC;
-                entry->unk_8E = data_02184460.unk_CE;
-                entry->unk_90 = data_02184460.unk_CC;
-                entry->unk_92 = data_02184460.unk_CE;
+                entry->unk_8C = g_FieldBubbleCursor.unk_CC;
+                entry->unk_8E = g_FieldBubbleCursor.unk_CE;
+                entry->unk_90 = g_FieldBubbleCursor.unk_CC;
+                entry->unk_92 = g_FieldBubbleCursor.unk_CE;
                 if (entry->unk_00 != NULL) {
                     entry->unk_00->unk_04 = 8;
                     found = TRUE;
-                    entry->unk_00->unk_06 = data_02184460.unk_CE << 4;
+                    entry->unk_00->unk_06 = g_FieldBubbleCursor.unk_CE << 4;
                 }
             }
         }
@@ -220,22 +219,22 @@ void func_ov000_021c7120(void) {
     if (!found) {
         return;
     }
-    if (!data_02184460.flags_E8.bits.bit1) {
+    if (!g_FieldBubbleCursor.flags_E8.bits.bit1) {
         return;
     }
-    if (data_02183660.unk_DA4 != NULL && data_02183660.unk_DA4->unk_00 != NULL) {
-        data_02183660.unk_DA4->unk_00->unk_06 += 0x10;
+    if (g_FieldActiveObjState.unk_DA4 != NULL && g_FieldActiveObjState.unk_DA4->unk_00 != NULL) {
+        g_FieldActiveObjState.unk_DA4->unk_00->unk_06 += 0x10;
     }
 }
 
 void DialogGlyph_ScrollUpAll(void) {
     u16 i = 0;
-    DialogGlyphSlot *entry = data_02184408;
+    DialogGlyphSlot *entry = g_FieldBubbleTimers;
 
     do {
         if (entry->flags_0C.bits.bit0) {
             entry->unk_06 -= 0x10;
-            if (entry->unk_06 < data_02184460.unk_CA * 0x10) {
+            if (entry->unk_06 < g_FieldBubbleCursor.unk_CA * 0x10) {
                 entry->flags_0C.bits.bit0 = 0;
             }
         }
@@ -348,7 +347,7 @@ u16 *DialogStr_CopyRangeWithCase(u16 *dst, const u16 *src, const u16 *srcEnd, BO
     u16 i;
     u16 count = (u16)(((u32)srcEnd - (u32)src) >> 1);
 
-    if (data_ov000_0220ad60.flags_EA.bits.bit2 || data_ov000_0220ad60.flags_EA.bits.bit1) {
+    if (g_FieldDialogCtrl.flags_EA.bits.bit2 || g_FieldDialogCtrl.flags_EA.bits.bit1) {
         for (i = 0; i < count; i++) {
             if (*src == 0xFFFF) {
                 if (writeTerminator) {
@@ -356,26 +355,26 @@ u16 *DialogStr_CopyRangeWithCase(u16 *dst, const u16 *src, const u16 *srcEnd, BO
                 }
                 break;
             }
-            if (data_ov000_0220ad60.flags_EA.bits.bit2) {
+            if (g_FieldDialogCtrl.flags_EA.bits.bit2) {
                 *dst = func_02004064(*src);
-            } else if (data_ov000_0220ad60.flags_EA.bits.bit1) {
+            } else if (g_FieldDialogCtrl.flags_EA.bits.bit1) {
                 *dst = func_02004048(*src);
             } else {
                 *dst = *src;
             }
             dst++;
             src++;
-            if (data_ov000_0220ad60.unk_E6 == 3) {
-                data_ov000_0220ad60.unk_E6 = 2;
-                data_ov000_0220ad60.flags_EA.bits.bit1 = 0;
-                data_ov000_0220ad60.flags_EA.bits.bit2 = data_ov000_0220ad60.flags_EA.bits.bit1;
+            if (g_FieldDialogCtrl.unk_E6 == 3) {
+                g_FieldDialogCtrl.unk_E6 = 2;
+                g_FieldDialogCtrl.flags_EA.bits.bit1 = 0;
+                g_FieldDialogCtrl.flags_EA.bits.bit2 = g_FieldDialogCtrl.flags_EA.bits.bit1;
             }
         }
 
-        if (data_ov000_0220ad60.unk_E6 == 0) {
-            data_ov000_0220ad60.unk_E6 = 2;
-            data_ov000_0220ad60.flags_EA.bits.bit1 = 0;
-            data_ov000_0220ad60.flags_EA.bits.bit2 = data_ov000_0220ad60.flags_EA.bits.bit1;
+        if (g_FieldDialogCtrl.unk_E6 == 0) {
+            g_FieldDialogCtrl.unk_E6 = 2;
+            g_FieldDialogCtrl.flags_EA.bits.bit1 = 0;
+            g_FieldDialogCtrl.flags_EA.bits.bit2 = g_FieldDialogCtrl.flags_EA.bits.bit1;
         }
 
         return dst;
@@ -435,7 +434,7 @@ void DialogRuby_SetTextFromStream(const u16 *src) {
 }
 
 DialogRubyEntry *DialogRuby_AllocFreeSlot(void) {
-    DialogRubyEntry *entry = data_ov000_0220abf4;
+    DialogRubyEntry *entry = g_FieldDialogBufSubs;
     u16 i = 0;
 
     do {
@@ -449,7 +448,7 @@ DialogRubyEntry *DialogRuby_AllocFreeSlot(void) {
 }
 
 void DialogRuby_UpdateOrClearAll(s32 mode) {
-    DialogRubyEntry *entry = data_ov000_0220abf4;
+    DialogRubyEntry *entry = g_FieldDialogBufSubs;
     u16 i = 0;
 
     do {
@@ -546,7 +545,7 @@ void DialogStr_SkipToCondBranchOrEnd(const u16 *str) {
             case 0xFFC6:
             case 0xFFC7:
             case 0xFFC8:
-                data_ov000_02200300 = str;
+                g_DialogTokenPtr = str;
                 return;
             default:
                 str += DialogCtrl_GetArgCount(ch) + 1;
@@ -556,5 +555,5 @@ void DialogStr_SkipToCondBranchOrEnd(const u16 *str) {
             str++;
         }
     }
-    data_ov000_02200300 = str + 1;
+    g_DialogTokenPtr = str + 1;
 }

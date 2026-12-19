@@ -103,9 +103,9 @@ typedef struct AmigoEventPkt2 {
 
 extern AmigoCommCtrl data_021531ac;
 extern AmigoGlobalState g_AmigoState;
-extern AmigoFlagsStruct data_02183660;
+extern AmigoFlagsStruct g_FieldActiveObjState;
 extern AmigoStageInfo data_02183860;
-extern AmigoBuffer data_02184660;
+extern AmigoBuffer g_GameFrameState;
 extern u8 data_021855a0[];
 extern u8 data_021855dc[];
 extern u8 data_02185618[];
@@ -134,13 +134,13 @@ void func_02007310(AmigoTargetObj *dst, const AmigoEventPkt *pkt) {
 
 void func_020072d8(AmigoTargetObj *dst, const AmigoEventPkt *pkt) {
     dst->unk_1E = pkt->unk_0E;
-    data_02183660.flags.bits.bit11 = 1;
+    g_FieldActiveObjState.flags.bits.bit11 = 1;
     g_AmigoState.unk_82 = pkt->unk_14.bits.low3;
 }
 
 void func_020072b8(AmigoTargetObj *dst, const AmigoEventPkt *pkt) {
     dst->unk_1E = pkt->unk_0E;
-    data_02183660.flags.bits.bit12 = 1;
+    g_FieldActiveObjState.flags.bits.bit12 = 1;
 }
 
 void func_0200722c(AmigoTargetObj *dst, const AmigoEventPkt2 *pkt, u8 val) {
@@ -157,7 +157,7 @@ void func_0200722c(AmigoTargetObj *dst, const AmigoEventPkt2 *pkt, u8 val) {
         break;
     }
     if (pkt->unk_15.bits.bit0) {
-        data_02183660.flags.bits.bit11 = 1;
+        g_FieldActiveObjState.flags.bits.bit11 = 1;
         g_AmigoState.unk_82 = pkt->unk_15.bits.bits1_3;
     }
 }
@@ -256,7 +256,7 @@ void func_02006f60(void) {
 }
 
 void func_02006f40(u32 val) {
-    data_02183660.flags.bits.bit12 = val;
+    g_FieldActiveObjState.flags.bits.bit12 = val;
 }
 
 void func_02006f30(s32 idx, u8 val) {
@@ -276,11 +276,11 @@ void func_02006f00(s32 idx, u8 val) {
 }
 
 void func_02006ef0(u8 val) {
-    data_02184660.field_fe0 = val;
+    g_GameFrameState.field_fe0 = val;
 }
 
 void func_02006ee0(u8 val) {
-    data_02184660.field_fe1 = val;
+    g_GameFrameState.field_fe1 = val;
 }
 
 u8 func_02006ed0(s32 idx) {
@@ -300,11 +300,11 @@ u8 func_02006ea0(s32 idx) {
 }
 
 u8 func_02006e90(void) {
-    return data_02184660.field_fe0;
+    return g_GameFrameState.field_fe0;
 }
 
 u8 func_02006e80(void) {
-    return data_02184660.field_fe1;
+    return g_GameFrameState.field_fe1;
 }
 
 void func_02006e68(void) {

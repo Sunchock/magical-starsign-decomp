@@ -47,7 +47,7 @@ extern BgScrollLayer g_BgLayerBankA[];
 extern BgScrollLayer g_BgLayerBankB[];
 extern s32 data_ov000_021ff33c;
 extern FieldPadExtState g_FieldPadState;
-extern Ov000Unk2209B60 data_ov000_02209b60;
+extern Ov000Unk2209B60 g_FieldMapAreaCtrl;
 
 extern void Math_LerpVec2(const Vec2s *a, const Vec2s *b, Vec2s *out, s32 t, s32 tMax);
 extern u16 MapSlotBankA_GetPixelWidth(u16 slot);
@@ -119,7 +119,7 @@ void MapScroll_UpdateLayerPosition(MapSlotInfo *slot, BgScrollLayer *layer, u16 
     if (g_FieldPadState.flags_C6.bit0) {
         return;
     }
-    if (data_ov000_02209b60.flags_4C.bit0) {
+    if (g_FieldMapAreaCtrl.flags_4C.bit0) {
         return;
     }
 

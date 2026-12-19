@@ -31,7 +31,7 @@ typedef struct AmigoPollFlags {
 } AmigoPollFlags;
 
 extern AmigoPollCtrl data_021531ac;
-extern AmigoPollFlags data_02183660;
+extern AmigoPollFlags g_FieldActiveObjState;
 extern u8 data_02183776[];
 
 extern u8 *func_02006560(s32 idx);
@@ -57,7 +57,7 @@ s32 Amigo_PollCommState(void) {
 
     missing = FALSE;
     entry = data_02183776;
-    for (i = 0; i < data_02183660.flags.bits.count; i++) {
+    for (i = 0; i < g_FieldActiveObjState.flags.bits.count; i++) {
         u8 *pkt = func_02006560(i);
         switch (*pkt) {
         case 0:
@@ -92,7 +92,7 @@ s32 Amigo_PollCommState(void) {
         data_021531ac.counter = 0;
     }
 
-    if (data_02183660.flags.bits.bit11 || data_02183660.flags.bits.bit12) {
+    if (g_FieldActiveObjState.flags.bits.bit11 || g_FieldActiveObjState.flags.bits.bit12) {
         return 2;
     }
     return 1;

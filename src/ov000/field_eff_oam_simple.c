@@ -32,15 +32,6 @@ typedef struct CellData {
     /* 0x02 */ CellOamEntry entries[1];
 } CellData;
 
-typedef struct OamWorkEntry {
-    /* 0x00 */ u16 attr0;
-    /* 0x02 */ u16 attr1;
-    /* 0x04 */ u16 attr2;
-    /* 0x06 */ u8 unk_06[6];
-} OamWorkEntry;
-
-STATIC_ASSERT(sizeof(OamWorkEntry) == 0xC, OamWorkEntry_size);
-
 typedef struct AnimSlotWork {
     /* 0x00 */ s16 curFrame;
     /* 0x02 */ u16 subFrames[16];
@@ -48,12 +39,7 @@ typedef struct AnimSlotWork {
 
 STATIC_ASSERT(sizeof(AnimSlotWork) == 0x22, AnimSlotWork_size);
 
-extern u8 data_ov000_0222f360[];
 extern AnimSlotWork data_ov000_0222ff00[];
-extern u8 data_ov000_02282b60[];
-extern OamWorkEntry data_ov000_0222ff9c[];
-extern u8 data_ov000_022d5760[];
-extern OamWorkEntry data_ov000_02282bcc[];
 
 u16 AnimSeq4_GetDuration(const void *seq);
 void *AnimSeq4_GetEntry(void *bank, u16 idx);
@@ -109,8 +95,8 @@ u32 FieldEff_DrawAnimSeq4Nested(u32 slotIdx, u16 animId, u16 time, u16 arg3, s32
 
 /* 0x021d6654 */
 CellData *FieldEff_SampleAnimSeq4Cell(AnimSlotWork *slot, u16 animId, u16 frameTime, s32 mode) {
-    void *cellBank = func_02004d74(*(void **)(data_ov000_0222f360 + 0xc2c));
-    void *animBank = func_02004d68(*(void **)(data_ov000_0222f360 + 0xc2c));
+    void *cellBank = func_02004d74(*(void **)(g_FieldVfxBankWork + 0xc2c));
+    void *animBank = func_02004d68(*(void **)(g_FieldVfxBankWork + 0xc2c));
     u16 duration;
     u8 frameIdx;
     CellData *cell;
@@ -160,9 +146,9 @@ s32 FieldEff_DrawMainOamSimpleEx(u16 animId, u16 frame, u16 param_2, s32 prio, s
         u16 dims[2];
         s32 cellX;
         s32 objY;
-        OamWorkEntry *oam;
+        FieldOamSlot *oam;
 
-        if (*(u16 *)(data_ov000_02282b60 + 0x64) >= 0x80) {
+        if (*(u16 *)(g_FieldMainOamWork + 0x64) >= 0x80) {
             break;
         }
 
@@ -175,7 +161,7 @@ s32 FieldEff_DrawMainOamSimpleEx(u16 animId, u16 frame, u16 param_2, s32 prio, s
         objY = entry->y + y;
         if (objY + dims[1] >= 0 && objY < 192) {
             u32 attr2;
-            oam = &data_ov000_0222ff9c[*(u16 *)(data_ov000_02282b60 + 0x64)];
+            oam = &g_FieldMainOamSlots[*(u16 *)(g_FieldMainOamWork + 0x64)];
             oam->attr0 = (objY & 0xFF) | (entry->attr0Hi << 8);
             oam->attr1 = ((cellX + x) & 0x1FF) | (entry->attr1.attr1Hi << 9);
             attr2 = (prio << 10) | (entry->attr2.bits.tile + 0x200);
@@ -210,9 +196,9 @@ s32 FieldEff_DrawMainOamSimple(u16 animId, u16 frame, u16 param_2, s32 prio, s16
         u16 dims[2];
         s32 cellX;
         s32 objY;
-        OamWorkEntry *oam;
+        FieldOamSlot *oam;
 
-        if (*(u16 *)(data_ov000_02282b60 + 0x64) >= 0x80) {
+        if (*(u16 *)(g_FieldMainOamWork + 0x64) >= 0x80) {
             break;
         }
 
@@ -221,7 +207,7 @@ s32 FieldEff_DrawMainOamSimple(u16 animId, u16 frame, u16 param_2, s32 prio, s16
         objY = entry->y + y;
         if (objY + dims[1] >= 0 && objY < 192) {
             u32 attr2;
-            oam = &data_ov000_0222ff9c[*(u16 *)(data_ov000_02282b60 + 0x64)];
+            oam = &g_FieldMainOamSlots[*(u16 *)(g_FieldMainOamWork + 0x64)];
             oam->attr0 = (objY & 0xFF) | (entry->attr0Hi << 8);
             oam->attr1 = ((cellX + x) & 0x1FF) | (entry->attr1.attr1Hi << 9);
             attr2 = (prio << 10) | (entry->attr2.bits.tile + 0x200);
@@ -250,9 +236,9 @@ s32 FieldEff_DrawSubOamSimple(u16 animId, u16 frame, u16 param_2, s32 prio, s16 
         s32 objY;
         s32 cellX;
         u16 dims[2];
-        OamWorkEntry *oam;
+        FieldOamSlot *oam;
 
-        if (*(u16 *)(data_ov000_022d5760 + 0x94) >= 0x80) {
+        if (*(u16 *)(g_FieldSubOamWork + 0x94) >= 0x80) {
             break;
         }
 
@@ -265,7 +251,7 @@ s32 FieldEff_DrawSubOamSimple(u16 animId, u16 frame, u16 param_2, s32 prio, s16 
         objY = entry->y + y;
         if (objY + dims[1] >= 0 && objY < 192) {
             u32 attr2;
-            oam = &data_ov000_02282bcc[*(u16 *)(data_ov000_022d5760 + 0x94)];
+            oam = &g_FieldSubOamSlots[*(u16 *)(g_FieldSubOamWork + 0x94)];
             oam->attr0 = (objY & 0xFF) | (entry->attr0Hi << 8);
             oam->attr1 = ((cellX + x) & 0x1FF) | (entry->attr1.attr1Hi << 9);
             attr2 = (prio << 10) | (entry->attr2.bits.tile + 0x200);

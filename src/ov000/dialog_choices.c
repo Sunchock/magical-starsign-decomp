@@ -45,10 +45,10 @@ STATIC_ASSERT(sizeof(Ov000DialogChoiceBox) == 0x4A, Ov000DialogChoiceBox_size);
 extern u8 data_021820fc[];
 extern PadState g_FieldPadState;
 extern TouchState g_FieldTouchState;
-extern Ov000DialogBoxState data_ov000_0220ab60;
+extern Ov000DialogBoxState g_FieldDialogChoiceBox;
 extern u16 data_ov000_0220abbc[];
 extern Ov000DialogCursor data_ov000_0220abec;
-extern Ov000DialogChoiceBox data_ov000_0220abf4[8];
+extern Ov000DialogChoiceBox g_FieldDialogBufSubs[8];
 
 extern BOOL Rect16_ContainsPoint(const FieldRect16 *r, const Vec2s *pt);
 extern const u16 *NameTable_GetPartyOrNpcName(u16 id);
@@ -308,7 +308,7 @@ BOOL Dialogue_HandleChoiceTouch(TouchState *touch) {
     u16 i = 0;
 
     do {
-        Ov000DialogChoiceBox *box = &data_ov000_0220abf4[i];
+        Ov000DialogChoiceBox *box = &g_FieldDialogBufSubs[i];
         if (box->flags.bit0 && box->id >= 0xFE0 && box->id <= 0xFE3) {
             switch (box->id) {
             case 0xFE0:
@@ -365,22 +365,22 @@ BOOL Dialogue_HandleChoiceTouch(TouchState *touch) {
 }
 
 void Dialogue_UpdateChoiceCursor(void) {
-    data_ov000_0220ab60.cursor.flags.bit0 = 1;
-    data_ov000_0220ab60.cursor.flags.bits1_3 = 0;
-    data_ov000_0220ab60.cursor.x = g_FieldDialogueState.unk_28;
-    data_ov000_0220ab60.cursor.y = g_FieldDialogueState.unk_2A;
+    g_FieldDialogChoiceBox.cursor.flags.bit0 = 1;
+    g_FieldDialogChoiceBox.cursor.flags.bits1_3 = 0;
+    g_FieldDialogChoiceBox.cursor.x = g_FieldDialogueState.unk_28;
+    g_FieldDialogChoiceBox.cursor.y = g_FieldDialogueState.unk_2A;
     if (g_FieldDialogueState.flags_30.bits.bits8_9 == 2) {
         s32 baseY = g_FieldDialogueState.unk_1E * 16 + 14;
         u32 idx = g_FieldDialogueState.unk_1C;
-        data_ov000_0220ab60.cursor.x += (idx & 1) * g_FieldDialogueState.unk_2C;
-        data_ov000_0220ab60.cursor.y += (s32)((idx >> 1) * g_FieldDialogueState.unk_2E + baseY);
+        g_FieldDialogChoiceBox.cursor.x += (idx & 1) * g_FieldDialogueState.unk_2C;
+        g_FieldDialogChoiceBox.cursor.y += (s32)((idx >> 1) * g_FieldDialogueState.unk_2E + baseY);
     } else {
         s32 baseY = g_FieldDialogueState.unk_1E * 16 + 14;
         u32 idx = g_FieldDialogueState.unk_1C;
-        data_ov000_0220ab60.cursor.x += idx * g_FieldDialogueState.unk_2C;
-        data_ov000_0220ab60.cursor.y += (s32)(idx * g_FieldDialogueState.unk_2E + baseY);
+        g_FieldDialogChoiceBox.cursor.x += idx * g_FieldDialogueState.unk_2C;
+        g_FieldDialogChoiceBox.cursor.y += (s32)(idx * g_FieldDialogueState.unk_2E + baseY);
     }
-    data_ov000_0220ab60.cursor.y -= g_FieldDialogueState.unk_26;
+    g_FieldDialogChoiceBox.cursor.y -= g_FieldDialogueState.unk_26;
     func_ov000_021edebc(&data_ov000_0220abec);
 }
 
@@ -423,7 +423,7 @@ void Dialogue_DrawSpeakerName(void) {
 
     start = NULL;
     end = NULL;
-    if (data_ov000_0220ab60.speakerName[0] != 0xFFFF) {
+    if (g_FieldDialogChoiceBox.speakerName[0] != 0xFFFF) {
         start = data_ov000_0220abbc;
         end = (const u16 *)&data_ov000_0220abec;
     } else {

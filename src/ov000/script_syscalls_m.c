@@ -17,7 +17,6 @@ typedef struct Ov000ActorInfo {
 } Ov000ActorInfo;
 
 extern u16 g_Inventory[];
-extern u8 data_ov000_02200428[];
 extern u16 data_ov000_0220ae54[];
 extern u8 g_MapMessageBuf[];
 
@@ -206,7 +205,7 @@ s32 ScriptSys_ShowFullscreenMessage(s32 *args) {
         msg = Dialogue_GetMapMessagePtr(msgId);
     }
     Mem_Zero((void *)0x06000000, 0x8000);
-    Gx2d_ClearBgRect(data_ov000_02200428, NULL, 0, 1);
+    Gx2d_ClearBgRect(g_FieldMainBgWork, NULL, 0, 1);
     Dialogue_LayoutLines(msg);
     Field_FadeOutToWhiteAndClear();
     return 0;

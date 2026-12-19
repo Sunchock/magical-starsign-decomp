@@ -1,6 +1,7 @@
 #ifndef MAGICAL_STARSIGN_FIELD_MAP_H
 #define MAGICAL_STARSIGN_FIELD_MAP_H
 
+#include "gfx.h"
 #include "types.h"
 
 #ifdef __cplusplus
@@ -8,7 +9,8 @@ extern "C" {
 #endif
 
 typedef struct FieldMapState {
-    /* 0x00 */ u8 unk_00[0x08];
+    /* 0x00 */ Vec2s camOffset;
+    /* 0x04 */ u8 unk_04[0x04];
     /* 0x08 */ u16 mapId;
     /* 0x0A */ u16 subMapId;
     /* 0x0C */ u16 unk_0C;
@@ -466,6 +468,16 @@ typedef struct FieldOamSize {
     /* 0x02 */ u16 h;
 } FieldOamSize;
 
+extern u8 g_FieldMainBgWork[];
+extern u8 g_FieldSubBgWork[];
+extern u8 g_FieldEffPalBuf[];
+extern u8 g_FieldVfxBankWork[];
+extern FieldOamSlot g_FieldMainOamSlots[];
+extern u8 g_FieldMainOamWork[];
+extern FieldOamSlot g_FieldSubOamSlots[];
+extern u8 g_FieldSubOamWork[];
+
+FieldSpriteAnimFrame *FieldEffAnim_GetFrame(u16 animId, u16 frame);
 s32 FieldEff_DrawAffineOamAnimMain(u16 animId, u16 frame, s16 unk2, u16 unk3, s16 x, s16 y, u16 unk6);
 
 void Map_LoadEventData(u32 mapId, s32 type, void *dst);

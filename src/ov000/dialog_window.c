@@ -179,25 +179,24 @@ typedef struct Ov000Dialog220A360 {
 } Ov000Dialog220A360;
 
 extern Ov000Dialog21531AC data_021531ac;
-extern Ov000SubWindow data_0218387c[18];
-extern Ov000SubTimer data_02184408[18];
-extern Ov000Dialog2184460 data_02184460;
-extern Ov000Dialog2184660 data_02184660;
-extern const u16 *data_ov000_02200300;
+extern Ov000SubWindow g_FieldBubbleState[18];
+extern Ov000SubTimer g_FieldBubbleTimers[18];
+extern Ov000Dialog2184460 g_FieldBubbleCursor;
+extern Ov000Dialog2184660 g_GameFrameState;
 extern u32 data_ov000_02200304;
 extern u16 *data_ov000_02200308;
 extern Ov000Dialog2200360 g_FieldHdmaWork;
 extern Ov000Dialog2209360 data_ov000_02209360;
-extern Ov000DialogBuf data_ov000_02209bb0;
-extern Ov000Dialog220A360 data_ov000_0220a360;
-extern Ov000Dialog220AB60 data_ov000_0220ab60;
+extern Ov000DialogBuf g_FieldDialogBuf;
+extern Ov000Dialog220A360 g_FieldDialogAnimWork;
+extern Ov000Dialog220AB60 g_FieldDialogChoiceBox;
 extern u8 data_ov000_0220abec[];
 extern Ov000Dialog220AC3C data_ov000_0220ac3c[8];
-extern Ov000DialogCtrl data_ov000_0220ad60;
-extern Ov000DialogLine data_ov000_0220ae94[80];
+extern Ov000DialogCtrl g_FieldDialogCtrl;
+extern Ov000DialogLine g_FieldDialogLines[80];
 extern Ov000DialogVramCtrl data_ov000_0220b360;
 extern Ov000DialogSlot data_ov000_0220b614[13];
-extern Ov000DialogQueue data_ov000_0220b960;
+extern Ov000DialogQueue g_FieldDialogQueue;
 extern u8 data_ov000_0220ba4c[];
 
 extern u16 func_02004048(u16 ch);
@@ -283,8 +282,8 @@ void Dialog_UpdateLines(void) {
     u16 tile;
     s32 threshold;
 
-    line = data_ov000_0220ae94;
-    for (i = 0; i < data_ov000_0220b960.lineCount; i++, line++) {
+    line = g_FieldDialogLines;
+    for (i = 0; i < g_FieldDialogQueue.lineCount; i++, line++) {
         switch (line->state) {
             case 0:
                 line->timer--;
@@ -296,7 +295,7 @@ void Dialog_UpdateLines(void) {
             case 1:
                 break;
             case 2:
-                if (line->startTick == data_ov000_0220b960.curTick) {
+                if (line->startTick == g_FieldDialogQueue.curTick) {
                     if (DialogSlot_Alloc() != NULL) {
                         DialogChoice_ExpandSlot(line);
                         DialogLabel_AddListC(line->slot, line->textPtr, 6, line->tileIdx, 0xF);
@@ -310,21 +309,21 @@ void Dialog_UpdateLines(void) {
         }
     }
 
-    data_ov000_0220b960.curTick++;
-    threshold = data_ov000_0220b960.unk_62 * (data_ov000_0220b960.lineCount * 0x10);
-    if (data_ov000_0220b960.curTick >= threshold) {
-        data_ov000_0220b960.flags_70.bit0 = 1;
-        tile = data_ov000_0220b960.unk_64 + 2;
-        rem = func_0202a528(data_ov000_0220b960.curTick - threshold, data_ov000_0220b960.unk_62 << 3);
+    g_FieldDialogQueue.curTick++;
+    threshold = g_FieldDialogQueue.unk_62 * (g_FieldDialogQueue.lineCount * 0x10);
+    if (g_FieldDialogQueue.curTick >= threshold) {
+        g_FieldDialogQueue.flags_70.bit0 = 1;
+        tile = g_FieldDialogQueue.unk_64 + 2;
+        rem = func_0202a528(g_FieldDialogQueue.curTick - threshold, g_FieldDialogQueue.unk_62 << 3);
         tile = (u16)(rem + tile) & 0x1F;
         data_ov000_0220b360.unk_66C = (u16 *)0x06020000;
         data_ov000_0220b360.unk_66C += tile * 0x20;
     }
 
-    if (HW_DivMod(data_02184660.frameCounter, data_ov000_0220b960.unk_62) == 0) {
-        data_ov000_0220b960.unk_66++;
+    if (HW_DivMod(g_GameFrameState.frameCounter, g_FieldDialogQueue.unk_62) == 0) {
+        g_FieldDialogQueue.unk_66++;
     }
-    g_FieldHdmaWork.unk_24 = data_ov000_0220b960.unk_66;
+    g_FieldHdmaWork.unk_24 = g_FieldDialogQueue.unk_66;
 }
 
 Ov000DialogSlot *DialogSlot_Alloc(void) {
@@ -361,19 +360,19 @@ void Dialog_Open(const u16 *msg) {
     s16 var_r4;
     u16 i;
 
-    data_ov000_0220ad60.flags_EA.bit0 = 0;
-    data_ov000_0220ad60.flags_EA.bit1 = 0;
-    data_ov000_0220ad60.flags_EA.bit2 = 0;
+    g_FieldDialogCtrl.flags_EA.bit0 = 0;
+    g_FieldDialogCtrl.flags_EA.bit1 = 0;
+    g_FieldDialogCtrl.flags_EA.bit2 = 0;
     g_FieldDialogueState.flags_30.bits.bit0 = 1;
-    data_ov000_0220ad60.flags_EA.bit3 = 0;
-    data_ov000_0220ab60.unk_5C = 0xFFFF;
+    g_FieldDialogCtrl.flags_EA.bit3 = 0;
+    g_FieldDialogChoiceBox.unk_5C = 0xFFFF;
     data_ov000_02200304 = 0;
     data_ov000_02209360.unk_854 = msg;
     data_ov000_02209360.unk_850 = msg;
-    data_ov000_0220ad60.unk_E4 = 0;
-    data_ov000_0220ad60.unk_E6 = 2;
-    data_ov000_0220ad60.unk_E8 = 5;
-    data_ov000_0220ad60.flags_EA.bit4 = 0;
+    g_FieldDialogCtrl.unk_E4 = 0;
+    g_FieldDialogCtrl.unk_E6 = 2;
+    g_FieldDialogCtrl.unk_E8 = 5;
+    g_FieldDialogCtrl.flags_EA.bit4 = 0;
     func_ov000_0219d988(data_ov000_0220ba4c);
 
     g_FieldDialogRenderState.flags_82.raw &= ~0x10;
@@ -396,13 +395,13 @@ void Dialog_Open(const u16 *msg) {
     }
 
     if (g_FieldDialogueState.flags_30.bits.bit12) {
-        data_ov000_0220ad60.unk_F0 = var_r5;
-        data_ov000_0220ad60.unk_EC = data_ov000_0220ad60.unk_F0;
+        g_FieldDialogCtrl.unk_F0 = var_r5;
+        g_FieldDialogCtrl.unk_EC = g_FieldDialogCtrl.unk_F0;
     } else {
-        data_ov000_0220ad60.unk_EC = var_r5;
-        data_ov000_0220ad60.unk_EE = var_r4;
-        data_ov000_0220ad60.unk_F0 = data_ov000_0220ad60.unk_EC;
-        data_ov000_0220ad60.unk_F2 = data_ov000_0220ad60.unk_EE;
+        g_FieldDialogCtrl.unk_EC = var_r5;
+        g_FieldDialogCtrl.unk_EE = var_r4;
+        g_FieldDialogCtrl.unk_F0 = g_FieldDialogCtrl.unk_EC;
+        g_FieldDialogCtrl.unk_F2 = g_FieldDialogCtrl.unk_EE;
     }
 
     g_FieldDialogueState.flags_30.bits.bit1 = 0;
@@ -411,7 +410,7 @@ void Dialog_Open(const u16 *msg) {
     g_FieldDialogueState.flags_30.bits.bit3 = 0;
     g_FieldDialogueState.unk_08 = 5;
     g_FieldDialogueState.flags_30.bits.bit4 = 0;
-    data_ov000_0220a360.unk_B0C = 0;
+    g_FieldDialogAnimWork.unk_B0C = 0;
     g_FieldDialogueState.unk_10 = 0xD;
     g_FieldDialogueState.flags_30.bits.bit5 = 0;
     g_FieldDialogueState.waitTimer = 0;
@@ -425,7 +424,7 @@ void Dialog_Open(const u16 *msg) {
     g_FieldDialogueState.flags_30.bits.bit11 = 0;
     g_FieldDialogueState.unk_06 = -1;
     g_FieldDialogueState.flags_30.bits.bit12 = 0;
-    DialogBuf_ApplyTextSpeed(&data_ov000_02209bb0);
+    DialogBuf_ApplyTextSpeed(&g_FieldDialogBuf);
 
     i = 0;
     do {
@@ -436,7 +435,7 @@ void Dialog_Open(const u16 *msg) {
 
     func_ov000_021ed688(data_ov000_0220abec);
     func_ov000_0219dbf8(data_ov000_0220ba4c);
-    DialogBuf_ParseMessage(&data_ov000_02209bb0, msg);
+    DialogBuf_ParseMessage(&g_FieldDialogBuf, msg);
 }
 
 void DialogBuf_ApplyTextSpeed(Ov000DialogBuf *buf) {
@@ -471,29 +470,29 @@ void SubWindow_Open(const u16 *msg, u16 arg1, u32 frames, s32 arg3) {
         return;
     }
     win->flags_A0.bit0 = 1;
-    win->unk_04 = data_02184660.frameCounter;
+    win->unk_04 = g_GameFrameState.frameCounter;
     win->flags_A0.bit1 = 0;
     win->timer = NULL;
     win->unk_0C = msg;
     win->unk_08 = win->unk_0C;
     win->unk_94 = 0xD;
     win->unk_96 = 1;
-    win->unk_98 = data_02184460.unk_E2;
-    win->unk_9A = data_02184460.unk_E4;
-    win->unk_9C = data_02184460.unk_E6;
+    win->unk_98 = g_FieldBubbleCursor.unk_E2;
+    win->unk_9A = g_FieldBubbleCursor.unk_E4;
+    win->unk_9C = g_FieldBubbleCursor.unk_E6;
     win->unk_9E = arg1;
-    win->unk_8C = data_02184460.unk_CC;
-    win->unk_8E = data_02184460.unk_CE;
-    win->unk_90 = data_02184460.unk_CC;
-    win->unk_92 = data_02184460.unk_CE;
-    if (data_02183660.unk_DA4 == NULL) {
-        data_02183660.unk_DA4 = (FieldBubbleSubA *)win;
+    win->unk_8C = g_FieldBubbleCursor.unk_CC;
+    win->unk_8E = g_FieldBubbleCursor.unk_CE;
+    win->unk_90 = g_FieldBubbleCursor.unk_CC;
+    win->unk_92 = g_FieldBubbleCursor.unk_CE;
+    if (g_FieldActiveObjState.unk_DA4 == NULL) {
+        g_FieldActiveObjState.unk_DA4 = (FieldBubbleSubA *)win;
     } else {
         win->flags_A0.bit1 = 1;
     }
     Dialog_ExpandText(win, msg);
     func_ov000_021a0880();
-    data_02184460.flags_E8.bit0 = 1;
+    g_FieldBubbleCursor.flags_E8.bit0 = 1;
     if (arg3 != 0) {
         return;
     }
@@ -523,8 +522,8 @@ void SubWindow_Open(const u16 *msg, u16 arg1, u32 frames, s32 arg3) {
     timer->seconds = seconds;
     timer->win = win;
     timer->unk_04 = 8;
-    timer->unk_06 = data_02184460.unk_CE << 4;
-    if (data_02184460.flags_E8.bit1) {
+    timer->unk_06 = g_FieldBubbleCursor.unk_CE << 4;
+    if (g_FieldBubbleCursor.flags_E8.bit1) {
         timer->unk_06 += 0x10;
     }
     win->timer = timer;
@@ -532,7 +531,7 @@ void SubWindow_Open(const u16 *msg, u16 arg1, u32 frames, s32 arg3) {
 
 Ov000SubWindow *SubWindow_Alloc(void) {
     u16 i = 0;
-    Ov000SubWindow *win = data_0218387c;
+    Ov000SubWindow *win = g_FieldBubbleState;
 
     do {
         if (!win->flags_A0.bit0) {
@@ -547,7 +546,7 @@ Ov000SubWindow *SubWindow_Alloc(void) {
 
 Ov000SubTimer *SubTimer_Alloc(void) {
     u16 i = 0;
-    Ov000SubTimer *timer = data_02184408;
+    Ov000SubTimer *timer = g_FieldBubbleTimers;
 
     do {
         if (!timer->flags_0C.bit0) {
@@ -573,31 +572,31 @@ void DialogBuf_ParseMessage(Ov000DialogBuf *buf, const u16 *src) {
             break;
         }
         if (*src >= 0xFF00) {
-            data_ov000_02200300 = NULL;
+            g_DialogTokenPtr = NULL;
             dst = Dialog_ExpandTag(*src, src + 1, dst);
-            if (data_ov000_02200300 != NULL) {
-                src = data_ov000_02200300;
+            if (g_DialogTokenPtr != NULL) {
+                src = g_DialogTokenPtr;
             } else {
                 src += DialogCtrl_GetArgCount(*src) + 1;
             }
         } else {
-            if (data_ov000_0220ad60.flags_EA.bit2 || data_ov000_0220ad60.flags_EA.bit1) {
-                if (data_ov000_0220ad60.flags_EA.bit2) {
+            if (g_FieldDialogCtrl.flags_EA.bit2 || g_FieldDialogCtrl.flags_EA.bit1) {
+                if (g_FieldDialogCtrl.flags_EA.bit2) {
                     *dst = func_02004064(*src);
                 } else {
                     *dst = func_02004048(*src);
                 }
-                switch (data_ov000_0220ad60.unk_E6) {
+                switch (g_FieldDialogCtrl.unk_E6) {
                     case 3:
-                        data_ov000_0220ad60.unk_E6 = 2;
-                        data_ov000_0220ad60.flags_EA.bit1 = 0;
-                        data_ov000_0220ad60.flags_EA.bit2 = data_ov000_0220ad60.flags_EA.bit1;
+                        g_FieldDialogCtrl.unk_E6 = 2;
+                        g_FieldDialogCtrl.flags_EA.bit1 = 0;
+                        g_FieldDialogCtrl.flags_EA.bit2 = g_FieldDialogCtrl.flags_EA.bit1;
                         break;
                     case 0:
                         if (*dst == 0) {
-                            data_ov000_0220ad60.unk_E6 = 2;
-                            data_ov000_0220ad60.flags_EA.bit1 = 0;
-                            data_ov000_0220ad60.flags_EA.bit2 = data_ov000_0220ad60.flags_EA.bit1;
+                            g_FieldDialogCtrl.unk_E6 = 2;
+                            g_FieldDialogCtrl.flags_EA.bit1 = 0;
+                            g_FieldDialogCtrl.flags_EA.bit2 = g_FieldDialogCtrl.flags_EA.bit1;
                         }
                         break;
                 }

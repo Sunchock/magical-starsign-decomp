@@ -38,7 +38,7 @@ void Field_TriggerEvent15(void) {
             func_ov000_021ed2d4();
             StoryFlag_Set(0x6E, 1);
             FieldEff_LoadObjPalette(0x1F);
-            data_02183660.flags_218 |= 0x80000;
+            g_FieldActiveObjState.flags_218 |= 0x80000;
         }
     }
 }
@@ -69,14 +69,14 @@ void Field_TriggerEvent19(void) {
             func_ov000_021ed2d4();
             StoryFlag_Set(0x6F, 1);
             FieldEff_LoadObjPalette(0x1E);
-            data_02183660.flags_218 |= 0x100000;
+            g_FieldActiveObjState.flags_218 |= 0x100000;
         }
     }
 }
 
 void Field_TriggerEvent1A(void) {
     if (g_FieldState.flags_CB0.bits.bit0) {
-        data_02183660.flags_218 |= 0x40000;
+        g_FieldActiveObjState.flags_218 |= 0x40000;
         return;
     }
     if (StoryFlag_Get(0x70) == 0) {
@@ -100,7 +100,7 @@ void Field_TriggerEvent1A(void) {
             Field_ResetEventFadeState(1);
             func_ov000_021ed2d4();
             StoryFlag_Set(0x70, 1);
-            data_02183660.flags_218 |= 0x200000;
+            g_FieldActiveObjState.flags_218 |= 0x200000;
         }
     }
 }

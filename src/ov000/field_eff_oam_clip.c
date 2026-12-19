@@ -9,13 +9,8 @@
 #include "field_core.h"
 #include "field_map.h"
 
-extern u8 data_ov000_02282b60[];
-extern FieldOamSlot data_ov000_0222ff9c[];
-extern u8 data_ov000_022d5760[];
-extern FieldOamSlot data_ov000_02282bcc[];
 
 FieldCellData *FieldEffAnim_GetFrameCell(u16 animId, u16 frame, u16 loopMode);
-FieldSpriteAnimFrame *FieldEffAnim_GetFrame(u16 animId, u16 frame);
 void FieldEffOam_GetDimensions(const FieldCellOam *entry, FieldOamSize *size);
 BOOL FieldEff_IsYOnScreen(s32 x, s32 y, s32 scaleX, s32 scaleY, u16 w, u16 h);
 void func_ov000_021e55f8(s16 sortKey, u16 prio);
@@ -65,10 +60,10 @@ s32 FieldEff_DrawAffineOamClipMain(u16 animId, u16 frame, s16 sortKey, u16 prio,
             s32 rotY;
             s32 outY;
 
-            if (*(u16 *)(data_ov000_02282b60 + 0x64) >= 0x80) {
+            if (*(u16 *)(g_FieldMainOamWork + 0x64) >= 0x80) {
                 break;
             }
-            oamDst = &data_ov000_0222ff9c[*(u16 *)(data_ov000_02282b60 + 0x64)];
+            oamDst = &g_FieldMainOamSlots[*(u16 *)(g_FieldMainOamWork + 0x64)];
             FieldEffOam_GetDimensions(entry, &size);
 
             drawX = baseX - (size.w >> 1);
@@ -167,10 +162,10 @@ s32 FieldEff_DrawAffineOamClipMainOnly(u16 animId, u16 frame, s16 sortKey, u16 p
             s32 rotY;
             s32 outY;
 
-            if (*(u16 *)(data_ov000_02282b60 + 0x64) >= 0x80) {
+            if (*(u16 *)(g_FieldMainOamWork + 0x64) >= 0x80) {
                 break;
             }
-            oamDst = &data_ov000_0222ff9c[*(u16 *)(data_ov000_02282b60 + 0x64)];
+            oamDst = &g_FieldMainOamSlots[*(u16 *)(g_FieldMainOamWork + 0x64)];
             FieldEffOam_GetDimensions(entry, &size);
 
             drawX = baseX - (size.w >> 1);
@@ -261,10 +256,10 @@ s32 FieldEff_DrawAffineOamClipSub(u16 animId, u16 frame, s16 sortKey, u16 prio, 
             s32 rotY;
             s32 outY;
 
-            if (*(u16 *)(data_ov000_022d5760 + 0x94) >= 0x80) {
+            if (*(u16 *)(g_FieldSubOamWork + 0x94) >= 0x80) {
                 break;
             }
-            oamDst = &data_ov000_02282bcc[*(u16 *)(data_ov000_022d5760 + 0x94)];
+            oamDst = &g_FieldSubOamSlots[*(u16 *)(g_FieldSubOamWork + 0x94)];
             FieldEffOam_GetDimensions(entry, &size);
 
             drawX = baseX - (size.w >> 1);

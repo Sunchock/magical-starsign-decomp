@@ -5,23 +5,14 @@
 #include "game_state.h"
 #include "field_map.h"
 
-typedef struct Ov000CamPos {
-    s16 x;
-    s16 y;
-} Ov000CamPos;
-
 typedef void (*FieldBannerStateFunc)(void *, FieldEffectWork *);
 
 extern u8 data_021531ac[];
-extern u8 data_ov000_0222f360[];
 extern u8 data_ov000_0222d360[];
-extern u8 data_ov000_02200428[];
-extern u8 data_ov000_0222dd54[];
 extern FieldBannerStateFunc data_ov000_021f8e98[];
 
-void FieldParticle_SpawnEmitter(u16 arg0, u16 arg1, Ov000CamPos *pos);
+void FieldParticle_SpawnEmitter(u16 arg0, u16 arg1, Vec2s *pos);
 s32 func_ov000_021b44b4(s32 arg0, s32 arg1, s32 arg2);
-FieldSpriteAnimFrame *FieldEffAnim_GetFrame(u8 animId, u16 frame);
 void FieldEff_DrawAffineOamClipMain(u8 animId, u16 frame, s32 arg2, s32 arg3, s32 x, s32 y, s32 arg6, s32 arg7);
 void FieldEff_DrawMainOamSimpleEx(u8 animId, u16 frame, s32 arg2, s32 arg3, s32 x, s32 y, s32 arg6, s32 arg7);
 void FieldEff_DrawAffineOamClipMainOnly(u8 animId, u16 frame, s32 arg2, s32 arg3, s32 x, s32 y, s32 arg6);
@@ -59,7 +50,7 @@ void func_ov000_021cfbd8(void *arg0, FieldEffectWork *work) {
 void func_ov000_021cfb1c(void *arg0, FieldEffectWork *work) {
     (void)arg0;
     if (work->timer == 0) {
-        Ov000CamPos pos;
+        Vec2s pos;
 
         work->u.sprite.animId = 3;
         work->u.sprite.frame = 0;
@@ -70,7 +61,7 @@ void func_ov000_021cfb1c(void *arg0, FieldEffectWork *work) {
         pos.x = 0x80;
         pos.y = -8;
         FieldParticle_SpawnEmitter(0, 2, &pos);
-        *(u32 *)(data_ov000_0222d360 + 0xb74) = *(u32 *)(data_ov000_0222f360 + 0xc28);
+        *(u32 *)(data_ov000_0222d360 + 0xb74) = *(u32 *)(g_FieldVfxBankWork + 0xc28);
     }
     if (work->timer >= 0x1e) {
         FieldEff_Banner_DrawSpriteScaledAlt(work, 2);
@@ -108,7 +99,7 @@ void func_ov000_021cfa0c(void *arg0, FieldEffectWork *work) {
     }
     FieldEff_Banner_DrawSprite(work, 0);
     if (func_ov000_021b44b4(0, 4, 0) == 0) {
-        func_02002f34(data_ov000_02200428, data_ov000_0222dd54, 0x1c, 0x80);
+        func_02002f34(g_FieldMainBgWork, g_FieldEffPalBuf, 0x1c, 0x80);
     }
     if (work->timer == 0x4f) {
         work->flags.bits.active = 0;

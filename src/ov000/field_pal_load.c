@@ -7,8 +7,6 @@
 #include "types.h"
 #include "arm9_common.h"
 
-extern u8 data_ov000_02200428[];
-extern u8 data_ov000_02204f44[];
 extern u8 data_ov000_022585e0[];
 extern u8 data_ov000_022ab210[];
 
@@ -68,24 +66,24 @@ void Field_PalResetSub(void) {
 }
 
 void Field_PalLoadMainBg(void) {
-    func_02002f34(data_ov000_02200428, g_FieldGfxState.unk_30, 0, 0x1C0);
+    func_02002f34(g_FieldMainBgWork, g_FieldGfxState.unk_30, 0, 0x1C0);
     Mem_Copy(g_FieldMainPalWork, g_FieldMainPalBackup, 0x1C0);
 }
 
 void Field_PalLoadSubBg(void) {
-    func_02002f34(data_ov000_02204f44, g_FieldGfxState.unk_34, 0, 0x1C0);
+    func_02002f34(g_FieldSubBgWork, g_FieldGfxState.unk_34, 0, 0x1C0);
     Mem_Copy(g_FieldSubPalWork, g_FieldSubPalBackup, 0x1C0);
 }
 
 void Field_PalLoadMainActor(FieldActor *actor) {
-    func_02002f34(data_ov000_02200428, data_ov000_022585e0 + actor->unk_70 * 0x20,
+    func_02002f34(g_FieldMainBgWork, data_ov000_022585e0 + actor->unk_70 * 0x20,
                   (u16)(actor->unk_70 + 0x10), 0x20);
     Mem_Copy(g_FieldMainPalWork + (actor->unk_70 + 0x10) * 0x20,
              g_FieldMainPalBackup + (actor->unk_70 + 0x10) * 0x20, 0x20);
 }
 
 void Field_PalLoadSubActor(FieldActor *actor) {
-    func_02002f34(data_ov000_02204f44, data_ov000_022ab210 + actor->unk_70 * 0x20,
+    func_02002f34(g_FieldSubBgWork, data_ov000_022ab210 + actor->unk_70 * 0x20,
                   (u16)(actor->unk_70 + 0x10), 0x20);
     Mem_Copy(g_FieldSubPalWork + (actor->unk_70 + 0x10) * 0x20,
              g_FieldSubPalBackup + (actor->unk_70 + 0x10) * 0x20, 0x20);

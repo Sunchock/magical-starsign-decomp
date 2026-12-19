@@ -7,11 +7,8 @@
 #include "types.h"
 
 extern FieldEffectHandler data_ov000_021f8f14[];
-extern u8 data_ov000_02200428[];
-extern u8 data_ov000_0222dd54[];
 
 s32 func_ov000_021b44b4(s32 a0, s32 a1, s32 a2);
-FieldSpriteAnimFrame *FieldEffAnim_GetFrame(u8 animId, u16 frame);
 void FieldEff_DrawAffineOamClipMain(u8 animId, u16 frame, u32 a2, u32 a3, s32 x, s32 y, s32 a6, s32 a7);
 void FieldEff_DrawMainOamSimpleEx(u8 animId, u16 frame, u32 a2, u32 a3, s32 x, s32 y, s32 a6, s32 a7);
 
@@ -72,7 +69,7 @@ void FieldEff_TitleBanner(s32 arg0, FieldEffectWork *work) {
     }
     FieldEff_DrawTitleSprite(work);
     if (func_ov000_021b44b4(0, 4, 0) == 0) {
-        func_02002f34(data_ov000_02200428, data_ov000_0222dd54, 0x1C, 0x80);
+        func_02002f34(g_FieldMainBgWork, g_FieldEffPalBuf, 0x1C, 0x80);
     }
     if (work->timer == 0x77) {
         g_FieldState.flags_CB0.bits.bit14 = 0;

@@ -54,11 +54,11 @@ typedef struct Ov000Unk220A360 {
     /* 0xB0C */ u32 unk_B0C;
 } Ov000Unk220A360;
 
-extern FieldBubbleState data_0218387c;
+extern FieldBubbleState g_FieldBubbleState;
 extern FieldBubbleSubA data_02184360;
-extern FieldDialogBuf data_ov000_02209bb0;
-extern Ov000Unk220A360 data_ov000_0220a360;
-extern FieldDialogBufSub data_ov000_0220abf4[8];
+extern FieldDialogBuf g_FieldDialogBuf;
+extern Ov000Unk220A360 g_FieldDialogAnimWork;
+extern FieldDialogBufSub g_FieldDialogBufSubs[8];
 extern Ov000Unk2216360 data_ov000_02216360;
 extern u16 data_ov000_022176e4;
 extern Ov000Unk2224360 data_ov000_02224360;
@@ -189,33 +189,33 @@ void DialogLabel_AddListB(const u16 *start, const u16 *end, s16 x, s16 y, u16 co
 void DialogBox_Update(void) {
     DialogBox_UpdateInlineIcons();
     if (g_FieldDialogueState.flags_30.bits.bit2) {
-        data_ov000_0220a360.unk_B0C = 0;
+        g_FieldDialogAnimWork.unk_B0C = 0;
         return;
     }
     if (g_FieldDialogueState.waitTimer != 0) {
         g_FieldDialogueState.waitTimer--;
-        data_ov000_0220a360.unk_B0C = 0;
+        g_FieldDialogAnimWork.unk_B0C = 0;
         return;
     }
 
     if (g_FieldDialogueState.flags_30.bits.bit15) {
         if (g_FieldDialogueState.unk_14 != 0 &&
-            HW_DivMod(data_ov000_0220a360.unk_B0C, g_FieldDialogueState.unk_14) != 0) {
+            HW_DivMod(g_FieldDialogAnimWork.unk_B0C, g_FieldDialogueState.unk_14) != 0) {
             goto inc_tick;
         }
     } else if (g_FieldGfxState.flags_04.bits.bits6_7 == 0) {
-        if (data_ov000_0220a360.unk_B0C & 1) {
+        if (g_FieldDialogAnimWork.unk_B0C & 1) {
             goto inc_tick;
         }
     }
-    DialogBox_StepText(&data_ov000_02209bb0);
+    DialogBox_StepText(&g_FieldDialogBuf);
 
 inc_tick:
-    data_ov000_0220a360.unk_B0C++;
+    g_FieldDialogAnimWork.unk_B0C++;
 }
 
 void DialogBox_UpdateInlineIcons(void) {
-    FieldDialogBufSub *entry = data_ov000_0220abf4;
+    FieldDialogBufSub *entry = g_FieldDialogBufSubs;
     u16 i = 0;
 
     do {
@@ -487,8 +487,8 @@ void DialogBox_HandleIconCode(FieldDialogBuf *arg0, u32 code) {
 }
 
 void DialogBubble_UpdateActive(void) {
-    if (data_02183660.unk_DA4 != NULL) {
-        DialogBubble_StepText(&data_0218387c, data_02183660.unk_DA4);
+    if (g_FieldActiveObjState.unk_DA4 != NULL) {
+        DialogBubble_StepText(&g_FieldBubbleState, g_FieldActiveObjState.unk_DA4);
     }
 }
 
@@ -498,7 +498,7 @@ void DialogBubble_StepText(FieldBubbleState *arg0, FieldBubbleSubA *sub) {
     u16 curY;
     const u16 *textPtr;
 
-    if (sub < &data_0218387c.subA[0] || sub > &data_02184360) {
+    if (sub < &g_FieldBubbleState.subA[0] || sub > &data_02184360) {
         arg0->unk_B88 = NULL;
         return;
     }

@@ -3,7 +3,6 @@
 #include "field_map.h"
 #include "game_state.h"
 
-extern u8 data_ov000_0222f360[];
 
 void FieldParticle_FreeNode(FieldParticleSystem *sys, FieldParticleEmitter *emitter, FieldParticleNode *node);
 s32 FieldEff_DrawAffineOamClipSub(u16 animId, u16 frame, s32 arg2, s32 arg3, s32 x, s32 y, u16 arg6, s32 arg7);
@@ -34,8 +33,8 @@ void FieldParticle_DrawEmitter(FieldParticleSystem *sys, FieldParticleEmitter *e
         return;
     }
 
-    savedNceBank = *(void **)(data_ov000_0222f360 + 0xc28);
-    *(void **)(data_ov000_0222f360 + 0xc28) = sys->vfxNceBank;
+    savedNceBank = *(void **)(g_FieldVfxBankWork + 0xc28);
+    *(void **)(g_FieldVfxBankWork + 0xc28) = sys->vfxNceBank;
 
     if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
         dualScreen = TRUE;
@@ -94,7 +93,7 @@ void FieldParticle_DrawEmitter(FieldParticleSystem *sys, FieldParticleEmitter *e
         node = next;
     }
 
-    *(void **)(data_ov000_0222f360 + 0xc28) = savedNceBank;
+    *(void **)(g_FieldVfxBankWork + 0xc28) = savedNceBank;
 }
 
 void FieldParticle_DrawEmitterActor(FieldParticleSystem *sys, FieldParticleEmitter *emitter) {
@@ -102,11 +101,11 @@ void FieldParticle_DrawEmitterActor(FieldParticleSystem *sys, FieldParticleEmitt
     void *savedNceBank;
     FieldParticleNode *node = emitter->head;
 
-    savedNceBank = *(void **)(data_ov000_0222f360 + 0xc28);
-    savedNmcBank = *(void **)(data_ov000_0222f360 + 0xc2c);
+    savedNceBank = *(void **)(g_FieldVfxBankWork + 0xc28);
+    savedNmcBank = *(void **)(g_FieldVfxBankWork + 0xc2c);
 
-    *(void **)(data_ov000_0222f360 + 0xc28) = sys->vfxNceBank;
-    *(void **)(data_ov000_0222f360 + 0xc2c) = sys->vfxNmcBank;
+    *(void **)(g_FieldVfxBankWork + 0xc28) = sys->vfxNceBank;
+    *(void **)(g_FieldVfxBankWork + 0xc2c) = sys->vfxNmcBank;
 
     if (node != NULL) {
         do {
@@ -121,6 +120,6 @@ void FieldParticle_DrawEmitterActor(FieldParticleSystem *sys, FieldParticleEmitt
         } while (node != NULL);
     }
 
-    *(void **)(data_ov000_0222f360 + 0xc28) = savedNceBank;
-    *(void **)(data_ov000_0222f360 + 0xc2c) = savedNmcBank;
+    *(void **)(g_FieldVfxBankWork + 0xc28) = savedNceBank;
+    *(void **)(g_FieldVfxBankWork + 0xc2c) = savedNmcBank;
 }

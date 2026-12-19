@@ -10,9 +10,7 @@
 extern u8 g_FieldMainPalBackup[];
 extern u8 g_FieldSubPalBackup[];
 extern u16 g_FieldHdmaWork[];
-extern u8 data_ov000_02200428[];
 extern u8 g_FieldMainPalWork[];
-extern u8 data_ov000_02204f44[];
 extern u8 g_FieldSubPalWork[];
 extern u16 g_FieldPadState[];
 
@@ -208,8 +206,8 @@ s32 ScriptSys_WarpToCoords(s32 *args) {
         Field_PalResetSub();
     }
     if (flagB) {
-        func_02002928(data_ov000_02200428);
-        func_020028f0(data_ov000_02204f44);
+        func_02002928(g_FieldMainBgWork);
+        func_020028f0(g_FieldSubBgWork);
     }
     return 1;
 }

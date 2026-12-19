@@ -6,16 +6,16 @@
 #include "game_state.h"
 #include "file.h"
 
-extern u8 data_02182248[];
-extern const u8 *data_0218231c[];
-extern u8 data_0218387c[];
+extern u8 g_FieldMainPalFade[];
+extern const u8 *g_FieldScriptWork[];
+extern u8 g_FieldBubbleState[];
 extern const char data_ov000_021f8e0c[];
 extern const char data_ov000_021f8e28[];
 extern const char data_ov000_021f8e44[];
 extern const char data_ov000_021f8e60[];
 extern const char data_ov000_021f8e7c[];
-extern u8 data_ov000_02209bb0[];
-extern u8 data_ov000_0220b9d4[];
+extern u8 g_FieldDialogBuf[];
+extern u8 g_FieldSndFadeChannels[];
 extern u8 data_ov000_0222ff94[];
 extern u8 g_MapEventDataA[];
 extern u8 g_MapEventDataB[];
@@ -111,11 +111,11 @@ void Field_LoadMapScriptsAndDialogues(void) {
     Script_LoadMapBytecode(g_FieldMapState.mapId, g_MapScriptBuf);
     func_ov000_021cc01c(data_ov000_0236a44c);
     Dialogue_LoadMapMessages(g_FieldMapState.mapId, g_MapMessageBuf);
-    func_ov000_021cb2e8(data_ov000_02209bb0);
-    func_ov000_021cb164(data_ov000_0220b9d4);
+    func_ov000_021cb2e8(g_FieldDialogBuf);
+    func_ov000_021cb164(g_FieldSndFadeChannels);
     func_ov000_021cb14c(data_ov000_0222ff94);
     if (g_SceneSubState == 6) {
-        func_ov000_021cb1e0(data_0218387c);
+        func_ov000_021cb1e0(g_FieldBubbleState);
     }
     Field_RestoreMapEventFlags();
 
@@ -142,11 +142,11 @@ void Field_LoadMapScriptsAndDialogues(void) {
         FieldParticle_ResetSystem();
         FieldEff_ResetAll();
     } else {
-        func_ov000_021cb528(data_02182248);
+        func_ov000_021cb528(g_FieldMainPalFade);
         if (g_SceneSubState == 0 || g_SceneSubState == 6) {
-            func_ov000_021cb440(data_0218231c, 1);
+            func_ov000_021cb440(g_FieldScriptWork, 1);
         } else {
-            func_ov000_021cb440(data_0218231c, 0);
+            func_ov000_021cb440(g_FieldScriptWork, 0);
         }
         if (g_SceneSubState != 7) {
             g_FieldGfxState.flags_00.bits.bits8_11 = 0;

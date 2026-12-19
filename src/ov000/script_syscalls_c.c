@@ -119,9 +119,9 @@ s32 func_ov000_021bd994(s32 *args) {
     pos.x = func_ov000_021bbe8c(args, 1);
     pos.y = func_ov000_021bbe8c(args, 0);
     if (arg2 == -1) {
-        if (data_02183660.flags_C4.bit0 && !data_02183660.flags_C4.bit2) {
-            data_02183660.unk_C2 = 0;
-            data_02183660.flags_C4.bit2 = 1;
+        if (g_FieldActiveObjState.flags_C4.bit0 && !g_FieldActiveObjState.flags_C4.bit2) {
+            g_FieldActiveObjState.unk_C2 = 0;
+            g_FieldActiveObjState.flags_C4.bit2 = 1;
         }
     } else {
         func_ov000_021f2e5c((u16)arg2, &pos);

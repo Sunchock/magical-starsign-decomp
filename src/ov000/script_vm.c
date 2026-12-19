@@ -46,7 +46,7 @@ extern u16 data_021832e0[];
 extern u16 data_021832f2;
 extern u16 data_ov000_021ff354[];
 extern s32 data_ov000_021ff360[];
-extern const u8 *data_0218231c[];
+extern const u8 *g_FieldScriptWork[];
 extern u16 data_0218232c[];
 
 const u8 *Script_GetCommonBytecodePtr(void);
@@ -91,8 +91,8 @@ void func_ov000_021bc770(u32 slot) {
         return;
     }
     pcPtr = &data_0218232c[slot];
-    Script_GetMapSlotBytecode(g_FieldMapState.mapId, slot, &data_0218231c[slot], pcPtr);
-    if (data_0218231c[slot] == NULL) {
+    Script_GetMapSlotBytecode(g_FieldMapState.mapId, slot, &g_FieldScriptWork[slot], pcPtr);
+    if (g_FieldScriptWork[slot] == NULL) {
         return;
     }
 
@@ -118,7 +118,7 @@ void func_ov000_021bc770(u32 slot) {
     g_ScriptVM.sp = 0;
     g_ScriptVM.flags.b4 = 0;
     g_ScriptVM.flags.b5 = 0;
-    ScriptVM_Execute(data_0218231c[slot], pcPtr, 1);
+    ScriptVM_Execute(g_FieldScriptWork[slot], pcPtr, 1);
 
     data_0218232c[slot] = savedSlotPc;
     g_ScriptVM.flags.b4 = savedB4;

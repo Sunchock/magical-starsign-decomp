@@ -182,14 +182,14 @@ typedef struct Unk220B960 {
     /* 0x64 */ u16 unk_64;
 } Unk220B960;
 
-extern Unk2182248 data_02182248;
-extern Unk218231C data_0218231c;
-extern FieldBubbleState data_0218387c;
-extern Unk2209B60 data_ov000_02209b60;
-extern FieldDialogBuf data_ov000_02209bb0;
-extern Unk220AE94 data_ov000_0220ae94;
-extern Unk220B960 data_ov000_0220b960;
-extern Unk220B9D4 data_ov000_0220b9d4;
+extern Unk2182248 g_FieldMainPalFade;
+extern Unk218231C g_FieldScriptWork;
+extern FieldBubbleState g_FieldBubbleState;
+extern Unk2209B60 g_FieldMapAreaCtrl;
+extern FieldDialogBuf g_FieldDialogBuf;
+extern Unk220AE94 g_FieldDialogLines;
+extern Unk220B960 g_FieldDialogQueue;
+extern Unk220B9D4 g_FieldSndFadeChannels;
 extern u8 data_ov000_0220ba4c[];
 extern u8 data_ov000_02216360[];
 extern Unk222FF94 data_ov000_0222ff94;
@@ -231,8 +231,8 @@ void func_ov000_021cba48(void) {
 void Field_ReloadMapScriptsAndState(void) {
     u8 *scriptBuf = g_MapScriptBuf;
 
-    func_ov000_021cb2e8(&data_ov000_02209bb0);
-    func_ov000_021cb164(&data_ov000_0220b9d4);
+    func_ov000_021cb2e8(&g_FieldDialogBuf);
+    func_ov000_021cb164(&g_FieldSndFadeChannels);
     func_ov000_021cb14c(&data_ov000_0222ff94);
 
     g_FieldState.flags_CB0.bits.bit31 = 1;
@@ -277,8 +277,8 @@ void Field_ReloadMapScriptsAndState(void) {
     } else {
         Script_LoadMapBytecode(g_FieldMapState.mapId, scriptBuf);
         Dialogue_LoadMapMessages(g_FieldMapState.mapId, g_MapMessageBuf);
-        func_ov000_021cb528(&data_02182248);
-        func_ov000_021cb440(&data_0218231c, 1);
+        func_ov000_021cb528(&g_FieldMainPalFade);
+        func_ov000_021cb440(&g_FieldScriptWork, 1);
 
         g_FieldGfxState.flags_00.bits.bits8_11 = 0;
         g_FieldGfxState.flags_00.bits.bits12_15 = 0;
@@ -286,13 +286,13 @@ void Field_ReloadMapScriptsAndState(void) {
         g_FieldGfxState.flags_00.bits.bits20_23 = 0;
         g_FieldGfxState.flags_00.bits.bits24_25 = 0;
 
-        if (data_ov000_02209b60.flags_4C.bit5) {
-            g_FieldGfxState.flags_00.bits.bits8_11 = data_ov000_02209b60.unk_42;
-            data_ov000_02209b60.flags_4C.bit5 = 0;
+        if (g_FieldMapAreaCtrl.flags_4C.bit5) {
+            g_FieldGfxState.flags_00.bits.bits8_11 = g_FieldMapAreaCtrl.unk_42;
+            g_FieldMapAreaCtrl.flags_4C.bit5 = 0;
         }
-        if (data_ov000_02209b60.flags_4C.bit6) {
-            g_FieldGfxState.flags_00.bits.bits16_19 = data_ov000_02209b60.unk_44;
-            data_ov000_02209b60.flags_4C.bit6 = 0;
+        if (g_FieldMapAreaCtrl.flags_4C.bit6) {
+            g_FieldGfxState.flags_00.bits.bits16_19 = g_FieldMapAreaCtrl.unk_44;
+            g_FieldMapAreaCtrl.flags_4C.bit6 = 0;
         }
         func_ov000_021bc770(1);
     }
@@ -315,13 +315,13 @@ void Field_ResetAllMapBuffers(void) {
     Script_LoadMapBytecode(g_FieldMapState.mapId, g_MapScriptBuf);
     func_ov000_021cc01c(data_ov000_0236a44c);
     Dialogue_LoadMapMessages(g_FieldMapState.mapId, g_MapMessageBuf);
-    func_ov000_021cb2e8(&data_ov000_02209bb0);
-    func_ov000_021cb1e0(&data_0218387c);
-    func_ov000_021cb164(&data_ov000_0220b9d4);
+    func_ov000_021cb2e8(&g_FieldDialogBuf);
+    func_ov000_021cb1e0(&g_FieldBubbleState);
+    func_ov000_021cb164(&g_FieldSndFadeChannels);
     func_ov000_021cb14c(&data_ov000_0222ff94);
     g_FieldState.flags_CB0.raw &= ~0x80000000U;
-    func_ov000_021cb528(&data_02182248);
-    func_ov000_021cb440(&data_0218231c, 1);
+    func_ov000_021cb528(&g_FieldMainPalFade);
+    func_ov000_021cb440(&g_FieldScriptWork, 1);
 }
 
 void func_ov000_021cb528(Unk2182248 *arg0) {
@@ -516,21 +516,21 @@ void Dialogue_LayoutLines(u16 *textPtr) {
 
     *(u16 *)(*(u8 **)(data_ov000_02216360 + 0x4DC) + 4) = 0;
     func_ov000_0219dd40(data_ov000_0220ba4c, 0);
-    Dialogue_ResetLineSlots(&data_ov000_0220ae94);
+    Dialogue_ResetLineSlots(&g_FieldDialogLines);
 
-    data_ov000_0220b960.unk_62 = 6;
+    g_FieldDialogQueue.unk_62 = 6;
     v6 = 0x18;
     i = 0;
     vramAddr = 0x06000800;
-    line = data_ov000_0220ae94.lines;
+    line = g_FieldDialogLines.lines;
     do {
         line->unk_00 = 2;
-        line->unk_02 = data_ov000_0220b960.unk_62 * (i * 0x10);
+        line->unk_02 = g_FieldDialogQueue.unk_62 * (i * 0x10);
         line->unk_04 = v6;
-        line->unk_06 = data_ov000_0220b960.unk_62 * 0xD0;
+        line->unk_06 = g_FieldDialogQueue.unk_62 * 0xD0;
         line->vramAddr = vramAddr;
         line->textPtr = textPtr;
-        data_ov000_0220b960.unk_5C++;
+        g_FieldDialogQueue.unk_5C++;
         textPtr = DialogStr_FindNextLine(textPtr);
         if (textPtr == NULL) {
             break;
@@ -543,8 +543,8 @@ void Dialogue_LayoutLines(u16 *textPtr) {
         line++;
     } while (++i < 80);
 
-    data_ov000_0220b960.unk_64 = v6;
-    data_ov000_0220b960.unk_60 = data_ov000_0220b960.unk_62 * (data_ov000_0220b960.unk_5C * 0x10 + 0xC0);
+    g_FieldDialogQueue.unk_64 = v6;
+    g_FieldDialogQueue.unk_60 = g_FieldDialogQueue.unk_62 * (g_FieldDialogQueue.unk_5C * 0x10 + 0xC0);
 }
 
 void Dialogue_ResetLineSlots(Unk220AE94 *arg0) {

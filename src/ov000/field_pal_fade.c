@@ -29,7 +29,7 @@ typedef struct FieldPalFadeObj {
 
 STATIC_ASSERT(sizeof(FieldPalFadeObj) == 0x30, FieldPalFadeObj_size);
 
-extern BgAnimObj data_02182248;
+extern BgAnimObj g_FieldMainPalFade;
 extern BgAnimObj data_02182278;
 extern u8 data_ov000_02204d28[];
 extern u8 data_0218474c[];
@@ -85,14 +85,14 @@ void Field_ApplyMainPalBlend(u16 mode, u32 target) {
     }
 
     palBackup = g_FieldMainPalBackup;
-    func_02005eb8(&data_02182248, palBackup, NULL, 1, mode,
+    func_02005eb8(&g_FieldMainPalFade, palBackup, NULL, 1, mode,
                   (u16)g_FieldEventState.unk_0C, (u16)g_FieldEventState.unk_0E,
                   (u16)g_FieldEventState.unk_10);
 
     ((FieldPalFadeFlags *)((u8 *)&g_FieldEventState + 0x16))->bits.bit0 = 1;
     *(u16 *)((u8 *)&g_FieldScriptArchiveState + 0xFA) = 0;
     *(u16 *)((u8 *)&g_FieldScriptArchiveState + 0xFC) = 1;
-    func_ov000_021b55c0(&data_02182248,
+    func_ov000_021b55c0(&g_FieldMainPalFade,
                         *(u16 *)((u8 *)&g_FieldEventState + 0x12),
                         *(u16 *)((u8 *)&g_FieldEventState + 0x14),
                         0, 0);

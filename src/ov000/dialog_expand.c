@@ -41,12 +41,11 @@ typedef struct Ov000DialogExpandState {
 extern u16 data_02074de0[];
 extern u16 data_02074df0[];
 extern Ov000Unk2183776Entry data_02183776[];
-extern const u16 *data_ov000_02200300;
 extern s32 data_ov000_02200304;
 extern u16 *data_ov000_02200308;
 extern Ov000DialogEntry *data_ov000_0220030c;
 extern u16 data_ov000_0220abbc[];
-extern Ov000DialogExpandState data_ov000_0220ad60;
+extern Ov000DialogExpandState g_FieldDialogCtrl;
 
 extern BOOL func_02004010(u16 ch);
 extern BOOL func_0200402c(u16 ch);
@@ -91,10 +90,10 @@ void Dialog_ExpandText(Ov000DialogEntry *entry, const u16 *src) {
             break;
         }
         if (ch >= 0xFF00) {
-            data_ov000_02200300 = NULL;
+            g_DialogTokenPtr = NULL;
             dst = Dialog_ExpandTag(*src, src + 1, dst);
-            if (data_ov000_02200300 != NULL) {
-                src = data_ov000_02200300;
+            if (g_DialogTokenPtr != NULL) {
+                src = g_DialogTokenPtr;
             } else {
                 src += DialogCtrl_GetArgCount(*src) + 1;
             }
@@ -132,9 +131,9 @@ u16 *Dialog_ExpandControlCode0(u16 opcode, const u16 *src, u16 *dst) {
     switch ((s32)opcode) {
     case 0xFF00:
     case 0xFF01:
-        data_ov000_0220ad60.unk_E6 = 2;
-        data_ov000_0220ad60.flags_EA.bit1 = 0;
-        data_ov000_0220ad60.flags_EA.bit2 = data_ov000_0220ad60.flags_EA.bit1;
+        g_FieldDialogCtrl.unk_E6 = 2;
+        g_FieldDialogCtrl.flags_EA.bit1 = 0;
+        g_FieldDialogCtrl.flags_EA.bit2 = g_FieldDialogCtrl.flags_EA.bit1;
         break;
     case 0xFF09:
         if (g_FieldDialogueState.flags_30.bits.bit4 != 0) {
@@ -158,7 +157,7 @@ u16 *Dialog_ExpandControlCode0(u16 opcode, const u16 *src, u16 *dst) {
                     src += DialogCtrl_GetArgCount(*src) + 1;
                 }
             }
-            data_ov000_02200300 = src + 1;
+            g_DialogTokenPtr = src + 1;
             data_ov000_02200304 = 0;
             return dst;
         }
@@ -220,8 +219,8 @@ u16 *Dialog_ExpandControlCode0(u16 opcode, const u16 *src, u16 *dst) {
             return dst;
         }
         pad = (u16)(0x80 - (width >> 1));
-        if ((u16)(data_ov000_0220ad60.unk_EC * 12) < pad) {
-            pad -= (u16)(data_ov000_0220ad60.unk_EC * 12);
+        if ((u16)(g_FieldDialogCtrl.unk_EC * 12) < pad) {
+            pad -= (u16)(g_FieldDialogCtrl.unk_EC * 12);
         }
         switch (g_FieldDialogueState.flags_30.bits.bits13_14) {
         case 0:
@@ -275,9 +274,9 @@ u16 *Dialog_ExpandControlCode2(u16 opcode, const u16 *src, u16 *dst) {
         return DialogStr_CopyRangeWithCase(dst, NameTable_GetStringPtr(1, idx),
                                    NameTable_GetStringPtr(1, (u16)(idx + 1)), FALSE);
     case 0xFF22:
-        if (data_ov000_0220ad60.flags_EA.bit0 != 0) {
+        if (g_FieldDialogCtrl.flags_EA.bit0 != 0) {
             dst = Dialog_WriteArticle(dst, idx);
-            data_ov000_0220ad60.flags_EA.bit0 = 0;
+            g_FieldDialogCtrl.flags_EA.bit0 = 0;
         }
         return DialogStr_CopyRangeWithCase(dst, NameTable_GetStringPtr(8, idx),
                                    NameTable_GetStringPtr(8, (u16)(idx + 1)), FALSE);
@@ -292,10 +291,10 @@ u16 *Dialog_ExpandControlCode2(u16 opcode, const u16 *src, u16 *dst) {
         return DialogStr_CopyRangeWithCase(dst, NameTable_GetStringPtr(8, idx),
                                    NameTable_GetStringPtr(8, (u16)(idx + 1)), FALSE);
     case 0xFF32:
-        if (data_ov000_0220ad60.unk_E4 == 1) {
-            if (data_ov000_0220ad60.flags_EA.bit0 != 0) {
+        if (g_FieldDialogCtrl.unk_E4 == 1) {
+            if (g_FieldDialogCtrl.flags_EA.bit0 != 0) {
                 dst = Dialog_WriteArticle(dst, idx);
-                data_ov000_0220ad60.flags_EA.bit0 = 0;
+                g_FieldDialogCtrl.flags_EA.bit0 = 0;
             }
             return DialogStr_CopyRangeWithCase(dst, NameTable_GetStringPtr(8, idx),
                                        NameTable_GetStringPtr(8, (u16)(idx + 1)), FALSE);
@@ -304,12 +303,12 @@ u16 *Dialog_ExpandControlCode2(u16 opcode, const u16 *src, u16 *dst) {
                                        NameTable_GetStringPtr(9, (u16)(idx + 1)), FALSE);
         }
     case 0xFF33:
-        if (data_ov000_0220ad60.unk_E4 == 1) {
+        if (g_FieldDialogCtrl.unk_E4 == 1) {
             dst = Dialog_WriteArticle(dst, idx);
             return DialogStr_CopyRangeWithCase(dst, NameTable_GetStringPtr(8, idx),
                                        NameTable_GetStringPtr(8, (u16)(idx + 1)), FALSE);
         } else {
-            dst = Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
+            dst = Dialog_WriteDecimal(dst, g_FieldDialogCtrl.unk_E4,
                                       g_FieldDialogRenderState.zeroChar, 10);
             *dst++ = 0;
             return DialogStr_CopyRangeWithCase(dst, NameTable_GetStringPtr(9, idx),
@@ -327,8 +326,8 @@ u16 *Dialog_ExpandControlCode2(u16 opcode, const u16 *src, u16 *dst) {
 u16 *Dialog_ExpandControlCode6(u16 opcode, const u16 *src, u16 *dst) {
     switch ((s32)opcode) {
     case 0xFF60:
-        data_ov000_0220ad60.unk_E4 = (u16)g_GameState.money;
-        return Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
+        g_FieldDialogCtrl.unk_E4 = (u16)g_GameState.money;
+        return Dialog_WriteDecimal(dst, g_FieldDialogCtrl.unk_E4,
                                   g_FieldDialogRenderState.zeroChar, 10);
     case 0xFF61: {
         u16 charId = func_ov000_021e8194(DialogStr_ReadCharOrNameSlot(src, 0))->charId;
@@ -350,8 +349,8 @@ u16 *Dialog_ExpandControlCode6(u16 opcode, const u16 *src, u16 *dst) {
 u16 *Dialog_ExpandControlCodeA(u16 opcode, const u16 *src, u16 *dst) {
     switch ((s32)opcode) {
     case 0xFFA0:
-        data_ov000_0220ad60.unk_E4 = DialogStr_ReadCharOrNameSlot(src, 0);
-        return Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
+        g_FieldDialogCtrl.unk_E4 = DialogStr_ReadCharOrNameSlot(src, 0);
+        return Dialog_WriteDecimal(dst, g_FieldDialogCtrl.unk_E4,
                                   g_FieldDialogRenderState.zeroChar, 10);
     case 0xFFA1:
         *dst = (u16)(*src + 0xFE0);
@@ -360,21 +359,21 @@ u16 *Dialog_ExpandControlCodeA(u16 opcode, const u16 *src, u16 *dst) {
         }
         return dst + 1;
     case 0xFFA2:
-        data_ov000_0220ad60.unk_E4 = g_FieldEventState.unk_A2;
-        return Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
+        g_FieldDialogCtrl.unk_E4 = g_FieldEventState.unk_A2;
+        return Dialog_WriteDecimal(dst, g_FieldDialogCtrl.unk_E4,
                                   g_FieldDialogRenderState.zeroChar, 10);
     case 0xFFA3:
-        if (data_ov000_0220ad60.flags_EA.bit0 != 0) {
+        if (g_FieldDialogCtrl.flags_EA.bit0 != 0) {
             dst = Dialog_WriteArticle(dst, g_FieldEventState.unk_9E);
-            data_ov000_0220ad60.flags_EA.bit0 = 0;
+            g_FieldDialogCtrl.flags_EA.bit0 = 0;
         }
         return DialogStr_CopyRangeWithCase(dst,
                                    NameTable_GetStringPtr(8, g_FieldEventState.unk_9E),
                                    NameTable_GetStringPtr(8, (u16)(g_FieldEventState.unk_9E + 1)),
                                    FALSE);
     case 0xFFA4:
-        data_ov000_0220ad60.unk_E4 = g_FieldEventState.unk_A0;
-        return Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
+        g_FieldDialogCtrl.unk_E4 = g_FieldEventState.unk_A0;
+        return Dialog_WriteDecimal(dst, g_FieldDialogCtrl.unk_E4,
                                   g_FieldDialogRenderState.zeroChar, 10);
     case 0xFFA5:
     case 0xFFA6:
@@ -398,31 +397,31 @@ u16 *Dialog_ExpandControlCodeA(u16 opcode, const u16 *src, u16 *dst) {
         /* fallthrough */
     case 0xFFAC:
         if (data_ov000_0220030c != NULL) {
-            data_ov000_0220ad60.unk_E4 = data_ov000_0220030c->unk_9A;
-            return Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
+            g_FieldDialogCtrl.unk_E4 = data_ov000_0220030c->unk_9A;
+            return Dialog_WriteDecimal(dst, g_FieldDialogCtrl.unk_E4,
                                       g_FieldDialogRenderState.zeroChar, 10);
         }
         /* fallthrough */
     case 0xFFAD:
         if (data_ov000_0220030c != NULL) {
-            data_ov000_0220ad60.unk_E4 = data_ov000_0220030c->unk_9C;
-            return Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
+            g_FieldDialogCtrl.unk_E4 = data_ov000_0220030c->unk_9C;
+            return Dialog_WriteDecimal(dst, g_FieldDialogCtrl.unk_E4,
                                       g_FieldDialogRenderState.zeroChar, 10);
         }
         /* fallthrough */
     case 0xFFB0:
-        if (data_ov000_0220ad60.unk_E4 == 1) {
-            data_ov000_0220ad60.flags_EA.bit0 = 1;
+        if (g_FieldDialogCtrl.unk_E4 == 1) {
+            g_FieldDialogCtrl.flags_EA.bit0 = 1;
         }
         return dst;
     case 0xFFB1:
         *dst++ = (u16)(DialogStr_ReadCharOrNameSlot(src, 0) + 0xE0);
         return dst;
     case 0xFFB2:
-        data_ov000_0220ad60.unk_E4 = DialogStr_ReadCharOrNameSlot(src, 0);
+        g_FieldDialogCtrl.unk_E4 = DialogStr_ReadCharOrNameSlot(src, 0);
         return dst;
     case 0xFFB3:
-        if (data_ov000_0220ad60.unk_E4 != 1) {
+        if (g_FieldDialogCtrl.unk_E4 != 1) {
             u16 prev = dst[-1];
             if (func_02004010(prev)) {
                 if (prev == 0x31) {
@@ -439,27 +438,27 @@ u16 *Dialog_ExpandControlCodeA(u16 opcode, const u16 *src, u16 *dst) {
         }
         /* fallthrough */
     case 0xFFB4:
-        data_ov000_0220ad60.unk_E6 = 3;
-        data_ov000_0220ad60.flags_EA.bit2 = 1;
+        g_FieldDialogCtrl.unk_E6 = 3;
+        g_FieldDialogCtrl.flags_EA.bit2 = 1;
         return dst;
     case 0xFFB5:
-        data_ov000_0220ad60.unk_E6 = *src;
-        if (data_ov000_0220ad60.unk_E6 == 2) {
-            data_ov000_0220ad60.flags_EA.bit1 = 0;
-            data_ov000_0220ad60.flags_EA.bit2 = data_ov000_0220ad60.flags_EA.bit1;
+        g_FieldDialogCtrl.unk_E6 = *src;
+        if (g_FieldDialogCtrl.unk_E6 == 2) {
+            g_FieldDialogCtrl.flags_EA.bit1 = 0;
+            g_FieldDialogCtrl.flags_EA.bit2 = g_FieldDialogCtrl.flags_EA.bit1;
         } else {
-            data_ov000_0220ad60.flags_EA.bit2 = 1;
-            data_ov000_0220ad60.flags_EA.bit1 = 0;
+            g_FieldDialogCtrl.flags_EA.bit2 = 1;
+            g_FieldDialogCtrl.flags_EA.bit1 = 0;
         }
         return dst;
     case 0xFFB6:
-        data_ov000_0220ad60.unk_E6 = *src;
-        if (data_ov000_0220ad60.unk_E6 == 2) {
-            data_ov000_0220ad60.flags_EA.bit1 = 0;
-            data_ov000_0220ad60.flags_EA.bit2 = data_ov000_0220ad60.flags_EA.bit1;
+        g_FieldDialogCtrl.unk_E6 = *src;
+        if (g_FieldDialogCtrl.unk_E6 == 2) {
+            g_FieldDialogCtrl.flags_EA.bit1 = 0;
+            g_FieldDialogCtrl.flags_EA.bit2 = g_FieldDialogCtrl.flags_EA.bit1;
         } else {
-            data_ov000_0220ad60.flags_EA.bit2 = 0;
-            data_ov000_0220ad60.flags_EA.bit1 = 1;
+            g_FieldDialogCtrl.flags_EA.bit2 = 0;
+            g_FieldDialogCtrl.flags_EA.bit1 = 1;
         }
         return dst;
     case 0xFFB7:
@@ -474,11 +473,11 @@ u16 *Dialog_ExpandControlCodeA(u16 opcode, const u16 *src, u16 *dst) {
                                    NameTable_GetStringPtr(8, (u16)(g_FieldEventState.unk_9E + 1)),
                                    FALSE);
     case 0xFFB9:
-        data_ov000_0220ad60.unk_E4 = g_FieldEventState.unk_A0;
-        if (data_ov000_0220ad60.unk_E4 == 1) {
-            if (data_ov000_0220ad60.flags_EA.bit0 != 0) {
+        g_FieldDialogCtrl.unk_E4 = g_FieldEventState.unk_A0;
+        if (g_FieldDialogCtrl.unk_E4 == 1) {
+            if (g_FieldDialogCtrl.flags_EA.bit0 != 0) {
                 dst = Dialog_WriteArticle(dst, g_FieldEventState.unk_9E);
-                data_ov000_0220ad60.flags_EA.bit0 = 0;
+                g_FieldDialogCtrl.flags_EA.bit0 = 0;
             }
             return DialogStr_CopyRangeWithCase(dst,
                                        NameTable_GetStringPtr(8, g_FieldEventState.unk_9E),
@@ -491,15 +490,15 @@ u16 *Dialog_ExpandControlCodeA(u16 opcode, const u16 *src, u16 *dst) {
                                        FALSE);
         }
     case 0xFFBA:
-        data_ov000_0220ad60.unk_E4 = g_FieldEventState.unk_A0;
-        if (data_ov000_0220ad60.unk_E4 == 1) {
+        g_FieldDialogCtrl.unk_E4 = g_FieldEventState.unk_A0;
+        if (g_FieldDialogCtrl.unk_E4 == 1) {
             dst = Dialog_WriteArticle(dst, g_FieldEventState.unk_9E);
             return DialogStr_CopyRangeWithCase(dst,
                                        NameTable_GetStringPtr(8, g_FieldEventState.unk_9E),
                                        NameTable_GetStringPtr(8, (u16)(g_FieldEventState.unk_9E + 1)),
                                        FALSE);
         } else {
-            dst = Dialog_WriteDecimal(dst, data_ov000_0220ad60.unk_E4,
+            dst = Dialog_WriteDecimal(dst, g_FieldDialogCtrl.unk_E4,
                                       g_FieldDialogRenderState.zeroChar, 10);
             *dst++ = 0;
             return DialogStr_CopyRangeWithCase(dst,
@@ -522,9 +521,9 @@ u16 *Dialog_ExpandControlCodeC(u16 opcode, const u16 *src, u16 *dst) {
     case 0xFFC4:
     case 0xFFC5:
     case 0xFFC6:
-        if (data_ov000_0220ad60.flags_EA.bit3 != 0) {
-            if (data_ov000_0220ad60.flags_EA.bit4 == 0) {
-                data_ov000_0220ad60.flags_EA.bit4 = 1;
+        if (g_FieldDialogCtrl.flags_EA.bit3 != 0) {
+            if (g_FieldDialogCtrl.flags_EA.bit4 == 0) {
+                g_FieldDialogCtrl.flags_EA.bit4 = 1;
             }
             DialogStr_SkipToCondBranchOrEnd(src);
             return dst;
@@ -534,15 +533,15 @@ u16 *Dialog_ExpandControlCodeC(u16 opcode, const u16 *src, u16 *dst) {
                 DialogStr_SkipToCondBranchOrEnd(src);
                 return dst;
             }
-            data_ov000_0220ad60.unk_E8 = cond;
-            data_ov000_0220ad60.flags_EA.bit3 = 1;
-            data_ov000_0220ad60.flags_EA.bit4 = 0;
+            g_FieldDialogCtrl.unk_E8 = cond;
+            g_FieldDialogCtrl.flags_EA.bit3 = 1;
+            g_FieldDialogCtrl.flags_EA.bit4 = 0;
         }
         break;
     case 0xFFC8:
-        data_ov000_0220ad60.unk_E8 = 5;
-        data_ov000_0220ad60.flags_EA.bit3 = 0;
-        data_ov000_0220ad60.flags_EA.bit4 = 0;
+        g_FieldDialogCtrl.unk_E8 = 5;
+        g_FieldDialogCtrl.flags_EA.bit3 = 0;
+        g_FieldDialogCtrl.flags_EA.bit4 = 0;
         break;
     }
     return dst;

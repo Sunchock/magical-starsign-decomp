@@ -45,17 +45,13 @@ void FieldEff_ReadFldVfxNcg(u32 id, void *dst);
 
 /* External data */
 extern u8 g_FieldHdmaWork[];
-extern u8 data_ov000_02200428[];
 extern u8 data_ov000_02204360[];
-extern u8 data_ov000_02204f44[];
 extern u8 data_ov000_02209360[];
 extern FieldParticlePathEntry data_ov000_0222664c[];
 extern FieldParticlePoint data_ov000_0222673c[];
 extern FieldParticlePathEntry data_ov000_0222873c[];
 extern FieldParticlePoint data_ov000_0222882c[];
-extern u8 data_ov000_0222dd54[];
 extern u8 data_ov000_0222de54[];
-extern u8 data_ov000_0222f360[];
 extern u8 data_ov000_0231e664[];
 extern u8 data_ov000_0232e664[];
 
@@ -99,18 +95,18 @@ void FieldEff_LoadPack(u32 id, s32 loadObj, s32 loadBg, s32 loadSubBg, s32 loadT
         if (dualScreen) {
             LZ_Decompress16(buf, (void *)0x06608000);
         }
-        pal = data_ov000_0222dd54;
+        pal = g_FieldEffPalBuf;
         FieldEff_ReadFldVfxNcl(id, pal);
-        func_02002f34(data_ov000_02200428, pal, 0x1c, 0x80);
+        func_02002f34(g_FieldMainBgWork, pal, 0x1c, 0x80);
         if (dualScreen) {
-            func_02002f34(data_ov000_02204f44, pal, 0x1c, 0x80);
+            func_02002f34(g_FieldSubBgWork, pal, 0x1c, 0x80);
         }
         nce = data_ov000_0231e664;
         FieldEff_ReadFldVfxNce(id, nce);
         nmc = data_ov000_0232e664;
-        *(void **)(data_ov000_0222f360 + 0xc28) = nce;
+        *(void **)(g_FieldVfxBankWork + 0xc28) = nce;
         FieldEff_ReadFldVfxNmc(id, nmc);
-        *(void **)(data_ov000_0222f360 + 0xc2c) = nmc;
+        *(void **)(g_FieldVfxBankWork + 0xc2c) = nmc;
     }
 
     if (loadBg != 0) {
@@ -126,12 +122,12 @@ void FieldEff_LoadPack(u32 id, s32 loadObj, s32 loadBg, s32 loadSubBg, s32 loadT
         }
         pal = data_ov000_0222de54;
         FieldEff_ReadFldVfxNclSub(id, 0, pal);
-        func_02002f34(data_ov000_02200428, pal, 0xc, 0x80);
+        func_02002f34(g_FieldMainBgWork, pal, 0xc, 0x80);
         if (dualScreen) {
             if (loadSubBg != 0) {
                 FieldEff_ReadFldVfxNclSub(id, 1, pal);
             }
-            func_02002f34(data_ov000_02204f44, pal, 0xc, 0x80);
+            func_02002f34(g_FieldSubBgWork, pal, 0xc, 0x80);
         }
         FieldEff_ReadFldVfxNsc((u16)(id << 3), (FieldEffectWork *)buf);
         FieldEff_UploadMainBgTilemap32((const u16 *)buf);
@@ -191,9 +187,9 @@ void FieldEff_LoadPack(u32 id, s32 loadObj, s32 loadBg, s32 loadSubBg, s32 loadT
 }
 
 void FieldEff_LoadObjPalette(u32 id) {
-    void *pal = data_ov000_0222dd54;
+    void *pal = g_FieldEffPalBuf;
     FieldEff_ReadFldVfxNcl(id, pal);
-    func_02002f34(data_ov000_02200428, pal, 0x1c, 0x80);
+    func_02002f34(g_FieldMainBgWork, pal, 0x1c, 0x80);
 }
 
 void FieldEff_LoadPathB(u32 id) {
@@ -237,10 +233,10 @@ void FieldEff_UploadObjPalette(void) {
     } else {
         dualScreen = FALSE;
     }
-    pal = data_ov000_0222dd54;
-    func_02002f34(data_ov000_02200428, pal, 0x1c, 0x80);
+    pal = g_FieldEffPalBuf;
+    func_02002f34(g_FieldMainBgWork, pal, 0x1c, 0x80);
     if (dualScreen) {
-        func_02002f34(data_ov000_02204f44, pal, 0x1c, 0x80);
+        func_02002f34(g_FieldSubBgWork, pal, 0x1c, 0x80);
     }
 }
 
@@ -249,7 +245,7 @@ void FieldEff_UploadMainBgTilemap32(const u16 *src) {
     u16 y;
     u16 x;
 
-    dst = (BgTileEntry *)Gx2d_GetBgTilePtr(data_ov000_02200428, 0, 0, 0);
+    dst = (BgTileEntry *)Gx2d_GetBgTilePtr(g_FieldMainBgWork, 0, 0, 0);
     y = 0;
     do {
         x = 0;
@@ -262,7 +258,7 @@ void FieldEff_UploadMainBgTilemap32(const u16 *src) {
         dst += 32;
         y++;
     } while (y < 32);
-    dst = (BgTileEntry *)Gx2d_GetBgTilePtr(data_ov000_02200428, 0, 0, 0);
+    dst = (BgTileEntry *)Gx2d_GetBgTilePtr(g_FieldMainBgWork, 0, 0, 0);
     Mem_Copy(dst, (u8 *)dst + 0x800, 0x800);
     *(u32 *)(data_ov000_02204360 + 0xbc8) = 1;
 }
@@ -274,7 +270,7 @@ void FieldEff_UploadMainBgTilemap24(const u16 *src) {
     u16 x;
 
     base = src;
-    dst = (BgTileEntry *)Gx2d_GetBgTilePtr(data_ov000_02200428, 0, 0, 0);
+    dst = (BgTileEntry *)Gx2d_GetBgTilePtr(g_FieldMainBgWork, 0, 0, 0);
     y = 0;
     do {
         x = 0;
@@ -308,7 +304,7 @@ void FieldEff_UploadSubBgTilemap32(const u16 *src) {
     u16 y;
     u16 x;
 
-    dst = (BgTileEntry *)Gx2d_GetBgTilePtr(data_ov000_02204f44, 0, 0, 0);
+    dst = (BgTileEntry *)Gx2d_GetBgTilePtr(g_FieldSubBgWork, 0, 0, 0);
     y = 0;
     do {
         x = 0;
@@ -321,7 +317,7 @@ void FieldEff_UploadSubBgTilemap32(const u16 *src) {
         dst += 32;
         y++;
     } while (y < 32);
-    dst = (BgTileEntry *)Gx2d_GetBgTilePtr(data_ov000_02204f44, 0, 0, 0);
+    dst = (BgTileEntry *)Gx2d_GetBgTilePtr(g_FieldSubBgWork, 0, 0, 0);
     Mem_Copy(dst, (u8 *)dst + 0x800, 0x800);
     *(u32 *)(data_ov000_02209360 + 0x6e4) = 1;
 }
@@ -333,7 +329,7 @@ void FieldEff_UploadSubBgTilemap24(const u16 *src) {
     u16 x;
 
     base = src;
-    dst = (BgTileEntry *)Gx2d_GetBgTilePtr(data_ov000_02204f44, 0, 0, 0);
+    dst = (BgTileEntry *)Gx2d_GetBgTilePtr(g_FieldSubBgWork, 0, 0, 0);
     y = 0;
     do {
         x = 0;

@@ -18,25 +18,6 @@ void MapLayerBankA_GetScrollPos(u16 layer, Vec2s *outPos);
 s16 func_ov000_021ea7c8(FieldActor *actor);
 s16 func_ov000_021ea720(FieldActor *actor);
 
-extern u8 data_ov000_0222f360[];
-
-typedef struct ActorPosExtra {
-    s16 offsetX;
-    s16 offsetY;
-} ActorPosExtra;
-
-typedef union ActorFlagsA8View {
-    u32 raw;
-    struct {
-        u32 bits0_17 : 18;
-        u32 bit18 : 1;
-        u32 bits19_27 : 9;
-        u32 bits28_29 : 2;
-        u32 bit30 : 1;
-        u32 bit31 : 1;
-    } bits;
-} ActorFlagsA8View;
-
 void *FieldEffAnim_GetFrameCell(u16 animId, u16 frame, s32 mode);
 
 u16 FieldEffAnim_IsFinished(u16 animId, u16 frame, s32 mode) {
@@ -44,8 +25,8 @@ u16 FieldEffAnim_IsFinished(u16 animId, u16 frame, s32 mode) {
 }
 
 void *FieldEffAnim_GetFrameCell(u16 animId, u16 frame, s32 mode) {
-    void *cellBank = func_020049e8(*(void **)(data_ov000_0222f360 + 0xC28));
-    void *seqBank = func_020049dc(*(void **)(data_ov000_0222f360 + 0xC28));
+    void *cellBank = func_020049e8(*(void **)(g_FieldVfxBankWork + 0xC28));
+    void *seqBank = func_020049dc(*(void **)(g_FieldVfxBankWork + 0xC28));
     void *entry = AnimSeq14_GetEntry(seqBank, animId);
     u16 duration = AnimSeq14_GetDuration(entry);
     u8 cellIdx;
@@ -70,7 +51,7 @@ void *FieldEffAnim_GetFrameCell(u16 animId, u16 frame, s32 mode) {
 }
 
 FieldSpriteAnimFrame *FieldEffAnim_GetFrame(u16 animId, u16 frame) {
-    void *seqBank = func_020049dc(*(void **)(data_ov000_0222f360 + 0xC28));
+    void *seqBank = func_020049dc(*(void **)(g_FieldVfxBankWork + 0xC28));
     void *entry = AnimSeq14_GetEntry(seqBank, animId);
     u16 duration = AnimSeq14_GetDuration(entry);
     FieldSpriteAnimFrame *animFrame;
@@ -113,22 +94,21 @@ BOOL FieldEff_IsYOnScreen(s32 unused0, s32 y, s32 unused2, s32 height, s32 unuse
 
 void FieldActor_GetScreenPos(u16 actorIdx, Vec2s *outPos) {
     FieldActor *actor = func_ov000_021e8194(actorIdx);
-    const ActorFlagsA8View *flagsA8 = (const ActorFlagsA8View *)&actor->flags_A8;
     Vec2s scroll;
     Vec2s *mapOffset;
 
-    if (flagsA8->bits.bit18) {
+    if (actor->flags_A8.bit18) {
         scroll.x = 0;
         scroll.y = 0;
-    } else if (flagsA8->bits.bit30) {
-        MapLayerBankA_GetScrollPos(flagsA8->bits.bits28_29, &scroll);
+    } else if (actor->flags_A8.bit30) {
+        MapLayerBankA_GetScrollPos(actor->flags_A8.bits28_29, &scroll);
     } else {
         MapLayerBankA_GetActiveScrollPos(&scroll);
     }
 
-    mapOffset = (Vec2s *)&g_FieldMapState;
-    outPos->x = ((actor->x + ((ActorPosExtra *)actor->unk_04)->offsetX) >> 4) - scroll.x;
-    outPos->y = ((actor->y + ((ActorPosExtra *)actor->unk_04)->offsetY) >> 4) - scroll.y;
+    mapOffset = &g_FieldMapState.camOffset;
+    outPos->x = ((actor->x + actor->subX) >> 4) - scroll.x;
+    outPos->y = ((actor->y + actor->subY) >> 4) - scroll.y;
     outPos->x += mapOffset->x;
     outPos->y += mapOffset->y;
     outPos->y -= (u32)actor->height >> 1;
@@ -140,7 +120,7 @@ void FieldActor_GetScreenPos(u16 actorIdx, Vec2s *outPos) {
         s16 saved96;
         s16 saved9A;
         saved96 = actor->unk_96;
-        saved9A = *(s16 *)&actor->unk_9A;
+        saved9A = actor->unk_9A;
         saved92 = actor->unk_92;
         outPos->y += func_ov000_021ea720(actor);
         actor->unk_96 = saved96;
