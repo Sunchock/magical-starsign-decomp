@@ -303,7 +303,9 @@ typedef struct FieldWarpEntry {
 } FieldWarpEntry;
 
 typedef struct FieldOverlayFlagA {
-    /* 0x00 */ u8 unk_00[0x8C];
+    /* 0x00 */ u8 unk_00[0x88];
+    /* 0x88 */ u16 activeParticleCount;
+    /* 0x8A */ u8 unk_8A[0x02];
     /* 0x8C */ struct {
         u16 bit0 : 1;
         u16 rest : 15;

@@ -258,6 +258,93 @@ typedef struct FieldEffectWork {
 
 STATIC_ASSERT(sizeof(FieldEffectWork) == 0x1008, FieldEffectWork_size);
 
+typedef void (*FieldEffectHandler)(s32 param0, FieldEffectWork *work);
+
+typedef struct FieldParticleTemplate {
+    /* 0x00 */ u8 unk_00[0x0C];
+    /* 0x0C */ s32 posX;
+    /* 0x10 */ s32 posY;
+    /* 0x14 */ u8 unk_14[0x54];
+    /* 0x68 */ union {
+        u16 raw;
+        struct {
+            u16 active : 1;
+            u16 rest : 15;
+        } bits;
+    } flags_68;
+    /* 0x6A */ u8 unk_6A[0x02];
+} FieldParticleTemplate;
+
+STATIC_ASSERT(sizeof(FieldParticleTemplate) == 0x6C, FieldParticleTemplate_size);
+
+typedef struct FieldParticleNode {
+    /* 0x00 */ struct FieldParticleNode *prev;
+    /* 0x04 */ struct FieldParticleNode *next;
+    /* 0x08 */ s32 posX;
+    /* 0x0C */ s32 posY;
+    /* 0x10 */ u8 unk_10[0x2E];
+    /* 0x3E */ u16 unk_3E;
+    /* 0x40 */ u16 unk_40;
+} FieldParticleNode;
+
+typedef struct FieldParticleEmitter {
+    /* 0x00 */ FieldParticleTemplate *tmpl;
+    /* 0x04 */ FieldParticleNode *head;
+    /* 0x08 */ s16 x;
+    /* 0x0A */ s16 y;
+    /* 0x0C */ u8 unk_0C[0x02];
+    /* 0x0E */ s16 tmplIdx;
+    /* 0x10 */ u16 unk_10;
+    /* 0x12 */ u16 unk_12;
+    /* 0x14 */ u16 unk_14;
+    /* 0x16 */ union {
+        u16 raw;
+        struct {
+            u16 active : 1;
+            u16 bit1 : 1;
+            u16 bit2 : 1;
+            u16 mode : 2;
+            u16 rest : 11;
+        } bits;
+    } flags_16;
+} FieldParticleEmitter;
+
+STATIC_ASSERT(sizeof(FieldParticleEmitter) == 0x18, FieldParticleEmitter_size);
+
+typedef struct FieldParticlePoint {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+} FieldParticlePoint;
+
+STATIC_ASSERT(sizeof(FieldParticlePoint) == 0x04, FieldParticlePoint_size);
+
+typedef struct FieldParticlePathEntry {
+    /* 0x00 */ u16 unk_00;
+    /* 0x02 */ u16 pointCount;
+} FieldParticlePathEntry;
+
+STATIC_ASSERT(sizeof(FieldParticlePathEntry) == 0x04, FieldParticlePathEntry_size);
+
+typedef struct FieldParticleSystem {
+    /* 0x0000 */ FieldParticleTemplate templates[20];
+    /* 0x0870 */ FieldParticleEmitter emitters[20];
+    /* 0x0A50 */ FieldParticlePathEntry pathAInfo[30];
+    /* 0x0AC8 */ FieldParticlePoint *pathAPoints[30];
+    /* 0x0B40 */ u8 unk_0B40[0x2000];
+    /* 0x2B40 */ FieldParticlePathEntry pathBInfo[30];
+    /* 0x2BB8 */ FieldParticlePoint *pathBPoints[30];
+    /* 0x2C30 */ u8 unk_2C30[0x2004];
+    /* 0x4C34 */ FieldParticleNode *freeNodeHead;
+    /* 0x4C38 */ u8 unk_4C38[0x36AC];
+    /* 0x82E4 */ u16 pathACount;
+    /* 0x82E6 */ u16 pathBCount;
+    /* 0x82E8 */ u8 unk_82E8[0x04];
+    /* 0x82EC */ u16 activeNodeCount;
+    /* 0x82EE */ u8 unk_82EE[0x02];
+} FieldParticleSystem;
+
+STATIC_ASSERT(sizeof(FieldParticleSystem) == 0x82F0, FieldParticleSystem_size);
+
 typedef struct FieldSpriteAnimFrame {
     /* 0x00 */ u8 unk_00[0x0A];
     /* 0x0A */ s16 scaleX;
@@ -276,6 +363,11 @@ extern u8 g_FieldMainPalWork[];
 extern u8 g_FieldSubPalWork[];
 extern u8 g_FieldMainPalBackup[];
 extern u8 g_FieldSubPalBackup[];
+extern FieldEffectWork g_FieldEffectWork[2];
+extern FieldParticleSystem g_FieldParticleSys;
+extern FieldParticleEmitter g_FieldParticleEmitters[20];
+
+s32 func_ov000_021d510c(u16 animId, u16 frame, s32 unk2, s32 unk3, s32 x, s32 y, s32 unk6);
 
 void Map_LoadEventData(u32 mapId, s32 type, void *dst);
 void Map_OpenArchives(void);

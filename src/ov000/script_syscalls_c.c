@@ -33,7 +33,7 @@ extern void func_ov000_021cc69c(u16 arg0);
 extern void Field_StartSndVolFade(s32 ch, u16 curVol, u16 targetVol, u16 frames);
 extern void Field_PalLoadSubActor(s32 actor);
 extern void Field_PalLoadMainActor(s32 actor);
-extern void func_ov000_021d2dd4(u16 arg0);
+extern void FieldEff_Start(u16 arg0);
 extern void func_ov000_021d77ec(u16 arg0);
 extern s32 func_ov000_021e7fe8(s32 arg0);
 extern s32 func_ov000_021e80b4(s32 arg0);
@@ -60,7 +60,7 @@ s32 func_ov000_021bdce8(s32 *args) {
         g_FieldOverlayFlagB.flags_30.raw = val;
         g_FieldOverlayFlagB.flags_32.bit0 = 1;
     }
-    func_ov000_021d2dd4(val);
+    FieldEff_Start(val);
     return 0;
 }
 

@@ -7,8 +7,6 @@
 #include "field_map.h"
 #include "field_actor.h"
 
-typedef void (*FieldEffectHandler)(s32, FieldEffectWork *);
-
 extern FieldLcdShadow g_FieldHdmaWork;
 
 extern FieldEffectHandler data_ov000_021f8ec0[];

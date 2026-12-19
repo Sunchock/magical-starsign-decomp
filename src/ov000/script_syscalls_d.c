@@ -29,7 +29,7 @@ extern void MapLayerBankA_EnableAutoScroll(s16 arg0, u16 arg1, u16 arg2, u16 arg
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void Field_EventSetSubPalFade(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
 extern void Field_EventSetMainPalFade(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
-extern void func_ov000_021d2e68(u16 arg0, u16 arg1, Ov000CamPos *pos);
+extern void FieldParticle_SpawnEmitter(u16 arg0, u16 arg1, Ov000CamPos *pos);
 extern void func_ov000_021d7900(u16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern void func_ov000_021d7ca4(u16 arg0);
 extern void func_ov000_021d7d28(u16 arg0);
@@ -379,7 +379,7 @@ s32 func_ov000_021bddc4(s32 *args) {
         pos.y -= 0xD0;
         break;
     }
-    func_ov000_021d2e68(arg3, arg0, &pos);
+    FieldParticle_SpawnEmitter(arg3, arg0, &pos);
     return 0;
 }
 

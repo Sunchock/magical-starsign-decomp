@@ -193,3 +193,31 @@ src/ov000/field_eff_weather_a.c:
 
 src/ov000/field_eff_weather_b.c:
     .text       start:0x021d1094 end:0x021d19a4
+
+src/ov000/field_eff_actor_c.c:
+    .text       start:0x021d19a4 end:0x021d1e20
+    complete
+
+src/ov000/field_eff_actor_d.c:
+    .text       start:0x021d1e20 end:0x021d22b0
+    complete
+
+src/ov000/field_eff_actor_e.c:
+    .text       start:0x021d22b0 end:0x021d26f0
+    complete
+
+src/ov000/field_eff_actor_f.c:
+    .text       start:0x021d26f0 end:0x021d2b58
+    complete
+
+src/ov000/field_eff_mgr.c:
+    .text       start:0x021d2b58 end:0x021d2e2c
+    complete
+
+src/ov000/field_particle_path.c:
+    .text       start:0x021d2e2c end:0x021d30d8
+    complete
+
+src/ov000/field_particle_pool.c:
+    .text       start:0x021d30d8 end:0x021d32fc
+    complete

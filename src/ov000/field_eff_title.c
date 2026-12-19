@@ -6,8 +6,6 @@
 #include "game_state.h"
 #include "types.h"
 
-typedef void (*FieldEffectHandler)(s32 arg0, FieldEffectWork *work);
-
 extern FieldEffectHandler data_ov000_021f8f14[];
 extern u8 data_ov000_02200428[];
 extern u8 data_ov000_0222dd54[];

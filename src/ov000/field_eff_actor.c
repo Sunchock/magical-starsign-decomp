@@ -5,8 +5,6 @@
 #include "field_map.h"
 #include "field_actor.h"
 
-typedef void (*FieldEffectHandler)(s32 param0, FieldEffectWork *work);
-
 extern FieldEffectHandler data_ov000_021f8ea0[];
 extern FieldEffectHandler data_ov000_021f8f08[];
 

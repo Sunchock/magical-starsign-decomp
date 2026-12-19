@@ -19,7 +19,7 @@ extern u8 data_ov000_02200428[];
 extern u8 data_ov000_0222dd54[];
 extern FieldBannerStateFunc data_ov000_021f8e98[];
 
-void func_ov000_021d2e68(u16 arg0, u16 arg1, Ov000CamPos *pos);
+void FieldParticle_SpawnEmitter(u16 arg0, u16 arg1, Ov000CamPos *pos);
 s32 func_ov000_021b44b4(s32 arg0, s32 arg1, s32 arg2);
 FieldSpriteAnimFrame *func_ov000_021d60c0(u8 animId, u16 frame);
 void func_ov000_021d5b48(u8 animId, u16 frame, s32 arg2, s32 arg3, s32 x, s32 y, s32 arg6, s32 arg7);
@@ -69,7 +69,7 @@ void func_ov000_021cfb1c(void *arg0, FieldEffectWork *work) {
         work->u.sprite.y = 0x60;
         pos.x = 0x80;
         pos.y = -8;
-        func_ov000_021d2e68(0, 2, &pos);
+        FieldParticle_SpawnEmitter(0, 2, &pos);
         *(u32 *)(data_ov000_0222d360 + 0xb74) = *(u32 *)(data_ov000_0222f360 + 0xc28);
     }
     if (work->timer >= 0x1e) {
