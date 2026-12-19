@@ -32,8 +32,8 @@ extern void func_ov000_021cb2e8(void *arg0);
 extern void func_ov000_021cb440(void *arg0, s32 arg1);
 extern void func_ov000_021cb528(void *arg0);
 extern void Field_RestoreMapEventFlags(void);
-extern void func_ov000_021d3f7c(void);
-extern void func_ov000_021d409c(void);
+extern void FieldEff_ResetAll(void);
+extern void FieldParticle_ResetSystem(void);
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
 
@@ -139,8 +139,8 @@ void Field_LoadMapScriptsAndDialogues(void) {
         g_FieldState.flags_CB4 &= ~0x00000002U;
         g_FieldState.unk_CAC = 0;
         g_FieldEventState.unk_A6 = 0;
-        func_ov000_021d409c();
-        func_ov000_021d3f7c();
+        FieldParticle_ResetSystem();
+        FieldEff_ResetAll();
     } else {
         func_ov000_021cb528(data_02182248);
         if (g_SceneSubState == 0 || g_SceneSubState == 6) {

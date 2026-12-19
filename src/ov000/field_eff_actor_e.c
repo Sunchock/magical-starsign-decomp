@@ -10,8 +10,8 @@ extern FieldEffectHandler data_ov000_021f8ee8[];
 extern FieldEffectHandler data_ov000_021f8eec[];
 
 FieldActor *func_ov000_021e8194(u16 index);
-void func_ov000_021d5f28(s32 actorIdx, s16 *outPos);
-s32 func_ov000_021d6738(s32 slot, u8 animId, u16 frame, s32 unk3, s32 unk4, s32 x, s32 y, s32 unk7);
+void FieldActor_GetScreenPos(s32 actorIdx, s16 *outPos);
+s32 FieldEff_DrawAnimSeq4Nested(s32 slot, u8 animId, u16 frame, s32 unk3, s32 unk4, s32 x, s32 y, s32 unk7);
 s32 func_ov000_021da7e4(s32 arg0);
 
 void FieldEff_ActorL_Update(s32 param0, FieldEffectWork *work);
@@ -36,7 +36,7 @@ void FieldEff_ActorL_Update(s32 param0, FieldEffectWork *work) {
     }
     actorIdx = (u16)idx;
     actor = func_ov000_021e8194(actorIdx);
-    func_ov000_021d5f28(actorIdx, &work->u.actor.targetX);
+    FieldActor_GetScreenPos(actorIdx, &work->u.actor.targetX);
     work->u.actor.targetY += 4;
     if (work->timer == 0) {
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
@@ -57,7 +57,7 @@ void FieldEff_ActorL_Update(s32 param0, FieldEffectWork *work) {
 }
 
 void FieldEff_ActorL_Draw(FieldEffectWork *work) {
-    func_ov000_021d6738(0, work->u.actor.animId, work->u.actor.unk_06, 0x7FFF, 0, work->u.actor.x, work->u.actor.y, 2);
+    FieldEff_DrawAnimSeq4Nested(0, work->u.actor.animId, work->u.actor.unk_06, 0x7FFF, 0, work->u.actor.x, work->u.actor.y, 2);
     work->u.actor.unk_06++;
 }
 
@@ -73,7 +73,7 @@ void FieldEff_ActorK_Update(s32 param0, FieldEffectWork *work) {
 
     (void)param0;
     actor = func_ov000_021e8194(0);
-    func_ov000_021d5f28(0, &work->u.actor.targetX);
+    FieldActor_GetScreenPos(0, &work->u.actor.targetX);
     work->u.actor.targetY += 4;
     if (work->timer == 0) {
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
@@ -94,7 +94,7 @@ void FieldEff_ActorK_Update(s32 param0, FieldEffectWork *work) {
 }
 
 void FieldEff_ActorK_Draw(FieldEffectWork *work) {
-    func_ov000_021d6738(0, work->u.actor.animId, work->u.actor.unk_06, 0x7FFF, 0, work->u.actor.x, work->u.actor.y, 2);
+    FieldEff_DrawAnimSeq4Nested(0, work->u.actor.animId, work->u.actor.unk_06, 0x7FFF, 0, work->u.actor.x, work->u.actor.y, 2);
     work->u.actor.unk_06++;
 }
 
@@ -110,7 +110,7 @@ void FieldEff_ActorJ_Update(s32 param0, FieldEffectWork *work) {
 
     (void)param0;
     actor = func_ov000_021e8194(0);
-    func_ov000_021d5f28(0, &work->u.actor.targetX);
+    FieldActor_GetScreenPos(0, &work->u.actor.targetX);
     work->u.actor.targetY += 4;
     if (work->timer == 0) {
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
@@ -131,7 +131,7 @@ void FieldEff_ActorJ_Update(s32 param0, FieldEffectWork *work) {
 }
 
 void FieldEff_ActorJ_Draw(FieldEffectWork *work) {
-    func_ov000_021d6738(0, work->u.actor.animId, work->u.actor.unk_06, 0x7FFF, 0, work->u.actor.x, work->u.actor.y, 2);
+    FieldEff_DrawAnimSeq4Nested(0, work->u.actor.animId, work->u.actor.unk_06, 0x7FFF, 0, work->u.actor.x, work->u.actor.y, 2);
     work->u.actor.unk_06++;
 }
 

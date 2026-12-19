@@ -46,7 +46,7 @@ extern void func_ov000_021b41d4(void);
 extern void func_ov000_021b642c(void);
 extern void Field_SaveMapEventFlags(void);
 extern void Field_TriggerEvent1B(void);
-extern void func_ov000_021d7208(void);
+extern void FieldEff_OpenArchives(void);
 extern void func_ov000_021e7dac(void);
 extern FieldActor *func_ov000_021e8194(s32 index);
 extern void func_ov000_021f5504(void);
@@ -165,7 +165,7 @@ void Field_Main(void) {
     func_ov000_02197518();
     func_ov000_021b642c();
     Script_InitArchiveHeaders();
-    func_ov000_021d7208();
+    FieldEff_OpenArchives();
     func_ov000_021e7dac();
     switch (g_SceneSubState) {
     case 0:

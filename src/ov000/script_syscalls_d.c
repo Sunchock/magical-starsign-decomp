@@ -30,7 +30,7 @@ extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void Field_EventSetSubPalFade(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
 extern void Field_EventSetMainPalFade(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
 extern void FieldParticle_SpawnEmitter(u16 arg0, u16 arg1, Ov000CamPos *pos);
-extern void func_ov000_021d7900(u16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+extern void FieldEff_LoadPack(u16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern void func_ov000_021d7ca4(u16 arg0);
 extern void func_ov000_021d7d28(u16 arg0);
 extern Ov000ActorCam *func_ov000_021e7fe8(s32 index);
@@ -391,6 +391,6 @@ s32 func_ov000_021bdd34(s32 *args) {
     s32 arg1 = func_ov000_021bbe8c(args, 1);
     s32 arg0 = func_ov000_021bbe8c(args, 0);
 
-    func_ov000_021d7900(arg5, arg4, arg3, arg2, arg1, arg0);
+    FieldEff_LoadPack(arg5, arg4, arg3, arg2, arg1, arg0);
     return 0;
 }

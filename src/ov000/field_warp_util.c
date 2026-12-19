@@ -27,8 +27,8 @@ typedef struct FieldExitFlagBits {
 extern u16 Field_DirGetOpposite(u16 arg0);
 extern u16 func_ov000_021cdb64(u32 arg0);
 extern void Field_DirGetDelta(u16 arg0, s16 *outX, s16 *outY);
-extern void func_ov000_021d3f7c(void);
-extern void func_ov000_021d409c(void);
+extern void FieldEff_ResetAll(void);
+extern void FieldParticle_ResetSystem(void);
 extern void func_ov000_021e7fcc(FieldActor *actor, Vec2s *outPos);
 extern FieldActor *func_ov000_021e8194(u16 idx);
 extern void func_ov000_021e8374(FieldActor *actor, const Vec2s *pos);
@@ -42,8 +42,8 @@ void Field_EnterEventMode(u16 arg0) {
     g_FieldState.flags_CB0.bits.bit3 = 0;
     g_FieldEventState.unk_90 = arg0;
     g_FieldState.flags_CB0.bits.bit4 = 0;
-    func_ov000_021d409c();
-    func_ov000_021d3f7c();
+    FieldParticle_ResetSystem();
+    FieldEff_ResetAll();
 }
 
 void Field_ExitEventMode(u32 mode) {

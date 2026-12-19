@@ -57,7 +57,7 @@ extern void Field_PalResetMain(void);
 extern void Field_ClearWarpExitFlags(void);
 extern void Field_SetupPartyWarpExit(void);
 extern void Field_StartWarpWalkOut(void);
-extern void func_ov000_021d3f04(void);
+extern void FieldEff_UpdateAllSystems(void);
 extern s32 func_ov000_021da7e4(s32 arg0);
 extern void func_ov000_021e4710(void);
 extern void func_ov000_021e47e4(void);
@@ -367,7 +367,7 @@ void Field_UpdateSubsystems(void) {
     func_ov000_021ee504();
     func_ov000_021f2c08();
     func_ov000_021ef4c0();
-    func_ov000_021d3f04();
+    FieldEff_UpdateAllSystems();
     func_ov000_021a02dc();
     func_ov000_021a020c();
     func_ov000_021e5084();

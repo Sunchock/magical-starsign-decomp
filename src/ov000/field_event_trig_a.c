@@ -10,7 +10,7 @@
 void func_ov000_021eac2c(s32, s32, s32);
 void Field_EnterEventMode(u16 arg0);
 void func_ov000_021ed2d4(void);
-void func_ov000_021d78d0(s32 arg0);
+void FieldEff_LoadObjPalette(s32 arg0);
 void func_ov000_021ed60c(void);
 
 void Field_ResetEventFadeState(s32 arg0);
@@ -37,7 +37,7 @@ void Field_TriggerEvent15(void) {
             Field_ResetEventFadeState(1);
             func_ov000_021ed2d4();
             StoryFlag_Set(0x6E, 1);
-            func_ov000_021d78d0(0x1F);
+            FieldEff_LoadObjPalette(0x1F);
             data_02183660.flags_218 |= 0x80000;
         }
     }
@@ -68,7 +68,7 @@ void Field_TriggerEvent19(void) {
             Field_ResetEventFadeState(1);
             func_ov000_021ed2d4();
             StoryFlag_Set(0x6F, 1);
-            func_ov000_021d78d0(0x1E);
+            FieldEff_LoadObjPalette(0x1E);
             data_02183660.flags_218 |= 0x100000;
         }
     }

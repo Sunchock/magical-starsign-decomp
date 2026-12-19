@@ -14,18 +14,18 @@ extern FieldEffectHandler data_ov000_021f8ebc[];
 extern FieldEffectHandler data_ov000_021f8eb8[];
 
 FieldActor *func_ov000_021e8194(u16 index);
-void func_ov000_021d5f28(s32, Vec2s *);
-void func_ov000_021d6738(s32, u8, u16, s32, s32, s32, s32, s32);
-void func_ov000_021d6b38(u16, FieldEffectWork *);
-void func_ov000_021d7674(FieldEffectWork *);
-void func_ov000_021d748c(FieldEffectWork *);
+void FieldActor_GetScreenPos(s32, Vec2s *);
+void FieldEff_DrawAnimSeq4Nested(s32, u8, u16, s32, s32, s32, s32, s32);
+void FieldEff_ReadFldVfxNsc(u16, FieldEffectWork *);
+void FieldEff_UploadMainBgTilemap32(FieldEffectWork *);
+void FieldEff_UploadSubBgTilemap32(FieldEffectWork *);
 
 void FieldEff_ActorC_Draw(FieldEffectWork *work);
 
 void FieldEff_ActorC_Update(s32 arg0, FieldEffectWork *work) {
     FieldActor *actor = func_ov000_021e8194(0);
 
-    func_ov000_021d5f28(0, (Vec2s *)&work->u.actor.targetX);
+    FieldActor_GetScreenPos(0, (Vec2s *)&work->u.actor.targetX);
     work->u.actor.targetY += 4;
     if (work->timer == 0) {
         if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
@@ -46,7 +46,7 @@ void FieldEff_ActorC_Update(s32 arg0, FieldEffectWork *work) {
 }
 
 void FieldEff_ActorC_Draw(FieldEffectWork *work) {
-    func_ov000_021d6738(0, work->u.actor.animId, work->u.actor.unk_06, 0x7FFF, 0, work->u.actor.x,
+    FieldEff_DrawAnimSeq4Nested(0, work->u.actor.animId, work->u.actor.unk_06, 0x7FFF, 0, work->u.actor.x,
                         work->u.actor.y, 2);
     work->u.actor.unk_06++;
 }
@@ -150,12 +150,12 @@ void FieldEff_BgWeatherB_Update(s32 arg0, FieldEffectWork *work) {
     }
 
     if (HW_DivMod(work->timer, 6) == 0) {
-        func_ov000_021d6b38(work->u.weather.tileIdx + (s16)g_FieldOverlayFlagB.flags_30.raw * 8, work);
-        func_ov000_021d7674(work);
+        FieldEff_ReadFldVfxNsc(work->u.weather.tileIdx + (s16)g_FieldOverlayFlagB.flags_30.raw * 8, work);
+        FieldEff_UploadMainBgTilemap32(work);
         if (work->u.weather.dualScreen != 0) {
-            func_ov000_021d6b38(work->u.weather.tileIdx + 4 + (s16)g_FieldOverlayFlagB.flags_30.raw * 8,
+            FieldEff_ReadFldVfxNsc(work->u.weather.tileIdx + 4 + (s16)g_FieldOverlayFlagB.flags_30.raw * 8,
                                 work);
-            func_ov000_021d748c(work);
+            FieldEff_UploadSubBgTilemap32(work);
         }
         work->u.weather.tileIdx++;
         work->u.weather.tileIdx &= 3;
@@ -225,10 +225,10 @@ void FieldEff_BgWeatherA_Update(s32 arg0, FieldEffectWork *work) {
     }
 
     if (HW_DivMod(work->timer, 4) == 0) {
-        func_ov000_021d6b38(work->u.weather.tileIdx + (s16)g_FieldOverlayFlagB.flags_30.raw * 8, work);
-        func_ov000_021d7674(work);
+        FieldEff_ReadFldVfxNsc(work->u.weather.tileIdx + (s16)g_FieldOverlayFlagB.flags_30.raw * 8, work);
+        FieldEff_UploadMainBgTilemap32(work);
         if (work->u.weather.dualScreen != 0) {
-            func_ov000_021d748c(work);
+            FieldEff_UploadSubBgTilemap32(work);
         }
         work->u.weather.tileIdx++;
         work->u.weather.tileIdx &= 3;

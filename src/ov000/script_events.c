@@ -207,8 +207,8 @@ extern u16 *DialogStr_FindNextLine(u16 *textPtr);
 extern void func_ov000_021cc01c(u8 *dst);
 extern void func_ov000_021cc14c(u8 *dst);
 extern void Field_RestoreMapEventFlags(void);
-extern void func_ov000_021d3f7c(void);
-extern void func_ov000_021d409c(void);
+extern void FieldEff_ResetAll(void);
+extern void FieldParticle_ResetSystem(void);
 
 void Dialogue_ResetLineSlots(Unk220AE94 *arg0);
 void func_ov000_021cb14c(Unk222FF94 *arg0);
@@ -265,8 +265,8 @@ void Field_ReloadMapScriptsAndState(void) {
         g_FieldState.unk_CAC = 0;
         g_FieldEventState.unk_A6 = 0;
 
-        func_ov000_021d409c();
-        func_ov000_021d3f7c();
+        FieldParticle_ResetSystem();
+        FieldEff_ResetAll();
 
         buf = Heap_Alloc(0xA000);
         Mem_Copy(scriptBuf, buf, 0xA000);

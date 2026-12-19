@@ -303,12 +303,19 @@ typedef struct FieldWarpEntry {
 } FieldWarpEntry;
 
 typedef struct FieldOverlayFlagA {
-    /* 0x00 */ u8 unk_00[0x88];
+    /* 0x00 */ u8 unk_00[0x7C];
+    /* 0x7C */ s16 unk_7C;
+    /* 0x7E */ u16 templateCount;
+    /* 0x80 */ u16 pathACount;
+    /* 0x82 */ u16 pathBCount;
+    /* 0x84 */ u16 frameCounter;
+    /* 0x86 */ u16 drawCounter;
     /* 0x88 */ u16 activeParticleCount;
-    /* 0x8A */ u8 unk_8A[0x02];
+    /* 0x8A */ u16 maxParticleCount;
     /* 0x8C */ struct {
         u16 bit0 : 1;
-        u16 rest : 15;
+        u16 bit1 : 1;
+        u16 rest : 14;
     } flags_8C;
 } FieldOverlayFlagA;
 
@@ -326,7 +333,8 @@ typedef struct FieldOverlayFlagB {
     } flags_30;
     /* 0x32 */ struct {
         u16 bit0 : 1;
-        u16 rest : 15;
+        u16 bit1 : 1;
+        u16 rest : 14;
     } flags_32;
     /* 0x34 */ u16 unk_34;
     /* 0x36 */ u16 unk_36;

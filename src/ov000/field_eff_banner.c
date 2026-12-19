@@ -21,11 +21,11 @@ extern FieldBannerStateFunc data_ov000_021f8e98[];
 
 void FieldParticle_SpawnEmitter(u16 arg0, u16 arg1, Ov000CamPos *pos);
 s32 func_ov000_021b44b4(s32 arg0, s32 arg1, s32 arg2);
-FieldSpriteAnimFrame *func_ov000_021d60c0(u8 animId, u16 frame);
-void func_ov000_021d5b48(u8 animId, u16 frame, s32 arg2, s32 arg3, s32 x, s32 y, s32 arg6, s32 arg7);
-void func_ov000_021d6490(u8 animId, u16 frame, s32 arg2, s32 arg3, s32 x, s32 y, s32 arg6, s32 arg7);
-void func_ov000_021d5808(u8 animId, u16 frame, s32 arg2, s32 arg3, s32 x, s32 y, s32 arg6);
-void func_ov000_021d6354(u8 animId, u16 frame, s32 arg2, s32 arg3, s32 x, s32 y, s32 arg6);
+FieldSpriteAnimFrame *FieldEffAnim_GetFrame(u8 animId, u16 frame);
+void FieldEff_DrawAffineOamClipMain(u8 animId, u16 frame, s32 arg2, s32 arg3, s32 x, s32 y, s32 arg6, s32 arg7);
+void FieldEff_DrawMainOamSimpleEx(u8 animId, u16 frame, s32 arg2, s32 arg3, s32 x, s32 y, s32 arg6, s32 arg7);
+void FieldEff_DrawAffineOamClipMainOnly(u8 animId, u16 frame, s32 arg2, s32 arg3, s32 x, s32 y, s32 arg6);
+void FieldEff_DrawMainOamSimple(u8 animId, u16 frame, s32 arg2, s32 arg3, s32 x, s32 y, s32 arg6);
 
 void FieldEff_Banner_DrawSpriteScaled(FieldEffectWork *work, s32 arg1);
 void FieldEff_Banner_DrawSpriteScaledAlt(FieldEffectWork *work, s32 arg1);
@@ -116,7 +116,7 @@ void func_ov000_021cfa0c(void *arg0, FieldEffectWork *work) {
 }
 
 void FieldEff_Banner_DrawSpriteScaled(FieldEffectWork *work, s32 arg1) {
-    FieldSpriteAnimFrame *frame = func_ov000_021d60c0(work->u.sprite.animId, work->u.sprite.frame);
+    FieldSpriteAnimFrame *frame = FieldEffAnim_GetFrame(work->u.sprite.animId, work->u.sprite.frame);
     s32 x;
     s32 y;
     s32 scaleX;
@@ -134,15 +134,15 @@ void FieldEff_Banner_DrawSpriteScaled(FieldEffectWork *work, s32 arg1) {
         y = (s16)(y - (((scaleY - 0x100) * (work->u.sprite.h >> 1)) >> 8));
     }
     if (scaleX != 0x100 || scaleY != 0x100) {
-        func_ov000_021d5b48(work->u.sprite.animId, work->u.sprite.frame, 0x7fff, 0, x, y, arg1, 1);
+        FieldEff_DrawAffineOamClipMain(work->u.sprite.animId, work->u.sprite.frame, 0x7fff, 0, x, y, arg1, 1);
     } else {
-        func_ov000_021d6490(work->u.sprite.animId, work->u.sprite.frame, 0x7fff, 0, x, y, arg1, 1);
+        FieldEff_DrawMainOamSimpleEx(work->u.sprite.animId, work->u.sprite.frame, 0x7fff, 0, x, y, arg1, 1);
     }
     work->u.sprite.frame++;
 }
 
 void FieldEff_Banner_DrawSpriteScaledAlt(FieldEffectWork *work, s32 arg1) {
-    FieldSpriteAnimFrame *frame = func_ov000_021d60c0(work->u.sprite.animId, work->u.sprite.frame);
+    FieldSpriteAnimFrame *frame = FieldEffAnim_GetFrame(work->u.sprite.animId, work->u.sprite.frame);
     s32 scaleX = frame->scaleX;
     s32 x = work->u.sprite.x;
     s32 y = work->u.sprite.y;
@@ -155,12 +155,12 @@ void FieldEff_Banner_DrawSpriteScaledAlt(FieldEffectWork *work, s32 arg1) {
     if (scaleY > 0x100) {
         y = (s16)(y - (((scaleY - 0x100) * (work->u.sprite.h >> 1)) >> 8));
     }
-    func_ov000_021d5808(work->u.sprite.animId, work->u.sprite.frame, 0x7fff, 0, x, y, arg1);
+    FieldEff_DrawAffineOamClipMainOnly(work->u.sprite.animId, work->u.sprite.frame, 0x7fff, 0, x, y, arg1);
     work->u.sprite.frame++;
 }
 
 void FieldEff_Banner_DrawSprite(FieldEffectWork *work, s32 arg1) {
-    func_ov000_021d6354(work->u.sprite.animId, work->u.sprite.frame, 0x7fff, 0, work->u.sprite.x, work->u.sprite.y, arg1);
+    FieldEff_DrawMainOamSimple(work->u.sprite.animId, work->u.sprite.frame, 0x7fff, 0, work->u.sprite.x, work->u.sprite.y, arg1);
     work->u.sprite.frame++;
 }
 

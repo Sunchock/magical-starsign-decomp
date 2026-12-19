@@ -221,3 +221,37 @@ src/ov000/field_particle_path.c:
 src/ov000/field_particle_pool.c:
     .text       start:0x021d30d8 end:0x021d32fc
     complete
+
+src/ov000/field_particle_spawn.c:
+    .text       start:0x021d32fc end:0x021d3c5c
+
+src/ov000/field_particle_update.c:
+    .text       start:0x021d3c5c end:0x021d4194
+
+src/ov000/field_particle_draw.c:
+    .text       start:0x021d4194 end:0x021d4618
+
+src/ov000/field_eff_oam_cell.c:
+    .text       start:0x021d4618 end:0x021d4dac
+
+src/ov000/field_eff_oam_anim.c:
+    .text       start:0x021d4dac end:0x021d54a8
+
+src/ov000/field_eff_oam_clip.c:
+    .text       start:0x021d54a8 end:0x021d5f28
+
+src/ov000/field_eff_oam_util.c:
+    .text       start:0x021d5f28 end:0x021d61fc
+    complete
+
+src/ov000/field_eff_oam_simple.c:
+    .text       start:0x021d61fc end:0x021d6828
+
+src/ov000/field_eff_pack_a.c:
+    .text       start:0x021d6828 end:0x021d6e14
+
+src/ov000/field_eff_pack_b.c:
+    .text       start:0x021d6e14 end:0x021d7370
+
+src/ov000/field_eff_load.c:
+    .text       start:0x021d7370 end:0x021d7ca4
