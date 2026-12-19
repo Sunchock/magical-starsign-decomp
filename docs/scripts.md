@@ -214,15 +214,19 @@ python scripts/ghidra_query.py decompile --unit src/ov000/field_eff_actor
 
 # Décompiler une plage ou une liste d'adresses/symboles (résolution automatique de overlay_NN::)
 python scripts/ghidra_query.py decompile -m ov000 --range 0x021ce77c 0x021ce8bc
-python scripts/ghidra_query.py decompile -m ov000 0x021ce77c,0x021ce808 [--force] [--json]
+python scripts/ghidra_query.py decompile -m ov000 0x021ce77c 0x021ce808 [--force] [--json]
 
-# Désassemblage compact d'une fonction et lecture d'une constante du literal pool
+# Désassemblage compact (1 fonction, liste, --range ou --unit) et lecture d'une constante du literal pool
 python scripts/ghidra_query.py disasm -m ov000 0x021ce77c
+python scripts/ghidra_query.py disasm --unit src/ov000/field_eff_actor [--asc] [--json]
+python scripts/ghidra_query.py disasm -m ov000 --range 0x021ce77c 0x021ce8bc
 python scripts/ghidra_query.py mem -m ov000 0x021cf86c 4
 ```
+
+*Note PowerShell 5.1 : ne pas passer `0xA,0xB` sans guillemets (PowerShell le convertit en décimal) ; utiliser des arguments séparés par des espaces, des guillemets (`"0xA,0xB"`), `--unit` ou `--range`. (En filet de sécurité, le script reconvertit ces entiers décimaux NDS avec un avertissement sur `stderr`.)*
 
 | Sous-commande | Rôle |
 | :--- | :--- |
 | `decompile` (`dec`) | Pseudo-C brut (ou `--json` compact) pour une liste d'adresses/noms, `--range START END` ou `--unit UNIT` (`--force` pour `/force_decompile`, `--asc` pour l'ordre croissant). |
-| `disasm` (`dis`) | Désassemblage compact `adresse  instruction` via `/disassemble_function`. |
+| `disasm` (`dis`) | Désassemblage compact `adresse  instruction` via `/disassemble_function` pour une ou plusieurs adresses/noms, `--range START END` ou `--unit UNIT` (`--asc` pour l'ordre croissant, `--json` compact). |
 | `mem` | Octets hex + mots little-endian `u32`/`u16` via `/read_memory` (évite les zéros silencieux sans préfixe `overlay_NN::`). |

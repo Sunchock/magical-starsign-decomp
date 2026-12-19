@@ -17,6 +17,7 @@ CONFIG_ARM9 = ROOT / "config" / "arm9"
 DEFAULT_URL = os.environ.get("GHIDRA_URL", "http://127.0.0.1:8089")
 DEFAULT_VARIANT = "v5t"
 BULK_LIMIT = 20
+_WARNED_PS_DECIMAL = False
 
 SYM_LINE_RE = re.compile(
     r"^(?P<name>\S+)\s+kind:(?P<kind>\S+)\s+addr:0x(?P<addr>[0-9a-fA-F]+)(?P<rest>.*)$"
@@ -137,6 +138,7 @@ def format_ghidra_addr(space: str, addr: int) -> str:
 def resolve_ref(
     token: str, module: str | None, modules: dict[str, tuple[Path, Path, str]]
 ) -> str:
+    global _WARNED_PS_DECIMAL
     tok = token.strip()
     if "::" in tok:
         space, hex_part = tok.split("::", 1)
@@ -146,6 +148,21 @@ def resolve_ref(
         space, hex_part = tok.split(":", 1)
         hm = HEX_RE.match(hex_part)
         return f"{space}::{int(hm.group(1), 16):08x}" if hm else f"{space}::{hex_part}"
+
+    if tok.isdigit() and not tok.startswith("0") and len(tok) >= 8:
+        dec_val = int(tok, 10)
+        if 0x01FF8000 <= dec_val < 0x08000000:
+            if not _WARNED_PS_DECIMAL:
+                _WARNED_PS_DECIMAL = True
+                print(
+                    f"Warning: decimal address '{tok}' interpreted as 0x{dec_val:08x} "
+                    "(PowerShell 5.1 converts unquoted 0xA,0xB to decimal; prefer "
+                    "space-separated args, quotes, --unit, or --range).",
+                    file=sys.stderr,
+                )
+            if module:
+                return format_ghidra_addr(modules[module][2], dec_val)
+            return f"{dec_val:08x}"
 
     hm = HEX_RE.match(tok)
     if hm and (tok.lower().startswith("0x") or len(tok) >= 6):
@@ -196,19 +213,22 @@ def clean_code(code: str | None) -> str:
     return code.replace("\r\n", "\n").strip("\n")
 
 
-def cmd_decompile(
+def resolve_function_refs(
     args: argparse.Namespace, modules: dict[str, tuple[Path, Path, str]]
-) -> int:
+) -> tuple[list[str], dict[str, dict]]:
     refs: list[str] = []
+    meta: dict[str, dict] = {}
     module = args.module
 
     if args.unit:
         mod, start, end = parse_unit_range(args.unit, modules)
-        module = mod
         sym_path, _, space = modules[mod]
         funcs = [f for f in parse_functions(sym_path) if start <= f["addr"] < end]
         funcs.sort(key=lambda f: f["addr"], reverse=not args.asc)
-        refs = [format_ghidra_addr(space, f["addr"]) for f in funcs]
+        for f in funcs:
+            ref = format_ghidra_addr(space, f["addr"])
+            refs.append(ref)
+            meta[ref] = f
     elif args.range:
         if not module:
             raise ValueError("--range requires -m/--module (e.g. -m ov000)")
@@ -217,12 +237,31 @@ def cmd_decompile(
         sym_path, _, space = modules[module]
         funcs = [f for f in parse_functions(sym_path) if start <= f["addr"] < end]
         funcs.sort(key=lambda f: f["addr"], reverse=not args.asc)
-        refs = [format_ghidra_addr(space, f["addr"]) for f in funcs]
+        for f in funcs:
+            ref = format_ghidra_addr(space, f["addr"])
+            refs.append(ref)
+            meta[ref] = f
     else:
         tokens = split_tokens(args.targets)
         if not tokens:
             raise ValueError("Provide function addresses/names, --range, or --unit")
         refs = [resolve_ref(t, module, modules) for t in tokens]
+        if module:
+            sym_path, _, space = modules[module]
+            by_ref = {
+                format_ghidra_addr(space, f["addr"]): f for f in parse_functions(sym_path)
+            }
+            for ref in refs:
+                if ref in by_ref:
+                    meta[ref] = by_ref[ref]
+
+    return refs, meta
+
+
+def cmd_decompile(
+    args: argparse.Namespace, modules: dict[str, tuple[Path, Path, str]]
+) -> int:
+    refs, _ = resolve_function_refs(args, modules)
 
     if not refs:
         print("No matching functions in range.", file=sys.stderr)
@@ -306,19 +345,71 @@ def cmd_decompile(
 def cmd_disasm(
     args: argparse.Namespace, modules: dict[str, tuple[Path, Path, str]]
 ) -> int:
-    ref = resolve_ref(args.target, args.module, modules)
-    data = http_get_json(args.url, "/disassemble_function", {"address": ref})
-    if "error" in data:
-        raise RuntimeError(f"{ref}: {data['error']}")
-    instrs = [
-        {"address": ins.get("address", ""), "instruction": ins.get("instruction", "")}
-        for ins in data.get("instructions", [])
-    ]
+    refs, meta = resolve_function_refs(args, modules)
+    if not refs:
+        print("No matching functions in range.", file=sys.stderr)
+        return 1
+
+    is_multi = bool(args.unit or args.range or len(refs) > 1)
+    ordered: list[tuple[str, dict]] = []
+    for ref in refs:
+        data = http_get_json(args.url, "/disassemble_function", {"address": ref})
+        if "error" in data:
+            if not is_multi:
+                raise RuntimeError(f"{ref}: {data['error']}")
+            ordered.append((ref, {"error": data["error"]}))
+            continue
+        instrs = [
+            {"address": ins.get("address", ""), "instruction": ins.get("instruction", "")}
+            for ins in data.get("instructions", [])
+        ]
+        m = meta.get(ref, {})
+        ordered.append(
+            (
+                ref,
+                {
+                    "name": m.get("name", ""),
+                    "address": ref.split("::")[-1],
+                    "size": m.get("size"),
+                    "instructions": instrs,
+                },
+            )
+        )
+
     if args.json:
-        print(json.dumps({"address": ref, "instructions": instrs}, ensure_ascii=False))
+        if not is_multi:
+            ref, info = ordered[0]
+            print(
+                json.dumps(
+                    {"address": ref, "instructions": info["instructions"]},
+                    ensure_ascii=False,
+                )
+            )
+        else:
+            out_obj = {ref: info for ref, info in ordered}
+            print(json.dumps(out_obj, ensure_ascii=False))
         return 0
-    for ins in instrs:
-        print(f"{ins['address']}  {ins['instruction']}")
+
+    if not is_multi:
+        _, info = ordered[0]
+        for ins in info["instructions"]:
+            print(f"{ins['address']}  {ins['instruction']}")
+        return 0
+
+    blocks: list[str] = []
+    for ref, info in ordered:
+        if "error" in info:
+            blocks.append(f"/* {ref}: ERROR {info['error']} */")
+            continue
+        addr_hex = info["address"] or ref.split("::")[-1]
+        size_str = f" ({info['size']} B)" if info.get("size") is not None else ""
+        name_suffix = f" {info['name']}" if info.get("name") else ""
+        header = f"/* 0x{addr_hex}{size_str}{name_suffix} */"
+        lines = [header] + [
+            f"{ins['address']}  {ins['instruction']}" for ins in info["instructions"]
+        ]
+        blocks.append("\n".join(lines))
+    print("\n\n".join(blocks))
     return 0
 
 
@@ -410,17 +501,38 @@ def build_parser(modules: dict[str, tuple[Path, Path, str]]) -> argparse.Argumen
     )
     p_dec.add_argument("--json", action="store_true", help="Compact JSON output.")
     p_dec.add_argument(
-        "targets", nargs="*", help="Addresses (0x...) or symbol names (comma-separated allowed)."
+        "targets",
+        nargs="*",
+        help="Addresses (0x...) or symbol names (space-separated, or quoted comma-separated).",
     )
 
     p_dis = sub.add_parser(
-        "disasm", aliases=["dis"], help="Disassemble a single function."
+        "disasm", aliases=["dis"], help="Disassemble one or more functions cleanly."
     )
     p_dis.add_argument(
         "-m", "--module", choices=mod_choices, help="Module for address/symbol resolution."
     )
+    p_dis.add_argument(
+        "--range",
+        nargs=2,
+        metavar=("START", "END"),
+        help="Disassemble all functions in [START, END) (requires -m).",
+    )
+    p_dis.add_argument(
+        "--unit",
+        help="Disassemble all functions of a delinks.txt unit (e.g. src/ov000/field_eff_actor).",
+    )
+    p_dis.add_argument(
+        "--asc",
+        action="store_true",
+        help="With --range/--unit, sort ascending instead of reverse emission order.",
+    )
     p_dis.add_argument("--json", action="store_true", help="Compact JSON output.")
-    p_dis.add_argument("target", help="Function address or symbol name.")
+    p_dis.add_argument(
+        "targets",
+        nargs="*",
+        help="Addresses (0x...) or symbol names (space-separated, or quoted comma-separated).",
+    )
 
     p_mem = sub.add_parser("mem", help="Read memory bytes and LE u32/u16 words.")
     p_mem.add_argument(
