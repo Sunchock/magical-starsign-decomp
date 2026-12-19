@@ -32,9 +32,9 @@ extern void Field_ApplySubPalBlend(s32 arg0, u16 arg1);
 extern void Field_ApplyMainPalBlend(s32 arg0, u16 arg1);
 extern void Field_StartSubPalFade(s16 arg0, s32 arg1, u16 arg2, u16 arg3);
 extern void Field_StartMainPalFade(s16 arg0, s32 arg1, u16 arg2, u16 arg3);
-extern void func_ov000_021db7a0(void *arg0);
-extern void func_ov000_021db970(void *arg0);
-extern void func_ov000_021dd9f4(Ov000FieldActor *actor, u16 arg1);
+extern void FieldActor_ResetSubEventPositions(void *arg0);
+extern void FieldActor_ResetMainEventPositions(void *arg0);
+extern void FieldActor_SetSpriteInfo(Ov000FieldActor *actor, u16 arg1);
 extern Ov000FieldActor *func_ov000_021e7fe8(s32 index);
 extern Ov000FieldActor *func_ov000_021e80b4(s32 index);
 extern void func_ov000_021e8344(Ov000FieldActor *actor, u16 dir);
@@ -84,7 +84,7 @@ s32 func_ov000_021c03a8(s32 *args) {
         }
     }
 
-    func_ov000_021dd9f4(actor1, arg4);
+    FieldActor_SetSpriteInfo(actor1, arg4);
     actor1->x = (s16)(arg3 + 8) * 16;
     actor1->y = (s16)(arg2 + 8) * 16;
     if (arg1 < 8) {
@@ -94,7 +94,7 @@ s32 func_ov000_021c03a8(s32 *args) {
         func_ov000_021eae6c(actor1, arg0);
     }
     if (actor2 != NULL) {
-        func_ov000_021dd9f4(actor2, arg4);
+        FieldActor_SetSpriteInfo(actor2, arg4);
         actor2->x = actor1->x;
         actor2->y = actor1->y;
         if (arg1 < 8) {
@@ -109,12 +109,12 @@ s32 func_ov000_021c03a8(s32 *args) {
 
 void func_ov000_021c0320(void) {
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        func_ov000_021db7a0(data_021820fc);
+        FieldActor_ResetSubEventPositions(data_021820fc);
         return;
     }
-    func_ov000_021db970(data_021820fc);
+    FieldActor_ResetMainEventPositions(data_021820fc);
     if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-        func_ov000_021db7a0(data_021820fc);
+        FieldActor_ResetSubEventPositions(data_021820fc);
     }
 }
 

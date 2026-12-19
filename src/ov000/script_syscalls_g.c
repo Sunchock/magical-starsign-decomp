@@ -9,7 +9,7 @@
 
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
-extern void func_ov000_021dd9f4(FieldActor *actor, u16 val);
+extern void FieldActor_SetSpriteInfo(FieldActor *actor, u16 val);
 extern FieldActor *func_ov000_021e7fe8(s32 index);
 extern FieldActor *func_ov000_021e80b4(s32 index);
 extern void func_ov000_021e8294(FieldActor *actor, s16 val);
@@ -83,9 +83,9 @@ s32 func_ov000_021c0a24(s32 *args) {
             }
         }
     }
-    func_ov000_021dd9f4(actor1, arg0);
+    FieldActor_SetSpriteInfo(actor1, arg0);
     if (actor2 != NULL) {
-        func_ov000_021dd9f4(actor2, arg0);
+        FieldActor_SetSpriteInfo(actor2, arg0);
     }
     return 0;
 }

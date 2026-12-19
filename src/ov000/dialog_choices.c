@@ -65,9 +65,9 @@ extern void func_ov000_021ca220(void);
 extern void Dialog_ResetState(void);
 extern void func_ov000_021cdc48(void);
 extern void func_ov000_021cf1d4(FieldActor *actor, s32 arg1, u16 arg2);
-extern void func_ov000_021db170(void *arg0);
-extern void func_ov000_021db2dc(void *arg0);
-extern void func_ov000_021db504(void *arg0);
+extern void FieldActor_UpdateActiveMoves(void *arg0);
+extern void FieldActor_UpdateSubEvents(void *arg0);
+extern void FieldActor_UpdateMainEvents(void *arg0);
 extern FieldActor *func_ov000_021e8194(u16 index);
 extern void func_ov000_021e8480(u16 arg0, u16 arg1, u16 arg2);
 extern void func_ov000_021e84f0(u16 arg0, u16 arg1, u16 arg2);
@@ -180,9 +180,9 @@ void Field_UpdateDialogueFrame(void) {
         func_ov000_021bc770(0);
     }
 
-    func_ov000_021db504(data_021820fc);
-    func_ov000_021db2dc(data_021820fc);
-    func_ov000_021db170(data_021820fc);
+    FieldActor_UpdateMainEvents(data_021820fc);
+    FieldActor_UpdateSubEvents(data_021820fc);
+    FieldActor_UpdateActiveMoves(data_021820fc);
     g_FieldState.flags_CB0.bits.bit7 = 0;
     g_FieldState.unk_CAC++;
 }

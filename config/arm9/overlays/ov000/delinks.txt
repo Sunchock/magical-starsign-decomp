@@ -281,3 +281,44 @@ src/ov000/field_party_util.c:
 src/ov000/field_party_inv.c:
     .text       start:0x021dac0c end:0x021dae14
     complete
+
+src/ov000/field_actor_move_a.c:
+    .text       start:0x021dae14 end:0x021db2dc
+
+src/ov000/field_actor_move_b.c:
+    .text       start:0x021db2dc end:0x021dbc08
+
+src/ov000/field_actor_spawn_a.c:
+    .text       start:0x021dbc08 end:0x021dc53c
+
+src/ov000/field_actor_spawn_b.c:
+    .text       start:0x021dc53c end:0x021dd118
+
+src/ov000/field_actor_spawn_c.c:
+    .text       start:0x021dd118 end:0x021dd9f4
+
+src/ov000/field_actor_gfx_sub.c:
+    .text       start:0x021dd9f4 end:0x021ddf54
+
+src/ov000/field_actor_gfx_load_a.c:
+    .text       start:0x021ddf54 end:0x021de6e4
+
+src/ov000/field_actor_gfx_load_b.c:
+    .text       start:0x021de6e4 end:0x021df028
+
+src/ov000/field_actor_pal_sub_a.c:
+    .text       start:0x021df028 end:0x021df8cc
+    complete
+
+src/ov000/field_actor_pal_sub_b.c:
+    .text       start:0x021df8cc end:0x021dff1c
+
+src/ov000/field_actor_pal_main_a.c:
+    .text       start:0x021dff1c end:0x021e076c
+    complete
+
+src/ov000/field_actor_pal_main_b.c:
+    .text       start:0x021e076c end:0x021e0ec8
+
+src/ov000/field_actor_rebuild.c:
+    .text       start:0x021e0ec8 end:0x021e130c

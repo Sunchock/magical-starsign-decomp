@@ -97,7 +97,7 @@ extern void func_ov000_021e81a8(FieldActor *);
 extern void FieldParty_CopyActorsToBackup(void *);
 extern void func_ov000_021ea104(s32);
 extern void Party_RecalcAllWarpStats_Thunk(void *);
-extern void func_ov000_021e12f4(void);
+extern void FieldActor_InitAllGfx(void);
 
 /* 0x021d8fdc */
 void Field_SyncLeaderPosToWarpState(void) {
@@ -221,7 +221,7 @@ void Field_AddPartyMemberActor(s32 charIdx) {
     g_FieldWarpState.unk_8C++;
     FieldParty_CopyActorsToBackup(g_PartyStatsCache);
     Party_RecalcAllWarpStats_Thunk(g_PartyStatsCache);
-    func_ov000_021e12f4();
+    FieldActor_InitAllGfx();
 }
 
 /* 0x021d8794 */
@@ -342,5 +342,5 @@ void Field_RespawnPartyActors(void) {
     func_ov000_021ea104(0);
     Party_RecalcAllWarpStats_Thunk(g_PartyStatsCache);
     Field_SyncLeaderPosToWarpState();
-    func_ov000_021e12f4();
+    FieldActor_InitAllGfx();
 }

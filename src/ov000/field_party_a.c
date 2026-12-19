@@ -12,7 +12,7 @@
 extern FieldActor *func_ov000_021e8194(u16 index);
 extern Character *FieldParty_GetCharacter(s32 slot);
 extern void Party_RecalcAllWarpStats_Thunk(void *arg0);
-extern void func_ov000_021e12f4(void);
+extern void FieldActor_InitAllGfx(void);
 
 extern FieldActor data_0217f790[];
 extern FieldActor data_02180aa8[];
@@ -131,7 +131,7 @@ void Party_RemoveMember(s32 slot) {
     }
     Heap_Free(buf);
     Party_RecalcAllWarpStats_Thunk(g_PartyStatsCache);
-    func_ov000_021e12f4();
+    FieldActor_InitAllGfx();
 }
 
 void Party_RemoveFromFieldOrder(u32 charId) {

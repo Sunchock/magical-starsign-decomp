@@ -94,16 +94,25 @@ typedef struct FieldActor {
     /* 0xAC */ struct {
         u32 bit0 : 1;
         u32 bit1 : 1;
-        u32 bits2_3 : 2;
+        u32 bit2 : 1;
+        u32 bit3 : 1;
         u32 bit4 : 1;
-        u32 rest : 27;
+        u32 bits5_12 : 8;
+        u32 bits13_17 : 5;
+        u32 bits18_23 : 6;
+        u32 bit24 : 1;
+        u32 bits25_29 : 5;
+        u32 rest : 2;
     } flags_AC;
     /* 0xB0 */ u8 unk_B0[0x04];
     /* 0xB4 */ struct {
         u32 bit0 : 1;
         u32 bit1 : 1;
         u32 bit2 : 1;
-        u32 bits3_17 : 15;
+        u32 bits3_4 : 2;
+        u32 bits5_7 : 3;
+        u32 bits8_16 : 9;
+        u32 bit17 : 1;
         u32 bits18_21 : 4;
         u32 bit22 : 1;
         u32 bit23 : 1;
