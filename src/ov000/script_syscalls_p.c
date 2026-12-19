@@ -8,8 +8,8 @@ extern u16 g_Inventory[];
 
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
-extern void func_ov000_021dada8(u16 itemId, s32 delta);
-extern void func_ov000_021dadec(s32 delta);
+extern void FieldInventory_AddItem(u16 itemId, s32 delta);
+extern void GameState_AddMoney(s32 delta);
 
 s32 ScriptSys_SetAuxFlagB(s32 *args);
 s32 ScriptSys_SetAuxFlagC(s32 *args);
@@ -96,7 +96,7 @@ s32 ScriptSys_GetCurrentMapId(s32 *args) {
 }
 
 s32 ScriptSys_AddMoney(s32 *args) {
-    func_ov000_021dadec(func_ov000_021bbe8c(args, 0));
+    GameState_AddMoney(func_ov000_021bbe8c(args, 0));
     return 0;
 }
 
@@ -110,7 +110,7 @@ s32 ScriptSys_AddItem(s32 *args) {
     u16 itemId = func_ov000_021bbe8c(args, 1);
     s16 delta = func_ov000_021bbe8c(args, 0);
 
-    func_ov000_021dada8(itemId, delta);
+    FieldInventory_AddItem(itemId, delta);
     return 0;
 }
 

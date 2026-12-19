@@ -38,8 +38,8 @@ u16 func_ov000_021e7f78(void *actor);
 void func_ov000_021ead70(FieldActor *actor, u16 targetId, u16 arg2);
 void func_ov000_021eb278(FieldActor *actor, u16 arg1, u16 arg2);
 void Field_ResetEventFadeState(s32 arg0);
-void func_ov000_021dad24(void *obj, s32 itemId, u16 count, s32 arg3);
-void func_ov000_021dacc0(void *obj, u16 amount);
+void FieldEvent_GiveItem(void *obj, s32 itemId, u16 count, s32 arg3);
+void FieldEvent_GiveMoney(void *obj, u16 amount);
 
 void func_ov000_021cf1d4(s32 arg0, u32 arg1, u16 arg2) {
     if (g_FieldState.flags_CB0.bits.bit0) {
@@ -211,12 +211,12 @@ void Field_TriggerObjectEvent(FieldObjectTrigger *obj) {
             func_020060fc(4, 0xB4);
             break;
         }
-        func_ov000_021dad24(obj, obj->unk_08, obj->flags_00.bits.count, 1);
+        FieldEvent_GiveItem(obj, obj->unk_08, obj->flags_00.bits.count, 1);
         Field_EnterEventMode(6);
         break;
     case 1:
         func_020060fc(4, 0xB4);
-        func_ov000_021dacc0(obj, obj->unk_0A);
+        FieldEvent_GiveMoney(obj, obj->unk_0A);
         Field_EnterEventMode(6);
         break;
     }

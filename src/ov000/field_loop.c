@@ -58,7 +58,7 @@ extern void Field_ClearWarpExitFlags(void);
 extern void Field_SetupPartyWarpExit(void);
 extern void Field_StartWarpWalkOut(void);
 extern void FieldEff_UpdateAllSystems(void);
-extern s32 func_ov000_021da7e4(s32 arg0);
+extern s32 FieldParty_FindMemberSlot(s32 arg0);
 extern void func_ov000_021e4710(void);
 extern void func_ov000_021e47e4(void);
 extern void func_ov000_021e4e74(void);
@@ -162,7 +162,7 @@ void Field_WarpTransition(s32 arg0) {
             if (flag910 != 0) {
                 StoryFlag_Set(1135, 0);
                 flagD8 = 0;
-            } else if (flagA && func_ov000_021da7e4(10) != -1) {
+            } else if (flagA && FieldParty_FindMemberSlot(10) != -1) {
                 switch (g_FieldMapState.mapId) {
                 case 0x4D:
                 case 0x5D:

@@ -8,7 +8,7 @@ extern FieldEffectHandler data_ov000_021f8ed8[];
 extern u16 data_ov000_021f8edc[];
 extern FieldEffectHandler data_ov000_021f8ee0[];
 
-extern s32 func_ov000_021da7e4(s32 arg0);
+extern s32 FieldParty_FindMemberSlot(s32 arg0);
 extern FieldActor *func_ov000_021e8194(u16 index);
 extern void FieldActor_GetScreenPos(s32 actorIdx, s16 *outPos);
 extern s32 FieldEff_DrawAnimSeq4Nested(s32 slot, u8 animId, u16 frame, s32 unk3, s32 unk4, s32 x, s32 y, s32 unk7);
@@ -29,7 +29,7 @@ void FieldEff_ActorI_Update(s32 param0, FieldEffectWork *work) {
     s32 idx;
 
     (void)param0;
-    idx = func_ov000_021da7e4(3);
+    idx = FieldParty_FindMemberSlot(3);
     if (idx == -1) {
         idx = 0;
     }
@@ -74,7 +74,7 @@ void FieldEff_ActorH_Update(s32 param0, FieldEffectWork *work) {
     s32 idx;
 
     (void)param0;
-    idx = func_ov000_021da7e4(4);
+    idx = FieldParty_FindMemberSlot(4);
     if (idx == -1) {
         idx = 0;
     }
@@ -123,7 +123,7 @@ void FieldEff_ActorG_Update(s32 param0, FieldEffectWork *work) {
     s32 idx;
 
     (void)param0;
-    idx = func_ov000_021da7e4(5);
+    idx = FieldParty_FindMemberSlot(5);
     if (idx == -1) {
         idx = 0;
     }

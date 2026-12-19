@@ -36,16 +36,16 @@ extern void Field_SetLightDarkPhase(u16 phase, u16 arg1);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
 extern void func_ov000_021bbec0(s32 *args, s32 index, s32 val);
-extern void func_ov000_021d8180(void);
-extern void func_ov000_021d8470(u16 slot);
-extern void func_ov000_021d8bd0(u16 charId);
-extern void func_ov000_021d8f80(u16 slot, u16 charId, u16 dir, Vec2s *pos);
-extern s32 func_ov000_021da7e4(u16 charId);
-extern Ov000PartyInfo *func_ov000_021da824(u16 slot);
-extern Ov000PartyStats *func_ov000_021da838(u16 slot);
-extern void func_ov000_021dabb0(u16 slot, u16 hpDelta, u16 mpDelta);
-extern void func_ov000_021dabbc(u16 hpDelta, u16 mpDelta);
-extern void func_ov000_021dac0c(u16 mode);
+extern void Field_CopyScriptGfxState(void);
+extern void Party_RemoveMember(u16 slot);
+extern void Field_AddPartyMemberActor(u16 charId);
+extern void Field_SetPartySlotState(u16 slot, u16 charId, u16 dir, Vec2s *pos);
+extern s32 FieldParty_FindMemberSlot(u16 charId);
+extern Ov000PartyInfo *Party_GetStatsCache(u16 slot);
+extern Ov000PartyStats *FieldParty_GetCharacter(u16 slot);
+extern void FieldParty_ApplySlotHpMpDelta(u16 slot, u16 hpDelta, u16 mpDelta);
+extern void FieldParty_ApplyAllHpMpDelta(u16 hpDelta, u16 mpDelta);
+extern void Field_SyncPartyHpMpFromEquip(u16 mode);
 extern FieldActor *func_ov000_021e80b4(s32 index);
 extern void func_ov000_021f2ed8(void);
 
@@ -74,7 +74,7 @@ s32 ScriptSys_IsPartyMember(s32 *args) {
         charId = g_GameState.flags.bits.heroGender + 1;
     }
     if (charId != 0 && charId < 30) {
-        if (func_ov000_021da7e4((u16)charId) != -1) {
+        if (FieldParty_FindMemberSlot((u16)charId) != -1) {
             func_ov000_021bbe98(1);
         } else {
             func_ov000_021bbe98(0);
@@ -90,7 +90,7 @@ s32 ScriptSys_GetPartySlot(s32 *args) {
         charId = g_GameState.flags.bits.heroGender + 1;
     }
     if (charId != 0 && charId < 30) {
-        func_ov000_021bbe98(func_ov000_021da7e4((u16)charId));
+        func_ov000_021bbe98(FieldParty_FindMemberSlot((u16)charId));
     } else {
         func_ov000_021bbe98(-1);
     }
@@ -101,7 +101,7 @@ s32 ScriptSys_RestorePartyHpMp(s32 *args) {
     u16 mode = func_ov000_021bbe8c(args, 0);
 
     if (mode < 3) {
-        func_ov000_021dac0c(mode);
+        Field_SyncPartyHpMpFromEquip(mode);
     }
     return 0;
 }
@@ -110,8 +110,8 @@ s32 ScriptSys_GetPartyMemberHpMp(s32 *args) {
     u16 slot = func_ov000_021bbe8c(args, 4);
 
     if (slot < 6) {
-        Ov000PartyStats *stats = func_ov000_021da838(slot);
-        Ov000PartyInfo *info = func_ov000_021da824(slot);
+        Ov000PartyStats *stats = FieldParty_GetCharacter(slot);
+        Ov000PartyInfo *info = Party_GetStatsCache(slot);
         func_ov000_021bbec0(args, 3, stats->unk_10 >> 4);
         func_ov000_021bbec0(args, 2, info->unk_00);
         func_ov000_021bbec0(args, 1, stats->unk_14 >> 4);
@@ -127,7 +127,7 @@ s32 ScriptSys_ModifyPartyHpMp(s32 *args) {
     FieldActor *actor;
 
     if (target == -2) {
-        func_ov000_021dabbc(hpDelta, mpDelta);
+        FieldParty_ApplyAllHpMpDelta(hpDelta, mpDelta);
         return 0;
     }
     actor = func_ov000_021e80b4(target);
@@ -135,7 +135,7 @@ s32 ScriptSys_ModifyPartyHpMp(s32 *args) {
         return 0;
     }
     if (actor->unk_64 < 6) {
-        func_ov000_021dabb0(actor->unk_64, hpDelta, mpDelta);
+        FieldParty_ApplySlotHpMpDelta(actor->unk_64, hpDelta, mpDelta);
     }
     return 0;
 }
@@ -147,9 +147,9 @@ s32 ScriptSys_AddPartyMember(s32 *args) {
         charId = g_GameState.flags.bits.heroGender + 1;
     }
     if (charId != 0 && charId < 30) {
-        if (func_ov000_021da7e4((u16)charId) == -1) {
-            func_ov000_021d8bd0((u16)charId);
-            func_ov000_021d8180();
+        if (FieldParty_FindMemberSlot((u16)charId) == -1) {
+            Field_AddPartyMemberActor((u16)charId);
+            Field_CopyScriptGfxState();
         }
     }
     return 0;
@@ -163,10 +163,10 @@ s32 ScriptSys_RemovePartyMember(s32 *args) {
         charId = g_GameState.flags.bits.heroGender + 1;
     }
     if (charId != 0 && charId < 30) {
-        slot = func_ov000_021da7e4((u16)charId);
+        slot = FieldParty_FindMemberSlot((u16)charId);
         if (slot != -1) {
-            func_ov000_021d8470((u16)slot);
-            func_ov000_021d8180();
+            Party_RemoveMember((u16)slot);
+            Field_CopyScriptGfxState();
         }
     }
     return 0;
@@ -190,7 +190,7 @@ s32 ScriptSys_SetPartyMemberSpawn(s32 *args) {
     pos.x += 8;
     pos.y += 16;
     if (slot < 6) {
-        func_ov000_021d8f80(slot, (u16)charId, dir, &pos);
+        Field_SetPartySlotState(slot, (u16)charId, dir, &pos);
     }
     return 0;
 }

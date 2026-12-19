@@ -70,13 +70,18 @@ typedef struct FieldWarpState {
     /* 0x000 */ u8 unk_00[0x8C];
     /* 0x08C */ u16 unk_8C;
     /* 0x08E */ u16 unk_8E;
-    /* 0x090 */ u8 unk_90[0x08];
+    /* 0x090 */ u8 unk_90[0x04];
+    /* 0x094 */ s16 unk_94;
+    /* 0x096 */ u8 unk_96[0x02];
     /* 0x098 */ struct {
         u16 bit0 : 1;
         u16 bits1_4 : 4;
         u16 bit5 : 1;
         u16 bit6 : 1;
-        u16 rest : 9;
+        u16 bit7 : 1;
+        u16 bit8 : 1;
+        u16 bit9 : 1;
+        u16 rest : 6;
     } flags_98;
     /* 0x09A */ u8 unk_9A[0x52];
     /* 0x0EC */ s16 unk_EC;

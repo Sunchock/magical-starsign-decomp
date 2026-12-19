@@ -11,12 +11,12 @@ extern BOOL FieldParticle_GetPathAPoint(FieldParticleSystem *sys, FieldParticleP
 extern u16 FieldParticle_GetPathAPointCount(FieldParticleSystem *sys, s32 pathIdx);
 extern void FieldParticle_InitNodePos(FieldParticleSystem *sys, FieldParticleEmitter *emitter, FieldParticleNode *node, FieldParticleNode *parentNode);
 extern void func_ov000_021d31cc(FieldParticleSystem *sys, FieldParticleEmitter *emitter, FieldParticleNode *node);
-extern u16 func_ov000_021d7fd4(const u16 *range);
-extern s32 func_ov000_021d80ac(s32 a, s32 b, s32 t, s32 tMax);
-extern s32 func_ov000_021d8138(s32 range);
-extern s32 func_ov000_021d8110(void);
-extern s32 func_ov000_021d8164(s32 range);
-extern void func_ov000_021d803c(s32 *vec);
+extern u16 FieldEff_RandRangeU16(const u16 *range);
+extern s32 Math_PingPongLerp(s32 a, s32 b, s32 t, s32 tMax);
+extern s32 FieldEff_RandSignedMod(s32 range);
+extern s32 FieldEff_RandSignedByte(void);
+extern s32 FieldEff_RandMod(s32 range);
+extern void Vec3l_Normalize(s32 *vec);
 
 void FieldParticle_InitSpawnedNode(FieldParticleSystem *sys, FieldParticleEmitter *emitter, FieldParticleNode *node, FieldParticleNode *parentNode);
 void FieldParticle_InitSimpleNode(FieldParticleSystem *sys, FieldParticleEmitter *emitter, FieldParticleNode *node, FieldParticleNode *parentNode);
@@ -132,7 +132,7 @@ void FieldParticle_InitSpawnedNode(FieldParticleSystem *sys, FieldParticleEmitte
     FieldParticlePoint origin;
     s32 vec[3];
 
-    node->life = func_ov000_021d7fd4(&tmpl->lifeBase);
+    node->life = FieldEff_RandRangeU16(&tmpl->lifeBase);
     node->unk_3E = 0;
     node->unk_40 = 0;
 
@@ -188,17 +188,17 @@ void FieldParticle_InitSpawnedNode(FieldParticleSystem *sys, FieldParticleEmitte
         angle = tmpl->angleStart;
         spread = tmpl->angleSpreadStart;
     } else {
-        angle = (u16)func_ov000_021d80ac(tmpl->angleStart, tmpl->angleEnd, sys->frameCounter, tmpl->angleLerpDur);
-        spread = (u16)func_ov000_021d80ac(tmpl->angleSpreadStart, tmpl->angleSpreadEnd, sys->frameCounter, tmpl->angleLerpDur);
+        angle = (u16)Math_PingPongLerp(tmpl->angleStart, tmpl->angleEnd, sys->frameCounter, tmpl->angleLerpDur);
+        spread = (u16)Math_PingPongLerp(tmpl->angleSpreadStart, tmpl->angleSpreadEnd, sys->frameCounter, tmpl->angleLerpDur);
     }
 
     speedBase = tmpl->speedBase;
     speedRand = tmpl->speedRand;
 
-    node->accX = accX + func_ov000_021d8138(accRandX);
-    node->accY = accY + func_ov000_021d8138(accRandY);
-    node->jerkX = jerkX + func_ov000_021d8138(jerkRandX);
-    node->jerkY = jerkY + func_ov000_021d8138(jerkRandY);
+    node->accX = accX + FieldEff_RandSignedMod(accRandX);
+    node->accY = accY + FieldEff_RandSignedMod(accRandY);
+    node->jerkX = jerkX + FieldEff_RandSignedMod(jerkRandX);
+    node->jerkY = jerkY + FieldEff_RandSignedMod(jerkRandY);
 
     switch (tmpl->flags_04.bits.posMode) {
     case 0:
@@ -219,13 +219,13 @@ void FieldParticle_InitSpawnedNode(FieldParticleSystem *sys, FieldParticleEmitte
 
     switch (tmpl->flags_04.bits.spawnShape) {
     case 0:
-        randAngle = func_ov000_021d8110();
+        randAngle = FieldEff_RandSignedByte();
         sinVal = Math_Sin256((u16)randAngle);
         cosVal = Math_Cos256((u16)randAngle);
         switch (tmpl->flags_04.bits.spreadMode) {
         case 0: {
-            s64 rx = radiusX * func_ov000_021d8164(0x1000);
-            s64 ry = radiusY * func_ov000_021d8164(0x1000);
+            s64 rx = radiusX * FieldEff_RandMod(0x1000);
+            s64 ry = radiusY * FieldEff_RandMod(0x1000);
             node->posX = originX + (((rx >> 12) * sinVal) >> 8);
             node->posY = originY + (((ry >> 12) * cosVal) >> 8);
             break;
@@ -239,8 +239,8 @@ void FieldParticle_InitSpawnedNode(FieldParticleSystem *sys, FieldParticleEmitte
     case 1:
         switch (tmpl->flags_04.bits.spreadMode) {
         case 0: {
-            s32 rx = radiusX * func_ov000_021d8164(0x1000);
-            s32 ry = radiusY * func_ov000_021d8164(0x1000);
+            s32 rx = radiusX * FieldEff_RandMod(0x1000);
+            s32 ry = radiusY * FieldEff_RandMod(0x1000);
             node->posX = originX + ((s64)rx >> 12);
             node->posY = originY + ((s64)ry >> 12);
             break;
@@ -255,10 +255,10 @@ void FieldParticle_InitSpawnedNode(FieldParticleSystem *sys, FieldParticleEmitte
 
     switch (tmpl->flags_04.bits.velMode) {
     case 0: {
-        s16 s = Math_Sin256((u16)(angle + func_ov000_021d8138(spread)));
-        s16 c = Math_Cos256((u16)(angle + func_ov000_021d8138(spread)));
-        s64 sx = speedRand * func_ov000_021d8164(0x1000);
-        s64 sy = speedRand * func_ov000_021d8164(0x1000);
+        s16 s = Math_Sin256((u16)(angle + FieldEff_RandSignedMod(spread)));
+        s16 c = Math_Cos256((u16)(angle + FieldEff_RandSignedMod(spread)));
+        s64 sx = speedRand * FieldEff_RandMod(0x1000);
+        s64 sy = speedRand * FieldEff_RandMod(0x1000);
         node->velX = (((sx >> 12) + speedBase) * s) >> 8;
         node->velY = (((sy >> 12) + speedBase) * c) >> 8;
         break;
@@ -273,9 +273,9 @@ void FieldParticle_InitSpawnedNode(FieldParticleSystem *sys, FieldParticleEmitte
         } else {
             s32 sx;
             s32 sy;
-            func_ov000_021d803c(vec);
-            sx = speedRand * func_ov000_021d8164(0x1000);
-            sy = speedRand * func_ov000_021d8164(0x1000);
+            Vec3l_Normalize(vec);
+            sx = speedRand * FieldEff_RandMod(0x1000);
+            sy = speedRand * FieldEff_RandMod(0x1000);
             node->velX = speedBase + ((((s64)sx >> 12) * vec[0]) >> 12);
             node->velY = speedBase + ((((s64)sy >> 12) * vec[1]) >> 12);
         }
@@ -291,7 +291,7 @@ void FieldParticle_InitSpawnedNode(FieldParticleSystem *sys, FieldParticleEmitte
 }
 
 void FieldParticle_InitSimpleNode(FieldParticleSystem *sys, FieldParticleEmitter *emitter, FieldParticleNode *node, FieldParticleNode *parentNode) {
-    node->life = func_ov000_021d7fd4(&emitter->tmpl->lifeBase);
+    node->life = FieldEff_RandRangeU16(&emitter->tmpl->lifeBase);
     node->unk_3E = 0;
     node->unk_40 = 0;
 }

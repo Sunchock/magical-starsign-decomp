@@ -255,3 +255,29 @@ src/ov000/field_eff_pack_b.c:
 
 src/ov000/field_eff_load.c:
     .text       start:0x021d7370 end:0x021d7ca4
+
+src/ov000/field_eff_math.c:
+    .text       start:0x021d7ca4 end:0x021d8180
+
+src/ov000/field_party_a.c:
+    .text       start:0x021d8180 end:0x021d8794
+
+src/ov000/field_party_spawn.c:
+    .text       start:0x021d8794 end:0x021d9020
+
+src/ov000/field_party_stats.c:
+    .text       start:0x021d9020 end:0x021d96f0
+
+src/ov000/field_party_init.c:
+    .text       start:0x021d96f0 end:0x021d9ea4
+    complete
+
+src/ov000/field_party_update.c:
+    .text       start:0x021d9ea4 end:0x021da7e4
+
+src/ov000/field_party_util.c:
+    .text       start:0x021da7e4 end:0x021dac0c
+
+src/ov000/field_party_inv.c:
+    .text       start:0x021dac0c end:0x021dae14
+    complete

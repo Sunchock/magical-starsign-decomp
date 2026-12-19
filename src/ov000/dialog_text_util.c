@@ -131,7 +131,7 @@ extern u16 func_02004048(u16 ch);
 extern u16 func_02004064(u16 ch);
 extern u16 *func_020046d4(u16 *dst, const u16 *src, const u16 *srcEnd, BOOL writeTerminator);
 extern s32 func_ov000_0219deac(u16 ch);
-extern Character *func_ov000_021da838(s32 slot);
+extern Character *FieldParty_GetCharacter(s32 slot);
 extern DialogActor *func_ov000_021e8194(u16 index);
 
 void DialogCharObj_HandleControlTag(DialogCharObj *obj, s32 tag, const u16 *arg2);
@@ -513,13 +513,13 @@ BOOL DialogStr_EvalPartyCondition(s32 cond) {
     }
     switch (cond) {
     case 0:
-        return func_ov000_021da838(0)->flags.bits.unk_0 == 0;
+        return FieldParty_GetCharacter(0)->flags.bits.unk_0 == 0;
     case 1:
-        return func_ov000_021da838(0)->flags.bits.unk_0 == 1;
+        return FieldParty_GetCharacter(0)->flags.bits.unk_0 == 1;
     case 2:
     case 3:
         for (i = 0; i < g_FieldWarpState.unk_8C; i++) {
-            if (cond - 2 != data_ov000_021f8c80[func_ov000_021da838(i)->charId]) {
+            if (cond - 2 != data_ov000_021f8c80[FieldParty_GetCharacter(i)->charId]) {
                 return FALSE;
             }
         }

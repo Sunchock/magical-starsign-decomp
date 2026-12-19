@@ -32,11 +32,11 @@ extern void func_02003f58(void);
 extern s32 func_ov000_021bbe8c(s32 *args, s32 index);
 extern void func_ov000_021bbe98(s32 val);
 extern void func_ov000_021bbec0(s32 *args, s32 index, s32 val);
-extern void func_ov000_021d8180(void);
-extern void func_ov000_021d8794(u16 arg0);
-extern s32 func_ov000_021da7e4(s32 arg0);
-extern EquipTargetStats *func_ov000_021da824(s32 slot);
-extern Character *func_ov000_021da838(s32 slot);
+extern void Field_CopyScriptGfxState(void);
+extern void Field_RespawnPartyActors(u16 arg0);
+extern s32 FieldParty_FindMemberSlot(s32 arg0);
+extern EquipTargetStats *Party_GetStatsCache(s32 slot);
+extern Character *FieldParty_GetCharacter(s32 slot);
 
 s32 ScriptSys_SetAuxFlagD(s32 *args);
 s32 ScriptSys_GetAuxFlagD(s32 *args);
@@ -143,7 +143,7 @@ s32 ScriptSys_BackupRestoreFormation(s32 *args) {
 
 s32 ScriptSys_SetHeroElement(s32 *args) {
     u16 val = func_ov000_021bbe8c(args, 0);
-    Character *hero = func_ov000_021da838(0);
+    Character *hero = FieldParty_GetCharacter(0);
 
     if (val == 0) {
         g_GameState.flags.bits.heroElement = 0;
@@ -163,9 +163,9 @@ s32 ScriptSys_RecruitPartyMember(s32 *args) {
     }
     if (val != 0 && val < 0x1E) {
         u16 id = val;
-        if (func_ov000_021da7e4(id) == -1) {
-            func_ov000_021d8794(id);
-            func_ov000_021d8180();
+        if (FieldParty_FindMemberSlot(id) == -1) {
+            Field_RespawnPartyActors(id);
+            Field_CopyScriptGfxState();
         }
     }
     return 0;
@@ -231,8 +231,8 @@ s32 ScriptSys_SetPartyMemberHpMp(s32 *args) {
     s32 mp = func_ov000_021bbe8c(args, 0);
 
     if (slot < 6) {
-        Character *ch = func_ov000_021da838(slot);
-        EquipTargetStats *stats = func_ov000_021da824(slot);
+        Character *ch = FieldParty_GetCharacter(slot);
+        EquipTargetStats *stats = Party_GetStatsCache(slot);
         if (hp > 0) {
             ch->hpQ4 = hp << 4;
         }

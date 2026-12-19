@@ -26,7 +26,7 @@ extern void func_ov000_021bbe98(s32 val);
 extern void Dialog_Open(const void *msg);
 extern void Dialogue_LayoutLines(const void *textPtr);
 extern void func_ov000_021cdd58(u16 arg0);
-extern s16 func_ov000_021da858(u16 itemId);
+extern s16 Party_CountEquippedItem(u16 itemId);
 extern Ov000ActorInfo *func_ov000_021e797c(u16 index);
 extern FieldActor *func_ov000_021e80b4(s32 index);
 
@@ -54,7 +54,7 @@ s32 ScriptSys_GetTotalItemCount(s32 *args) {
     if (count >= 99) {
         count = 99;
     }
-    func_ov000_021bbe98((u16)(func_ov000_021da858(itemId) + count));
+    func_ov000_021bbe98((u16)(Party_CountEquippedItem(itemId) + count));
     return 0;
 }
 
