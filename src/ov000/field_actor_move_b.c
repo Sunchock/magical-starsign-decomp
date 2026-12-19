@@ -89,8 +89,8 @@ typedef struct FieldActorView {
     } flags_B4;
 } FieldActorView;
 
-extern FieldActorSpawnEntry data_ov000_0233ba1c[];
-extern FieldActorSpawnEntry data_ov000_0233bb5c[];
+extern FieldActorSpawnEntry g_FieldMainSpawnEntries[];
+extern FieldActorSpawnEntry g_FieldSubSpawnEntries[];
 
 extern FieldActor *func_ov000_021e8194(u16 index);
 extern FieldActor *func_ov000_021e8180(u16 index);
@@ -132,8 +132,8 @@ void FieldActor_ResetMainEventPositions(FieldActorMoveMgr *mgr) {
     FieldActorView *actor;
     FieldActorSpawnEntry *entry;
 
-    func_ov000_021b5e7c(g_FieldMapState.mapId, data_ov000_0233ba1c);
-    entry = data_ov000_0233ba1c;
+    func_ov000_021b5e7c(g_FieldMapState.mapId, g_FieldMainSpawnEntries);
+    entry = g_FieldMainSpawnEntries;
     for (i = 0; i < mgr->mainActorCount; i++, entry++) {
         actor = (FieldActorView *)func_ov000_021e8194(i + 6);
         if (actor->flags_A8.bit0) {
@@ -173,8 +173,8 @@ void FieldActor_ResetSubEventPositions(FieldActorMoveMgr *mgr) {
     if (!g_FieldCtrlState.flags_12C.bits.bit0) {
         return;
     }
-    func_ov000_021b5dd4(g_FieldMapState.subMapId, data_ov000_0233bb5c);
-    entry = data_ov000_0233bb5c;
+    func_ov000_021b5dd4(g_FieldMapState.subMapId, g_FieldSubSpawnEntries);
+    entry = g_FieldSubSpawnEntries;
     for (i = 0; i < mgr->mainActorCount; i++, entry++) {
         actor = (FieldActorView *)func_ov000_021e8180(i + 6);
         if (actor->flags_A8.bit0) {

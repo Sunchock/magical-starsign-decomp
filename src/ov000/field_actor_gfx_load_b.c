@@ -34,14 +34,14 @@ STATIC_ASSERT(sizeof(FieldPortraitSlot) == 0x5C, FieldPortraitSlot_size);
 extern u8 g_FieldHdmaWork[];
 extern u8 g_GameFrameState[];
 extern u8 data_02185460[];
-extern FieldPortraitSlot data_0217dcdc[];
+extern FieldPortraitSlot g_FieldActorMainGfxSlots[];
 
 extern u32 data_ov000_021f9188[];
 extern u32 data_ov000_02200310;
 extern u32 data_ov000_0220031c;
 extern u32 data_ov000_02200320;
 extern u8 data_ov000_022305e0[];
-extern u8 data_ov000_022585e0[];
+extern u8 g_FieldMainActorPalBuf[];
 extern u32 data_ov000_0227b7e8[];
 extern u32 data_ov000_0227b7f0[];
 extern u8 data_ov000_0227bb98[];
@@ -213,7 +213,7 @@ void FieldPartyPortrait_LoadGfx(void) {
     loaded36 = FALSE;
     hasHeroPal = FALSE;
     i = 0;
-    slot = data_0217dcdc;
+    slot = g_FieldActorMainGfxSlots;
 
     do {
         rawId = ids[i];
@@ -296,15 +296,15 @@ void FieldPartyPortrait_LoadGfx(void) {
                 case 0x44:
                 case 0x45:
                     slot->unk_4E = hasHeroPal ? 0xA : 0xB;
-                    func_ov000_021e7be4(charId, g_FieldMapState.unk_0C, data_ov000_022585e0 + slot->unk_4E * 0x20);
-                    func_02002f34(g_FieldMainBgWork, data_ov000_022585e0 + slot->unk_4E * 0x20, (slot->unk_4E + 0x10) & 0xFFFF, 0x20);
+                    func_ov000_021e7be4(charId, g_FieldMapState.unk_0C, g_FieldMainActorPalBuf + slot->unk_4E * 0x20);
+                    func_02002f34(g_FieldMainBgWork, g_FieldMainActorPalBuf + slot->unk_4E * 0x20, (slot->unk_4E + 0x10) & 0xFFFF, 0x20);
                     func_ov000_021e7b44(charId, 0, data_ov000_0227cb98);
                     *(u16 *)((u8 *)&g_FieldMapState + 0x16) = slot->unk_4E;
                     break;
                 default:
                     slot->unk_4E = hasHeroPal ? 0xA : 0xB;
-                    func_ov000_021e7be4(charId, g_FieldMapState.unk_0C, data_ov000_022585e0 + slot->unk_4E * 0x20);
-                    func_02002f34(g_FieldMainBgWork, data_ov000_022585e0 + slot->unk_4E * 0x20, (slot->unk_4E + 0x10) & 0xFFFF, 0x20);
+                    func_ov000_021e7be4(charId, g_FieldMapState.unk_0C, g_FieldMainActorPalBuf + slot->unk_4E * 0x20);
+                    func_02002f34(g_FieldMainBgWork, g_FieldMainActorPalBuf + slot->unk_4E * 0x20, (slot->unk_4E + 0x10) & 0xFFFF, 0x20);
                     func_ov000_021e7b44(charId, 0, data_ov000_0227bb98);
                     break;
                 }

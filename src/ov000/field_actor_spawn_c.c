@@ -200,8 +200,8 @@ typedef struct FieldActorExt {
     /* 0xB8 */ u8 unk_B8[0x04];
 } FieldActorExt;
 
-extern u8 data_021820fc[];
-extern FieldSpawnEntry data_ov000_0233ba1c[];
+extern u8 g_FieldActorListState[];
+extern FieldSpawnEntry g_FieldMainSpawnEntries[];
 
 void func_ov000_021b5e7c(s32 index, void *dst);
 FieldActor *func_ov000_021e8194(u16 index);
@@ -228,44 +228,44 @@ void FieldActor_DispatchSceneSubState(void) {
     case 0:
     case 4:
     case 6:
-        FieldActor_SpawnMapEntries((FieldActorManager *)data_021820fc);
-        FieldActor_SpawnMapObjects(data_021820fc);
-        FieldActor_SpawnPartyMembers(data_021820fc, 1);
+        FieldActor_SpawnMapEntries((FieldActorManager *)g_FieldActorListState);
+        FieldActor_SpawnMapObjects(g_FieldActorListState);
+        FieldActor_SpawnPartyMembers(g_FieldActorListState, 1);
         break;
     case 1:
-        FieldActor_SpawnMainMapActors(data_021820fc);
-        FieldActor_SpawnSubMapActors(data_021820fc);
+        FieldActor_SpawnMainMapActors(g_FieldActorListState);
+        FieldActor_SpawnSubMapActors(g_FieldActorListState);
         FieldActor_CountActiveMainEvents();
         break;
     case 2:
     case 3:
     case 5:
-        FieldActor_ResetMainMapActors(data_021820fc);
-        FieldActor_ResetSubMapActors(data_021820fc);
-        FieldActor_ResetActiveObjs(data_021820fc);
+        FieldActor_ResetMainMapActors(g_FieldActorListState);
+        FieldActor_ResetSubMapActors(g_FieldActorListState);
+        FieldActor_ResetActiveObjs(g_FieldActorListState);
         break;
     }
 }
 
 /* 0x021dd940 */
 void FieldActor_UpdateSpawnedThunk(void) {
-    FieldActor_SpawnMapObjects(data_021820fc);
+    FieldActor_SpawnMapObjects(g_FieldActorListState);
 }
 
 /* 0x021dd900 */
 void FieldActor_ReloadActors(void) {
-    FieldActor_CleanupMainEvents(data_021820fc);
-    FieldActor_CleanupSubEvents(data_021820fc);
-    FieldActor_SpawnMapEntries((FieldActorManager *)data_021820fc);
-    FieldActor_SpawnMapObjects(data_021820fc);
-    FieldActor_SpawnPartyMembers(data_021820fc, 0);
+    FieldActor_CleanupMainEvents(g_FieldActorListState);
+    FieldActor_CleanupSubEvents(g_FieldActorListState);
+    FieldActor_SpawnMapEntries((FieldActorManager *)g_FieldActorListState);
+    FieldActor_SpawnMapObjects(g_FieldActorListState);
+    FieldActor_SpawnPartyMembers(g_FieldActorListState, 0);
 }
 
 /* 0x021dd8d0 */
 void FieldActor_ReloadActorsNoUpdate(void) {
-    FieldActor_CleanupMainEvents(data_021820fc);
-    FieldActor_SpawnMapEntries((FieldActorManager *)data_021820fc);
-    FieldActor_SpawnPartyMembers(data_021820fc, 0);
+    FieldActor_CleanupMainEvents(g_FieldActorListState);
+    FieldActor_SpawnMapEntries((FieldActorManager *)g_FieldActorListState);
+    FieldActor_SpawnPartyMembers(g_FieldActorListState, 0);
 }
 
 /* 0x021dd8c4 */
@@ -282,8 +282,8 @@ void FieldActor_SpawnMapEntries(FieldActorManager *mgr) {
     u16 j;
     u16 k;
 
-    func_ov000_021b5e7c(g_FieldMapState.mapId, data_ov000_0233ba1c);
-    entry = data_ov000_0233ba1c;
+    func_ov000_021b5e7c(g_FieldMapState.mapId, g_FieldMainSpawnEntries);
+    entry = g_FieldMainSpawnEntries;
     i = 0;
     mgr->count = 0;
     mgr->unk_144 = 0;

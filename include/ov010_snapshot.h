@@ -178,7 +178,7 @@ extern Ov010Entry4 data_02181e98[];
 extern Ov010FieldBlock g_FieldGfxState;
 extern Ov010Src2060 g_FieldWarpState;
 extern u8 g_FieldScriptArchiveState[];
-extern u8 data_021820fc[];
+extern u8 g_FieldActorListState[];
 extern u8 data_0218219c[];
 extern Ov010ActorState data_0217f790[];
 extern Ov010ActorState data_02180aa8[];

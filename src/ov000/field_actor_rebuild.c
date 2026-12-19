@@ -47,10 +47,10 @@ extern u8 data_ov000_0227afe8[];
 extern void *data_ov000_02200310;
 extern u8 data_ov000_022305e0[];
 extern void *data_ov000_0220031c;
-extern u8 data_ov000_02282b98[];
+extern u8 g_FieldMainActorPalOwners[];
 extern u8 data_ov000_02282bba[];
 extern u8 data_ov000_0227b7f8[];
-extern u8 data_ov000_0227baf8[];
+extern u8 g_FieldMainPalAnimSlots[];
 extern u8 data_ov000_022d57fc[];
 
 extern void func_ov000_021e9be8(void *arg);
@@ -107,7 +107,7 @@ void FieldActor_RebuildMainGfx(void) {
     data_ov000_02200320 = data_ov000_0227a7e8;
     data_ov000_02200310 = data_ov000_0227afe8;
     data_ov000_0220031c = data_ov000_022305e0;
-    Mem_Zero(data_ov000_02282b98, 0x22);
+    Mem_Zero(g_FieldMainActorPalOwners, 0x22);
     Mem_Zero(data_ov000_02282bba, 10);
 
     *(u16 *)(g_FieldMainOamWork + 0x66) = 0;
@@ -119,7 +119,7 @@ void FieldActor_RebuildMainGfx(void) {
         i++;
     } while (i < 2);
 
-    FieldPalAnim_ClearSlots(data_ov000_0227baf8);
+    FieldPalAnim_ClearSlots(g_FieldMainPalAnimSlots);
 
     vramSlot = *(u16 *)(data_02185460 + 0xF4);
     vramAddr = *(u32 *)(g_GameFrameState + 0xEEC);

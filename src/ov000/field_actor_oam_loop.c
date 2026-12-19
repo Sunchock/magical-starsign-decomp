@@ -45,15 +45,15 @@ typedef struct FieldActorListState {
 
 extern FieldPadExtState g_FieldPadState;
 extern FieldMapAreaCtrl g_FieldMapAreaCtrl;
-extern FieldPalAnimSlot data_ov000_022ce728[];
-extern FieldActorListState data_021820fc;
+extern FieldPalAnimSlot g_FieldSubPalAnimSlots[];
+extern FieldActorListState g_FieldActorListState;
 extern FieldHdmaWork g_FieldHdmaWork;
 
 extern u8 g_PartyStatsCache[];
 extern u8 data_0217d87c[];
-extern u32 data_ov000_0220032c;
-extern void (*data_ov000_02200330)(s16 unk0, u16 unk1);
-extern FieldOamSlot *data_ov000_02200334;
+extern u32 g_FieldOamActiveBase;
+extern void (*g_FieldOamActiveSlots)(s16 unk0, u16 unk1);
+extern FieldOamSlot *g_FieldOamActiveWork;
 
 void PalAnim_CopyRange(const u16 *src, u16 *dst, s32 palIdx, u16 start, u16 end);
 void MapLayerBankA_GetActiveScrollPos(Vec2s *outPos);
@@ -101,7 +101,7 @@ void FieldPalAnim_UpdateSub(void) {
         return;
     }
 
-    slot = data_ov000_022ce728;
+    slot = g_FieldSubPalAnimSlots;
     i = 0;
     do {
         if (!slot->flags_26.bit0) {
@@ -132,14 +132,14 @@ void FieldPalAnim_StepCopy(FieldPalAnimSlot *slot, const u8 *src, u8 start, u8 e
 void FieldOam_RenderMain(void) {
     g_FieldHdmaWork.unk_08 |= 0x1000;
     FieldPalAnim_UpdateMain();
-    data_ov000_0220032c = 0;
-    data_ov000_02200334 = g_FieldMainOamSlots;
-    data_ov000_02200330 = FieldOam_PushMainSortEntry;
+    g_FieldOamActiveBase = 0;
+    g_FieldOamActiveWork = g_FieldMainOamSlots;
+    g_FieldOamActiveSlots = FieldOam_PushMainSortEntry;
     if (!g_FieldWarpState.flags_98.bit0) {
         FieldOam_DrawPartyMain(g_PartyStatsCache);
     }
-    FieldOam_DrawActorsMain(&data_021820fc);
-    FieldActor_UpdateAndRenderAll(&data_021820fc);
+    FieldOam_DrawActorsMain(&g_FieldActorListState);
+    FieldActor_UpdateAndRenderAll(&g_FieldActorListState);
     FieldActorOam_UpdateSlots(data_0217d87c);
     Field_DrawInteractionIndicatorOam();
     Field_DrawVisibleMapEventsB();
@@ -154,13 +154,13 @@ void FieldOam_RenderSub(void) {
     FieldPalAnim_UpdateSub();
     ((FieldSubOamWork *)g_FieldSubOamWork)->unk_9A |= 4;
     g_FieldHdmaWork.unk_6C |= 0x1000;
-    data_ov000_0220032c = 1;
-    data_ov000_02200334 = g_FieldSubOamSlots;
-    data_ov000_02200330 = FieldOam_PushSubSortEntry;
+    g_FieldOamActiveBase = 1;
+    g_FieldOamActiveWork = g_FieldSubOamSlots;
+    g_FieldOamActiveSlots = FieldOam_PushSubSortEntry;
     if (!g_FieldWarpState.flags_98.bit0) {
         FieldOam_DrawPartySub(g_PartyStatsCache);
     }
-    FieldOam_DrawActorsSub(&data_021820fc);
+    FieldOam_DrawActorsSub(&g_FieldActorListState);
     FieldActorOam_UpdateSlots(data_0217d87c);
     *(s16 *)(&g_FieldMapState.unk_04[0]) = 0;
     *(s16 *)(&g_FieldMapState.unk_04[2]) = 0;

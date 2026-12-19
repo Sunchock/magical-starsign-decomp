@@ -48,7 +48,7 @@ typedef struct FieldActorFlagsB0 {
     u32 bit31 : 1;
 } FieldActorFlagsB0;
 
-extern FieldActiveObjEntry data_02183776[];
+extern FieldActiveObjEntry g_FieldActiveObjEntries[];
 
 extern void Math_LerpVec2(const Vec2s *a, const Vec2s *b, Vec2s *out, s32 t, s32 tMax);
 extern FieldActor *func_ov000_021e8194(u16 index);
@@ -73,7 +73,7 @@ void FieldActor_UpdateActiveMoves(void) {
     g_FieldGfxState.flags_00.bits.bit7 = 1;
     g_FieldGfxState.flags_04.bits.bit0 = 1;
 
-    entry = data_02183776;
+    entry = g_FieldActiveObjEntries;
     i = 0;
     if (((FieldActiveObjFlags218 *)&g_FieldActiveObjState.flags_218)->bits.bits5_7 != 0) {
         do {

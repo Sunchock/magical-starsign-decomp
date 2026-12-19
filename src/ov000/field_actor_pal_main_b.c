@@ -59,17 +59,17 @@ extern u8 *data_ov000_02200314;
 extern u8 *data_ov000_02200318;
 extern u8 *data_ov000_0220031c;
 extern u8 *data_ov000_02200320;
-extern u8 data_ov000_022585e0[];
+extern u8 g_FieldMainActorPalBuf[];
 extern u8 *data_ov000_0227a760[];
 extern u8 *data_ov000_0227a7a4[];
 extern u8 data_ov000_0227b7f8[];
-extern u16 data_ov000_02282b98[];
+extern u16 g_FieldMainActorPalOwners[];
 extern u8 data_ov000_02283210[];
 extern u8 data_ov000_022ab390[];
 extern u8 data_ov000_022bc390[];
 extern u8 data_ov000_022cd418[];
 extern u8 data_ov000_022cdc18[];
-extern u8 data_ov000_022ce728[];
+extern u8 g_FieldSubPalAnimSlots[];
 extern u8 data_ov000_022d57c8[];
 extern u8 data_ov000_022d57ea[];
 extern u8 data_ov000_022d5e7c[];
@@ -122,7 +122,7 @@ void FieldActor_RebuildAllMainGfx(void)
         i++;
     } while (i < 2);
 
-    FieldPalAnim_ClearSlots(data_ov000_022ce728);
+    FieldPalAnim_ClearSlots(g_FieldSubPalAnimSlots);
 
     tileIdx = *(u16 *)(data_02185460 + 0xF6);
     vramDst = *(u8 **)(g_GameFrameState + 0xEF0);
@@ -227,9 +227,9 @@ void FieldActor_AllocMainCharGfxAndPal(Ov000ActorInfo *info, FieldActor *actor)
             break;
         }
         if (entry == 0) {
-            data_ov000_02282b98[i] = charId;
+            g_FieldMainActorPalOwners[i] = charId;
             if (info->flags.bits.bit28) {
-                data_ov000_02282b98[i] |= 0x8000;
+                g_FieldMainActorPalOwners[i] |= 0x8000;
             }
             data_ov000_0227a760[i] = data_ov000_02200318;
             data_ov000_0227a7a4[i] = data_ov000_02200314;
@@ -240,9 +240,9 @@ void FieldActor_AllocMainCharGfxAndPal(Ov000ActorInfo *info, FieldActor *actor)
 
             if (MAIN_OAM_PAL_COUNT < 0xC && res == 0) {
                 func_ov000_021e7be4(actor->unk_6E, g_FieldMapState.unk_0C,
-                                    data_ov000_022585e0 + MAIN_OAM_PAL_COUNT * 0x20);
+                                    g_FieldMainActorPalBuf + MAIN_OAM_PAL_COUNT * 0x20);
                 func_02002f34(g_FieldMainBgWork,
-                              data_ov000_022585e0 + MAIN_OAM_PAL_COUNT * 0x20,
+                              g_FieldMainActorPalBuf + MAIN_OAM_PAL_COUNT * 0x20,
                               (u16)(MAIN_OAM_PAL_COUNT + 0x10),
                               0x20);
                 switch (actor->unk_6E) {
@@ -261,13 +261,13 @@ void FieldActor_AllocMainCharGfxAndPal(Ov000ActorInfo *info, FieldActor *actor)
                 case 0xB0:
                     if (StoryFlag_Get(0x45E) != 0) {
                         func_ov000_021e7be4(actor->unk_6E, 0,
-                                            data_ov000_022585e0 + MAIN_OAM_PAL_COUNT * 0x20);
+                                            g_FieldMainActorPalBuf + MAIN_OAM_PAL_COUNT * 0x20);
                     } else {
                         func_ov000_021e7be4(actor->unk_6E, 1,
-                                            data_ov000_022585e0 + MAIN_OAM_PAL_COUNT * 0x20);
+                                            g_FieldMainActorPalBuf + MAIN_OAM_PAL_COUNT * 0x20);
                     }
                     func_02002f34(g_FieldMainBgWork,
-                                  data_ov000_022585e0 + MAIN_OAM_PAL_COUNT * 0x20,
+                                  g_FieldMainActorPalBuf + MAIN_OAM_PAL_COUNT * 0x20,
                                   (u16)(MAIN_OAM_PAL_COUNT + 0x10),
                                   0x20);
                     break;

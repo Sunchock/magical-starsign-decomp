@@ -47,7 +47,7 @@ void FieldActor_InitMainGfx(void);
 
 extern u8 g_FieldHdmaWork[];
 extern u16 data_ov000_022d57c8[];
-extern u8 data_ov000_022ab210[];
+extern u8 g_FieldSubActorPalBuf[];
 extern FieldSubEffectSlot data_0217daac[];
 extern u16 data_ov000_021f9198[];
 extern u8 data_02180aa8[];
@@ -83,7 +83,7 @@ void FieldActor_AllocSubPaletteSlot(FieldActor *actor) {
         if (entry == 0) {
             data_ov000_022d57c8[i] = palId;
             if (i < 12) {
-                dst = data_ov000_022ab210 + i * 0x20;
+                dst = g_FieldSubActorPalBuf + i * 0x20;
                 func_ov000_021e7be4(*(u16 *)((u8 *)actor + 0x4C), g_FieldMapState.unk_0E, dst);
                 func_02002f34(g_FieldSubBgWork, dst, (u16)(i + 16), 0x20);
             }

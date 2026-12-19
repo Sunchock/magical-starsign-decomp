@@ -38,10 +38,10 @@ typedef struct FieldMapAreaCtrl {
 extern FieldPadExtState g_FieldPadState;
 extern FieldMapAreaCtrl g_FieldMapAreaCtrl;
 
-extern FieldAffineSortEntry data_ov000_023876b8[];
-extern FieldAffineSortEntry data_ov000_023874b8[];
-extern FieldPalAnimSlot data_ov000_0227baf8[];
-extern FieldPalAnimSlot data_ov000_022ce728[];
+extern FieldAffineSortEntry g_FieldMainOamSortTable[];
+extern FieldAffineSortEntry g_FieldSubOamSortTable[];
+extern FieldPalAnimSlot g_FieldMainPalAnimSlots[];
+extern FieldPalAnimSlot g_FieldSubPalAnimSlots[];
 
 void func_02005cfc(BgAnimObj *obj, void *p4, u16 b5, u16 f10, u16 b10);
 void FieldPalAnim_StepCopy(FieldPalAnimSlot *slot, const void *palData, u8 unk2, u8 unk3);
@@ -50,7 +50,7 @@ FieldPalAnimSlot *FieldPalAnim_FindFreeMainSlot(void);
 FieldPalAnimSlot *FieldPalAnim_FindFreeSubSlot(void);
 
 void FieldActor_SortMainEntries(u32 count) {
-    FieldAffineSortEntry *arr = data_ov000_023876b8;
+    FieldAffineSortEntry *arr = g_FieldMainOamSortTable;
     u16 i;
     u16 j;
 
@@ -68,7 +68,7 @@ void FieldActor_SortMainEntries(u32 count) {
 }
 
 void FieldActor_SortSubEntries(u32 count) {
-    FieldAffineSortEntry *arr = data_ov000_023874b8;
+    FieldAffineSortEntry *arr = g_FieldSubOamSortTable;
     u16 i;
     u16 j;
 
@@ -122,7 +122,7 @@ void FieldPalAnim_AllocSub(u32 unused, u16 param1, u16 param2, u8 param3, u16 pa
 }
 
 FieldPalAnimSlot *FieldPalAnim_FindFreeMainSlot(void) {
-    FieldPalAnimSlot *slot = data_ov000_0227baf8;
+    FieldPalAnimSlot *slot = g_FieldMainPalAnimSlots;
     u16 i = 0;
 
     do {
@@ -136,7 +136,7 @@ FieldPalAnimSlot *FieldPalAnim_FindFreeMainSlot(void) {
 }
 
 FieldPalAnimSlot *FieldPalAnim_FindFreeSubSlot(void) {
-    FieldPalAnimSlot *slot = data_ov000_022ce728;
+    FieldPalAnimSlot *slot = g_FieldSubPalAnimSlots;
     u16 i = 0;
 
     do {
@@ -166,7 +166,7 @@ void FieldPalAnim_UpdateMain(void) {
         return;
     }
 
-    slot = data_ov000_0227baf8;
+    slot = g_FieldMainPalAnimSlots;
     i = 0;
     do {
         if (!slot->flags_26.bits.bit0) {

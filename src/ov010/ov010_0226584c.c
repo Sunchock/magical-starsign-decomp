@@ -59,7 +59,7 @@ extern Ov010Entry4 data_02181e98[];
 extern Ov010FieldBlock g_FieldGfxState;
 extern Ov010Src2060 g_FieldWarpState;
 extern u8 g_FieldScriptArchiveState[];
-extern u8 data_021820fc[];
+extern u8 g_FieldActorListState[];
 extern u8 data_0218219c[];
 
 /* Reverse emission order for mwccarm 1.2/sp4 */
@@ -101,6 +101,6 @@ void Ov010_PackWindowState(u8 *dst) {
     *(u16 *)(dst + 0x142) = *(u16 *)(g_FieldScriptArchiveState + 0xDE);
     *(u16 *)(dst + 0x144) = *(u16 *)(g_FieldScriptArchiveState + 0xE0);
     *(u16 *)(dst + 0x146) = *(u16 *)(g_FieldScriptArchiveState + 0xE2);
-    Mem_Copy(data_021820fc, dst, 0xA0);
+    Mem_Copy(g_FieldActorListState, dst, 0xA0);
     Mem_Copy(data_0218219c, dst + 0xA0, 0xA0);
 }

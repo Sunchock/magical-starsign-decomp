@@ -39,10 +39,10 @@ typedef struct Unk02183760State {
 } Unk02183760State;
 
 extern u8 g_FieldHdmaWork[];
-extern s32 data_ov000_0220032c;
+extern s32 g_FieldOamActiveBase;
 extern u16 data_ov000_02200324;
-extern u8 *data_ov000_02200334;
-extern Unk02183776Entry data_02183776[];
+extern u8 *g_FieldOamActiveWork;
+extern Unk02183776Entry g_FieldActiveObjEntries[];
 extern Unk02183760State data_02183760;
 
 void *func_02004cec(void *bank, u16 idx);
@@ -89,7 +89,7 @@ void FieldActor_UpdateAndRenderAll(void) {
         return;
     }
 
-    entry = data_02183776;
+    entry = g_FieldActiveObjEntries;
     i = 0;
     if (((ActiveObjStateView *)&g_FieldActiveObjState)->flags_218.bits5_7 == 0) {
         return;
@@ -139,7 +139,7 @@ void FieldActor_RenderOam(FieldActor *actor) {
     u16 targetId;
     u16 prevVal;
 
-    if (data_ov000_0220032c != 0) {
+    if (g_FieldOamActiveBase != 0) {
         if (actor->flags_A8.bit18) {
             scrollPos.x = 0;
             scrollPos.y = 0;
@@ -167,7 +167,7 @@ void FieldActor_RenderOam(FieldActor *actor) {
     screenPos.x = (actor->x + actor->subX) >> 4;
     screenPos.y = (actor->y + actor->subY) >> 4;
 
-    if (data_ov000_0220032c != 0) {
+    if (g_FieldOamActiveBase != 0) {
         if (g_FieldGfxState.flags_20.bits.bit0) {
             if (actor->flags_A8.bit30) {
                 dim = MapSlotBankB_GetPixelWidth(actor->flags_A8.bits28_29);
@@ -247,7 +247,7 @@ void FieldActor_RenderOam(FieldActor *actor) {
     } else {
         do {
             actor->flags_A8.bits14_15 = func_ov000_021e9290(actor, actor->unk_72);
-            if (data_ov000_0220032c != 0) {
+            if (g_FieldOamActiveBase != 0) {
                 if (actor->flags_A8.bits14_15 == 0) {
                     hdr = *(void **)(g_FieldHdmaWork + *(u16 *)actor->unk_68 * 4 + 0xCD030);
                 } else {
@@ -280,7 +280,7 @@ void FieldActor_RenderOam(FieldActor *actor) {
         }
 
         if (actor->flags_B4.bit22) {
-            prevVal = *(u16 *)(data_ov000_02200334 + 0x52C28);
+            prevVal = *(u16 *)(g_FieldOamActiveWork + 0x52C28);
             FieldOam_PushCellList(
                 *(void **)(actor->unk_20 + 4),
                 actor->unk_6E,
@@ -293,7 +293,7 @@ void FieldActor_RenderOam(FieldActor *actor) {
                 screenPos.y,
                 0
             );
-            if (*(u16 *)(data_ov000_02200334 + 0x52C28) == prevVal) {
+            if (*(u16 *)(g_FieldOamActiveWork + 0x52C28) == prevVal) {
                 actor->flags_A8.bit31 = 1;
             } else {
                 actor->flags_A8.bit31 = 0;

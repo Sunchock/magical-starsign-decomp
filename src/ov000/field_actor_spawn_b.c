@@ -121,8 +121,8 @@ typedef struct FieldActiveObjFlags218 {
     u32 rest : 24;
 } FieldActiveObjFlags218;
 
-extern SubActorSpawnEntry data_ov000_0233bb5c[20];
-extern PartyMemberSpawnInfo data_02183776[];
+extern SubActorSpawnEntry g_FieldSubSpawnEntries[20];
+extern PartyMemberSpawnInfo g_FieldActiveObjEntries[];
 
 void FieldActor_SpawnMapObjects(SubActorSpawnWork *work) {
     u16 i;
@@ -140,8 +140,8 @@ void FieldActor_SpawnMapObjects(SubActorSpawnWork *work) {
         return;
     }
 
-    func_ov000_021b5dd4(g_FieldMapState.subMapId, data_ov000_0233bb5c);
-    entry = data_ov000_0233bb5c;
+    func_ov000_021b5dd4(g_FieldMapState.subMapId, g_FieldSubSpawnEntries);
+    entry = g_FieldSubSpawnEntries;
     i = 0;
     work->count = 0;
 
@@ -313,7 +313,7 @@ void FieldActor_SpawnPartyMembers(s32 param_1, s32 param_2) {
     }
 
     i = 0;
-    info = data_02183776;
+    info = g_FieldActiveObjEntries;
     if (((FieldActiveObjFlags218 *)&g_FieldActiveObjState.flags_218)->bits5_7 == 0) {
         return;
     }

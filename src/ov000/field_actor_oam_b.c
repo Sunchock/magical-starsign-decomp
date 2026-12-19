@@ -110,9 +110,9 @@ typedef struct FieldCellOamType6 {
 
 extern FieldOamBitFlags g_FieldPadState[];
 extern FieldOamBitFlags g_FieldMapAreaCtrl[];
-extern u32 data_ov000_0220032c;
-extern void (*data_ov000_02200330)(s16 y, s32 prio);
-extern FieldOamWork *data_ov000_02200334;
+extern u32 g_FieldOamActiveBase;
+extern void (*g_FieldOamActiveSlots)(s16 y, s32 prio);
+extern FieldOamWork *g_FieldOamActiveWork;
 extern u8 data_ov000_02282360[];
 extern u8 data_ov000_02230360[];
 
@@ -139,16 +139,16 @@ void FieldOam_PushCellType6(const u16 *cellData, s32 unused, u16 tileBase, u32 f
     (void)unused;
     if (count != 0) {
         do {
-            if (data_ov000_02200334->oamCount >= 0x80) {
+            if (g_FieldOamActiveWork->oamCount >= 0x80) {
                 return;
             }
             if (func_ov000_021e94e4(entry, x, y) != 0) {
-                FieldOamSlot *slot = &data_ov000_02200334->oamSlots[data_ov000_02200334->oamCount];
+                FieldOamSlot *slot = &g_FieldOamActiveWork->oamSlots[g_FieldOamActiveWork->oamCount];
                 slot->attr0 = ((flags << 26) >> 16) | ((entry->w0.y + y) & 0xFF) | (entry->w1.shape << 14);
                 slot->attr1 = ((entry->x + x) & 0x1FF) | (((u32)entry->w1.flags >> 10) << 12);
                 slot->attr2 = tileBase | (prio << 10) | ((palBase + entry->w0.bits.pal) << 12);
 
-                data_ov000_02200330((s16)((useFixedY ? -192 : (s16)(y - 192)) + sortY), prio);
+                g_FieldOamActiveSlots((s16)((useFixedY ? -192 : (s16)(y - 192)) + sortY), prio);
             }
             {
                 u16 bitSize = Oam_GetAttrBitSize(entry->w1.shape, (u32)entry->w1.flags >> 12);
@@ -172,21 +172,21 @@ void FieldActor_UpdateAndDrawAnimSeq2Parts(FieldActor *actor, s32 x, s32 y) {
     for (i = 0; i < *seq; i++, entry++) {
         if (entry->u.bits.active) {
             s16 actorSlot = *(s16 *)((u8 *)actor + 0x6A);
-            u16 timer = data_ov000_02200334->partAnims[actorSlot].timers[i];
+            u16 timer = g_FieldOamActiveWork->partAnims[actorSlot].timers[i];
             void *bank;
             void *cellBank;
             void *seqBank;
             u8 frame;
             void *cell;
 
-            data_ov000_02200334->partAnims[actorSlot].timers[i] = timer + 1;
-            bank = data_ov000_02200334->animBanks[*(u16 *)((u8 *)actor + 0x68)];
+            g_FieldOamActiveWork->partAnims[actorSlot].timers[i] = timer + 1;
+            bank = g_FieldOamActiveWork->animBanks[*(u16 *)((u8 *)actor + 0x68)];
             cellBank = func_020049e8(bank);
             seqBank = func_020049dc(bank);
             frame = AnimSeq2_SampleFrame(seqBank, entry->u.seqIdxByte, timer);
             cell = func_02004cec(cellBank, frame);
-            data_ov000_02200334->partAnims[*(s16 *)((u8 *)actor + 0x6A)].cells[i] = cell;
-            data_ov000_02200334->partAnims[*(s16 *)((u8 *)actor + 0x6A)].frames[i] = frame;
+            g_FieldOamActiveWork->partAnims[*(s16 *)((u8 *)actor + 0x6A)].cells[i] = cell;
+            g_FieldOamActiveWork->partAnims[*(s16 *)((u8 *)actor + 0x6A)].frames[i] = frame;
             FieldOam_PushCellType2(
                 (const u16 *)cell,
                 *(u16 *)((u8 *)actor + 0x7E),
@@ -207,11 +207,11 @@ void FieldOam_PushCellType2(const u16 *cellData, u16 tileBase, u16 flags, u16 pa
     u16 i;
 
     for (i = 0; i < count; entry++, i++) {
-        if (data_ov000_02200334->oamCount >= 0x80) {
+        if (g_FieldOamActiveWork->oamCount >= 0x80) {
             return;
         }
         if (func_ov000_021e95a0(entry, x, y) != 0) {
-            FieldOamSlot *slot = &data_ov000_02200334->oamSlots[data_ov000_02200334->oamCount];
+            FieldOamSlot *slot = &g_FieldOamActiveWork->oamSlots[g_FieldOamActiveWork->oamCount];
 
             *(u32 *)&slot->attr0 = (((u32)flags << 26) >> 16)
                 | ((entry->y + y) & 0xFF)
@@ -221,7 +221,7 @@ void FieldOam_PushCellType2(const u16 *cellData, u16 tileBase, u16 flags, u16 pa
             slot->attr2 = (prio << 10)
                 | (tileBase + entry->w1.bits.tile)
                 | ((palBase + entry->w2.pal) << 12);
-            data_ov000_02200330(-192, prio);
+            g_FieldOamActiveSlots(-192, prio);
         }
     }
 }
@@ -264,7 +264,7 @@ void FieldActor_UpdateAndDrawAnimSeq6(FieldActor *actor, s16 x, s16 y) {
         return;
     }
 
-    if (data_ov000_0220032c != 0) {
+    if (g_FieldOamActiveBase != 0) {
         cellBank = func_020049e8(*(void **)(data_ov000_02282360 + 0xE90));
         seqBank = func_020049dc(*(void **)(data_ov000_02282360 + 0xE90));
         tileBase = 0x340;
@@ -306,10 +306,10 @@ void FieldOam_PushCellType0(const u16 *cellData, u16 tileBase, u16 palBase, s32 
     for (i = 0; i < *cellData; i++, entry++) {
         FieldOamSlot *slot;
 
-        if (data_ov000_02200334->oamCount >= 0x80) {
+        if (g_FieldOamActiveWork->oamCount >= 0x80) {
             return;
         }
-        slot = &data_ov000_02200334->oamSlots[data_ov000_02200334->oamCount];
+        slot = &g_FieldOamActiveWork->oamSlots[g_FieldOamActiveWork->oamCount];
         *(u32 *)&slot->attr0 = ((entry->w0.y + y) & 0xFF)
             | (entry->w0.bits.shape << 14)
             | (((x + entry->w1.x) & 0x1FF) << 16)
@@ -317,6 +317,6 @@ void FieldOam_PushCellType0(const u16 *cellData, u16 tileBase, u16 palBase, s32 
         slot->attr2 = (prio << 10)
             | (tileBase + entry->w2.tile)
             | ((palBase + entry->w2.pal) << 12);
-        data_ov000_02200330(zero, prio);
+        g_FieldOamActiveSlots(zero, prio);
     }
 }

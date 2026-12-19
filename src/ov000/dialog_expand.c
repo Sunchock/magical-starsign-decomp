@@ -40,7 +40,7 @@ typedef struct Ov000DialogExpandState {
 
 extern u16 data_02074de0[];
 extern u16 data_02074df0[];
-extern Ov000Unk2183776Entry data_02183776[];
+extern Ov000Unk2183776Entry g_FieldActiveObjEntries[];
 extern s32 data_ov000_02200304;
 extern u16 *data_ov000_02200308;
 extern Ov000DialogEntry *data_ov000_0220030c;
@@ -391,7 +391,7 @@ u16 *Dialog_ExpandControlCodeA(u16 opcode, const u16 *src, u16 *dst) {
         return dst;
     case 0xFFAB:
         if (data_ov000_0220030c != NULL) {
-            Ov000Unk2183776Entry *entry = &data_02183776[data_ov000_0220030c->unk_98];
+            Ov000Unk2183776Entry *entry = &g_FieldActiveObjEntries[data_ov000_0220030c->unk_98];
             return DialogStr_CopyRangeWithCase(dst, entry->name, entry->name + 8, FALSE);
         }
         /* fallthrough */

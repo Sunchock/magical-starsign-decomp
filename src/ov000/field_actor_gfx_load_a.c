@@ -57,13 +57,13 @@ STATIC_ASSERT(sizeof(FieldActorMapSwitchEntry) == 0x1C, FieldActorMapSwitchEntry
 extern u8 g_FieldHdmaWork[];
 extern u8 g_GameFrameState[];
 extern u8 data_02185460[];
-extern FieldActorGfxSlot data_0217e12c[];
+extern FieldActorGfxSlot g_FieldActorSubGfxSlots[];
 extern FieldActorMapSwitchEntry data_0217d87c[];
 extern u32 data_ov000_021f9178[];
 extern u16 data_ov000_021f91b4[];
-extern u8 data_ov000_022585e0[];
-extern u16 data_ov000_02282b98[];
-extern u8 data_ov000_022ab210[];
+extern u8 g_FieldMainActorPalBuf[];
+extern u16 g_FieldMainActorPalOwners[];
+extern u8 g_FieldSubActorPalBuf[];
 extern u8 data_ov000_022cf7c8[];
 extern u8 data_ov000_022d07c8[];
 extern u8 data_ov000_022d17c8[];
@@ -94,9 +94,9 @@ void FieldActorGfx_AllocMainPaletteSlot(FieldActorGfxSlot *slot) {
             break;
         }
         if (entry == 0) {
-            data_ov000_02282b98[i] = slot->unk_4C;
+            g_FieldMainActorPalOwners[i] = slot->unk_4C;
             if (i < 0xC) {
-                u8 *buf = data_ov000_022585e0 + i * 0x20;
+                u8 *buf = g_FieldMainActorPalBuf + i * 0x20;
                 func_ov000_021e7be4(slot->unk_4C, g_FieldMapState.unk_0C, buf);
                 func_02002f34(g_FieldMainBgWork, buf, (u16)(i + 0x10), 0x20);
             }
@@ -184,7 +184,7 @@ void FieldActorGfx_LoadSubSpritesheets(void) {
     hasHeroVariant = FALSE;
 
     i = 0;
-    slot = data_0217e12c;
+    slot = g_FieldActorSubGfxSlots;
     do {
         s32 id = ids[i];
         u16 idU16 = (u16)id;
@@ -267,9 +267,9 @@ void FieldActorGfx_LoadSubSpritesheets(void) {
                         slot->unk_4E = 0xB;
                     }
                     func_ov000_021e7be4(idU16, g_FieldMapState.unk_0E,
-                                        data_ov000_022ab210 + slot->unk_4E * 0x20);
+                                        g_FieldSubActorPalBuf + slot->unk_4E * 0x20);
                     func_02002f34(g_FieldSubBgWork,
-                                  data_ov000_022ab210 + slot->unk_4E * 0x20,
+                                  g_FieldSubActorPalBuf + slot->unk_4E * 0x20,
                                   (u16)(slot->unk_4E + 0x10), 0x20);
                     func_ov000_021e7b44(idU16, 0, data_ov000_022cf7c8);
                     *(s16 *)((u8 *)&g_FieldMapState + 0x18) = slot->unk_4E;
@@ -281,9 +281,9 @@ void FieldActorGfx_LoadSubSpritesheets(void) {
                         slot->unk_4E = 0xB;
                     }
                     func_ov000_021e7be4(idU16, g_FieldMapState.unk_0E,
-                                        data_ov000_022ab210 + slot->unk_4E * 0x20);
+                                        g_FieldSubActorPalBuf + slot->unk_4E * 0x20);
                     func_02002f34(g_FieldSubBgWork,
-                                  data_ov000_022ab210 + slot->unk_4E * 0x20,
+                                  g_FieldSubActorPalBuf + slot->unk_4E * 0x20,
                                   (u16)(slot->unk_4E + 0x10), 0x20);
                     func_ov000_021e7b44(idU16, 0, data_ov000_022cf7c8);
                     break;

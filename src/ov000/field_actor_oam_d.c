@@ -57,10 +57,10 @@ STATIC_ASSERT(sizeof(FieldActorOamSlot) == 0x1C, FieldActorOamSlot_size);
 
 extern u16 data_ov000_02200324;
 extern u16 data_ov000_02200328;
-extern s32 data_ov000_0220032c;
-extern u8 *data_ov000_02200334;
-extern FieldActorOamSub data_0217dcdc[];
-extern FieldActorOamSub data_0217e12c[];
+extern s32 g_FieldOamActiveBase;
+extern u8 *g_FieldOamActiveWork;
+extern FieldActorOamSub g_FieldActorMainGfxSlots[];
+extern FieldActorOamSub g_FieldActorSubGfxSlots[];
 
 void *func_02004cec(void *bank, u16 idx);
 void *func_02004d68(void *hdr);
@@ -93,7 +93,7 @@ void FieldActor_UpdateAnim4(FieldActor *actor, s32 a1, s32 a2) {
     void *animBank;
     u16 cellIdx;
 
-    hdr = *(void **)(data_ov000_02200334 + *(s16 *)(actor->unk_68 + 2) * 4 + 0x4B84C);
+    hdr = *(void **)(g_FieldOamActiveWork + *(s16 *)(actor->unk_68 + 2) * 4 + 0x4B84C);
     cellBank = func_02004d74(hdr);
     animBank = func_02004d68(hdr);
     FieldActor_SampleAnimSeq4(animBank, actor);
@@ -101,7 +101,7 @@ void FieldActor_UpdateAnim4(FieldActor *actor, s32 a1, s32 a2) {
     if (*(s16 *)actor->unk_74 != cellIdx) {
         *(u16 *)actor->unk_74 = cellIdx;
         *(void **)(actor->unk_20 + 8) = CellBank_GetEntry(cellBank, cellIdx);
-        func_ov000_021e9be8(data_ov000_02200334 + 0x4B85C + *(s16 *)(actor->unk_68 + 2) * 0x80);
+        func_ov000_021e9be8(g_FieldOamActiveWork + 0x4B85C + *(s16 *)(actor->unk_68 + 2) * 0x80);
     }
     FieldActor_UpdateAndDrawAnimSeq2Parts(actor, a1, a2);
 }
@@ -195,7 +195,7 @@ void FieldActorOam_UpdateSlots(FieldActorOamSlot *slots) {
     Vec2s scroll;
     FieldRect16 rect;
 
-    if (data_ov000_0220032c != 0) {
+    if (g_FieldOamActiveBase != 0) {
         MapLayerBankB_GetActiveScrollPos(&scroll);
     } else {
         MapLayerBankA_GetActiveScrollPos(&scroll);
@@ -228,16 +228,16 @@ void FieldActorOam_UpdateSlots(FieldActorOamSlot *slots) {
 
         if (slots->flags_1A.bit6 || slots->flags_1A.bit7) {
             if (slots->flags_1A.bit6) {
-                if (data_ov000_0220032c != 0) {
-                    sub = &data_0217e12c[slots->flags_1A.bits2_3 * 4 + 2];
+                if (g_FieldOamActiveBase != 0) {
+                    sub = &g_FieldActorSubGfxSlots[slots->flags_1A.bits2_3 * 4 + 2];
                 } else {
-                    sub = &data_0217dcdc[slots->flags_1A.bits2_3 * 4 + 2];
+                    sub = &g_FieldActorMainGfxSlots[slots->flags_1A.bits2_3 * 4 + 2];
                 }
             } else {
-                if (data_ov000_0220032c != 0) {
-                    sub = &data_0217e12c[slots->flags_1A.bits2_3 * 4 + 3];
+                if (g_FieldOamActiveBase != 0) {
+                    sub = &g_FieldActorSubGfxSlots[slots->flags_1A.bits2_3 * 4 + 3];
                 } else {
-                    sub = &data_0217dcdc[slots->flags_1A.bits2_3 * 4 + 3];
+                    sub = &g_FieldActorMainGfxSlots[slots->flags_1A.bits2_3 * 4 + 3];
                 }
             }
             if (!sub->flags_5A.bit0) {
@@ -245,19 +245,19 @@ void FieldActorOam_UpdateSlots(FieldActorOamSlot *slots) {
             }
             switch (sub->unk_4C) {
             case 0x2D:
-                hdr = data_ov000_02200334 + 0x50BFC;
+                hdr = g_FieldOamActiveWork + 0x50BFC;
                 break;
             case 0x36:
-                hdr = data_ov000_02200334 + 0x4DBFC;
+                hdr = g_FieldOamActiveWork + 0x4DBFC;
                 break;
             case 0x37:
-                hdr = data_ov000_02200334 + 0x51BFC;
+                hdr = g_FieldOamActiveWork + 0x51BFC;
                 break;
             case 0x38:
-                hdr = data_ov000_02200334 + 0x4EBFC;
+                hdr = g_FieldOamActiveWork + 0x4EBFC;
                 break;
             case 0x55:
-                hdr = data_ov000_02200334 + 0x4FBFC;
+                hdr = g_FieldOamActiveWork + 0x4FBFC;
                 break;
             case 0x3F:
             case 0x40:
@@ -266,10 +266,10 @@ void FieldActorOam_UpdateSlots(FieldActorOamSlot *slots) {
             case 0x43:
             case 0x44:
             case 0x45:
-                hdr = data_ov000_02200334 + 0x4CBFC;
+                hdr = g_FieldOamActiveWork + 0x4CBFC;
                 break;
             default:
-                hdr = data_ov000_02200334 + 0x4BBFC;
+                hdr = g_FieldOamActiveWork + 0x4BBFC;
                 break;
             }
             cellBank = func_020049e8(hdr);
@@ -297,29 +297,29 @@ void FieldActorOam_UpdateSlots(FieldActorOamSlot *slots) {
                 }
             }
         } else {
-            if (data_ov000_0220032c != 0) {
-                sub = &data_0217e12c[slots->flags_1A.bits2_3 * 4 + slots->flags_1A.bit4];
+            if (g_FieldOamActiveBase != 0) {
+                sub = &g_FieldActorSubGfxSlots[slots->flags_1A.bits2_3 * 4 + slots->flags_1A.bit4];
             } else {
-                sub = &data_0217dcdc[slots->flags_1A.bits2_3 * 4 + slots->flags_1A.bit4];
+                sub = &g_FieldActorMainGfxSlots[slots->flags_1A.bits2_3 * 4 + slots->flags_1A.bit4];
             }
             if (!sub->flags_5A.bit0) {
                 goto next;
             }
             switch (sub->unk_4C) {
             case 0x2D:
-                hdr = data_ov000_02200334 + 0x50BFC;
+                hdr = g_FieldOamActiveWork + 0x50BFC;
                 break;
             case 0x36:
-                hdr = data_ov000_02200334 + 0x4DBFC;
+                hdr = g_FieldOamActiveWork + 0x4DBFC;
                 break;
             case 0x37:
-                hdr = data_ov000_02200334 + 0x51BFC;
+                hdr = g_FieldOamActiveWork + 0x51BFC;
                 break;
             case 0x38:
-                hdr = data_ov000_02200334 + 0x4EBFC;
+                hdr = g_FieldOamActiveWork + 0x4EBFC;
                 break;
             case 0x55:
-                hdr = data_ov000_02200334 + 0x4FBFC;
+                hdr = g_FieldOamActiveWork + 0x4FBFC;
                 break;
             case 0x3F:
             case 0x40:
@@ -328,10 +328,10 @@ void FieldActorOam_UpdateSlots(FieldActorOamSlot *slots) {
             case 0x43:
             case 0x44:
             case 0x45:
-                hdr = data_ov000_02200334 + 0x4CBFC;
+                hdr = g_FieldOamActiveWork + 0x4CBFC;
                 break;
             default:
-                hdr = data_ov000_02200334 + 0x4BBFC;
+                hdr = g_FieldOamActiveWork + 0x4BBFC;
                 break;
             }
             cellBank = func_020049e8(hdr);
@@ -357,14 +357,14 @@ void FieldActorOam_DrawSub(FieldActorOamSub *sub, Vec2s *pos, u16 prio) {
     Vec2s scroll;
     Vec2s screenPos;
 
-    if (data_ov000_0220032c != 0) {
+    if (g_FieldOamActiveBase != 0) {
         MapLayerBankB_GetActiveScrollPos(&scroll);
     } else {
         MapLayerBankA_GetActiveScrollPos(&scroll);
     }
     screenPos.x = pos->x - scroll.x;
     screenPos.y = pos->y - scroll.y;
-    if (data_ov000_0220032c != 0) {
+    if (g_FieldOamActiveBase != 0) {
         Field_ApplySubCamOffset(&screenPos);
     } else {
         Field_ApplyMainCamOffset(&screenPos);

@@ -42,7 +42,7 @@ typedef struct Ov000DialogChoiceBox {
 
 STATIC_ASSERT(sizeof(Ov000DialogChoiceBox) == 0x4A, Ov000DialogChoiceBox_size);
 
-extern u8 data_021820fc[];
+extern u8 g_FieldActorListState[];
 extern PadState g_FieldPadState;
 extern TouchState g_FieldTouchState;
 extern Ov000DialogBoxState g_FieldDialogChoiceBox;
@@ -180,9 +180,9 @@ void Field_UpdateDialogueFrame(void) {
         func_ov000_021bc770(0);
     }
 
-    FieldActor_UpdateMainEvents(data_021820fc);
-    FieldActor_UpdateSubEvents(data_021820fc);
-    FieldActor_UpdateActiveMoves(data_021820fc);
+    FieldActor_UpdateMainEvents(g_FieldActorListState);
+    FieldActor_UpdateSubEvents(g_FieldActorListState);
+    FieldActor_UpdateActiveMoves(g_FieldActorListState);
     g_FieldState.flags_CB0.bits.bit7 = 0;
     g_FieldState.unk_CAC++;
 }

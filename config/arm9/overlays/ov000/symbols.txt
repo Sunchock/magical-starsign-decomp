@@ -1821,9 +1821,9 @@ data_ov000_0220031c kind:bss addr:0x0220031c
 data_ov000_02200320 kind:bss addr:0x02200320
 data_ov000_02200324 kind:bss addr:0x02200324
 data_ov000_02200328 kind:bss addr:0x02200328
-data_ov000_0220032c kind:bss addr:0x0220032c
-data_ov000_02200330 kind:bss addr:0x02200330
-data_ov000_02200334 kind:bss addr:0x02200334
+g_FieldOamActiveBase kind:bss addr:0x0220032c
+g_FieldOamActiveSlots kind:bss addr:0x02200330
+g_FieldOamActiveWork kind:bss addr:0x02200334
 data_ov000_02200338 kind:bss addr:0x02200338
 data_ov000_0220033c kind:bss addr:0x0220033c
 data_ov000_02200340 kind:bss addr:0x02200340
@@ -1965,7 +1965,7 @@ data_ov000_022400d6 kind:bss addr:0x022400d6 ambiguous
 data_ov000_022400dc kind:bss addr:0x022400dc ambiguous
 data_ov000_02240142 kind:bss addr:0x02240142 ambiguous
 data_ov000_022500ba kind:bss addr:0x022500ba ambiguous
-data_ov000_022585e0 kind:bss addr:0x022585e0
+g_FieldMainActorPalBuf kind:bss addr:0x022585e0
 data_ov000_02258760 kind:bss addr:0x02258760
 data_ov000_02260000 kind:bss addr:0x02260000 ambiguous
 data_ov000_022600de kind:bss addr:0x022600de ambiguous
@@ -1991,7 +1991,7 @@ data_ov000_0227b8f8 kind:bss addr:0x0227b8f8
 data_ov000_0227b978 kind:bss addr:0x0227b978
 data_ov000_0227b9d8 kind:bss addr:0x0227b9d8
 data_ov000_0227ba38 kind:bss addr:0x0227ba38
-data_ov000_0227baf8 kind:bss addr:0x0227baf8
+g_FieldMainPalAnimSlots kind:bss addr:0x0227baf8
 data_ov000_0227bb98 kind:bss addr:0x0227bb98
 data_ov000_0227cb98 kind:bss addr:0x0227cb98
 data_ov000_0227db98 kind:bss addr:0x0227db98
@@ -2006,7 +2006,7 @@ data_ov000_02280b98 kind:bss addr:0x02280b98
 data_ov000_02281b98 kind:bss addr:0x02281b98
 data_ov000_02282360 kind:bss addr:0x02282360
 g_FieldMainOamWork kind:bss addr:0x02282b60
-data_ov000_02282b98 kind:bss addr:0x02282b98
+g_FieldMainActorPalOwners kind:bss addr:0x02282b98
 data_ov000_02282bba kind:bss addr:0x02282bba
 g_FieldSubOamSlots kind:bss addr:0x02282bcc
 data_ov000_02283210 kind:bss addr:0x02283210
@@ -2023,7 +2023,7 @@ data_ov000_022a0000 kind:bss addr:0x022a0000
 data_ov000_022a00e7 kind:bss addr:0x022a00e7
 data_ov000_022a00f0 kind:bss addr:0x022a00f0
 data_ov000_022a0140 kind:bss addr:0x022a0140
-data_ov000_022ab210 kind:bss addr:0x022ab210
+g_FieldSubActorPalBuf kind:bss addr:0x022ab210
 data_ov000_022ab390 kind:bss addr:0x022ab390
 data_ov000_022b00c0 kind:bss addr:0x022b00c0
 data_ov000_022bc390 kind:bss addr:0x022bc390
@@ -2040,7 +2040,7 @@ data_ov000_022ce528 kind:bss addr:0x022ce528
 data_ov000_022ce5a8 kind:bss addr:0x022ce5a8
 data_ov000_022ce608 kind:bss addr:0x022ce608
 data_ov000_022ce668 kind:bss addr:0x022ce668
-data_ov000_022ce728 kind:bss addr:0x022ce728
+g_FieldSubPalAnimSlots kind:bss addr:0x022ce728
 data_ov000_022ce7c8 kind:bss addr:0x022ce7c8
 data_ov000_022cf7c8 kind:bss addr:0x022cf7c8
 data_ov000_022d00f6 kind:bss addr:0x022d00f6
@@ -2189,8 +2189,8 @@ g_FldPathFile kind:bss addr:0x0233b7b4
 g_AmigoVfxFile kind:bss addr:0x0233b7bc
 g_MapEventDataA kind:bss addr:0x0233b7c4
 g_MapEventDataB kind:bss addr:0x0233b8f0
-data_ov000_0233ba1c kind:bss addr:0x0233ba1c
-data_ov000_0233bb5c kind:bss addr:0x0233bb5c
+g_FieldMainSpawnEntries kind:bss addr:0x0233ba1c
+g_FieldSubSpawnEntries kind:bss addr:0x0233bb5c
 data_ov000_0233bc9c kind:bss addr:0x0233bc9c
 data_ov000_0233c9e4 kind:bss addr:0x0233c9e4
 data_ov000_0233d72c kind:bss addr:0x0233d72c
@@ -2252,5 +2252,5 @@ data_ov000_02386eb8 kind:bss addr:0x02386eb8
 data_ov000_02387038 kind:bss addr:0x02387038
 data_ov000_023871b8 kind:bss addr:0x023871b8
 data_ov000_02387338 kind:bss addr:0x02387338
-data_ov000_023874b8 kind:bss addr:0x023874b8
-data_ov000_023876b8 kind:bss addr:0x023876b8
+g_FieldSubOamSortTable kind:bss addr:0x023874b8
+g_FieldMainOamSortTable kind:bss addr:0x023876b8

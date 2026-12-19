@@ -74,8 +74,8 @@ extern u8 data_ov000_02208f44[];
 extern u8 data_ov000_02209960[];
 extern u8 data_ov000_02230360[];
 extern u8 data_ov000_02282360[];
-extern u8 data_ov000_023874b8[];
-extern u8 data_ov000_023876b8[];
+extern u8 g_FieldSubOamSortTable[];
+extern u8 g_FieldMainOamSortTable[];
 
 BOOL Mtx2x2_SetInvScaleRot(Mtx2x2 *mtx, u16 sx, u16 sy, u32 angle);
 void FieldActor_SortSubEntries(u16 count);
@@ -153,7 +153,7 @@ void FieldOam_CommitMainSlots(void) {
     affineIdx = 0;
     i = 0;
     affine = &((FieldOamHwEntry *)data_ov000_02204428)->affineParam;
-    sortEntry = (FieldOamSortEntry *)data_ov000_023876b8;
+    sortEntry = (FieldOamSortEntry *)g_FieldMainOamSortTable;
 
     while (i < work->oamCount) {
         slots = g_FieldMainOamSlots;
@@ -238,7 +238,7 @@ void FieldOam_CommitSubSlots(void) {
     work = SUB_OAM_WORK;
     oam = (FieldOamHwEntry *)data_ov000_02208f44;
     affine = &((FieldOamHwEntry *)data_ov000_02208f44)->affineParam;
-    sortEntry = (FieldOamSortEntry *)data_ov000_023874b8;
+    sortEntry = (FieldOamSortEntry *)g_FieldSubOamSortTable;
     i = 0;
 
     while (i < work->oamCount) {

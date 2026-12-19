@@ -2245,8 +2245,8 @@ data_0217d872 kind:bss addr:0x0217d872
 data_0217d876 kind:bss addr:0x0217d876
 data_0217d87c kind:bss addr:0x0217d87c
 data_0217daac kind:bss addr:0x0217daac
-data_0217dcdc kind:bss addr:0x0217dcdc
-data_0217e12c kind:bss addr:0x0217e12c
+g_FieldActorMainGfxSlots kind:bss addr:0x0217dcdc
+g_FieldActorSubGfxSlots kind:bss addr:0x0217e12c
 data_0217e57c kind:bss addr:0x0217e57c
 data_0217e70c kind:bss addr:0x0217e70c
 data_0217e89c kind:bss addr:0x0217e89c
@@ -2310,7 +2310,7 @@ data_02182078 kind:bss addr:0x02182078
 data_021820d2 kind:bss addr:0x021820d2
 data_021820d8 kind:bss addr:0x021820d8
 data_021820de kind:bss addr:0x021820de
-data_021820fc kind:bss addr:0x021820fc
+g_FieldActorListState kind:bss addr:0x021820fc
 g_FieldScriptArchiveState kind:bss addr:0x02182160
 data_0218219c kind:bss addr:0x0218219c
 g_FieldMainPalFade kind:bss addr:0x02182248
@@ -2331,7 +2331,7 @@ data_02183320 kind:bss addr:0x02183320
 g_FieldActiveObjState kind:bss addr:0x02183660
 data_0218372c kind:bss addr:0x0218372c
 data_02183760 kind:bss addr:0x02183760
-data_02183776 kind:bss addr:0x02183776
+g_FieldActiveObjEntries kind:bss addr:0x02183776
 data_02183860 kind:bss addr:0x02183860
 g_FieldBubbleState kind:bss addr:0x0218387c
 data_02184360 kind:bss addr:0x02184360

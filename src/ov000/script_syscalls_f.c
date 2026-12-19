@@ -14,7 +14,7 @@ typedef struct Ov000FieldActor {
     /* 0x72 */ u16 unk_72;
 } Ov000FieldActor;
 
-extern u8 data_021820fc[];
+extern u8 g_FieldActorListState[];
 extern u8 g_FieldMainPalBackup[];
 extern u8 g_FieldSubPalBackup[];
 extern u16 g_FieldHdmaWork[];
@@ -109,12 +109,12 @@ s32 func_ov000_021c03a8(s32 *args) {
 
 void func_ov000_021c0320(void) {
     if (((ScriptVMContextBits *)&g_ScriptVM)->b9) {
-        FieldActor_ResetSubEventPositions(data_021820fc);
+        FieldActor_ResetSubEventPositions(g_FieldActorListState);
         return;
     }
-    FieldActor_ResetMainEventPositions(data_021820fc);
+    FieldActor_ResetMainEventPositions(g_FieldActorListState);
     if (g_FieldCtrlState.flags_12C.bits.bit0 && g_FieldGfxState.flags_00.bits.bits24_25 == 1) {
-        FieldActor_ResetSubEventPositions(data_021820fc);
+        FieldActor_ResetSubEventPositions(g_FieldActorListState);
     }
 }
 

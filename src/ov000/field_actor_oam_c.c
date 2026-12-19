@@ -77,10 +77,10 @@ typedef struct MapEventSubInfo {
 
 extern Ov000TargetState data_ov000_022d6460;
 extern FieldPadExtState g_FieldPadState;
-extern s32 data_ov000_0220032c;
+extern s32 g_FieldOamActiveBase;
 extern MapEventBEntry g_MapEventDataB[];
-extern FieldOamWorkBuffer *data_ov000_02200334;
-extern void (*data_ov000_02200330)();
+extern FieldOamWorkBuffer *g_FieldOamActiveWork;
+extern void (*g_FieldOamActiveSlots)();
 
 u16 Oam_GetAttrBitSize(s32 shape, s32 size);
 FieldActor *func_ov000_021e8194(u16 index);
@@ -195,7 +195,7 @@ void Field_DrawVisibleMapEventsB(void) {
     }
 
     entry = g_MapEventDataB;
-    if (data_ov000_0220032c != 0) {
+    if (g_FieldOamActiveBase != 0) {
         MapLayerBankB_GetActiveScrollPos(&scrollPos);
     } else {
         MapLayerBankA_GetActiveScrollPos(&scrollPos);
@@ -278,10 +278,10 @@ void FieldOam_PushCellListYSelectPrio(const FieldOamCellList *cellList, s32 unus
         u32 prio;
         u16 bitSize;
 
-        if (data_ov000_02200334->count >= 0x80) {
+        if (g_FieldOamActiveWork->count >= 0x80) {
             return;
         }
-        slot = &data_ov000_02200334->slots[data_ov000_02200334->count];
+        slot = &g_FieldOamActiveWork->slots[g_FieldOamActiveWork->count];
         if (entry->y >= -0x10) {
             prio = prioPair[1];
         } else {
@@ -293,7 +293,7 @@ void FieldOam_PushCellListYSelectPrio(const FieldOamCellList *cellList, s32 unus
             | (((entry->x + x) & 0x1FF) << 16)
             | ((entry->attr.raw & 0x3C00) << 18);
         slot->attr2 = tile | (prio << 10) | ((pal + entry->palBits.pal) << 12);
-        data_ov000_02200330((s16)(arg6 + (s16)(y - 0xC0)));
+        g_FieldOamActiveSlots((s16)(arg6 + (s16)(y - 0xC0)));
         bitSize = Oam_GetAttrBitSize(entry->attr.bits.shape, entry->attr.bits.size);
         if (bitSize == 1) {
             bitSize++;
@@ -328,11 +328,11 @@ void FieldOam_PushCellList(const FieldOamCellList *cellList, s32 arg1, u16 tile,
     do {
         u16 bitSize;
 
-        if (data_ov000_02200334->count >= 0x80) {
+        if (g_FieldOamActiveWork->count >= 0x80) {
             return;
         }
         if (func_ov000_021e95a0(entry, x, y)) {
-            FieldOamSlot *slot = &data_ov000_02200334->slots[data_ov000_02200334->count];
+            FieldOamSlot *slot = &g_FieldOamActiveWork->slots[g_FieldOamActiveWork->count];
             s32 yOff;
             *(u32 *)slot = attr0Bits
                 | ((entry->y + y) & 0xFF)
@@ -345,7 +345,7 @@ void FieldOam_PushCellList(const FieldOamCellList *cellList, s32 arg1, u16 tile,
             } else {
                 yOff = -0xC0;
             }
-            data_ov000_02200330((s16)(yOff + arg6), prio);
+            g_FieldOamActiveSlots((s16)(yOff + arg6), prio);
         }
         bitSize = Oam_GetAttrBitSize(entry->attr.bits.shape, entry->attr.bits.size);
         if (bitSize == 1) {

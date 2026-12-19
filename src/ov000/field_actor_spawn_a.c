@@ -89,9 +89,9 @@ typedef struct FieldActorFlagsB4Ex {
     u32 rest : 6;
 } FieldActorFlagsB4Ex;
 
-extern FieldActiveObjEntry data_02183776[];
-extern FieldMapActorData data_ov000_0233ba1c[];
-extern FieldMapActorData data_ov000_0233bb5c[];
+extern FieldActiveObjEntry g_FieldActiveObjEntries[];
+extern FieldMapActorData g_FieldMainSpawnEntries[];
+extern FieldMapActorData g_FieldSubSpawnEntries[];
 
 extern void func_ov000_021b5dd4(s32 index, void *dst);
 extern void func_ov000_021b5e7c(s32 index, void *dst);
@@ -152,7 +152,7 @@ void FieldActor_ResetSubMapActors(FieldActorSpawnTable *spawn) {
 }
 
 void FieldActor_ResetActiveObjs(void) {
-    FieldActiveObjEntry *entry = data_02183776;
+    FieldActiveObjEntry *entry = g_FieldActiveObjEntries;
     u16 i;
     FieldActor *actor;
 
@@ -177,8 +177,8 @@ void FieldActor_SpawnMainMapActors(FieldActorSpawnTable *spawn) {
     FieldActor *actor;
     FieldMapActorData *data;
 
-    func_ov000_021b5e7c(g_FieldMapState.mapId, data_ov000_0233ba1c);
-    data = data_ov000_0233ba1c;
+    func_ov000_021b5e7c(g_FieldMapState.mapId, g_FieldMainSpawnEntries);
+    data = g_FieldMainSpawnEntries;
 
     for (i = 0; i < 20; i++, data++) {
         if (!data->flags_00.bit0) {
@@ -243,8 +243,8 @@ void FieldActor_SpawnSubMapActors(FieldActorSpawnTable *spawn) {
     FieldActor *actor;
     FieldMapActorData *data;
 
-    func_ov000_021b5dd4(g_FieldMapState.subMapId, data_ov000_0233bb5c);
-    data = data_ov000_0233bb5c;
+    func_ov000_021b5dd4(g_FieldMapState.subMapId, g_FieldSubSpawnEntries);
+    data = g_FieldSubSpawnEntries;
 
     for (i = 0; i < 20; i++, data++) {
         if (!data->flags_00.bit0) {

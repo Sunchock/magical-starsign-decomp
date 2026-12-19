@@ -7,8 +7,8 @@
 #include "types.h"
 #include "arm9_common.h"
 
-extern u8 data_ov000_022585e0[];
-extern u8 data_ov000_022ab210[];
+extern u8 g_FieldMainActorPalBuf[];
+extern u8 g_FieldSubActorPalBuf[];
 
 typedef struct FieldPalCtrlMain {
     /* 0x00 */ u8 unk_00[0xDC];
@@ -76,14 +76,14 @@ void Field_PalLoadSubBg(void) {
 }
 
 void Field_PalLoadMainActor(FieldActor *actor) {
-    func_02002f34(g_FieldMainBgWork, data_ov000_022585e0 + actor->unk_70 * 0x20,
+    func_02002f34(g_FieldMainBgWork, g_FieldMainActorPalBuf + actor->unk_70 * 0x20,
                   (u16)(actor->unk_70 + 0x10), 0x20);
     Mem_Copy(g_FieldMainPalWork + (actor->unk_70 + 0x10) * 0x20,
              g_FieldMainPalBackup + (actor->unk_70 + 0x10) * 0x20, 0x20);
 }
 
 void Field_PalLoadSubActor(FieldActor *actor) {
-    func_02002f34(g_FieldSubBgWork, data_ov000_022ab210 + actor->unk_70 * 0x20,
+    func_02002f34(g_FieldSubBgWork, g_FieldSubActorPalBuf + actor->unk_70 * 0x20,
                   (u16)(actor->unk_70 + 0x10), 0x20);
     Mem_Copy(g_FieldSubPalWork + (actor->unk_70 + 0x10) * 0x20,
              g_FieldSubPalBackup + (actor->unk_70 + 0x10) * 0x20, 0x20);

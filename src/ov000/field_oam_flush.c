@@ -18,8 +18,8 @@ typedef struct FieldSubOamWork {
     /* 0x94 */ u16 count;
 } FieldSubOamWork;
 
-extern FieldOamSortEntry data_ov000_023876b8[];
-extern FieldOamSortEntry data_ov000_023874b8[];
+extern FieldOamSortEntry g_FieldMainOamSortTable[];
+extern FieldOamSortEntry g_FieldSubOamSortTable[];
 
 /* 0x021e55f8 */
 void FieldOam_PushMainSortEntry(u16 priority, u8 unk_02) {
@@ -28,8 +28,8 @@ void FieldOam_PushMainSortEntry(u16 priority, u8 unk_02) {
     if (idx < 0x80) {
         FieldOamSortEntry *entry;
 
-        data_ov000_023876b8[idx].priority = priority;
-        entry = &data_ov000_023876b8[idx];
+        g_FieldMainOamSortTable[idx].priority = priority;
+        entry = &g_FieldMainOamSortTable[idx];
         entry->unk_02 = unk_02;
         entry->slotIdx = ((FieldMainOamWork *)g_FieldMainOamWork)->count;
         ((FieldMainOamWork *)g_FieldMainOamWork)->count++;
@@ -43,8 +43,8 @@ void FieldOam_PushSubSortEntry(u16 priority, u8 unk_02) {
     if (idx < 0x80) {
         FieldOamSortEntry *entry;
 
-        data_ov000_023874b8[idx].priority = priority;
-        entry = &data_ov000_023874b8[idx];
+        g_FieldSubOamSortTable[idx].priority = priority;
+        entry = &g_FieldSubOamSortTable[idx];
         entry->unk_02 = unk_02;
         entry->slotIdx = ((FieldSubOamWork *)g_FieldSubOamWork)->count;
         ((FieldSubOamWork *)g_FieldSubOamWork)->count++;

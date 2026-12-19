@@ -102,16 +102,16 @@ typedef struct FieldOamWork02200334 {
 } FieldOamWork02200334;
 
 extern GameFrameStateLocal g_GameFrameState;
-extern Unk02183776Entry data_02183776[];
+extern Unk02183776Entry g_FieldActiveObjEntries[];
 extern Unk02183760State data_02183760;
-extern u8 *data_ov000_02200334;
-extern void (*data_ov000_02200330)(s16, s32);
+extern u8 *g_FieldOamActiveWork;
+extern void (*g_FieldOamActiveSlots)(s16, s32);
 extern FieldPadStateLocal g_FieldPadState;
 extern FieldMapAreaCtrlLocal g_FieldMapAreaCtrl;
 extern u16 data_ov000_02200328;
-extern u32 data_ov000_0220032c;
-extern FieldAnimSlot0217 data_0217e12c[];
-extern FieldAnimSlot0217 data_0217dcdc[];
+extern u32 g_FieldOamActiveBase;
+extern FieldAnimSlot0217 g_FieldActorSubGfxSlots[];
+extern FieldAnimSlot0217 g_FieldActorMainGfxSlots[];
 
 u16 func_ov000_021cdb64(s32 idx);
 void Field_DirGetDelta(s32 dir, s16 *outDx, s16 *outDy);
@@ -129,13 +129,13 @@ void FieldActor_DrawTalkBubblePrompt(FieldActor *actor, s32 x, s32 y) {
     u16 dir;
 
     if (actor->unk_64 == 0) {
-        entry = &data_02183776[(g_FieldActiveObjState.flags_218 & 0x1F) >> 2];
+        entry = &g_FieldActiveObjEntries[(g_FieldActiveObjState.flags_218 & 0x1F) >> 2];
         dir = func_ov000_021cdb64((u16)(actor->unk_72 & 7));
     } else {
         if (actor->unk_64 < 0x14) {
             return;
         }
-        entry = &data_02183776[actor->unk_64 - 0x14];
+        entry = &g_FieldActiveObjEntries[actor->unk_64 - 0x14];
         dir = func_ov000_021cdb64((u16)(entry->unk_1A & 7));
     }
 
@@ -198,7 +198,7 @@ void FieldActorOam_DrawCell(ActorOamCellData *cell, u16 baseTile, s32 pal, s32 p
 
     entry = cell->entries;
     for (i = 0; i < cell->count; i++, entry++) {
-        FieldOamWork02200334 *work = (FieldOamWork02200334 *)data_ov000_02200334;
+        FieldOamWork02200334 *work = (FieldOamWork02200334 *)g_FieldOamActiveWork;
         u16 bitSize;
         if (work->oamCount >= 0x80) {
             return;
@@ -211,7 +211,7 @@ void FieldActorOam_DrawCell(ActorOamCellData *cell, u16 baseTile, s32 pal, s32 p
                                    (((u32)(entry->attr.raw & 0x3C00)) << 18);
             slot->attr2 = (u16)((pal << 12) | (baseTile | (prio << 10)));
         }
-        data_ov000_02200330((s16)(y - 0xC0), prio);
+        g_FieldOamActiveSlots((s16)(y - 0xC0), prio);
         bitSize = Oam_GetAttrBitSize(entry->attr.bits.shape, entry->attr.bits.size);
         if (bitSize == 1) {
             bitSize++;
@@ -354,7 +354,7 @@ void Field_UpdateActorAnimSlots(void) {
     u16 i;
     u16 j;
 
-    slot = (data_ov000_0220032c != 0) ? data_0217e12c : data_0217dcdc;
+    slot = (g_FieldOamActiveBase != 0) ? g_FieldActorSubGfxSlots : g_FieldActorMainGfxSlots;
     i = 0;
     do {
         j = 0;
@@ -363,19 +363,19 @@ void Field_UpdateActorAnimSlots(void) {
             u32 dur;
             switch (slot->unk_4C) {
             case 0x2D:
-                bank = data_ov000_02200334 + 0x50BFC;
+                bank = g_FieldOamActiveWork + 0x50BFC;
                 break;
             case 0x36:
-                bank = data_ov000_02200334 + 0x4DBFC;
+                bank = g_FieldOamActiveWork + 0x4DBFC;
                 break;
             case 0x37:
-                bank = data_ov000_02200334 + 0x51BFC;
+                bank = g_FieldOamActiveWork + 0x51BFC;
                 break;
             case 0x38:
-                bank = data_ov000_02200334 + 0x4EBFC;
+                bank = g_FieldOamActiveWork + 0x4EBFC;
                 break;
             case 0x55:
-                bank = data_ov000_02200334 + 0x4FBFC;
+                bank = g_FieldOamActiveWork + 0x4FBFC;
                 break;
             case 0x3F:
             case 0x40:
@@ -384,10 +384,10 @@ void Field_UpdateActorAnimSlots(void) {
             case 0x43:
             case 0x44:
             case 0x45:
-                bank = data_ov000_02200334 + 0x4CBFC;
+                bank = g_FieldOamActiveWork + 0x4CBFC;
                 break;
             default:
-                bank = data_ov000_02200334 + 0x4BBFC;
+                bank = g_FieldOamActiveWork + 0x4BBFC;
                 break;
             }
             dur = AnimSeq2_GetDuration(AnimSeq2_GetEntry(func_020049dc(bank), slot->unk_50));

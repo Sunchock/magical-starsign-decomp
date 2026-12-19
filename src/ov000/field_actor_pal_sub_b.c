@@ -40,11 +40,11 @@ extern u8 g_FieldHdmaWork[];
 
 extern u32 data_ov000_02200314;
 extern u32 data_ov000_02200318;
-extern u8 data_ov000_022585e0[];
+extern u8 g_FieldMainActorPalBuf[];
 extern u32 data_ov000_0227a760[];
 extern u32 data_ov000_0227a7a4[];
-extern u16 data_ov000_02282b98[];
-extern u8 data_ov000_022ab210[];
+extern u16 g_FieldMainActorPalOwners[];
+extern u8 g_FieldSubActorPalBuf[];
 extern u32 data_ov000_022cd390[];
 extern u32 data_ov000_022cd3d4[];
 extern u16 data_ov000_022d57c8[];
@@ -122,7 +122,7 @@ void FieldActor_LoadMainPalette(void *param_1, FieldActor *actor) {
         if (slot == 0) {
             u16 palCnt;
             u8 *palBuf;
-            data_ov000_02282b98[i] = id;
+            g_FieldMainActorPalOwners[i] = id;
             data_ov000_0227a760[i] = data_ov000_02200318;
             data_ov000_0227a7a4[i] = data_ov000_02200314;
             func_ov000_021e7b44(actor->unk_6E, 0, data_ov000_02200318);
@@ -130,7 +130,7 @@ void FieldActor_LoadMainPalette(void *param_1, FieldActor *actor) {
             data_ov000_02200318 += func_ov000_021e79f4(actor->unk_6E, 0);
             data_ov000_02200314 += func_ov000_021e79f4(actor->unk_6E, 1);
             palCnt = ((FieldMainOamWorkTmp *)g_FieldMainOamWork)->unk_68;
-            palBuf = data_ov000_022585e0;
+            palBuf = g_FieldMainActorPalBuf;
             if (palCnt < 0xC) {
                 func_ov000_021e7be4(actor->unk_6E, g_FieldMapState.unk_0C, palBuf + palCnt * 0x20);
                 func_02002f34(g_FieldMainBgWork,
@@ -180,7 +180,7 @@ void FieldActor_LoadSubPalette(FieldActorPalFlags *flags, FieldActor *actor) {
             data_ov000_02200318 += func_ov000_021e79f4(actor->unk_6E, 0);
             data_ov000_02200314 += func_ov000_021e79f4(actor->unk_6E, 1);
             palCnt = ((FieldSubOamWorkTmp *)g_FieldSubOamWork)->unk_98;
-            palBuf = data_ov000_022ab210;
+            palBuf = g_FieldSubActorPalBuf;
             if (palCnt < 0xC && skipPal == 0) {
                 func_ov000_021e7be4(actor->unk_6E, g_FieldMapState.unk_0E, palBuf + palCnt * 0x20);
                 func_02002f34(g_FieldSubBgWork,
