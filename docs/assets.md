@@ -35,7 +35,7 @@ Sorties générées dans `build/assets/<YYYY-MM-DD_HH-MM-SS>/graphics/` *(horoda
 - `effects/` — 65 planches d'effets visuels terrain (`fldeff_*` et `fldvfx_*`)
 
 > [!NOTE]
-> Les planches `sprites/`, `tilesets/` et `effects/` exportent actuellement les **tuiles 8×8 brutes** avec la sous-palette `0`. C'est pourquoi certains sprites paraissent découpés en morceaux (les silhouettes complètes sont assemblées en jeu via les tables de cellules/animations `obj_anm1.dat` / `obj_amm1.dat` / `fldeff_nce.dat`) et certains tilesets ont des couleurs décalées (chaque tuile choisit sa sous-palette `0..15` via `map_amp.dat`). Le réassemblage complet est prévu en Phase 5.
+> Les planches `sprites/`, `tilesets/` et `effects/` exportent actuellement les **tuiles 8×8 brutes** avec la sous-palette `0`. C'est pourquoi certains sprites paraissent découpés en morceaux (les silhouettes complètes sont assemblées en jeu via les tables de cellules/animations `obj_anm1.dat` / `obj_amm1.dat` / `fldeff_nce.dat`) et certains tilesets ont des couleurs décalées (chaque tuile choisit sa sous-palette `0..15` via `map_amp.dat`). Le réassemblage complet est prévu en Phase 7.
 
 ---
 

@@ -6,8 +6,9 @@
 |---|---:|---|
 | `0x02000000` – `0x020007FF` | 18 | ARM9 BIOS SWI trampolines (`CpuSet`, `VBlankIntrWait`, `LZ77UnComp*`, etc.) |
 | `0x02000800` – `0x02000B48` | 8 | NitroSDK `crt0` (`Entry`, autoload copy, CP15 init, `AutoloadCallback`) |
-| `0x02000B9C` – `~0x02013B20` | 711 | Game code (`NitroMain`, `Scene_MainLoop`, scene managers, core engine) |
-| `~0x02013B24` – `0x0202AE73` | 669 | NitroSDK `3.0.30002` (`FX`/`MTX`, `GX`, `OS`, `MI`, `PXI`, `FS`, `DGT`, `RTC`, `PM`, `TP`, `CARD`, `CTRDG`) + Actimagine VX |
+| `0x02000B9C` – `0x0200E398` | 512 | Game code (`NitroMain`, `Scene_MainLoop`, scene managers, core engine — 100 % in C/C++) |
+| `0x0200E398` – `~0x02013B20` | 199 | Middleware (wireless `WH`/`WXC`/`DWC`, `NNS_Snd`, Actimagine VX) |
+| `~0x02013B24` – `0x0202AE73` | 669 | NitroSDK `3.0.30002` (`FX`/`MTX`, `GX`, `OS`, `MI`, `PXI`, `FS`, `DGT`, `RTC`, `PM`, `TP`, `CARD`, `CTRDG`) |
 | `0x0202AE74` – `0x0202CE58` | 67 | Metrowerks C/C++ runtime & MSL |
 
 Autoload segments:

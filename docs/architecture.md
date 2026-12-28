@@ -29,7 +29,7 @@ Le binaire principal `arm9` (`0x02000000` – `0x0202CE58`) est relativement com
 - **8 fonctions** : démarrage `crt0` (`0x02000800`–`0x02000B48`).
 - **512 fonctions** : **code propre au jeu** écrit par Brownie Brown (`0x02000B9C`–`0x0200E398`, 100 % décompilé en C/C++).
 - **199 fonctions** : **middleware & bibliothèques** (`0x0200E398`–`~0x02013B20` : pile sans-fil/WXC/WH/DWC, audio `NNS_Snd` et décodage vidéo Actimagine VX).
-- **669 fonctions** : **NitroSDK `3.0.30002`** + lecteur vidéo **Actimagine VX** (`~0x02013B24`–`0x0202AE73`).
+- **669 fonctions** : **NitroSDK `3.0.30002`** (`~0x02013B24`–`0x0202AE73`).
 - **67 fonctions** : bibliothèque standard **MSL** (`0x0202AE74`–`0x0202CE58`).
 
 ---
@@ -52,7 +52,7 @@ La décompilation intégrale des 512 fonctions de code jeu (`0x02000B9C`–`0x02
 | :--- | :--- |
 | [README.md](../README.md) | Présentation générale du projet, informations techniques, avancement global et utilisation de `scripts/build.py`. |
 | [docs/install.md](install.md) | Guide pas à pas pour installer les prérequis, extraire sa ROM légale et lancer la chaîne de build *matching*. |
-| [docs/scripts.md](scripts.md) | Guide complet des scripts Python (`build.py`, `sync_symbols.py`, `extract_graphics.py`, `extract_sound.py`, `dump_items.py`, `dump_bestiary.py`). |
+| [docs/scripts.md](scripts.md) | Guide complet des scripts Python (`build.py`, `progress.py`, `sync_symbols.py`, `ghidra_query.py`, extracteurs et catalogues). |
 | [docs/architecture.md](architecture.md) | *(Ce fichier)* Vue d'ensemble vulgarisée du fonctionnement interne du jeu et index de la documentation. |
 | [docs/overlays.md](overlays.md) | Référence technique détaillée de la carte mémoire ARM9, des 3 slots d'overlays et du rôle des 13 modules (`ov000` à `ov012`). |
 | [docs/ram_map.md](ram_map.md) | Cartographie des structures RAM majeures (`g_GameState`, `g_Characters`, sauvegarde, inventaire, flags, RNG, scènes). |

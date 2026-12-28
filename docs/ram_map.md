@@ -15,7 +15,7 @@ Ce document recense les structures RAM majeures identifiées par analyse dynamiq
 | `0x02072EEC` | `g_DemoRequest` | `s16[2]` | Requête de transition vers la scène démo (`0x0E`, ex. Game Over) |
 | `0x02072EF4` | `g_FieldExitReason` | `s16` | Motif de sortie de `Scene_RunField` (`1`=Combat, `2`=Menu, `3`=Film, `4`=Titre, `5`=Démo, `6`=Amigo) |
 | `0x02072EF8` | `g_CurrentSceneId` | `s16` | Scène active dans `Scene_MainLoop` (`0`=Init, `1..7`=Terrain, `8`=Combat, `9`=Menu, `10`=Titre, `11`=Film, `12`=Lobby, `13`=Wireless, `14`=Démo, `16`=Amigo) |
-| `0x02072F08` | `g_BattleSkipFlag` | `s16` | Si `== 2`, saute `Scene_RunBattle` et revient en terrain |
+| `0x02072F08` | `g_Encounter` | `EncounterContext` (`0x18` o) | Contexte de rencontre (`mode` en `+0x00` : `0`=aléatoire, `1`=fixe, `2`=saute `Scene_RunBattle`) |
 | `0x02072F3C` | `g_MagicSlots` | `u32[7]` | 7 emplacements d'éléments / magie initialisés dans `NewGame_InitMagicSlots` |
 | `0x02072FE0` | `g_AmigoState` | `struct` | État du mode Amigo (`+0x88` remis à 0 à l'entrée de `Scene_RunAmigo`) |
 

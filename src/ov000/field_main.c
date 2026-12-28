@@ -1,0 +1,285 @@
+#include "field_core.h"
+#include "arm9_common.h"
+#include "field_map.h"
+#include "field_actor.h"
+#include "field_dialog.h"
+#include "gfx.h"
+#include "game_state.h"
+#include "script.h"
+
+typedef union FieldBitFlags {
+    u32 raw;
+    struct {
+        u32 bit0 : 1;
+        u32 bit1 : 1;
+        u32 rest : 30;
+    } bits;
+} FieldBitFlags;
+
+extern u16 g_FieldHdmaWork[];
+extern u8 g_FieldTouchState[];
+extern u16 data_02072ef0[];
+
+extern void Heap_Init(void);
+extern void func_020029d4(void);
+extern void func_020029fc(void);
+extern void func_02002cfc(void *arg);
+extern void func_02002d00(void *arg);
+extern void func_0200330c(void);
+extern void func_02003364(void);
+extern void func_020033bc(void);
+extern void func_0200340c(void);
+extern u16 func_02014360(s32 enable);
+extern u16 func_02014390(s32 enable);
+extern void func_0201616c(u32 mask);
+extern u32 func_020161b4(u32 mask);
+extern void func_020162b8(u32 mask, void (*handler)(void));
+extern u32 func_02018ae0(void);
+
+extern void Field_UpdateFrame(void);
+extern void func_ov000_02199abc(void);
+extern void func_ov000_02199b4c(u16 mapId);
+extern void func_ov000_0219bfa4(void);
+extern void func_ov000_0219ca30(void);
+extern void func_ov000_021b3fa0(void);
+extern void func_ov000_021b41d4(void);
+extern void func_ov000_021b642c(void);
+extern void Field_SaveMapEventFlags(void);
+extern void Field_TriggerEvent1B(void);
+extern void FieldEff_OpenArchives(void);
+extern void func_ov000_021e7dac(void);
+extern FieldActor *func_ov000_021e8194(s32 index);
+extern void func_ov000_021f5504(void);
+extern void func_ov011_01ffeec0(void);
+extern void func_ov011_01fff240(void);
+
+void func_ov000_02197518(void);
+void func_ov000_0219744c(void);
+void func_ov000_02197408(void);
+void func_ov000_021973c4(void);
+void func_ov000_0219736c(void);
+void func_ov000_02197328(void);
+void func_ov000_021972c4(void);
+void Field_Main(void);
+void func_ov000_021971a0(void);
+void func_ov000_02197100(void);
+void func_ov000_02196f9c(void);
+void func_ov000_02196f2c(void);
+
+static inline u16 Field_DisableIrq(void) {
+    u16 prev = *(vu16 *)0x04000208;
+    *(vu16 *)0x04000208 = 0;
+    return prev;
+}
+
+static inline u16 Field_EnableIrq(void) {
+    u16 prev = *(vu16 *)0x04000208;
+    *(vu16 *)0x04000208 = 1;
+    return prev;
+}
+
+/* Reverse emission order for mwccarm 1.2/sp4 */
+
+void func_ov000_02197518(void) {
+    if (g_FieldGfxState.flags_00.bits.bit29 && (g_SceneSubState == 2 || g_SceneSubState == 3)) {
+        Field_DisableIrq();
+        func_0201616c(2);
+        func_02014390(0);
+        *(vu16 *)0x04000004 &= ~0x20;
+        Field_EnableIrq();
+        func_02018ae0();
+    } else {
+        Field_DisableIrq();
+        func_020162b8(1, func_ov011_01fff240);
+        func_020162b8(2, func_ov011_01ffeec0);
+        func_0201616c(3);
+        func_02014360(0);
+        func_02014390(0);
+        *(vu16 *)0x04000004 &= ~0x20;
+        Field_EnableIrq();
+        func_02018ae0();
+    }
+}
+
+void func_ov000_0219744c(void) {
+    if (g_FieldGfxState.flags_00.bits.bit29 && (g_SceneSubState == 2 || g_SceneSubState == 3)) {
+        Field_DisableIrq();
+        func_020162b8(1, func_ov011_01fff240);
+        func_020162b8(2, func_ov011_01ffeec0);
+        func_0201616c(3);
+        func_02014360(0);
+        func_02014390(0);
+        *(vu16 *)0x04000004 &= ~0x20;
+        Field_EnableIrq();
+        func_02018ae0();
+    }
+}
+
+void func_ov000_02197408(void) {
+    Field_DisableIrq();
+    func_020161b4(1);
+    func_02014360(1);
+    Field_EnableIrq();
+}
+
+void func_ov000_021973c4(void) {
+    Field_DisableIrq();
+    func_0201616c(1);
+    func_02014360(0);
+    Field_EnableIrq();
+}
+
+void func_ov000_0219736c(void) {
+    g_FieldMapRenderState.flags_1E4.raw &= ~0x40000U;
+    Field_DisableIrq();
+    func_020161b4(2);
+    func_02014390(1);
+    Field_EnableIrq();
+}
+
+void func_ov000_02197328(void) {
+    Field_DisableIrq();
+    func_0201616c(2);
+    func_02014390(0);
+    Field_EnableIrq();
+}
+
+void func_ov000_021972c4(void) {
+    if (g_FieldWorkState.flags_90C.bits.bit31) {
+        g_FieldWorkState.flags_90C.bits.bit31 = 0;
+        Field_DisableIrq();
+        func_020162b8(2, func_ov011_01ffeec0);
+        Field_EnableIrq();
+    }
+}
+
+void Field_Main(void) {
+    Heap_Init();
+    if (g_SceneSubState == 5 && data_02072ef0[1] == 0x1B) {
+        func_020033bc();
+        func_0200330c();
+    } else {
+        func_0200340c();
+        func_02003364();
+    }
+    func_ov000_02197518();
+    func_ov000_021b642c();
+    Script_InitArchiveHeaders();
+    FieldEff_OpenArchives();
+    func_ov000_021e7dac();
+    switch (g_SceneSubState) {
+    case 0:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+        func_ov000_0219ca30();
+        func_ov000_021971a0();
+        break;
+    case 1:
+        func_ov000_0219bfa4();
+        func_ov000_021971a0();
+        break;
+    case 7:
+        func_ov000_0219ca30();
+        g_FieldWarpState.unk_8C = 0;
+        *(u16 *)&g_FieldScriptArchiveState.mapBytecodeOffset = 0;
+        g_FieldState.flags_CB0.raw &= ~1U;
+        Field_LoadMapScriptsAndDialogues();
+        Script_StartEvent(0);
+        break;
+    }
+}
+
+void func_ov000_021971a0(void) {
+    func_ov000_02196f9c();
+    func_ov000_02197100();
+    Field_SaveMapEventFlags();
+    func_ov000_021f5504();
+    StoryFlag_Set(100, 0);
+}
+
+void func_ov000_02197100(void) {
+    FieldActor *actor;
+    u16 i;
+
+    func_ov000_021e8194(0);
+    g_GameState.currentMapId = g_FieldMapState.mapId;
+    i = 0;
+    do {
+        actor = func_ov000_021e8194(i);
+        g_GameState.partyPosX[i] = actor->x >> 4;
+        g_GameState.partyPosY[i] = actor->y >> 4;
+        if ((actor->unk_72 >> 3) < 5) {
+            g_GameState.partyDir[i] = actor->unk_72 & 7;
+        } else {
+            g_GameState.partyDir[i] = 0;
+        }
+        i++;
+    } while (i < 6);
+
+    if (g_FieldExitReason == 1) {
+        g_GameState.flags.bits.unk_9 = 0;
+    }
+}
+
+void func_ov000_02196f9c(void) {
+    FieldBitFlags *warpFlags;
+    FieldBitFlags *fieldFlags;
+
+    func_ov000_0219744c();
+    func_ov000_02197408();
+    func_ov000_02199b4c(g_FieldMapState.mapId);
+    g_FieldHdmaWork[0x1C] = 0;
+    g_FieldHdmaWork[0x1E] = 0;
+    g_FieldHdmaWork[0x1D] = 0;
+    warpFlags = (FieldBitFlags *)&g_FieldWarpState.flags_12C;
+    g_FieldHdmaWork[0] = g_FieldWarpState.unk_EC;
+    g_FieldHdmaWork[1] = g_FieldWarpState.unk_EE;
+    g_FieldHdmaWork[2] = g_FieldWarpState.unk_F0;
+    if (warpFlags->bits.bit0) {
+        g_FieldHdmaWork[0x32] = g_FieldWarpState.unk_F2;
+        g_FieldHdmaWork[0x33] = g_FieldWarpState.unk_F4;
+        g_FieldHdmaWork[0x34] = g_FieldWarpState.unk_F6;
+    }
+
+    fieldFlags = (FieldBitFlags *)&g_FieldState.flags_CB0;
+    if (!fieldFlags->bits.bit0 || g_SceneSubState != 2) {
+        if (g_SceneSubState == 4) {
+            Field_TriggerEvent1B();
+        } else {
+            g_FieldGfxState.flags_00.bits.mode = 3;
+            g_FieldFadeState.flags_1A.raw |= 8;
+            func_ov000_021b41d4();
+        }
+    }
+
+    if (fieldFlags->bits.bit0) {
+        g_FieldGfxState.flags_00.bits.mode = 1;
+    } else {
+        g_FieldGfxState.flags_00.bits.mode = 0;
+    }
+
+    do {
+        func_ov000_02196f2c();
+        func_ov000_021b3fa0();
+    } while (!g_FieldSubState.flags_A64.bits.bit0);
+
+    func_ov000_021973c4();
+    func_ov000_02197328();
+    func_020029fc();
+    func_020029d4();
+}
+
+void func_ov000_02196f2c(void) {
+    g_FieldSubState.flags_A64.bits.bit1 = 1;
+    func_02002d00(g_FieldTouchState);
+    while (!g_FieldSubState.flags_A64.bits.bit0) {
+        Field_UpdateFrame();
+        func_020029c8();
+        func_ov000_02199abc();
+    }
+    func_02002cfc(g_FieldTouchState);
+    g_FieldSubState.flags_A64.bits.bit1 = 0;
+}

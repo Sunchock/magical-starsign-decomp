@@ -3,3 +3,353 @@
     .ctor       start:0x021f83a8 end:0x021f83a8 kind:rodata align:4
     .data       start:0x021f83c0 end:0x021ff2e0 kind:data align:32
     .bss        start:0x021ff2e0 end:0x023878c0 kind:bss align:32
+
+src/ov000/field_loop.c:
+    .text       start:0x021964c0 end:0x02196f2c
+
+src/ov000/field_main.c:
+    .text       start:0x02196f2c end:0x02197628
+
+src/ov000/map_event_load.c:
+    .text       start:0x021b5be4 end:0x021b6088
+
+src/ov000/map_archives.c:
+    .text       start:0x021b6088 end:0x021b6774
+
+src/ov000/map_triggers.c:
+    .text       start:0x021b6774 end:0x021b6f44
+
+src/ov000/field_interact.c:
+    .text       start:0x021b6f44 end:0x021b7710
+
+src/ov000/map_collision.c:
+    .text       start:0x021b7710 end:0x021b7f08
+    complete
+
+src/ov000/map_tile_state.c:
+    .text       start:0x021b7f08 end:0x021b8538
+    complete
+
+src/ov000/map_slot_accessors.c:
+    .text       start:0x021b8538 end:0x021b8814
+    complete
+
+src/ov000/map_layer_state.c:
+    .text       start:0x021b8814 end:0x021b8e40
+    complete
+
+src/ov000/map_layer_scroll.c:
+    .text       start:0x021b8e40 end:0x021b9540
+
+src/ov000/map_hdma_window.c:
+    .text       start:0x021b9540 end:0x021b9e28
+
+src/ov000/map_hdma_wave.c:
+    .text       start:0x021b9e28 end:0x021bac38
+
+src/ov000/map_layer_anim.c:
+    .text       start:0x021bac38 end:0x021bb438
+    complete
+
+src/ov000/map_scroll_update.c:
+    .text       start:0x021bb438 end:0x021bbe8c
+
+src/ov000/script_vm.c:
+    .text       start:0x021bbe8c end:0x021bc9a8
+
+src/ov000/script_syscalls_a.c:
+    .text       start:0x021bc9a8 end:0x021bd0b8
+
+src/ov000/script_syscalls_b.c:
+    .text       start:0x021bd0b8 end:0x021bd5b8
+
+src/ov000/script_syscalls_c.c:
+    .text       start:0x021bd5b8 end:0x021bdd34
+
+src/ov000/script_syscalls_d.c:
+    .text       start:0x021bdd34 end:0x021bea50
+
+src/ov000/script_syscalls_e.c:
+    .text       start:0x021bea50 end:0x021bfb90
+
+src/ov000/script_syscalls_f.c:
+    .text       start:0x021bfb90 end:0x021c056c
+
+src/ov000/script_syscalls_g.c:
+    .text       start:0x021c056c end:0x021c0c18
+
+src/ov000/script_syscalls_h.c:
+    .text       start:0x021c0c18 end:0x021c173c
+
+src/ov000/script_syscalls_i.c:
+    .text       start:0x021c173c end:0x021c2618
+
+src/ov000/script_syscalls_j.c:
+    .text       start:0x021c2618 end:0x021c2ed0
+    complete
+
+src/ov000/script_syscalls_k.c:
+    .text       start:0x021c2ed0 end:0x021c3f38
+
+src/ov000/script_syscalls_l.c:
+    .text       start:0x021c3f38 end:0x021c4aac
+
+src/ov000/script_syscalls_m.c:
+    .text       start:0x021c4aac end:0x021c5210
+
+src/ov000/script_syscalls_n.c:
+    .text       start:0x021c5210 end:0x021c57e8
+    complete
+
+src/ov000/script_syscalls_o.c:
+    .text       start:0x021c57e8 end:0x021c5ed8
+    complete
+
+src/ov000/script_syscalls_p.c:
+    .text       start:0x021c5ed8 end:0x021c615c
+    complete
+
+src/ov000/script_syscalls_q.c:
+    .text       start:0x021c615c end:0x021c6788
+
+src/ov000/script_vm_end.c:
+    .text       start:0x021c6788 end:0x021c686c
+
+src/ov000/dialog_text_util.c:
+    .text       start:0x021c686c end:0x021c7330
+
+src/ov000/dialog_render.c:
+    .text       start:0x021c7330 end:0x021c8248
+
+src/ov000/dialog_expand.c:
+    .text       start:0x021c8248 end:0x021c984c
+
+src/ov000/dialog_window.c:
+    .text       start:0x021c984c end:0x021ca314
+
+src/ov000/dialog_choices.c:
+    .text       start:0x021ca314 end:0x021caf38
+
+src/ov000/script_events.c:
+    .text       start:0x021caf38 end:0x021cba70
+
+src/ov000/field_map_load.c:
+    .text       start:0x021cba70 end:0x021cbec8
+
+src/ov000/script_archive.c:
+    .text       start:0x021cbec8 end:0x021cc210
+
+src/ov000/field_pal_copy.c:
+    .text       start:0x021cc210 end:0x021cc69c
+
+src/ov000/field_snd_fade.c:
+    .text       start:0x021cc69c end:0x021ccac0
+    complete
+
+src/ov000/field_pal_load.c:
+    .text       start:0x021ccac0 end:0x021ccda0
+
+src/ov000/field_pal_fade.c:
+    .text       start:0x021ccda0 end:0x021cd600
+
+src/ov000/field_pal_start.c:
+    .text       start:0x021cd600 end:0x021cda90
+
+src/ov000/field_dir_util.c:
+    .text       start:0x021cda90 end:0x021cdc48
+    complete
+
+src/ov000/field_battle_entry.c:
+    .text       start:0x021cdc48 end:0x021ce198
+    complete
+
+src/ov000/field_warp_util.c:
+    .text       start:0x021ce198 end:0x021ce77c
+
+src/ov000/field_event_trig_a.c:
+    .text       start:0x021ce77c end:0x021cec18
+
+src/ov000/field_event_trig_b.c:
+    .text       start:0x021cec18 end:0x021cf290
+
+src/ov000/field_eff_title.c:
+    .text       start:0x021cf290 end:0x021cf7e4
+    complete
+
+src/ov000/field_eff_banner.c:
+    .text       start:0x021cf7e4 end:0x021cfc8c
+    complete
+
+src/ov000/field_eff_actor.c:
+    .text       start:0x021cfc8c end:0x021cff54
+    complete
+
+src/ov000/field_eff_iris.c:
+    .text       start:0x021cff54 end:0x021d0814
+
+src/ov000/field_eff_weather_a.c:
+    .text       start:0x021d0814 end:0x021d1094
+    complete
+
+src/ov000/field_eff_weather_b.c:
+    .text       start:0x021d1094 end:0x021d19a4
+
+src/ov000/field_eff_actor_c.c:
+    .text       start:0x021d19a4 end:0x021d1e20
+    complete
+
+src/ov000/field_eff_actor_d.c:
+    .text       start:0x021d1e20 end:0x021d22b0
+    complete
+
+src/ov000/field_eff_actor_e.c:
+    .text       start:0x021d22b0 end:0x021d26f0
+    complete
+
+src/ov000/field_eff_actor_f.c:
+    .text       start:0x021d26f0 end:0x021d2b58
+    complete
+
+src/ov000/field_eff_mgr.c:
+    .text       start:0x021d2b58 end:0x021d2e2c
+    complete
+
+src/ov000/field_particle_path.c:
+    .text       start:0x021d2e2c end:0x021d30d8
+    complete
+
+src/ov000/field_particle_pool.c:
+    .text       start:0x021d30d8 end:0x021d32fc
+    complete
+
+src/ov000/field_particle_spawn.c:
+    .text       start:0x021d32fc end:0x021d3c5c
+
+src/ov000/field_particle_update.c:
+    .text       start:0x021d3c5c end:0x021d4194
+
+src/ov000/field_particle_draw.c:
+    .text       start:0x021d4194 end:0x021d4618
+
+src/ov000/field_eff_oam_cell.c:
+    .text       start:0x021d4618 end:0x021d4dac
+
+src/ov000/field_eff_oam_anim.c:
+    .text       start:0x021d4dac end:0x021d54a8
+
+src/ov000/field_eff_oam_clip.c:
+    .text       start:0x021d54a8 end:0x021d5f28
+
+src/ov000/field_eff_oam_util.c:
+    .text       start:0x021d5f28 end:0x021d61fc
+    complete
+
+src/ov000/field_eff_oam_simple.c:
+    .text       start:0x021d61fc end:0x021d6828
+
+src/ov000/field_eff_pack_a.c:
+    .text       start:0x021d6828 end:0x021d6e14
+
+src/ov000/field_eff_pack_b.c:
+    .text       start:0x021d6e14 end:0x021d7370
+
+src/ov000/field_eff_load.c:
+    .text       start:0x021d7370 end:0x021d7ca4
+
+src/ov000/field_eff_math.c:
+    .text       start:0x021d7ca4 end:0x021d8180
+
+src/ov000/field_party_a.c:
+    .text       start:0x021d8180 end:0x021d8794
+
+src/ov000/field_party_spawn.c:
+    .text       start:0x021d8794 end:0x021d9020
+
+src/ov000/field_party_stats.c:
+    .text       start:0x021d9020 end:0x021d96f0
+
+src/ov000/field_party_init.c:
+    .text       start:0x021d96f0 end:0x021d9ea4
+    complete
+
+src/ov000/field_party_update.c:
+    .text       start:0x021d9ea4 end:0x021da7e4
+
+src/ov000/field_party_util.c:
+    .text       start:0x021da7e4 end:0x021dac0c
+
+src/ov000/field_party_inv.c:
+    .text       start:0x021dac0c end:0x021dae14
+    complete
+
+src/ov000/field_actor_move_a.c:
+    .text       start:0x021dae14 end:0x021db2dc
+
+src/ov000/field_actor_move_b.c:
+    .text       start:0x021db2dc end:0x021dbc08
+
+src/ov000/field_actor_spawn_a.c:
+    .text       start:0x021dbc08 end:0x021dc53c
+
+src/ov000/field_actor_spawn_b.c:
+    .text       start:0x021dc53c end:0x021dd118
+
+src/ov000/field_actor_spawn_c.c:
+    .text       start:0x021dd118 end:0x021dd9f4
+
+src/ov000/field_actor_gfx_sub.c:
+    .text       start:0x021dd9f4 end:0x021ddf54
+
+src/ov000/field_actor_gfx_load_a.c:
+    .text       start:0x021ddf54 end:0x021de6e4
+
+src/ov000/field_actor_gfx_load_b.c:
+    .text       start:0x021de6e4 end:0x021df028
+
+src/ov000/field_actor_pal_sub_a.c:
+    .text       start:0x021df028 end:0x021df8cc
+    complete
+
+src/ov000/field_actor_pal_sub_b.c:
+    .text       start:0x021df8cc end:0x021dff1c
+
+src/ov000/field_actor_pal_main_a.c:
+    .text       start:0x021dff1c end:0x021e076c
+    complete
+
+src/ov000/field_actor_pal_main_b.c:
+    .text       start:0x021e076c end:0x021e0ec8
+
+src/ov000/field_actor_rebuild.c:
+    .text       start:0x021e0ec8 end:0x021e130c
+
+src/ov000/field_actor_cam_check.c:
+    .text       start:0x021e130c end:0x021e17ac
+    complete
+
+src/ov000/field_actor_oam_a.c:
+    .text       start:0x021e17ac end:0x021e2018
+
+src/ov000/field_actor_oam_b.c:
+    .text       start:0x021e2018 end:0x021e27f0
+
+src/ov000/field_actor_oam_c.c:
+    .text       start:0x021e27f0 end:0x021e30d4
+
+src/ov000/field_actor_oam_d.c:
+    .text       start:0x021e30d4 end:0x021e39b4
+
+src/ov000/field_actor_oam_render.c:
+    .text       start:0x021e39b4 end:0x021e4220
+
+src/ov000/field_actor_oam_loop.c:
+    .text       start:0x021e4220 end:0x021e49ec
+
+src/ov000/field_actor_pal_anim.c:
+    .text       start:0x021e49ec end:0x021e4df4
+
+src/ov000/field_oam_affine.c:
+    .text       start:0x021e4df4 end:0x021e5484
+
+src/ov000/field_oam_flush.c:
+    .text       start:0x021e5484 end:0x021e564c
