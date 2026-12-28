@@ -37,8 +37,9 @@ python scripts/build.py --report-unit src/ov000/ --report-quiet
 # Comparer une fonction précise (% de match + lignes d'écart, cible vs compilé)
 python scripts/build.py --no-check --diff src/planet Planet_UpdateLightDarkCycle
 
-# Taille et % de match de chaque fonction d'une unité
+# Taille et % de match de chaque fonction d'une unité (+ diffs des fns sous le seuil en 1 appel)
 python scripts/build.py --no-check -s src/ov000/map_hdma_wave
+python scripts/build.py --no-check --diff-below src/ov000/map_hdma_wave [--threshold 100] [--max-lines 25]
 ```
 
 | Option | Description |
@@ -48,7 +49,8 @@ python scripts/build.py --no-check -s src/ov000/map_hdma_wave
 | `--report-unit PREFIX` | Filtre `--report` sur les unités `src/` correspondant à `PREFIX` (répétable, ex. `src/ov000/` ou `ov000`). |
 | `--report-quiet` | Affiche uniquement l'en-tête global et 1 ligne par unité (sans le détail par fonction ; combinable avec `--report-unit`). |
 | `-d UNIT SYMBOL`, `--diff UNIT SYMBOL` | Affiche le % de match puis les instructions en écart (type d'écart objdiff : `arg_mismatch`, `replace`, `insert`, `delete`…) entre l'objet délinké (cible `T`) et l'objet compilé (base `B`). |
-| `--max-lines N` | Nombre maximal de lignes d'écart affichées par `--diff` (défaut : 40). |
+| `--diff-below UNIT` | Affiche en 1 appel le résumé `-s` puis le diff de chaque fonction sous le seuil Phase 5 (95 %, ou 90 % si > 1 Ko ; surchargeable via `--threshold PCT`). |
+| `--max-lines N` | Nombre maximal de lignes d'écart affichées par `--diff` / `--diff-below` (défaut : 40). |
 | `-s UNIT`, `--unit-summary UNIT` | Une ligne `symbole taille %` par fonction de l'unité (remplace `--report` pendant l'itération). |
 | `--no-check` | Ignore l'édition de liens et `dsd check modules --fail` ; avec `--diff`/`-s`, active le mode rapide. |
 | `-j N`, `--jobs N` | Nombre de compilations C/C++ en parallèle (défaut : `min(CPU, 8)`). |
@@ -95,8 +97,8 @@ python scripts/sync_symbols.py audit [ov000] [--strict]
 | `find` | Recherche compacte (`module adresse taille type nom`) par adresse hexadécimale ou regex de nom (`-m MODULE`, `--limit N`). |
 | `rename` | Renomme proprement un symbole à une adresse donnée en vérifiant l'absence de collision (`--update-sources` propage le nouveau nom en mot entier dans `src/` et `include/`, `--dry-run` disponible). |
 | `apply-json` | Applique des renommages en lot sur plusieurs modules depuis un JSON (`--update-sources`, `--ghidra-out FILE` et `--dry-run` disponibles). |
-| `ghidra-batch` | Génère depuis un JSON `{module: {0xaddr: name}}` le payload batch Ghidra MCP (`apply_documentation` pour les fonctions, `rename_symbol` pour les données). |
-| `export-ghidra` | Exporte les symboles nommés annotés de leur espace d'adressage Ghidra (`ram`, `overlay_00`..`overlay_12`) et de `ghidra_addr`. |
+| `ghidra-batch` | Génère depuis un JSON `{module: {0xaddr: name}}` le payload batch atomique GhidraMCP 7.3+ (`rename_function` + `rename_symbol`, avec résolution auto de `arm9_ovNNN.bss::`). |
+| `export-ghidra` | Exporte les symboles nommés annotés de leur espace d'adressage Ghidra (`ram`, `arm9_ov000`..`arm9_ov012`, `.bss`) et de `ghidra_addr`. |
 | `audit` | Audit statique rapide par module : structs locales dupliquées, globales `data_`/`bss_` chaudes et ratio de fonctions décompilées encore anonymes (`--min-struct-files`, `--min-global-files`, `--strict`). |
 
 ---
@@ -172,8 +174,8 @@ python scripts/progress.py summary ov000 ov002
 # Plages .text pas encore couvertes par une unité src/ (tri par adresse ou par taille, -v pour lister les fns)
 python scripts/progress.py gaps ov000 --limit 10 --sort size
 
-# Découper automatiquement le prochain lot en grappes contiguës pour les sous-agents (+ bloc delinks.txt + contexte)
-python scripts/progress.py plan ov000 --fns 50 --delinks src/ov000/lot9
+# Découper automatiquement le prochain lot en grappes contiguës (+ delinks.txt + briefs autonomes context + pseudo-C)
+python scripts/progress.py plan ov000 --fns 50 --delinks src/ov000/lot9 --briefs build/lot_briefs
 python scripts/progress.py plan ov000 --fns 50 --context
 
 # Pré-résoudre literal pools, appels, prototypes et globales d'une plage ou d'une unité
@@ -195,7 +197,7 @@ python scripts/progress.py --cached summary
 | :--- | :--- |
 | `summary [MODULE...]` | Tableau d'avancement (modules : `itcm`, `dtcm`, `ov000`–`ov012`, `main:game`, `main:middleware`, `main:sdk`, `main`). |
 | `gaps MODULE` | Plages contiguës de fonctions sans unité `src/` (point de départ pour choisir le prochain lot). |
-| `plan MODULE` | Découpe automatiquement un lot en grappes contiguës prêtes pour sous-agents (`--from`, `--fns`, `--max-bytes`, `--delinks`, `--context`, `--json`). |
+| `plan MODULE` | Découpe automatiquement un lot en grappes contiguës prêtes pour sous-agents (`--from`, `--fns`, `--max-bytes`, `--delinks`, `--context`, `--briefs DIR`, `--json`). `--briefs DIR` écrit 1 fichier autonome (`context` + pseudo-C Ghidra nettoyé) par grappe. |
 | `context MODULE START [END]` | Pré-résout depuis `relocs.txt`/`symbols.txt`/`extract/` les literal pools (`pool_addr->symbole` et constantes brutes `pool_addr=0xVALEUR`), les appels + prototypes (`include/`/`src/`) et les globales (`--no-prototypes`, `--no-globals`, `--json`). |
 | `wip MODULE [--below PCT]` | Fonctions écrites en C sous le seuil de matching, groupées par unité (cibles de la Phase 6). |
 | `status [MODULE...]` | Tableau Markdown des chiffres d'avancement (par défaut : tous les modules cibles, hors `main:sdk`). |
@@ -204,29 +206,43 @@ python scripts/progress.py --cached summary
 
 ---
 
-## 8. `scripts/ghidra_query.py` — Requêtes Ghidra compactes (sans bruit MCP)
+## 8. `scripts/ghidra_query.py` — Requêtes Ghidra compactes (Ghidra 12.2 / MCP 7.3+)
 
-Interroge directement l'API REST locale du plugin Ghidra (`http://127.0.0.1:8089`, surchargeable via `GHIDRA_URL` ou `--url`) pour les opérations de **lecture** (`decompile`, `disasm`, `mem`) en supprimant `variant_notice`, `variant_candidates`, `revision` et le surcoût JSON du MCP. Les écritures batch (`apply_documentation`, `save_program`) restent assurées par Ghidra MCP.
+Interroge directement l'API REST locale du plugin Ghidra (`http://127.0.0.1:8089`, surchargeable via `GHIDRA_URL` ou `--url`) en supprimant `variant_notice`, les avertissements boilerplate répétitifs et le surcoût JSON du MCP, et résout automatiquement `arm9_ovNNN::` ainsi que `arm9_ovNNN.bss::` pour le `.bss` overlay. La synchronisation de masse des symboles vers Ghidra passe par `SyncDsd.java` (`dsd-ghidra`), et les écritures ponctuelles (structs, prototypes) par `import-types` ou Ghidra MCP.
 
 ```powershell
-# Décompiler toutes les fonctions d'une unité (ordre inverse d'adresses par défaut)
+# Décompiler toutes les fonctions d'une unité (ordre inverse par défaut, bruit filtré ; --raw pour brut)
 python scripts/ghidra_query.py decompile --unit src/ov000/field_eff_actor
 
-# Décompiler une plage ou une liste d'adresses/symboles (résolution automatique de overlay_NN::)
+# Décompiler une plage ou une liste d'adresses/symboles (résolution auto de arm9_ovNNN::)
 python scripts/ghidra_query.py decompile -m ov000 --range 0x021ce77c 0x021ce8bc
 python scripts/ghidra_query.py decompile -m ov000 0x021ce77c 0x021ce808 [--force] [--json]
 
-# Désassemblage compact (1 fonction, liste, --range ou --unit) et lecture d'une constante du literal pool
-python scripts/ghidra_query.py disasm -m ov000 0x021ce77c
+# Désassemblage compact, lecture mémoire et XREFs en lot (auto .bss)
 python scripts/ghidra_query.py disasm --unit src/ov000/field_eff_actor [--asc] [--json]
-python scripts/ghidra_query.py disasm -m ov000 --range 0x021ce77c 0x021ce8bc
 python scripts/ghidra_query.py mem -m ov000 0x021cf86c 4
+python scripts/ghidra_query.py xrefs -m ov000 data_ov000_021ff2e0 g_GameState --limit 20
+
+# Importer des structs/enums depuis include/*.h (prétraités via mwccarm -E) & chercher leurs utilisateurs
+python scripts/ghidra_query.py import-types include/character.h include/field_core.h
+python scripts/ghidra_query.py type-users FieldState [--field mapId]
+python scripts/ghidra_query.py struct-usage -m ov000 g_FieldState FieldState
+
+# Arbre de décompilation sur disque (GhidraMCP 7.3+, pour grep local ultra-rapide)
+python scripts/ghidra_query.py tree create [--root build/decompile_tree] [--include-only ...]
+python scripts/ghidra_query.py tree start
+python scripts/ghidra_query.py tree status
 ```
 
 *Note PowerShell 5.1 : ne pas passer `0xA,0xB` sans guillemets (PowerShell le convertit en décimal) ; utiliser des arguments séparés par des espaces, des guillemets (`"0xA,0xB"`), `--unit` ou `--range`. (En filet de sécurité, le script reconvertit ces entiers décimaux NDS avec un avertissement sur `stderr`.)*
 
 | Sous-commande | Rôle |
 | :--- | :--- |
-| `decompile` (`dec`) | Pseudo-C brut (ou `--json` compact) pour une liste d'adresses/noms, `--range START END` ou `--unit UNIT` (`--force` pour `/force_decompile`, `--asc` pour l'ordre croissant). |
-| `disasm` (`dis`) | Désassemblage compact `adresse  instruction` via `/disassemble_function` pour une ou plusieurs adresses/noms, `--range START END` ou `--unit UNIT` (`--asc` pour l'ordre croissant, `--json` compact). |
-| `mem` | Octets hex + mots little-endian `u32`/`u16` via `/read_memory` (évite les zéros silencieux sans préfixe `overlay_NN::`). |
+| `decompile` (`dec`) | Pseudo-C nettoyé (ou `--raw` / `--json`) pour une liste d'adresses/noms, `--range START END` ou `--unit UNIT` (`--force`, `--asc`). |
+| `disasm` (`dis`) | Désassemblage compact `adresse  instruction` via `/disassemble_function` (`--range`, `--unit`, `--asc`, `--json`). |
+| `mem` | Octets hex + mots little-endian `u32`/`u16` via `/read_memory` (résolution auto `arm9_ovNNN::`). |
+| `xrefs` | Références croisées en lot (`/get_xrefs_to`, single ou bulk `addresses=`) avec résolution auto `arm9_ovNNN.bss::` et fallback `main`/`itcm`/`dtcm`. |
+| `import-types` | Prétraite un ou plusieurs headers `include/*.h` via `mwccarm -E` et importe leurs structs/enums/typedefs dans Ghidra (`/import_data_types`). |
+| `type-users` | Liste les fonctions dont la décompilation référence un type ou un champ donné (`/find_type_users`). |
+| `struct-usage` | Analyse les accès aux champs d'une struct autour d'une globale (`/analyze_struct_field_usage`, auto `.bss`). |
+| `tree` | Pilote l'arbre de décompilation sur disque (`status`, `create`, `start`, `stop`) dans `build/decompile_tree/`. |

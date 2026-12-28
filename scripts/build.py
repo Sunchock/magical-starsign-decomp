@@ -362,6 +362,33 @@ def print_symbol_diff(unit: str, sym: str, max_lines: int) -> None:
         print(f"  ... {len(rows) - max_lines} more differing rows (use --max-lines N)")
 
 
+def print_diff_below(unit: str, max_lines: int, threshold: float | None = None) -> None:
+    """Print unit summary + diffs for every function below matching threshold in one call."""
+    data = objdiff_unit(unit)
+    fns = _functions(data["left"])
+    fns.sort(key=lambda s: int(s.get("address", 0)))
+    total = sum(int(s.get("size", 0)) for s in fns)
+    exact = sum(1 for s in fns if s.get("match_percent", 0.0) >= 100.0)
+    text = next((s for s in data["left"].get("sections", []) if s.get("name") == ".text"), {})
+    print(f"=== Unit {unit}: {exact}/{len(fns)} exact, .text {text.get('match_percent', 0.0):.2f} % ({total} B) ===")
+    below: list[dict] = []
+    for s in fns:
+        size = int(s.get("size", 0))
+        pct = s.get("match_percent")
+        lim = threshold if threshold is not None else (90.0 if size > 1024 else 95.0)
+        pct_s = f"{pct:6.2f} %" if pct is not None else "   n/a  "
+        mark = "  <--" if (pct is None or pct < lim) else ""
+        print(f"  {s['name']:<40} {size:>5} B  {pct_s}{mark}")
+        if pct is None or pct < lim:
+            below.append(s)
+    if not below:
+        print("  All functions meet threshold!")
+        return
+    for s in below:
+        print()
+        print_symbol_diff(unit, s["name"], max_lines)
+
+
 def _normalize_report_filters(unit_filters: list[str]) -> list[str]:
     norm = []
     for raw in unit_filters:
@@ -418,8 +445,12 @@ def parse_args() -> argparse.Namespace:
                         help="Print match %% and differing instructions for UNIT SYMBOL.")
     parser.add_argument("-s", "--unit-summary", metavar="UNIT",
                         help="Print size and match %% of every function of UNIT.")
+    parser.add_argument("--diff-below", metavar="UNIT",
+                        help="Print unit summary + diffs for every function below Phase 5 threshold (or --threshold).")
+    parser.add_argument("--threshold", type=float, default=None,
+                        help="Explicit match %% threshold for --diff-below (default: 95%%, or 90%% if > 1024 B).")
     parser.add_argument("--max-lines", type=int, default=40,
-                        help="Maximum differing rows printed by --diff (default: 40).")
+                        help="Maximum differing rows printed by --diff / --diff-below (default: 40).")
     parser.add_argument("--report", action="store_true",
                         help="Print an objdiff-cli progress report for every src/ unit.")
     parser.add_argument("--report-unit", action="append", metavar="PREFIX",
@@ -440,7 +471,13 @@ def parse_args() -> argparse.Namespace:
 
 def build(args: argparse.Namespace) -> None:
     BUILD_OUT.mkdir(parents=True, exist_ok=True)
-    units = [u for u in ([args.diff[0]] if args.diff else []) + ([args.unit_summary] if args.unit_summary else [])]
+    units = [
+        u for u in (
+            ([args.diff[0]] if args.diff else [])
+            + ([args.unit_summary] if args.unit_summary else [])
+            + ([args.diff_below] if args.diff_below else [])
+        )
+    ]
     want_report = args.report or bool(args.report_unit) or args.report_quiet
     fast = args.no_check and units and not want_report and not args.rebuild
     jobs = max(1, args.jobs)
@@ -477,6 +514,8 @@ def build(args: argparse.Namespace) -> None:
 
     if args.unit_summary:
         print_unit_summary(args.unit_summary)
+    if args.diff_below:
+        print_diff_below(args.diff_below, args.max_lines, args.threshold)
     if args.diff:
         print_symbol_diff(args.diff[0], args.diff[1], args.max_lines)
     if want_report:

@@ -30,7 +30,7 @@ L'objectif est de reconstruire le code source du jeu d'origine pour permettre à
 ## Structure du dépôt & Documentation
 
 * `config/` — Configuration `ds-decomp` (sections, symboles, relocations, delinks pour ARM9, ITCM, DTCM et les 13 overlays).
-* `scripts/` — Scripts d'automatisation (voir [docs/scripts.md](docs/scripts.md)) : build & vérification ([scripts/build.py](scripts/build.py)), suivi d'avancement ([scripts/progress.py](scripts/progress.py)), synchronisation des symboles ([scripts/sync_symbols.py](scripts/sync_symbols.py)), catalogues objets/bestiaire ([scripts/dump_items.py](scripts/dump_items.py), [scripts/dump_bestiary.py](scripts/dump_bestiary.py)), extraction des graphismes PNG ([scripts/extract_graphics.py](scripts/extract_graphics.py)) et de l'audio SDAT/WAV ([scripts/extract_sound.py](scripts/extract_sound.py)).
+* `scripts/` — Scripts d'automatisation (voir [docs/scripts.md](docs/scripts.md)) : build & vérification ([scripts/build.py](scripts/build.py)), suivi d'avancement ([scripts/progress.py](scripts/progress.py)), synchronisation des symboles ([scripts/sync_symbols.py](scripts/sync_symbols.py)), requêtes Ghidra compactes ([scripts/ghidra_query.py](scripts/ghidra_query.py)), catalogues objets/bestiaire ([scripts/dump_items.py](scripts/dump_items.py), [scripts/dump_bestiary.py](scripts/dump_bestiary.py)), extraction des graphismes PNG ([scripts/extract_graphics.py](scripts/extract_graphics.py)) et de l'audio SDAT/WAV ([scripts/extract_sound.py](scripts/extract_sound.py)).
 * `docs/` — Documentation du projet :
   * [docs/install.md](docs/install.md) — Guide d'installation de l'environnement et extraction de la ROM.
   * [docs/scripts.md](docs/scripts.md) — Guide d'utilisation détaillé des scripts Python (`build.py`, `sync_symbols.py`, extracteurs).
@@ -43,8 +43,8 @@ L'objectif est de reconstruire le code source du jeu d'origine pour permettre à
   * [docs/items.md](docs/items.md) — Catalogue complet des 512 objets (généré par `scripts/dump_items.py`).
   * [docs/bestiary.md](docs/bestiary.md) — Bestiaire complet des 305 ennemis et tables de rencontre (généré par `scripts/dump_bestiary.py`).
   * [docs/glossary.md](docs/glossary.md) — Glossaire des termes matériels NDS, concepts logiciels et outils de décompilation.
-* `include/` — En-têtes C des structures clés (`types.h`, `character.h`, `game_state.h`, `save.h`, `map_info.h`, `file.h`, `gfx.h`, `nns_res.h`, `wireless.h`, `item.h`, `enemy.h`, `menu.h`, `ov010_snapshot.h`, `shop_cart.h`, `menu_item_collect.h`, `equip_stats.h`), vérifiés avec `mwccarm`.
-* `src/` — Code source C/C++ décompilé (**98 unités `arm9`** [66 `complete`, 32 WIP] + **135 unités `ov001`** [65 `complete`, 70 WIP] + **9 unités `ov010`** [5 `complete`, 4 WIP] : cœur logique, scènes, initialisation, fichiers, mémoire, DMA/2D/pad, flags, planètes, sauvegarde FLASH, menus/inventaire/boutique/équipement/encyclopédie, textes/polices, animations, RNG/maths/heap, overlays/LZ, son, Amigo/wireless `WH`/`WXC`, stats/objets/rencontres, lecteurs de ressources C++).
+* `include/` — En-têtes C des structures clés (`types.h`, `arm9_common.h`, `character.h`, `game_state.h`, `save.h`, `map_info.h`, `file.h`, `gfx.h`, `nns_res.h`, `wireless.h`, `item.h`, `enemy.h`, `menu.h`, `ov010_snapshot.h`, `shop_cart.h`, `menu_item_collect.h`, `equip_stats.h`, `field*.h`, `script.h`), vérifiés avec `mwccarm`.
+* `src/` — Code source C/C++ décompilé (**98 unités `arm9`**, **135 unités `ov001`**, **9 unités `ov010`**, **107 unités `ov000`** : cœur logique, scènes, initialisation, fichiers, mémoire, DMA/2D/pad, flags, planètes, sauvegarde FLASH, menus/inventaire/boutique/équipement/encyclopédie, moteur d'exploration/cartes/acteurs/dialogues/scripts, RNG/maths/heap, overlays/LZ, son, Amigo/wireless `WH`/`WXC`, stats/objets/rencontres, lecteurs de ressources C++).
 
 ---
 

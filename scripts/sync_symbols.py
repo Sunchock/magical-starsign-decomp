@@ -267,16 +267,24 @@ def cmd_rename(args: argparse.Namespace) -> int:
     return 0
 
 
-def format_ghidra_addr(space: str, addr: int) -> str:
+def ghidra_space_for_entry(space: str, kind: str = "") -> str:
+    """Resolve exact Ghidra address space (overlay .bss symbols live in arm9_ovNNN.bss)."""
+    if space != "ram" and kind.startswith("bss"):
+        return f"{space}.bss"
+    return space
+
+
+def format_ghidra_addr(space: str, addr: int, kind: str = "") -> str:
     """Format an address for Ghidra MCP (bare 8-hex for ram, space::hex for overlays)."""
-    return f"{addr:08x}" if space == "ram" else f"{space}::{addr:08x}"
+    eff_space = ghidra_space_for_entry(space, kind)
+    return f"{addr:08x}" if eff_space == "ram" else f"{eff_space}::{addr:08x}"
 
 
 def build_ghidra_batch_payload(
     payload: dict, modules: dict[str, tuple[Path, str]]
 ) -> dict:
-    """Build Ghidra MCP batch arguments for apply_documentation (functions) and rename_symbol (data)."""
-    doc_entries: list[dict] = []
+    """Build GhidraMCP 7.3+ atomic batch arguments for rename_function and rename_symbol."""
+    fn_renames: list[dict] = []
     sym_renames: list[dict] = []
 
     for mod, mapping in payload.items():
@@ -287,43 +295,41 @@ def build_ghidra_batch_payload(
         by_addr = {e["addr"]: e for e in parse_symbols(sym_path)}
         for raw_addr, new_name in mapping.items():
             addr = int(raw_addr, 16)
-            gaddr = format_ghidra_addr(space, addr)
             entry = by_addr.get(addr)
+            kind = entry["kind"] if entry is not None else ""
+            gaddr = format_ghidra_addr(space, addr, kind)
             if entry is None:
                 print(
                     f"[WARN] {mod}: 0x{addr:08x} not found in {sym_path.name}; routing to rename_symbol.",
                     file=sys.stderr,
                 )
-                sym_renames.append(
-                    {"target": gaddr, "new_name": new_name, "strict_mode": "off"}
-                )
-            elif entry["kind"].startswith("function"):
-                doc_entries.append({"address": gaddr, "name": new_name})
+                sym_renames.append({"address": gaddr, "new_name": new_name})
+            elif kind.startswith("function"):
+                fn_renames.append({"address": gaddr, "new_name": new_name})
             else:
-                sym_renames.append(
-                    {"target": gaddr, "new_name": new_name, "strict_mode": "off"}
-                )
+                sym_renames.append({"address": gaddr, "new_name": new_name})
 
     batch: dict = {}
-    if doc_entries:
-        batch["apply_documentation"] = {
-            "entries": doc_entries,
-            "variable_types": {},
-            "variable_renames": {},
-            "tag_comments": {},
+    if fn_renames:
+        batch["rename_function"] = {
+            "renames": fn_renames,
+            "strict_mode": "off",
         }
     if sym_renames:
-        batch["rename_symbol"] = sym_renames
+        batch["rename_symbol"] = {
+            "renames": sym_renames,
+            "strict_mode": "off",
+        }
     return batch
 
 
 def write_ghidra_batch(batch: dict, out_path: Path) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(batch, indent=2) + "\n", encoding="utf-8")
-    n_fns = len(batch.get("apply_documentation", {}).get("entries", []))
-    n_syms = len(batch.get("rename_symbol", []))
+    n_fns = len(batch.get("rename_function", {}).get("renames", []))
+    n_syms = len(batch.get("rename_symbol", {}).get("renames", []))
     print(
-        f"Ghidra batch payload: {n_fns} function(s) for apply_documentation, "
+        f"Ghidra atomic batch payload: {n_fns} function(s) for rename_function, "
         f"{n_syms} symbol(s) for rename_symbol -> {out_path}"
     )
 
@@ -349,10 +355,10 @@ def cmd_apply_json(args: argparse.Namespace) -> int:
     if args.ghidra_out:
         batch = build_ghidra_batch_payload(payload, modules)
         if args.dry_run:
-            n_fns = len(batch.get("apply_documentation", {}).get("entries", []))
-            n_syms = len(batch.get("rename_symbol", []))
+            n_fns = len(batch.get("rename_function", {}).get("renames", []))
+            n_syms = len(batch.get("rename_symbol", {}).get("renames", []))
             print(
-                f"Ghidra batch payload (dry-run): {n_fns} function(s), "
+                f"Ghidra atomic batch payload (dry-run): {n_fns} function(s), "
                 f"{n_syms} symbol(s) -> {args.ghidra_out}"
             )
         else:
@@ -525,9 +531,9 @@ def cmd_export_ghidra(args: argparse.Namespace) -> int:
             {
                 "name": e["name"],
                 "addr": f"0x{e['addr']:08x}",
-                "ghidra_addr": format_ghidra_addr(space, e["addr"]),
+                "ghidra_addr": format_ghidra_addr(space, e["addr"], e["kind"]),
                 "kind": e["kind"],
-                "space": space,
+                "space": ghidra_space_for_entry(space, e["kind"]),
             }
             for e in parse_symbols(sym_path)
             if not e["is_auto"]
@@ -578,12 +584,12 @@ def main() -> int:
     p_app.add_argument(
         "--ghidra-out",
         metavar="FILE",
-        help="Also write a Ghidra MCP batch payload JSON (apply_documentation + rename_symbol) to FILE.",
+        help="Also write a GhidraMCP 7.3+ atomic batch payload JSON (rename_function + rename_symbol) to FILE.",
     )
 
     p_gb = sub.add_parser(
         "ghidra-batch",
-        help="Build a Ghidra MCP batch payload JSON from {module: {0xaddr: name}}.",
+        help="Build a GhidraMCP 7.3+ atomic batch payload JSON from {module: {0xaddr: name}}.",
     )
     p_gb.add_argument("json_file", help="Path to JSON mapping {module: {0xaddr: name}}.")
     p_gb.add_argument("-o", "--output", help="Output JSON file path (default: stdout).")

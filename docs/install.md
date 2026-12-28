@@ -11,8 +11,8 @@ Ce document liste tous les outils nécessaires pour extraire la ROM, reconstruir
 | Outil | Rôle / Pourquoi il est nécessaire |
 | :--- | :--- |
 | **Git** (Git for Windows) | Gestion de version. **Important :** ce dépôt utilise le format `object-format=sha256` ; utilise une version récente de Git (≥ 2.40). |
-| **Python 3.10+** | Exécution des scripts de build et d'automatisation (`scripts/build.py`). |
-| **Ninja** (`pip install ninja ninja_syntax`) | Moteur de build rapide utilisé par les workflows `ds-decomp` pour recompiler uniquement les fichiers C modifiés. |
+| **Python 3.10+** | Exécution des scripts de build et d'automatisation (`scripts/build.py`, compilation parallèle intégrée sans besoin de Ninja). |
+| **`uv`** *(optionnel)* | Recommandé pour installer `ghidra-mcp-bridge` dans un environnement virtuel isolé (`uv tool install`). |
 
 ---
 

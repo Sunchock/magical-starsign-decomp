@@ -866,7 +866,8 @@ def cmd_plan(args) -> None:
     tot_bytes = sum(f.size for cl in selected for f in cl)
 
     contexts: list[dict] | None = None
-    if getattr(args, "context", False):
+    want_briefs = bool(getattr(args, "briefs", None))
+    if getattr(args, "context", False) or want_briefs:
         _, mod_dir = resolve_module_dir(mod.name)
         relocs = load_relocs(mod_dir)
         by_addr, sized_index = load_all_symbols()
@@ -938,7 +939,47 @@ def cmd_plan(args) -> None:
             print(f"{prefix}{suffix}.c:")
             print(f"    .text       start:0x{start:08x} end:0x{end:08x}")
 
-    if contexts is not None:
+    if want_briefs and contexts is not None:
+        brief_dir = Path(args.briefs)
+        brief_dir.mkdir(parents=True, exist_ok=True)
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import ghidra_query as gq  # local sibling script
+
+        gq_mods = gq.get_module_map()
+        base_mod = "main" if mod.name.startswith("main:") else mod.name
+        space = gq_mods[base_mod][2] if base_mod in gq_mods else "ram"
+        prefix_clean = (
+            (args.delinks[:-2] if args.delinks.endswith(".c") else args.delinks)
+            if args.delinks
+            else None
+        )
+        print(f"\n# Briefs générés dans {brief_dir.as_posix()}/")
+        ghidra_ok = True
+        for idx, (cl, ctx) in enumerate(zip(selected, contexts), 1):
+            suffix = cluster_suffix(idx - 1, len(selected))
+            if prefix_clean:
+                unit_path = f"{prefix_clean}{suffix}.c"
+                fname = Path(unit_path).stem + ".txt"
+            else:
+                unit_path = f"grappe_{idx}"
+                fname = f"grappe_{idx}.txt"
+            parts = [
+                f"# Brief {unit_path} ({ctx['module']} {ctx['start']}–{ctx['end']}, {ctx['fns']} fns, {ctx['bytes']} o)",
+                format_cluster_context(ctx),
+            ]
+            if ghidra_ok:
+                refs = [gq.format_ghidra_addr(space, f.addr) for f in reversed(cl)]
+                try:
+                    ordered = gq.decompile_refs(gq.DEFAULT_URL, refs)
+                    parts.append("## Pseudo-C Ghidra (ordre inverse)\n" + gq.format_decompiled_blocks(ordered))
+                except Exception as exc:
+                    ghidra_ok = False
+                    parts.append(f"## Pseudo-C Ghidra indisponible ({exc})")
+            out_file = brief_dir / fname
+            out_file.write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+            print(f"  {out_file.as_posix()}  ({ctx['fns']} fns, {ctx['bytes']} o)")
+
+    if contexts is not None and getattr(args, "context", False):
         for idx, ctx in enumerate(contexts, 1):
             print(f"\n--- Grappe {idx} ---")
             print(format_cluster_context(ctx))
@@ -1060,6 +1101,8 @@ def main() -> int:
                     help=f"Taille max en octets d'une grappe (défaut : {DEFAULT_CLUSTER_BYTES}).")
     pl.add_argument("--delinks", default=None, help="Préfixe d'unité pour générer le bloc delinks.txt (ex. src/ov000/lot9).")
     pl.add_argument("--context", action="store_true", help="Afficher le contexte pré-résolu (pools, appels, prototypes) de chaque grappe.")
+    pl.add_argument("--briefs", default=None, metavar="DIR",
+                    help="Écrire 1 fichier brief autonome (context + pseudo-C Ghidra nettoyé) par grappe dans DIR (ex. build/lot_briefs).")
     pl.add_argument("--json", action="store_true", help="Sortie structurée JSON.")
     pl.set_defaults(func=cmd_plan)
 
