@@ -51,7 +51,7 @@ def get_module_map() -> dict[str, tuple[Path, Path, str]]:
             delink_file = ov_dir / "delinks.txt"
             if ov_dir.is_dir() and sym_file.exists():
                 ov_num = int(ov_dir.name.removeprefix("ov"))
-                modules[ov_dir.name] = (sym_file, delink_file, f"overlay_{ov_num:02d}")
+                modules[ov_dir.name] = (sym_file, delink_file, f"arm9_ov{ov_num:03d}")
     return modules
 
 

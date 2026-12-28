@@ -1,39 +1,29 @@
-﻿# Magical Starsign — Décompilation Matching (NDS)
+﻿# Magical Starsign Décompilation (NDS)
 
-Projet de décompilation *matching* en C/C++ de **Magical Starsign** sur Nintendo DS (version européenne `AVCP` / `MAGICALVACA2`).
+Projet de décompilation de **Magical Starsign** sur Nintendo DS (version européenne).
+L'objectif est de reconstruire le code source du jeu d'origine pour permettre à la communauté de créer du contenu (mods), découvrir les secrets du jeu ou encore créer des outils dérivés.
 
-L'objectif est de reconstruire un code source propre et fidèle au binaire d'origine, compilable octet par octet avec le compilateur Metrowerks CodeWarrior ARM de l'époque. Aucun fichier propriétaire (ROM, BIOS, assets) n'est inclus dans ce dépôt.
+**Aucun fichier propriétaire (ROM, BIOS, assets) n'est inclus dans ce dépôt.**
 
 [![Listed on PlayPorted](https://playported.com/badge.svg)](https://playported.com/ports/3015-magical-starsign/)
 
 ---
 
-## Informations techniques
-
-| Élément | Valeur |
-| :--- | :--- |
-| **Jeu** | Magical Starsign (EU) — `MAGICALVACA2` (`AVCP`) |
-| **SDK détecté** | NitroSDK `3.0.30002` (+ `Actimagine:VX`, `NINTENDO:BACKUP`) |
-| **Compilateur cible** | Metrowerks CodeWarrior ARM (`mwccarm` `1.2/sp4`) |
-| **Modules** | `arm9` (main), `itcm`, `dtcm`, 13 overlays (`ov000` à `ov012`) |
-| **SHA-256 ROM cible** | `017088083D4F39449BF0620CAB40E90455F4846D5B7704827E3FFA408F20739B` |
-
----
-
 ## État d'avancement
 
-* [x] **Phase 1 — Socle technique & Outillage** : extraction/rebuild SHA-256 validé, configuration `ds-decomp` générée (`arm9`, `itcm`, `dtcm`, 13 overlays), relink matching **16/16 modules OK** via `mwldarm` + `scripts/build.py`.
-* [x] **Phase 2 — Cartographie du binaire** : memory map NDS (ITCM/DTCM, I/O, VRAM, OAM), frontières NitroSDK `3.0.30002` / code jeu / MSL identifiées, **13 overlays** et boucle principale (`Scene_MainLoop`) cartographiés, 70 symboles ARM9 synchronisés.
-* [x] **Phase 3 — Analyse dynamique & structures clés** : structures RAM majeures (`g_GameState`, `g_Characters`, `g_Inventory`, `g_StoryFlags`, `g_EventVars`, RNG MT19937), sauvegarde FLASH 128 Ko (`ov001`), moteur d'exploration / VM de scripts / dialogues (`ov000`), moteur de combat C++ (`ov002`), headers C dans `include/` vérifiés par `mwccarm`.
-* [x] **Phase 4 — Socle C matching & Catalogues (`arm9`, `ov010`, catalogues)** : code jeu `arm9` (`0x02000B9C`–`0x0200E398`, 512/512 fonctions, 55 292 o) **100 % décompilé en C/C++** (**66 unités `complete`** + 32 WIP, **453/512 à 100 %**, match pondéré `95,57 %` ; tag `v1.0.0`), sauvegarde FLASH 100 % (`v1.1.0`), catalogue complet des **512 objets** ([docs/items.md](docs/items.md)), bestiaire complet des **305 ennemis** ([docs/bestiary.md](docs/bestiary.md)) et `ov010` **13/13 fonctions en C** (9 428 o, 5 `complete` + 4 WIP, `85,71 %`).
-* [ ] **Phase 5 — Décompilation massive à ~95 % (Overlays)** :
-  * [x] **5.1 — `ov001` (Menus, Magie, Sauvegarde, Carte, Statut, Encyclopédie)** : **780 / 780 fonctions (`100,0 %`)** / **192 032 o** en C (**65 unités `complete`** [220 fns] + 70 WIP [560 fns], **527** exactes à 100 %, match pondéré **`96,01 %`**).
-  * [ ] **5.2 — `ov000` (Moteur d'exploration, cartes, scripts & dialogues)** : *en cours* sur `feature/ov000-field`.
-  * [ ] **5.3–5.4 — `ov002` (combat C++) & `ov003`–`ov009`, `ov011`–`ov012`**.
-* [ ] **Phase 6 — Polissage 100 % matching** : hisser les unités WIP (`arm9`, `ov010`, `ov001`, etc.) à `100,00 %` (`complete`).
-* [ ] **Phase 7 — Finalisation, Assets & Modding (Fork)** : réassemblage complet des sprites/tilesets, extraction `aikyo/Archive.sar.dat`, conversion audio/vidéo et création d'un fork dédié au modding.
+**Avancement global du code jeu : `28,7 %` des fonctions (`2 153 / 7 491`) · `36,6 %` du code (`456 / 1 248 Ko`)** *(hors NitroSDK ; suivi exact via `python scripts/progress.py summary`)*
 
-*(Avancement détaillé sur `main` : **1 305 fonctions** / **256 752 o** en C sur `arm9` `main:game` + `ov001` + `ov010`, dont **989 fonctions** exactes à 100 % et **136 unités `complete`** ; suivi automatique via `python scripts/progress.py summary`.)*
+* [x] **Phase 1 — Cartographie du binaire** : mémoire cartographiée et reconstruction *matching* 16/16 validée.
+* [x] **Phase 2 — Isolation du code du jeu** : séparation entre le code du jeu, le middleware et le NitroSDK.
+* [x] **Phase 3 — Analyse des structures clés** : RAM, sauvegarde FLASH, moteurs d'exploration et de combat, catalogues complets ([512 objets](docs/items.md) et [305 ennemis](docs/bestiary.md)).
+* [ ] **Phase 4 — Décompilation du jeu (en cours)** :
+  * [x] **Cœur du jeu (`arm9`)** : **100 %** (`512 / 512` fns)
+  * [x] **Menus, magie, inventaire & sauvegarde (`ov001`, `ov010`)** : **100 %** (`793 / 793` fns)
+  * [ ] **Exploration, cartes, scripts & dialogues (`ov000`)** : **52 %** (`848 / 1 624` fns — *en cours*)
+  * [ ] **Combat C++ (`ov002`)** : **0 %** (`0 / 3 043` fns)
+  * [ ] **Scènes secondaires, réseau, `ITCM` & middleware** : **0 %** (`0 / 1 519` fns)
+* [ ] **Phase 5 — Polissage 100 % *matching*** : hisser toutes les fonctions décompilées à `100 %` exact octet par octet.
+* [ ] **Phase 6 — Assets & Modding (Fork)** : réassemblage complet des assets et ouverture d'un fork dédié aux mods.
 
 ---
 
@@ -60,7 +50,7 @@ L'objectif est de reconstruire un code source propre et fidèle au binaire d'ori
 
 ## Démarrage rapide
 
-Consulte le guide complet dans [docs/install.md](docs/install.md) pour installer les prérequis et extraire ta propre ROM légale, puis lance :
+Commencez avec [docs/install.md](docs/install.md) pour installer les prérequis, préparer la ROM, puis lancez :
 
 ```powershell
 python scripts/build.py
@@ -80,3 +70,41 @@ Ce script orchestre en une seule commande les **6 étapes** de compilation, reco
 ### Pourquoi s'en servir systématiquement ?
 * **Filet de sécurité permanent** : à chaque renommage de symbole dans `config/`, chaque découpage de fichier ou chaque fonction réécrite en C, une seule commande garantit que les **16/16 modules restent 100 % *matching***.
 * **Zéro commande manuelle à retenir** : évite les erreurs de flags du linker (`-proc arm946e -nostdlib -interworking -nodead -m Entry`) et garde la configuration `objdiff` toujours à jour.
+
+---
+
+## Informations techniques
+
+### Fiche technique (supposée) de la ROM :
+
+| Élément | Valeur |
+| :--- | :--- |
+| **Jeu** | Magical Starsign (EU) — `MAGICALVACA2` (`AVCP`) |
+| **SDK** | NitroSDK `3.0.30002` (+ `Actimagine:VX`, `NINTENDO:BACKUP`) |
+| **Compilateur** | Metrowerks CodeWarrior ARM (`mwccarm` `1.2/sp4`) |
+| **Modules** | `arm9` (main), `itcm`, `dtcm`, 13 overlays (`ov000` à `ov012`) |
+| **SHA-256 ROM cible** | `017088083D4F39449BF0620CAB40E90455F4846D5B7704827E3FFA408F20739B` |
+
+### Outils utilisés
+
+| Nom | Utilité | Version |
+| :--- | :--- | :--- |
+| **[Ghidra](https://github.com/NationalSecurityAgency/ghidra)** | Désassembleur & décompilateur statique *(requiert **JDK 25**)* | `v12.2` |
+| **[GhidraMCP](https://github.com/bethington/ghidra-mcp)** | Plugin Ghidra + bridge MCP pour l'IA agentique *(installé via `uv`)* | `v7.3.0` |
+| **[dsd-ghidra](https://github.com/AetiasHax/dsd-ghidra)** | Chargeur ROM NDS & synchronisation `dsd` ↔ Ghidra | `v0.7.0` *(compilé pour Ghidra 12.2)* |
+| **[ds-decomp (`dsd`)](https://github.com/AetiasHax/ds-decomp)** | Extraction ROM, delinking, génération LCF et vérification matching 16/16 | `v0.12.1` *(patch local `.ctor`)* |
+| **[objdiff](https://github.com/encounter/objdiff)** | Comparaison d'assemblage fonction par fonction & rapports de matching | `v3.8.3` |
+| **mwccarm / mwldarm** | Compilateur & linker Metrowerks CodeWarrior ARM d'époque | `1.2/sp4` |
+| **Python 3 + [uv](https://docs.astral.sh/uv/)** | Scripts d'automatisation (`scripts/`) & isolation du bridge `ghidra-mcp` | Python `3.12` / `uv` `0.14` |
+| **JDK** | Runtime requis par Ghidra 12.2 et la compilation d'extensions | `25 LTS` |
+| **Rust (`cargo`)** *(optionnel)* | Uniquement requis pour recompiler `dsd` ou la lib native de `dsd-ghidra` | `1.100+` |
+
+*Notes :*
+ - Utilisez `uv` (`uv tool install`) pour installer `ghidra-mcp-bridge` afin d'isoler ses dépendances dans un environnement virtuel dédié sans polluer votre installation Python globale.
+ - `dsd-ghidra` remplace NTRGhidra pour l'import initial (y compris `ITCM`/`DTCM`, les 13 overlays et les registres I/O) et synchronise `config/` via `SyncDsd.java`.
+
+---
+
+## Références
+
+Les outils et les tutos qui m'ont aidé à avancer dans le projet :

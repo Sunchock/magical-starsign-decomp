@@ -39,9 +39,9 @@ Tous ces binaires sont placés localement dans le dossier `tools/` (ignoré par 
 
 | Outil | Rôle / Pourquoi il est nécessaire |
 | :--- | :--- |
-| **Ghidra 12.1.x** (+ JDK 21) | Désassembleur et décompilateur statique pour explorer `arm9.bin` et les 13 overlays, reconstruire les structures C, renommer les fonctions et suivre les références croisées (XREFs). |
-| **NTRGhidra** *(ou `dsd-ghidra`)* | Extension Ghidra permettant d'importer une ROM `.nds` avec sa carte mémoire matérielle DS et ses overlays. |
-| **Ghidra MCP** (`bethington/ghidra-mcp`) *(optionnel)* | Extension Ghidra + bridge Python (`ghidra-mcp-bridge`) exposant le projet Ghidra via le protocole MCP pour assister l'analyse et le renommage de symboles par IA. |
+| **Ghidra 12.2** (+ **JDK 25 LTS**) | Désassembleur et décompilateur statique pour explorer `arm9.bin`, `ITCM`/`DTCM` et les 13 overlays, reconstruire les structures C, renommer les fonctions et suivre les références croisées (XREFs). |
+| **`dsd-ghidra`** (`AetiasHax/dsd-ghidra`) | Extension Ghidra permettant d'importer une ROM `.nds` (avec `ITCM`, `DTCM`, les 13 overlays et les registres I/O) et de synchroniser `config/arm9/config.yaml` via le script `SyncDsd.java`. *(Pour Ghidra 12.2, compiler l'extension avec JDK 25 + Gradle ≥ 9.1 tant qu'une release 12.2 officielle n'est pas publiée.)* |
+| **Ghidra MCP** (`bethington/ghidra-mcp` v7.3.0) *(optionnel)* | Extension Ghidra + bridge Python (`ghidra-mcp-bridge`, installé idéalement via **`uv tool install`** pour isoler ses dépendances) exposant le projet Ghidra via le protocole MCP pour assister l'analyse par IA. |
 | **DeSmuME** ou **melonDS** | Émulateurs Nintendo DS utilisés pour tester la ROM reconstruite et faire de l'analyse dynamique (inspection RAM, breakpoints, GDB stub). |
 
 ---
